@@ -1,0 +1,687 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 1: Computer Networking Foundations - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-1-computer-networking-foundations"><a class="header" href="#chapter-1-computer-networking-foundations">Chapter 1: Computer Networking Foundations</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="../phase-06-professional-software-engineering/capstone-project.html">← Phase 6 Capstone</a> | <a href="./README.html">Phase 7 Home</a> | <a href="./ch02-dns.html">Chapter 2: DNS →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Every backend application you will ever build—whether it is a FastAPI REST service, a PostgreSQL database query, a Redis cache lookup, or an AI agent calling an LLM API—depends on one thing: <strong>sending bytes from one computer to another reliably</strong>.</p>
+<p>When your Python program calls <code>httpx.get("https://api.example.com/users")</code>, it feels like a single line of magic. Underneath that single line, however, your operating system, network card, home/office router, ISP switches, firewalls, and distant data-center servers are cooperating in a carefully layered choreography.</p>
+<p>If you do not understand what happens beneath your Python code, networking bugs feel impossible to debug:</p>
+<ul>
+<li>Why does <code>127.0.0.1:8000</code> work on your laptop, while a Docker container or coworker cannot reach it?</li>
+<li>What is the difference between a <strong>MAC address</strong>, an <strong>IP address</strong>, and a <strong>port</strong>?</li>
+<li>Why did a firewall block port <code>5432</code>, and how do routers and switches move your packets across the globe?</li>
+</ul>
+<p>By the end of this chapter, you will clearly understand:</p>
+<ul>
+<li><strong>What a network is</strong> and how <strong>client-server architecture</strong> powers the modern web.</li>
+<li><strong>IP addresses</strong> (<strong>IPv4</strong> and <strong>IPv6</strong>), <strong>MAC addresses</strong>, and <strong>ports</strong> (building address vs. hardware serial vs. apartment number).</li>
+<li><strong>Switches</strong>, <strong>routers</strong>, and <strong>firewalls</strong>, and how they work together across <strong>LANs</strong> and <strong>WANs</strong>.</li>
+<li><strong>The OSI model</strong> (7 layers) and <strong>the TCP/IP model</strong> (4 layers), including how data is wrapped in headers (<strong>encapsulation</strong>).</li>
+<li><strong>Inspecting the network from Python</strong> using <code>socket</code>, <code>ipaddress</code>, and <code>psutil</code>.</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong>Basic Python syntax, functions, and dictionaries</strong> (Phase 1).</li>
+<li><strong>Context managers (<code>with</code> statements) and exception handling</strong> (Phase 1 &amp; Phase 2).</li>
+<li><strong>Terminal / shell basics</strong> (Phase 0) — running Python scripts in a virtual environment.</li>
+<li>Optional third-party package for hardware/interface inspection: <code>psutil</code> (<code>pip install psutil</code>). Standard library modules <code>socket</code> and <code>ipaddress</code> require no installation.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-what-is-a-network"><a class="header" href="#31-what-is-a-network">3.1 What Is a Network?</a></h3>
+<p><strong>Everyday Analogy: A Postal &amp; Road System</strong>
+If two friends live in different houses and want to exchange letters, they need roads connecting their houses, envelopes, addresses, and rules for how mail is picked up and delivered. Without roads and addressing rules, a letter sits on a desk forever.</p>
+<p><strong>Exact Definition:</strong>
+A <strong>computer network</strong> is two or more computing devices (laptops, servers, phones, routers, IoT sensors) connected via physical cables (Ethernet, fiber optics) or wireless signals (Wi-Fi, cellular) so they can exchange digital data according to shared rules called <strong>protocols</strong>.</p>
+<hr>
+<h3 id="32-client-server-architecture"><a class="header" href="#32-client-server-architecture">3.2 Client-Server Architecture</a></h3>
+<p><strong>Everyday Analogy: Ordering at a Restaurant</strong>
+When you walk into a restaurant, <strong>you</strong> are the customer who asks for food (“I would like a margherita pizza”). The <strong>kitchen</strong> waits for orders, prepares the food, and sends it back to your table. You do not walk into the kitchen and cook it yourself, and the kitchen does not randomly throw pizzas at people walking down the street—it responds to requests.</p>
+<p><strong>Exact Definition:</strong>
+<strong>Client-server architecture</strong> is a communication model with two distinct roles:</p>
+<ul>
+<li><strong>Client:</strong> The program that <strong>initiates</strong> a connection and sends a <strong>request</strong> (for example, your web browser, a mobile app, or a Python script using <code>httpx</code>).</li>
+<li><strong>Server:</strong> The program that <strong>waits (listens)</strong> for incoming requests, processes them, and sends back a <strong>response</strong> (for example, an Nginx web server, a FastAPI/Uvicorn backend, or a PostgreSQL database).</li>
+</ul>
+<pre><code class="language-mermaid">sequenceDiagram
+    participant C as "Client (Browser / Python Script)"
+    participant S as "Server (FastAPI / PostgreSQL)"
+    Note over S: "Listening on IP + Port (e.g. 0.0.0.0:8000)"
+    C-&gt;&gt;S: "1. Opens connection &amp; sends Request"
+    S-&gt;&gt;S: "2. Processes request / queries data"
+    S--&gt;&gt;C: "3. Sends Response back to Client"
+</code></pre>
+<hr>
+<h3 id="33-ip-addresses-ipv4-and-ipv6"><a class="header" href="#33-ip-addresses-ipv4-and-ipv6">3.3 IP Addresses (IPv4 and IPv6)</a></h3>
+<p><strong>Everyday Analogy: The Street Address of an Apartment Building</strong>
+If you mail a package to a friend, the postal carrier needs the <strong>street address of their apartment building</strong> (for example, <code>742 Evergreen Terrace</code>) to get the package to the right building in the right city.</p>
+<p><strong>Exact Definition:</strong>
+An <strong>IP (Internet Protocol) address</strong> is a numerical label assigned to a device (or network interface) on an IP network so packets know <strong>where to go</strong> and <strong>where they came from</strong>.</p>
+<p>There are two versions in use today:</p>
+<ol>
+<li>
+<p><strong>IPv4 (Internet Protocol version 4):</strong></p>
+<ul>
+<li>Uses <strong>32 bits</strong> (4 bytes), written as four decimal numbers (<code>0–255</code>) separated by dots: e.g., <code>192.168.1.42</code> or <code>142.250.190.78</code>.</li>
+<li>Total possible addresses: $2^{32} \approx 4.3\text{ billion}$ (which ran out globally because of phones, laptops, cloud VMs, and smart devices).</li>
+<li><strong>Special IPv4 addresses you will see constantly in backend work:</strong>
+<ul>
+<li><code>127.0.0.1</code> (<strong>Loopback / localhost</strong>): Always means “this exact machine itself.” Traffic never leaves your network card.</li>
+<li><code>0.0.0.0</code> (<strong>Unspecified / all interfaces</strong>): When a server binds to <code>0.0.0.0</code>, it means “accept connections arriving on <em>any</em> network interface on this machine” (localhost, Wi-Fi, Ethernet, Docker bridge).</li>
+<li><strong>Private IPv4 ranges (<code>RFC 1918</code>, the internet standard reserving private IPs)</strong> used inside homes, offices, and <strong>VPCs</strong> (<em>cloud private networks</em> — not routable on the public internet):
+<ul>
+<li><code>10.0.0.0/8</code> (<code>10.0.0.0</code> – <code>10.255.255.255</code>)</li>
+<li><code>172.16.0.0/12</code> (<code>172.16.0.0</code> – <code>172.31.255.255</code>)</li>
+<li><code>192.168.0.0/16</code> (<code>192.168.0.0</code> – <code>192.168.255.255</code>)</li>
+</ul>
+</li>
+<li><strong>NAT (Network Address Translation):</strong> Because private IPs cannot be routed on the public internet, your router acts like an <strong>office switchboard</strong>—swapping your device’s private IP (e.g., <code>192.168.1.42</code>) for the router’s single public IP on the way out, and mapping replies back to the right device on the way in.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>IPv6 (Internet Protocol version 6):</strong></p>
+<ul>
+<li>Uses <strong>128 bits</strong> (16 bytes), written as eight groups of 4 hexadecimal digits separated by colons: e.g., <code>2001:0db8:85a3:0000:0000:8a2e:0370:7334</code>.</li>
+<li>Consecutive groups of all zeros can be compressed once with <code>::</code> (e.g., <code>2001:db8:85a3::8a2e:370:7334</code>).</li>
+<li>Total possible addresses: $2^{128} \approx 3.4 \times 10^{38}$ — practically inexhaustible.</li>
+<li><strong>Special IPv6 addresses:</strong>
+<ul>
+<li><code>::1</code>: Loopback (equivalent to IPv4 <code>127.0.0.1</code>).</li>
+<li><code>::</code>: Unspecified / all interfaces (equivalent to IPv4 <code>0.0.0.0</code>).</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): CIDR Notation &amp; Subnets</strong>
+You will often see IP ranges written with a slash, like <code>192.168.1.0/24</code>. This is <strong>CIDR (Classless Inter-Domain Routing)</strong> notation. The <code>/24</code> means the first 24 bits identify the <strong>network</strong> (<code>192.168.1</code>), leaving the remaining $32 - 24 = 8$ bits (<code>0–255</code>) for individual <strong>hosts</strong> on that network. Cloud providers (AWS, GCP, Azure) use CIDR blocks to carve up Virtual Private Clouds (VPCs).</p>
+</blockquote>
+<hr>
+<h3 id="34-mac-addresses"><a class="header" href="#34-mac-addresses">3.4 MAC Addresses</a></h3>
+<p><strong>Everyday Analogy: A Person’s Passport Number or Hardware Serial Number</strong>
+Even if you move to a new apartment (getting a new IP address), your passport number stays tied to <em>you</em>. Similarly, if you take your laptop from your home Wi-Fi to a coffee shop Wi-Fi, your laptop gets a <strong>different IP address</strong>, but its <strong>hardware identity</strong> stays the same.</p>
+<p><strong>Exact Definition:</strong>
+A <strong>MAC (Media Access Control) address</strong> is a globally unique <strong>48-bit</strong> (6-byte) hardware identifier burned into a physical Network Interface Card (NIC) by its manufacturer. It is usually written as six pairs of hex digits separated by colons or hyphens: e.g., <code>3c:22:fb:a1:90:14</code>.</p>
+<ul>
+<li><strong>IP address vs. MAC address:</strong>
+<ul>
+<li><strong>IP address</strong> = logical, changeable location address used to route across the internet (Layer 3).</li>
+<li><strong>MAC address</strong> = physical, permanent hardware address used to deliver frames on the <em>immediate local wire/Wi-Fi segment</em> (Layer 2).</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="35-ports"><a class="header" href="#35-ports">3.5 Ports</a></h3>
+<p><strong>Everyday Analogy: The Apartment Number Inside the Building</strong>
+Suppose your package arrives at <code>742 Evergreen Terrace</code> (the <strong>IP address</strong>). There are 50 apartments inside that building! Without an <strong>apartment number</strong> (say, <code>Apt 8000</code>), the courier does not know which tenant should receive the package.</p>
+<p><strong>Exact Definition:</strong>
+A <strong>port</strong> is a <strong>16-bit unsigned integer</strong> (<code>0</code> to <code>65535</code>) used by the operating system to multiplex network traffic and route incoming packets to the <strong>specific running process/application</strong> on a machine.</p>
+<ul>
+<li><strong>Well-Known Ports (<code>0–1023</code>):</strong> Reserved for standard system services:
+<ul>
+<li><code>22</code>: SSH</li>
+<li><code>53</code>: DNS</li>
+<li><code>80</code>: HTTP</li>
+<li><code>443</code>: HTTPS</li>
+</ul>
+</li>
+<li><strong>Registered Ports (<code>1024–49151</code>):</strong> Commonly used by databases and backend apps:
+<ul>
+<li><code>5432</code>: PostgreSQL</li>
+<li><code>6379</code>: Redis</li>
+<li><code>8000</code> / <code>8080</code>: Common local HTTP/FastAPI dev servers</li>
+</ul>
+</li>
+<li><strong>Ephemeral / Dynamic Ports (<code>49152–65535</code>):</strong> Temporarily assigned by your OS to the <strong>client</strong> side of an outgoing connection so the server knows which client tab/script to reply to.</li>
+</ul>
+<p>Together, an <strong>IP address + Port</strong> form a <strong>socket address</strong> (e.g., <code>127.0.0.1:8000</code>).</p>
+<hr>
+<h3 id="36-switches-routers-and-firewalls"><a class="header" href="#36-switches-routers-and-firewalls">3.6 Switches, Routers, and Firewalls</a></h3>
+<p><strong>Everyday Analogy: Apartment Mailroom, Highway Interchanges, and Building Security</strong></p>
+<ul>
+<li><strong>Switch (Local Mailroom):</strong> Hands mail directly to apartments <em>inside the same building</em> using their local IDs (MAC addresses).</li>
+<li><strong>Router (Highway Interchange / Post Office):</strong> Looks at the city and street address (IP address) on a package and decides which highway (next network hop) moves it closer to its destination.</li>
+<li><strong>Firewall (Security Guard at the Door):</strong> Checks a rulebook (“Is visitor allowed on Apartment 443? Yes. Apartment 5432 from the outside street? Blocked!”).</li>
+</ul>
+<p><strong>Exact Definitions:</strong></p>
+<ul>
+<li><strong>Switch:</strong> A Layer 2 networking device that connects multiple devices <strong>within the same local network (LAN)</strong>. It learns which <strong>MAC address</strong> lives on which physical Ethernet port and forwards frames only to the intended device.</li>
+<li><strong>Router:</strong> A Layer 3 networking device that connects <strong>different networks together</strong> (for example, your home LAN to your ISP’s network, or two cloud subnets). It reads the destination <strong>IP address</strong> in each packet and forwards it toward the next hop using a routing table.</li>
+<li><strong>Firewall:</strong> A network security system (hardware appliance, cloud security group, or OS-level software like <code>ufw</code>/<code>iptables</code>) that inspects incoming and outgoing traffic and <strong>allows or blocks</strong> packets based on rules (IP addresses, ports, protocols).</li>
+</ul>
+<hr>
+<h3 id="37-lan-and-wan"><a class="header" href="#37-lan-and-wan">3.7 LAN and WAN</a></h3>
+<p><strong>Everyday Analogy: Your Office Building vs. The Global Shipping Network</strong>
+Inside your home or office, walking from your desk to the printer is fast, private, and directly under your control (<strong>LAN</strong>). Shipping a box from New York to Tokyo crosses oceans, highways, and third-party carriers (<strong>WAN</strong>).</p>
+<p><strong>Exact Definitions:</strong></p>
+<ul>
+<li><strong>LAN (Local Area Network):</strong> A network covering a small physical area—such as a home, office floor, or single data center rack—where devices communicate directly via switches and Wi-Fi access points with very low latency (often $&lt;1\text{ ms}$).</li>
+<li><strong>WAN (Wide Area Network):</strong> A network spanning large geographical distances (cities, countries, continents) by connecting multiple LANs together through routers and ISP/telecom backbones. The <strong>Internet</strong> is the largest WAN in the world.</li>
+</ul>
+<hr>
+<h3 id="38-the-osi-model-vs-the-tcpip-model"><a class="header" href="#38-the-osi-model-vs-the-tcpip-model">3.8 The OSI Model vs. The TCP/IP Model</a></h3>
+<p><strong>Everyday Analogy: Mailing a Physical Package in Nested Envelopes</strong>
+When you send a confidential contract overseas:</p>
+<ol>
+<li>You write the letter (<strong>Application data</strong>).</li>
+<li>You put it in a signed envelope with a tracking number (<strong>Transport header</strong>).</li>
+<li>You put that inside a shipping box with the street address (<strong>Network / IP header</strong>).</li>
+<li>You put a local courier barcode on the box for the truck driver (<strong>Link / MAC frame</strong>).</li>
+<li>The truck drives over physical asphalt and cables (<strong>Physical signals</strong>).</li>
+</ol>
+<p>At the destination, the receiver peels off each layer in reverse order until only the letter remains!</p>
+<p><strong>Exact Definitions:</strong></p>
+<ul>
+<li><strong>OSI (Open Systems Interconnection) Model:</strong> A <strong>7-layer conceptual reference model</strong> created by ISO to standardize how network functions are described.</li>
+<li><strong>TCP/IP Model (Internet Protocol Suite):</strong> A <strong>4-layer practical model</strong> that the real internet is actually built on.</li>
+</ul>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: center">OSI Layer</th><th style="text-align: left">Name</th><th style="text-align: left">What It Does</th><th style="text-align: left">Real-World Examples</th><th style="text-align: left">TCP/IP Layer</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: center"><strong>7</strong></td><td style="text-align: left"><strong>Application</strong></td><td style="text-align: left">User-facing protocols &amp; message formats</td><td style="text-align: left">HTTP, HTTPS, DNS, SSH, SMTP</td><td style="text-align: left"><strong>Application</strong></td></tr>
+<tr><td style="text-align: center"><strong>6</strong></td><td style="text-align: left"><strong>Presentation</strong></td><td style="text-align: left">Data encoding, compression, encryption</td><td style="text-align: left">UTF-8, JSON, TLS/SSL</td><td style="text-align: left"><strong>Application</strong></td></tr>
+<tr><td style="text-align: center"><strong>5</strong></td><td style="text-align: left"><strong>Session</strong></td><td style="text-align: left">Managing dialogue/session state</td><td style="text-align: left">Session tokens, RPC state</td><td style="text-align: left"><strong>Application</strong></td></tr>
+<tr><td style="text-align: center"><strong>4</strong></td><td style="text-align: left"><strong>Transport</strong></td><td style="text-align: left">Process-to-process delivery via <strong>ports</strong></td><td style="text-align: left">TCP, UDP</td><td style="text-align: left"><strong>Transport</strong></td></tr>
+<tr><td style="text-align: center"><strong>3</strong></td><td style="text-align: left"><strong>Network</strong></td><td style="text-align: left">Logical addressing (<strong>IP</strong>) &amp; routing across networks</td><td style="text-align: left">IPv4, IPv6, ICMP, Routers</td><td style="text-align: left"><strong>Internet</strong></td></tr>
+<tr><td style="text-align: center"><strong>2</strong></td><td style="text-align: left"><strong>Data Link</strong></td><td style="text-align: left">Local wire delivery via <strong>MAC</strong> addresses</td><td style="text-align: left">Ethernet, Wi-Fi (802.11), Switches</td><td style="text-align: left"><strong>Link (Network Access)</strong></td></tr>
+<tr><td style="text-align: center"><strong>1</strong></td><td style="text-align: left"><strong>Physical</strong></td><td style="text-align: left">Raw bits (<code>0</code>/<code>1</code>) as electrical, light, or radio waves</td><td style="text-align: left">Copper cables, fiber optics, radio</td><td style="text-align: left"><strong>Link (Network Access)</strong></td></tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph App["1. Sender Encapsulation (Top to Bottom)"]
+        A1["Application Data (HTTP / JSON)"] --&gt; A2["Transport Header + Data (TCP Segment: Port 443)"]
+        A2 --&gt; A3["Network Header + Segment (IP Packet: Src/Dst IP)"]
+        A3 --&gt; A4["Link Header + Packet + Trailer (Ethernet Frame: MAC)"]
+        A4 --&gt; A5["Physical Bits (0s and 1s on Cable/Wi-Fi)"]
+    end
+    A5 --&gt;|"Crosses Switches and Routers"| B5
+    subgraph Recv["2. Receiver Decapsulation (Bottom to Top)"]
+        B5["Physical Bits Received"] --&gt; B4["Strip Link Frame (Verify MAC)"]
+        B4 --&gt; B3["Strip IP Header (Verify IP)"]
+        B3 --&gt; B2["Strip TCP Header (Route to Port 443)"]
+        B2 --&gt; B1["Deliver Application Data to Server"]
+    end
+</code></pre>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): PDU Names Across Layers</strong>
+Engineers use specific names for a chunk of data at each layer (<strong>Protocol Data Units / PDUs</strong>):</p>
+<ul>
+<li>Layer 7 (Application): <strong>Data / Message</strong></li>
+<li>Layer 4 (Transport): <strong>Segment</strong> (TCP) or <strong>Datagram</strong> (UDP)</li>
+<li>Layer 3 (Network / Internet): <strong>Packet</strong></li>
+<li>Layer 2 (Data Link): <strong>Frame</strong></li>
+<li>Layer 1 (Physical): <strong>Bits</strong></li>
+</ul>
+</blockquote>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>When a Python backend sends an HTTP request to <code>142.250.190.78:443</code>:</p>
+<ol>
+<li><strong>OS Kernel Socket Creation:</strong> Python’s <code>socket</code> module asks the OS kernel for a <strong>file descriptor</strong> representing a network endpoint.</li>
+<li><strong>Ephemeral Port Allocation:</strong> The OS picks a free local port (e.g., <code>52314</code>) and pairs it with your machine’s local IP (e.g., <code>192.168.1.42</code>).</li>
+<li><strong>Encapsulation:</strong> The kernel wraps your payload in a <strong>TCP header</strong> (source port <code>52314</code>, destination port <code>443</code>), an <strong>IP header</strong> (source IP <code>192.168.1.42</code>, destination IP <code>142.250.190.78</code>), and an <strong>Ethernet/Wi-Fi frame</strong> (destination MAC = your <strong>default gateway router’s MAC</strong>, <em>not</em> the final server’s MAC! Your OS discovers the router’s MAC from its IP using <strong>ARP — Address Resolution Protocol</strong>, which broadcasts <em>“Who has this IP? Send me your MAC!”</em> on the local network).</li>
+<li><strong>Hop-by-Hop Routing:</strong> Your <strong>switch</strong> sends the frame to your <strong>router</strong>. Your router strips the Ethernet frame, reads the destination IP, checks its routing table, puts a <em>new</em> Link frame on the packet for the next ISP router, and repeats until the packet reaches the destination server’s LAN.</li>
+<li><strong>Firewall &amp; Port Delivery:</strong> The destination server’s firewall checks whether port <code>443</code> is allowed. If allowed, the OS kernel reads destination port <code>443</code> and delivers the bytes to the waiting server process.</li>
+</ol>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<p>Let’s inspect real networking details directly from Python using:</p>
+<ol>
+<li><code>socket</code> (standard library) — hostnames, local IPs, service ports.</li>
+<li><code>ipaddress</code> (standard library) — parsing IPv4/IPv6 addresses, checking private/loopback/subnet membership.</li>
+<li><code>psutil</code> (third-party library) — inspecting active network interfaces, MAC addresses, and open connections/ports.</li>
+</ol>
+<h3 id="51-inspecting-hostname-ip-and-port-mappings-with-socket"><a class="header" href="#51-inspecting-hostname-ip-and-port-mappings-with-socket">5.1 Inspecting Hostname, IP, and Port Mappings with <code>socket</code></a></h3>
+<pre><code class="language-python">import socket
+
+
+def inspect_basic_socket_info() -&gt; None:
+    # 1. Local machine hostname
+    hostname = socket.gethostname()
+    print(f"Local hostname: {hostname}")
+
+    # 2. Well-known service port lookup (uses OS /etc/services)
+    for service in ("http", "https", "postgresql", "ssh"):
+        try:
+            port = socket.getservbyname(service, "tcp")
+            print(f"Service '{service}' -&gt; TCP port {port}")
+        except OSError:
+            print(f"Service '{service}' not found in local service database")
+
+    # 3. Reverse lookup: port -&gt; service name
+    print(f"Port 443 -&gt; {socket.getservbyport(443, 'tcp')}")
+
+
+if __name__ == "__main__":
+    inspect_basic_socket_info()
+</code></pre>
+<h3 id="52-validating-ips-subnets-and-ipv4-vs-ipv6-with-ipaddress"><a class="header" href="#52-validating-ips-subnets-and-ipv4-vs-ipv6-with-ipaddress">5.2 Validating IPs, Subnets, and IPv4 vs. IPv6 with <code>ipaddress</code></a></h3>
+<p>Python’s built-in <code>ipaddress</code> module (Python 3.3+, fully typed in 3.13/3.14) is the cleanest way to validate IP inputs, check if an IP is private/loopback, and test whether an IP belongs to a CIDR subnet (for example, in rate-limiting or firewall allowlist logic).</p>
+<pre><code class="language-python">import ipaddress
+
+
+def analyze_ip(raw_ip: str) -&gt; None:
+    # ip_address() automatically detects IPv4 vs IPv6
+    addr = ipaddress.ip_address(raw_ip)
+    print(f"\nAddress: {addr}")
+    print(f"  Version:   IPv{addr.version}")
+    print(f"  Private:   {addr.is_private}")
+    print(f"  Loopback:  {addr.is_loopback}")
+    print(f"  Global:    {addr.is_global}")
+
+
+def check_subnet_membership(raw_ip: str, raw_cidr: str) -&gt; bool:
+    addr = ipaddress.ip_address(raw_ip)
+    network = ipaddress.ip_network(raw_cidr, strict=False)
+    # Only compare matching IP versions
+    if addr.version != network.version:
+        return False
+    return addr in network
+
+
+if __name__ == "__main__":
+    for sample in ("127.0.0.1", "192.168.1.42", "8.8.8.8", "::1", "2001:4860:4860::8888"):
+        analyze_ip(sample)
+
+    office_lan = "10.20.0.0/16"
+    print("\nSubnet checks against", office_lan)
+    print("  10.20.5.99 in LAN?", check_subnet_membership("10.20.5.99", office_lan))
+    print("  172.16.0.1 in LAN?", check_subnet_membership("172.16.0.1", office_lan))
+</code></pre>
+<h3 id="53-inspecting-interfaces-mac-addresses-and-listening-ports-with-psutil"><a class="header" href="#53-inspecting-interfaces-mac-addresses-and-listening-ports-with-psutil">5.3 Inspecting Interfaces, MAC Addresses, and Listening Ports with <code>psutil</code></a></h3>
+<p>If <code>psutil</code> is installed (<code>pip install psutil</code>), you can inspect every network interface on your machine—including its IPv4, IPv6, and MAC (<code>AF_LINK</code>) addresses—as well as which ports are currently listening.</p>
+<pre><code class="language-python">import socket
+
+try:
+    import psutil
+except ImportError:
+    psutil = None  # type: ignore[assignment]
+
+
+def list_network_interfaces() -&gt; None:
+    if psutil is None:
+        print("psutil is not installed. Run: pip install psutil")
+        return
+
+    addrs = psutil.net_if_addrs()
+    stats = psutil.net_if_stats()
+
+    for iface_name, iface_addrs in addrs.items():
+        is_up = stats[iface_name].isup if iface_name in stats else False
+        print(f"\nInterface: {iface_name} (up={is_up})")
+        for entry in iface_addrs:
+            if entry.family == socket.AF_INET:
+                print(f"  IPv4: {entry.address} (netmask={entry.netmask})")
+            elif entry.family == socket.AF_INET6:
+                print(f"  IPv6: {entry.address}")
+            elif entry.family == getattr(psutil, "AF_LINK", -1):
+                print(f"  MAC:  {entry.address}")
+
+
+def list_listening_tcp_ports(limit: int = 10) -&gt; None:
+    if psutil is None:
+        return
+
+    print("\nSample listening TCP sockets:")
+    shown = 0
+    try:
+        connections = psutil.net_connections(kind="tcp")
+    except psutil.AccessDenied:
+        print("  Permission denied reading all system sockets (try inspecting own process).")
+        return
+
+    for conn in connections:
+        if conn.status == psutil.CONN_LISTEN and conn.laddr:
+            print(f"  {conn.laddr.ip}:{conn.laddr.port} (pid={conn.pid})")
+            shown += 1
+            if shown &gt;= limit:
+                break
+
+
+if __name__ == "__main__":
+    list_network_interfaces()
+    list_listening_tcp_ports()
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li>
+<p><strong>Binding a dev server to <code>127.0.0.1</code> inside Docker or on a remote VM:</strong></p>
+<ul>
+<li><strong>Symptom:</strong> Your server says <code>Running on http://127.0.0.1:8000</code>, and <code>curl localhost:8000</code> works <em>inside</em> the container, but your browser on the host gets <code>Connection refused</code>.</li>
+<li><strong>Fix:</strong> <code>127.0.0.1</code> only accepts traffic from inside the same host/container. Bind to <code>0.0.0.0:8000</code> when the server must accept connections from other interfaces or Docker port-forwarding.</li>
+</ul>
+</li>
+<li>
+<p><strong>Confusing <code>ipaddress.ip_address()</code> with hostnames or ports:</strong></p>
+<ul>
+<li><strong>Symptom:</strong> Passing <code>"localhost"</code> or <code>"127.0.0.1:8000"</code> to <code>ipaddress.ip_address(...)</code> raises <code>ValueError</code>.</li>
+<li><strong>Fix:</strong> <code>ipaddress</code> parses pure IP strings only (no hostnames, no <code>:port</code> suffix). Strip ports or resolve hostnames first.</li>
+</ul>
+</li>
+<li>
+<p><strong>Thinking a firewall error is a code bug:</strong></p>
+<ul>
+<li><strong>Symptom:</strong> A request hangs until timeout (<code>TimeoutError</code>) instead of failing fast with <code>ConnectionRefusedError</code>.</li>
+<li><strong>Fix:</strong> <code>ConnectionRefusedError</code> usually means the packet reached the host, but no process is listening on that port. A silent <strong>timeout</strong> often means a <strong>firewall</strong> dropped the packet without replying.</li>
+</ul>
+</li>
+<li>
+<p><strong>Comparing IPv4 and IPv6 strings directly:</strong></p>
+<ul>
+<li><strong>Symptom:</strong> <code>"2001:0db8::1" == "2001:db8::1"</code> is <code>False</code> as strings, even though they are the exact same IPv6 address.</li>
+<li><strong>Fix:</strong> Always normalize with <code>ipaddress.ip_address(...)</code> before comparing.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>Cloud &amp; Kubernetes:</strong> Every pod in Kubernetes gets its own cluster-internal IP address, communicates over virtual switches/routers, and exposes specific container ports.</li>
+<li><strong>Security &amp; Allowlisting:</strong> API gateways (Nginx, Cloudflare, AWS ALB) inspect client IP addresses with CIDR logic (<code>ipaddress.ip_network</code>) to enforce rate limits, block abuse, or restrict admin endpoints to corporate VPN ranges.</li>
+<li><strong>Observability &amp; Health Checks:</strong> Monitoring agents use libraries like <code>psutil</code> to report interface throughput, packet drops, and open listening ports on production hosts.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept</th><th style="text-align: left">Everyday Analogy</th><th style="text-align: left">Layer</th><th style="text-align: left">Key Fact</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>IP Address (IPv4/IPv6)</strong></td><td style="text-align: left">Building street address</td><td style="text-align: left">Network (L3)</td><td style="text-align: left"><code>127.0.0.1</code> / <code>::1</code> = loopback; <code>0.0.0.0</code> / <code>::</code> = all interfaces</td></tr>
+<tr><td style="text-align: left"><strong>MAC Address</strong></td><td style="text-align: left">Hardware passport / serial</td><td style="text-align: left">Data Link (L2)</td><td style="text-align: left">48-bit hex burned into NIC; used only on local LAN hop</td></tr>
+<tr><td style="text-align: left"><strong>Port</strong></td><td style="text-align: left">Apartment number</td><td style="text-align: left">Transport (L4)</td><td style="text-align: left"><code>0–65535</code>; <code>80</code> HTTP, <code>443</code> HTTPS, <code>5432</code> Postgres</td></tr>
+<tr><td style="text-align: left"><strong>Switch</strong></td><td style="text-align: left">Building mailroom</td><td style="text-align: left">Data Link (L2)</td><td style="text-align: left">Forwards frames inside a LAN by MAC address</td></tr>
+<tr><td style="text-align: left"><strong>Router</strong></td><td style="text-align: left">Highway interchange</td><td style="text-align: left">Network (L3)</td><td style="text-align: left">Routes packets between networks by IP address</td></tr>
+<tr><td style="text-align: left"><strong>Firewall</strong></td><td style="text-align: left">Security guard</td><td style="text-align: left">L3 / L4 / L7</td><td style="text-align: left">Allows or drops traffic by IP, port, and protocol rules</td></tr>
+<tr><td style="text-align: left"><strong>LAN vs. WAN</strong></td><td style="text-align: left">Office vs. global shipping</td><td style="text-align: left">Physical / Logical</td><td style="text-align: left">LAN = fast local network; WAN = long-distance network (Internet)</td></tr>
+<tr><td style="text-align: left"><strong>OSI vs. TCP/IP</strong></td><td style="text-align: left">7-step blueprint vs. 4-layer engine</td><td style="text-align: left">All</td><td style="text-align: left">Data is encapsulated going down, decapsulated going up</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>IP Inspector CLI:</strong> Write a Python script that accepts an IP string from <code>input()</code>, parses it with <code>ipaddress.ip_address()</code>, and prints whether it is IPv4 or IPv6, private, loopback, or globally routable. Handle invalid inputs gracefully with <code>try/except ValueError</code>.</li>
+<li><strong>Subnet Allowlist Checker:</strong> Create a list of allowed CIDR strings (<code>["127.0.0.0/8", "10.0.0.0/8", "192.168.1.0/24"]</code>) and write a function <code>is_allowed_ip(ip_str: str) -&gt; bool</code> that returns <code>True</code> if the IP matches any allowed network.</li>
+<li><strong>Port Scanner Awareness (Localhost Only):</strong> Using <code>psutil</code> (or <code>socket</code>), list all ports currently listening on your own machine (<code>127.0.0.1</code>) and identify which process (<code>pid</code>) owns each port.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 2, make sure you can answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I explain <strong>client-server architecture</strong> and distinguish a <strong>client</strong> from a <strong>server</strong>?</li>
+<li><input disabled="" type="checkbox"> Can I explain the difference between an <strong>IP address</strong>, a <strong>MAC address</strong>, and a <strong>port</strong> using the apartment building analogy?</li>
+<li><input disabled="" type="checkbox"> Do I know what <code>127.0.0.1</code>, <code>::1</code>, and <code>0.0.0.0</code> mean when running a backend server?</li>
+<li><input disabled="" type="checkbox"> Can I explain what a <strong>switch</strong>, a <strong>router</strong>, and a <strong>firewall</strong> each do?</li>
+<li><input disabled="" type="checkbox"> Can I distinguish a <strong>LAN</strong> from a <strong>WAN</strong>?</li>
+<li><input disabled="" type="checkbox"> Can I map the <strong>7 OSI layers</strong> to the <strong>4 TCP/IP layers</strong> and explain <strong>encapsulation</strong>?</li>
+<li><input disabled="" type="checkbox"> Can I use Python’s <code>socket</code>, <code>ipaddress</code>, and <code>psutil</code> to inspect hostnames, IPv4/IPv6 addresses, subnets, and network interfaces?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch02-dns.html">Chapter 2: DNS →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-07-networking-web-fundamentals/index.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-07-networking-web-fundamentals/ch02-dns.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-07-networking-web-fundamentals/index.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-07-networking-web-fundamentals/ch02-dns.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

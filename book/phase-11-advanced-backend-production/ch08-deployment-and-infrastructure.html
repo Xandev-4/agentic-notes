@@ -1,0 +1,658 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 8: Deployment and Infrastructure - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-8-deployment-and-infrastructure"><a class="header" href="#chapter-8-deployment-and-infrastructure">Chapter 8: Deployment and Infrastructure</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch07-docker-and-containers.html">← Chapter 7: Docker and Containers</a> | <a href="./README.html">Phase 11 Home</a> | <a href="./ch09-observability-and-reliability.html">Chapter 9: Observability and Reliability →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Running <code>uvicorn app.main:app --reload</code> on <code>localhost:8000</code> is great for development—but the moment you close your terminal, your app dies. In production, real users hit <code>https://api.yourapp.com</code> over the internet, expect TLS encryption, upload large files without blocking your Python workers, and require zero-downtime deployments when you push new code.</p>
+<p>In this chapter, you’ll learn how <strong>FastAPI</strong> goes from your laptop to a real production infrastructure:</p>
+<ul>
+<li><strong>Linux server basics</strong>, <strong>processes &amp; system services</strong>, and <strong><code>systemd</code></strong> (<code>Restart=always</code>).</li>
+<li><strong><code>gunicorn</code> + <code>uvicorn-worker</code> vs. <code>uvicorn --workers N</code></strong> worker configuration.</li>
+<li><strong>Nginx reverse proxy</strong> (buffering, WebSockets <code>Upgrade</code>, <code>X-Forwarded-For</code> + <code>uvicorn --proxy-headers</code>).</li>
+<li><strong>HTTPS &amp; domains</strong> (Let’s Encrypt / Certbot and Cloud Load Balancer TLS termination) and <strong>environment variables</strong>.</li>
+<li><strong>AWS fundamentals</strong> (IAM least privilege, VPC, EC2, ECS Fargate, RDS + RDS Proxy, ElastiCache, S3).</li>
+<li><strong>Object storage with <code>boto3</code></strong> (presigned upload/download URLs in FastAPI).</li>
+<li><strong>CI/CD</strong> (GitHub Actions -&gt; <code>pytest</code> -&gt; Docker build -&gt; push GHCR/ECR -&gt; deploy).</li>
+<li><strong>Serverless</strong> (AWS Lambda + Mangum, Cloud Run, Modal), <strong>PaaS</strong> (Render, Fly.io, Railway), and <strong>Kubernetes</strong> awareness.</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are familiar with:</p>
+<ul>
+<li><strong>Docker and Docker Compose</strong> (<a href="./ch07-docker-and-containers.html">Chapter 7: Docker and Containers</a>).</li>
+<li><strong>FastAPI async routes and <code>Depends</code></strong> (<a href="../phase-10-backend-frameworks/ch03-dependency-injection-middleware-and-lifecycle.html">Phase 10, Chapter 3</a>).</li>
+<li><strong>Basic Linux shell commands</strong> (<code>ssh</code>, <code>chmod</code>, <code>ls</code>, <code>curl</code>).</li>
+</ul>
+<p>Install the production server and AWS SDK packages used in this chapter with <code>uv</code>:</p>
+<pre><code class="language-bash">uv add fastapi "uvicorn[standard]" gunicorn uvicorn-worker boto3
+</code></pre>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-linux-server-basics"><a class="header" href="#31-linux-server-basics">3.1 Linux Server Basics</a></h3>
+<ul>
+<li><strong>Analogy:</strong> A cloud Linux server (like an AWS EC2 instance) is a <strong>locked office building</strong> in a data center. You enter through a single keycard door (<strong>SSH</strong> on port <code>22</code>), security guards check which doors are open (<strong>firewall</strong> / Security Groups allowing <code>80</code> and <code>443</code>), and building logs record everything (<strong><code>journalctl</code></strong> / <code>/var/log</code>).</li>
+<li><strong>What it is:</strong> Production Python backends almost always run on headless Linux (Ubuntu LTS or Debian). Key essentials:
+<ul>
+<li><strong>SSH (<code>ssh -i key.pem ubuntu@203.0.113.10</code>):</strong> Encrypted remote shell.</li>
+<li><strong>Ports &amp; Firewalls (<code>ufw</code> / AWS Security Groups):</strong> Only expose <code>80</code> (HTTP), <code>443</code> (HTTPS), and <code>22</code> (SSH from trusted IPs). Keep Postgres (<code>5432</code>), Redis (<code>6379</code>), and Uvicorn (<code>8000</code>) closed to the public internet.</li>
+<li><strong>File permissions (<code>chmod 600</code>):</strong> Restrict <code>.env</code> files so only the app user can read secrets.</li>
+</ul>
+</li>
+</ul>
+<h3 id="32-processes-and-system-services"><a class="header" href="#32-processes-and-system-services">3.2 Processes and System Services</a></h3>
+<ul>
+<li><strong>Analogy:</strong> Running <code>uvicorn</code> directly in an SSH terminal is like <strong>holding down a doorbell with your finger</strong>—the moment you walk away (close SSH), the bell stops ringing. A <strong>system service</strong> is hiring a <strong>24/7 building manager</strong> who starts the app at boot and restarts it if it ever crashes.</li>
+<li><strong>What it is:</strong> Any command you run interactively is a child of your SSH shell and dies on disconnect (<code>SIGHUP</code>). Long-running servers run as <strong>background daemons</strong> supervised by the OS init system.</li>
+</ul>
+<h3 id="33-systemd"><a class="header" href="#33-systemd">3.3 <code>systemd</code></a></h3>
+<ul>
+<li><strong>What it is:</strong> <code>systemd</code> is the standard Linux service manager (PID 1 on Ubuntu/Debian). You write a small INI-style <strong>unit file</strong> (<code>/etc/systemd/system/fastapi.service</code>) specifying the user, working directory, environment file, startup command, and <code>Restart=always</code>. Then <code>systemctl enable --now fastapi</code> starts it on boot, restarts it on crash, and streams its stdout/stderr to <code>journalctl -u fastapi -f</code>.</li>
+</ul>
+<h3 id="34-gunicorn-and-uvicorn-worker-configuration"><a class="header" href="#34-gunicorn-and-uvicorn-worker-configuration">3.4 <code>gunicorn</code> and <code>uvicorn</code> Worker Configuration</a></h3>
+<ul>
+<li><strong>Analogy:</strong> One Uvicorn worker is like <strong>one fast chef</strong> in a kitchen—it can juggle many async I/O tasks (<code>await db.execute(...)</code>), but it can only use <strong>1 CPU core</strong> because of Python’s GIL. Running multiple workers is like <strong>putting 1 chef on each stove</strong> (each CPU core).</li>
+<li><strong>What it is:</strong>
+<ul>
+<li><strong><code>uvicorn --workers 4</code>:</strong> Uvicorn’s built-in multi-process manager. Simple and works well for many setups.</li>
+<li><strong><code>gunicorn -k uvicorn_worker.UvicornWorker -w 4</code>:</strong> Gunicorn acts as a battle-tested process supervisor that spawns <code>N</code> Uvicorn ASGI workers, automatically replaces crashed workers, and supports graceful zero-downtime worker reloads (<code>SIGHUP</code>).</li>
+<li><strong>How many workers?</strong> On a dedicated VM, a common starting rule is <code>workers = (2 * CPU_CORES) + 1</code> (or <code>CPU_CORES</code> for async FastAPI). <strong>In Docker / ECS / Kubernetes, run <code>1</code> Uvicorn worker per container</strong> and scale horizontally by adding more containers!</li>
+</ul>
+</li>
+</ul>
+<h3 id="35-reverse-proxies-and-nginx"><a class="header" href="#35-reverse-proxies-and-nginx">3.5 Reverse Proxies and Nginx</a></h3>
+<ul>
+<li><strong>Analogy:</strong> Nginx is the <strong>front-desk receptionist</strong> at a busy clinic. Patients (browsers) arrive speaking HTTPS, sometimes on slow mobile connections. The receptionist checks their ID (TLS), takes their full intake form (<strong>request buffering</strong>) before handing it to the doctor (<strong>Uvicorn</strong>), and routes real-time intercom calls (<strong>WebSockets</strong>) to the right room.</li>
+<li><strong>What it is:</strong> Never expose Uvicorn directly to the public internet. Put <strong>Nginx</strong> (or an AWS Application Load Balancer) in front of it:
+<ul>
+<li><strong>Buffering:</strong> Slow 3G clients drip-feed request/response bytes. Without Nginx buffering, a slow client ties up a precious Uvicorn worker. Nginx absorbs the slow network I/O and talks to Uvicorn over fast <code>localhost</code>.</li>
+<li><strong>WebSockets:</strong> Nginx needs <code>proxy_http_version 1.1</code>, <code>Upgrade</code>, and <code>Connection "upgrade"</code> headers so WebSocket connections pass through.</li>
+<li><strong>Client IP &amp; Scheme (<code>--proxy-headers</code>):</strong> Because Nginx connects to Uvicorn from <code>127.0.0.1</code>, FastAPI sees <code>request.client.host == "127.0.0.1"</code> unless Nginx sends <code>X-Forwarded-For</code> / <code>X-Forwarded-Proto</code> <em>and</em> Uvicorn is started with <code>--proxy-headers --forwarded-allow-ips="127.0.0.1"</code>.</li>
+</ul>
+</li>
+</ul>
+<h3 id="36-https-and-domains"><a class="header" href="#36-https-and-domains">3.6 HTTPS and Domains</a></h3>
+<ul>
+<li><strong>Analogy:</strong> DNS is the <strong>phonebook</strong> (<code>api.yourapp.com</code> -&gt; <code>203.0.113.10</code>), and HTTPS/TLS is a <strong>wax-sealed envelope</strong> proving the server is really <code>api.yourapp.com</code> and encrypting traffic in transit.</li>
+<li><strong>What it is:</strong>
+<ul>
+<li><strong>Single VM (Nginx):</strong> Use <strong>Certbot + Let’s Encrypt</strong> (<code>certbot --nginx -d api.yourapp.com</code>) to get free, auto-renewing TLS certificates.</li>
+<li><strong>Cloud (AWS ALB / Cloud Run):</strong> Terminate HTTPS at the <strong>Load Balancer</strong> using <strong>AWS Certificate Manager (ACM)</strong>; the ALB forwards plain HTTP over the private VPC to your FastAPI containers.</li>
+</ul>
+</li>
+</ul>
+<h3 id="37-environment-variables"><a class="header" href="#37-environment-variables">3.7 Environment Variables</a></h3>
+<ul>
+<li><strong>What it is:</strong> <strong>Twelve-factor</strong> (<em>the 12-factor app methodology for portable cloud apps</em>) configuration keeps secrets (<code>DATABASE_URL</code>, <code>SECRET_KEY</code>, <code>AWS_ACCESS_KEY_ID</code>) out of Git and Docker images. On a VM, store them in <code>/etc/fastapi.env</code> (<code>chmod 600</code>) loaded by <code>systemd</code>’s <code>EnvironmentFile=</code>. On AWS, inject them from <strong>AWS Secrets Manager</strong> or <strong>SSM Parameter Store</strong> at container startup.</li>
+</ul>
+<h3 id="38-aws-fundamentals"><a class="header" href="#38-aws-fundamentals">3.8 AWS Fundamentals</a></h3>
+<ul>
+<li><strong>IAM (Least Privilege):</strong> Never use your AWS root account or hardcode admin keys. Give your EC2/ECS task an <strong>IAM Role</strong> that only allows the exact actions it needs (e.g., <code>s3:PutObject</code> on <code>my-uploads-bucket/*</code>).</li>
+<li><strong>VPC (Virtual Private Cloud):</strong> Your private network in AWS. Put <strong>Load Balancers</strong> in <strong>public subnets</strong> (internet-facing) and <strong>FastAPI containers + RDS + ElastiCache</strong> in <strong>private subnets</strong> (no public IP!).</li>
+<li><strong>Core Services Map:</strong>
+<ul>
+<li><strong>EC2:</strong> Rent a Linux virtual machine.</li>
+<li><strong>ECS Fargate:</strong> Run Docker containers without managing EC2 servers.</li>
+<li><strong>RDS (PostgreSQL):</strong> Managed Postgres with automated backups and failover.</li>
+<li><strong>ElastiCache:</strong> Managed Redis.</li>
+<li><strong>S3:</strong> Virtually unlimited object storage for files, images, and exports.</li>
+</ul>
+</li>
+</ul>
+<h3 id="39-object-storage-with-boto3-presigned-urls"><a class="header" href="#39-object-storage-with-boto3-presigned-urls">3.9 Object Storage with <code>boto3</code> (Presigned URLs)</a></h3>
+<ul>
+<li><strong>Analogy:</strong> If a user wants to drop off a 500 MB suitcase at a warehouse (S3), don’t make them hand it to the receptionist (FastAPI) to carry across town. Instead, FastAPI prints a <strong>1-time, 5-minute VIP pass</strong> (<strong>Presigned URL</strong>) so the user drops the suitcase directly at S3!</li>
+<li><strong>What it is:</strong> Container disks are ephemeral, so never save user uploads to <code>./uploads/</code>. Use <code>boto3</code> to generate short-lived <strong>presigned PUT/GET URLs</strong>—FastAPI stays fast and never proxies gigabytes of file bytes.</li>
+</ul>
+<h3 id="310-compute-ec2-vs-ecs-fargate"><a class="header" href="#310-compute-ec2-vs-ecs-fargate">3.10 Compute (EC2 vs. ECS Fargate)</a></h3>
+<ul>
+<li><strong>EC2:</strong> Full control over the Linux OS, <code>systemd</code>, and Nginx—you are responsible for OS security patches and scaling.</li>
+<li><strong>ECS Fargate:</strong> Serverless containers. You give AWS your Docker image, CPU/RAM (<code>0.5 vCPU</code>, <code>1 GB</code>), and desired task count; AWS provisions, patches, and scales the underlying hosts automatically.</li>
+</ul>
+<h3 id="311-managed-databases-rds-postgresql--rds-proxy"><a class="header" href="#311-managed-databases-rds-postgresql--rds-proxy">3.11 Managed Databases (RDS PostgreSQL + RDS Proxy)</a></h3>
+<ul>
+<li><strong>Analogy:</strong> Think of <strong>RDS Proxy</strong> like a <strong>shared restaurant host stand</strong>—instead of 200 customers crowding into the kitchen at once, the host stand pools a small, steady number of kitchen passes and shares them cleanly.</li>
+<li><strong>What it is:</strong> <strong>AWS RDS</strong> handles Postgres backups, point-in-time recovery, OS patching, and <strong>Multi-AZ</strong> (<em>Multiple Availability Zones</em>) standby failover. When running many FastAPI containers or serverless functions, opening hundreds of direct Postgres connections can exhaust <code>max_connections</code>—<strong>RDS Proxy</strong> sits in front of RDS to pool and multiplex connections safely.</li>
+</ul>
+<h3 id="312-cicd-github-actions"><a class="header" href="#312-cicd-github-actions">3.12 CI/CD (GitHub Actions)</a></h3>
+<ul>
+<li><strong>What it is:</strong> Every <code>git push</code> to <code>main</code> triggers an automated pipeline:
+<ol>
+<li>Run <code>uv run pytest</code> and linters (<code>ruff</code>).</li>
+<li>Build the multi-stage Docker image.</li>
+<li>Push the tagged image to <strong>GHCR</strong> (<code>ghcr.io</code>) or <strong>AWS ECR</strong>.</li>
+<li>Trigger a rolling deployment (e.g., update ECS service or SSH + <code>docker compose pull &amp;&amp; docker compose up -d</code>).</li>
+</ol>
+</li>
+</ul>
+<h3 id="313-serverless-paas-and-kubernetes-awareness"><a class="header" href="#313-serverless-paas-and-kubernetes-awareness">3.13 Serverless, PaaS, and Kubernetes Awareness</a></h3>
+<ul>
+<li><strong>Platform-as-a-Service (PaaS — Render, Fly.io, Railway):</strong> Connect your GitHub repo, and they build your <code>Dockerfile</code>, provision managed Postgres/Redis, and give you <code>https://...</code> automatically. Ideal for MVPs and small-to-medium teams.</li>
+<li><strong>Serverless Containers &amp; Functions (Cloud Run, AWS Lambda + Mangum, Modal):</strong>
+<ul>
+<li><strong>Google Cloud Run:</strong> Runs any stateless FastAPI Docker container, scales to zero when idle, and scales up in seconds.</li>
+<li><strong>AWS Lambda + Mangum:</strong> Wraps FastAPI in an adapter for event-driven/low-traffic APIs.</li>
+<li><strong>Modal:</strong> Serverless Python with instant <strong>GPU</strong> attach—great for FastAPI endpoints running AI inference.</li>
+</ul>
+</li>
+<li><strong>Kubernetes (EKS / GKE):</strong> Container orchestration at large scale—like an <strong>automated shipping-yard crane operator</strong> that schedules containers onto servers, restarts crashed ones, and scales replicas up or down automatically.</li>
+</ul>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): Kubernetes Primitives &amp; AWS Lambda + Mangum</strong></p>
+<p><strong>1. Kubernetes Core Objects:</strong> You don’t need Kubernetes on day one, but you will hear these 5 terms constantly:</p>
+<ul>
+<li><strong>Pod:</strong> The smallest unit—usually 1 FastAPI container (with its own IP).</li>
+<li><strong>Deployment:</strong> Declares <em>“keep 4 replicas of this FastAPI Pod running”</em> and handles rolling updates.</li>
+<li><strong>Service:</strong> A stable internal DNS name and load balancer in front of a set of Pods.</li>
+<li><strong>Ingress:</strong> The cluster’s HTTP/HTTPS reverse proxy (like Nginx/ALB) routing <code>api.yourapp.com</code> to a Service.</li>
+<li><strong>HPA (Horizontal Pod Autoscaler):</strong> Automatically adds/removes Pods when CPU or custom metrics cross a threshold.</li>
+</ul>
+<p><strong>2. AWS Lambda + Mangum:</strong> AWS Lambda does not speak ASGI/HTTP natively—it passes JSON event dicts to a <code>handler(event, context)</code> function. The <code>mangum</code> library (<code>handler = Mangum(app)</code>) translates API Gateway events into ASGI calls for FastAPI. Watch out for <strong>cold starts</strong> (1–3s latency when no warm Lambda exists) and <strong>WebSocket/long-running limits</strong> (Lambda max timeout is 15 minutes; API Gateway HTTP timeout is 29 seconds).</p>
+</blockquote>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<h3 id="production-traffic-flow"><a class="header" href="#production-traffic-flow">Production Traffic Flow</a></h3>
+<pre><code class="language-mermaid">flowchart LR
+    User["User Browser / Mobile App"] --&gt;|"1. DNS + HTTPS (443)"| Edge["Nginx / AWS ALB (TLS Termination)"]
+    Edge --&gt;|"2. HTTP + X-Forwarded-For"| App["FastAPI + Uvicorn Workers (8000)"]
+    App --&gt;|"3. SQL Queries"| DB[("RDS Proxy -&gt; RDS PostgreSQL")]
+    App --&gt;|"4. Cache / PubSub"| Cache[("ElastiCache Redis")]
+    App --&gt;|"5. Presigned URL"| S3[("AWS S3 Bucket")]
+    User -.-&gt;|"6. Direct Upload/Download"| S3
+</code></pre>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="51-systemd-unit-file-etcsystemdsystemfastapiservice"><a class="header" href="#51-systemd-unit-file-etcsystemdsystemfastapiservice">5.1 <code>systemd</code> Unit File (<code>/etc/systemd/system/fastapi.service</code>)</a></h3>
+<p>Running FastAPI via <code>gunicorn</code> + <code>uvicorn-worker</code> under <code>systemd</code> on an Ubuntu VM:</p>
+<pre><code class="language-ini">[Unit]
+Description=FastAPI Production Service
+After=network.target
+
+[Service]
+User=appuser
+Group=appgroup
+WorkingDirectory=/opt/my-fastapi-app
+EnvironmentFile=/etc/fastapi.env
+ExecStart=/opt/my-fastapi-app/.venv/bin/gunicorn app.main:app \
+    --workers 4 \
+    --worker-class uvicorn_worker.UvicornWorker \
+    --bind 127.0.0.1:8000 \
+    --proxy-headers \
+    --forwarded-allow-ips="127.0.0.1"
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
+</code></pre>
+<p>Enable and inspect the service:</p>
+<pre><code class="language-bash">sudo systemctl daemon-reload
+sudo systemctl enable --now fastapi
+sudo systemctl status fastapi
+sudo journalctl -u fastapi -f
+</code></pre>
+<h3 id="52-nginx-reverse-proxy-etcnginxsites-availablefastapi"><a class="header" href="#52-nginx-reverse-proxy-etcnginxsites-availablefastapi">5.2 Nginx Reverse Proxy (<code>/etc/nginx/sites-available/fastapi</code>)</a></h3>
+<p>Handles TLS, buffers slow clients, passes <code>X-Forwarded-*</code> headers, and supports WebSockets:</p>
+<pre><code class="language-nginx"># Only set `Connection: upgrade` when the client actually sends `Upgrade` (e.g., WebSockets)
+map $http_upgrade $connection_upgrade {
+    default upgrade;
+    ''      close;
+}
+
+server {
+    listen 80;
+    server_name api.yourapp.com;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    http2 on;  # Nginx 1.25.1+ syntax (replaces `listen 443 ssl http2;`)
+    server_name api.yourapp.com;
+
+    ssl_certificate /etc/letsencrypt/live/api.yourapp.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/api.yourapp.com/privkey.pem;
+
+    client_max_body_size 25M;
+
+    location / {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_http_version 1.1;
+
+        # Required for WebSockets (ws:// / wss://) without breaking normal HTTP requests
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $connection_upgrade;
+
+        # Forward real client IP and HTTPS scheme to Uvicorn
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        # Buffer slow client requests/responses (disable only for SSE/streaming)
+        proxy_buffering on;
+    }
+}
+</code></pre>
+<h3 id="53-presigned-s3-upload--download-urls-in-fastapi-boto3"><a class="header" href="#53-presigned-s3-upload--download-urls-in-fastapi-boto3">5.3 Presigned S3 Upload &amp; Download URLs in FastAPI (<code>boto3</code>)</a></h3>
+<p>Instead of streaming large files through FastAPI, return a short-lived presigned URL from <code>boto3</code>:</p>
+<pre><code class="language-python">import os
+import uuid
+from typing import Annotated, Any
+
+import boto3
+from botocore.config import Config
+from fastapi import Depends, FastAPI, Query
+from pydantic import BaseModel
+
+
+S3_BUCKET = os.getenv("S3_BUCKET", "my-app-uploads")
+AWS_REGION = os.getenv("AWS_REGION", "us-east-1")
+
+app = FastAPI(title="FastAPI S3 Presigned URLs")
+
+
+def get_s3_client():
+    # Uses IAM Role credentials automatically on EC2 / ECS Fargate
+    return boto3.client(
+        "s3",
+        region_name=AWS_REGION,
+        config=Config(signature_version="s3v4"),
+    )
+
+
+class UploadRequest(BaseModel):
+    filename: str
+    content_type: str
+
+
+class PresignedUploadResponse(BaseModel):
+    object_key: str
+    upload_url: str
+
+
+@app.post("/files/presign-upload", response_model=PresignedUploadResponse)
+def create_presigned_upload(
+    payload: UploadRequest,
+    s3: Annotated[Any, Depends(get_s3_client)],
+) -&gt; PresignedUploadResponse:
+    object_key = f"uploads/{uuid.uuid4()}-{payload.filename}"
+    upload_url = s3.generate_presigned_url(
+        ClientMethod="put_object",
+        Params={
+            "Bucket": S3_BUCKET,
+            "Key": object_key,
+            "ContentType": payload.content_type,
+        },
+        ExpiresIn=300,  # 5 minutes
+    )
+    return PresignedUploadResponse(object_key=object_key, upload_url=upload_url)
+
+
+@app.get("/files/presign-download")
+def create_presigned_download(
+    object_key: Annotated[str, Query(min_length=1)],
+    s3: Annotated[Any, Depends(get_s3_client)],
+) -&gt; dict[str, str]:
+    download_url = s3.generate_presigned_url(
+        ClientMethod="get_object",
+        Params={"Bucket": S3_BUCKET, "Key": object_key},
+        ExpiresIn=300,
+    )
+    return {"download_url": download_url}
+</code></pre>
+<p><em>(Note: <code>create_presigned_upload</code> and <code>create_presigned_download</code> are synchronous <code>def</code> routes because <code>boto3</code> is synchronous—FastAPI runs them in its threadpool automatically, or you can use <code>aioboto3</code> for pure async.)</em></p>
+<h3 id="54-github-actions-cicd-githubworkflowsdeployyml"><a class="header" href="#54-github-actions-cicd-githubworkflowsdeployyml">5.4 GitHub Actions CI/CD (<code>.github/workflows/deploy.yml</code>)</a></h3>
+<p>Test -&gt; Build Docker -&gt; Push to GHCR -&gt; Deploy:</p>
+<pre><code class="language-yaml">name: CI/CD
+
+on:
+  push:
+    branches: ["main"]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --locked
+      - run: uv run pytest
+
+  build-and-push:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ghcr.io/${{ github.repository }}:${{ github.sha }}
+
+  deploy:
+    needs: build-and-push
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy new image
+        run: echo "Trigger ECS update-service, Cloud Run deploy, or SSH pull here"
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Exposing Uvicorn directly on port <code>80</code> without Nginx or an ALB:</strong> Leaves you without TLS termination, slow-client buffering, or rate-limiting protection.</li>
+<li><strong>Forgetting <code>--proxy-headers</code> on Uvicorn:</strong> Every user’s IP shows up as <code>127.0.0.1</code> (or the ALB’s private IP), breaking rate limiting and audit logs.</li>
+<li><strong>Proxying file uploads through FastAPI to S3:</strong> Reading a 200 MB upload into FastAPI RAM and forwarding it to S3 wastes memory and worker time. Always use presigned S3 URLs.</li>
+<li><strong>Hardcoding AWS access keys (<code>AKIA...</code>) in <code>.env</code> or code:</strong> Use IAM Roles on EC2/ECS/Lambda so temporary credentials rotate automatically.</li>
+<li><strong>Running <code>--workers 4</code> inside every Kubernetes/ECS container:</strong> Causes unnecessary memory overhead and CPU throttling; run <code>1</code> Uvicorn worker per container and scale replicas horizontally.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>Small / MVP Stack:</strong> Deploy FastAPI + managed Postgres on <strong>Render, Railway, or Fly.io</strong> with automatic HTTPS and <code>git push</code> deploys in 10 minutes.</li>
+<li><strong>Growth / Production AWS Stack:</strong> <strong>Route 53 (DNS) -&gt; AWS ALB (ACM HTTPS) -&gt; ECS Fargate (1 Uvicorn worker per container) -&gt; RDS Proxy + RDS PostgreSQL (private subnet) + ElastiCache Redis + S3 presigned URLs</strong>, deployed via GitHub Actions -&gt; ECR.</li>
+<li><strong>AI / GPU Stack:</strong> FastAPI API on Cloud Run or ECS calling <strong>Modal</strong> for serverless GPU inference.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Tool / Service</th><th style="text-align: left">Role in Production</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>systemd</code> (<code>Restart=always</code>)</td><td style="text-align: left">Keeps Gunicorn/Uvicorn alive across crashes and reboots</td></tr>
+<tr><td style="text-align: left"><code>gunicorn</code> + <code>uvicorn-worker</code></td><td style="text-align: left">Multi-worker ASGI process manager on VMs</td></tr>
+<tr><td style="text-align: left">Nginx / AWS ALB</td><td style="text-align: left">TLS termination, slow-client buffering, WebSocket <code>Upgrade</code></td></tr>
+<tr><td style="text-align: left"><code>--proxy-headers</code></td><td style="text-align: left">Lets Uvicorn trust <code>X-Forwarded-For</code> and <code>X-Forwarded-Proto</code></td></tr>
+<tr><td style="text-align: left">Certbot / AWS ACM</td><td style="text-align: left">Free, auto-renewing HTTPS certificates</td></tr>
+<tr><td style="text-align: left">IAM Role + VPC Private Subnet</td><td style="text-align: left">Least-privilege permissions + isolated DB/Redis network</td></tr>
+<tr><td style="text-align: left"><code>boto3</code> Presigned URLs</td><td style="text-align: left">Direct browser-to-S3 uploads/downloads without FastAPI bottleneck</td></tr>
+<tr><td style="text-align: left">RDS + RDS Proxy</td><td style="text-align: left">Managed Postgres + safe connection pooling</td></tr>
+<tr><td style="text-align: left">ECS Fargate / Cloud Run</td><td style="text-align: left">Serverless containers (no EC2 OS patching)</td></tr>
+<tr><td style="text-align: left">PaaS (Render, Fly.io, Railway)</td><td style="text-align: left">Fastest path from Git repo to production HTTPS URL</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Nginx + Uvicorn Header Check:</strong> Trace what <code>request.client.host</code> and <code>request.url.scheme</code> return in FastAPI behind Nginx <em>with</em> and <em>without</em> <code>--proxy-headers</code>.</li>
+<li><strong>Presigned URL Flow:</strong> Using the code in Section 5.3, describe the exact 3 HTTP requests a browser makes to upload a profile avatar to S3 (1: <code>POST /files/presign-upload</code> to FastAPI, 2: <code>PUT &lt;presigned_url&gt;</code> directly to S3, 3: <code>PATCH /users/me</code> saving <code>object_key</code> in Postgres).</li>
+<li><strong>Architecture Choice:</strong> You are launching a 2-person SaaS MVP with FastAPI + Postgres + Redis. Compare deploying on Railway/Render vs. setting up AWS EKS (Kubernetes) from scratch—which would you pick and why?</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on, make sure you can answer:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Why shouldn’t you run <code>uvicorn</code> directly in an SSH session or expose it without Nginx/ALB?</li>
+<li><input disabled="" type="checkbox"> When should you use <code>gunicorn</code> with multiple workers vs. <code>1</code> Uvicorn worker per container?</li>
+<li><input disabled="" type="checkbox"> Which Nginx headers are required for WebSockets and for FastAPI to see the real client IP?</li>
+<li><input disabled="" type="checkbox"> Why do presigned S3 URLs protect your FastAPI server’s memory and latency?</li>
+<li><input disabled="" type="checkbox"> What is the difference between EC2, ECS Fargate, AWS Lambda + Mangum, and Kubernetes?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch09-observability-and-reliability.html">Chapter 9: Observability and Reliability →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-11-advanced-backend-production/ch07-docker-and-containers.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-11-advanced-backend-production/ch09-observability-and-reliability.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-11-advanced-backend-production/ch07-docker-and-containers.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-11-advanced-backend-production/ch09-observability-and-reliability.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

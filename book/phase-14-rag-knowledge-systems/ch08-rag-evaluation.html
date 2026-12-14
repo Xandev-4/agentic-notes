@@ -1,0 +1,711 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 8: RAG Evaluation - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-8-rag-evaluation"><a class="header" href="#chapter-8-rag-evaluation">Chapter 8: RAG Evaluation</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch07-advanced-rag.html">← Chapter 7: Advanced RAG</a> | <a href="./README.html">Phase 14 Home</a> | <a href="./ch09-production-rag.html">Chapter 9: Production RAG →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>You built a RAG pipeline, tried three questions by hand, and the answers looked great. Then you shipped it to users—and within a week someone asked about a refund deadline, your retriever pulled the wrong policy, and the LLM invented a 90-day guarantee that does not exist.</p>
+<p>Without automated evaluation, changing a chunk size, swapping an embedding model, or tweaking a system prompt is <strong>flying blind</strong>. You never know whether a change actually improved accuracy or silently broke ten other queries.</p>
+<p>In this chapter, you will learn how to measure both halves of a RAG system—<strong>retrieval</strong> and <strong>generation</strong>—using deterministic metrics (<code>Precision@k</code>, <code>Recall@k</code>, <code>MRR</code>, <code>nDCG</code>, citation validity), the <strong>RAG Triad</strong> (Context Relevance, Faithfulness/Groundedness, Answer Relevance), <strong>golden datasets</strong>, <strong>LLM-as-judge</strong> (and how to control its biases), and <strong><code>pytest</code> regression gates</strong> for CI (Continuous Integration).</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, you should be comfortable with:</p>
+<ul>
+<li><strong>Chapters 1–7 of Phase 14</strong>: Chunking, embeddings, vector search, hybrid retrieval, reranking, and grounded prompts with <code>[doc_id]</code> citations.</li>
+<li><strong>Python 3.11+</strong>: Type hints, dataclasses/Pydantic models, regular expressions (<code>re</code>), and <code>math</code>.</li>
+<li><strong><code>pytest</code> Basics</strong>: Writing test functions, parametrized tests, and assertions.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="1-why-you-must-evaluate-retrieval-and-generation-separately"><a class="header" href="#1-why-you-must-evaluate-retrieval-and-generation-separately">1. Why You Must Evaluate Retrieval and Generation Separately</a></h3>
+<ul>
+<li><strong>Everyday Analogy:</strong> Imagine a chef cooking from a pantry. If the final dish tastes awful, there are two completely different failure modes: either the shopper bought the wrong ingredients (<strong>retrieval failure</strong>), or the shopper bought the right ingredients and the chef burned them (<strong>generation failure</strong>).</li>
+<li><strong>In Software Terms:</strong> Evaluating only the final answer hides where the pipeline broke. You must score the <strong>retriever</strong> independently from the <strong>generator</strong> so you know whether to fix chunking/search or fix prompting/model selection.</li>
+</ul>
+<h3 id="2-retrieval-precision-precisionk"><a class="header" href="#2-retrieval-precision-precisionk">2. Retrieval Precision (<code>Precision@k</code>)</a></h3>
+<ul>
+<li><strong>Everyday Analogy:</strong> You ask a librarian for books on sourdough baking, and they hand you 5 books. Only 2 are actually about sourdough; the other 3 are about pasta. Your <code>Precision@5</code> is <code>2 / 5 = 0.40</code> (40%).</li>
+<li><strong>In Software Terms:</strong> <code>Precision@k</code> is the fraction of the top-$k$ retrieved chunks that are actually relevant to the query:
+$$\text{Precision@}k = \frac{|\text{Retrieved}_{1..k} \cap \text{Relevant}|}{k}$$
+Low precision means your context window is cluttered with noise, wasting tokens and distracting the LLM.</li>
+</ul>
+<h3 id="3-retrieval-recall-recallk--ranking-metrics-mrr--ndcg"><a class="header" href="#3-retrieval-recall-recallk--ranking-metrics-mrr--ndcg">3. Retrieval Recall (<code>Recall@k</code>) &amp; Ranking Metrics (<code>MRR</code> / <code>nDCG</code>)</a></h3>
+<ul>
+<li><strong>Everyday Analogy:</strong> There are 4 crucial pages in the manual that answer a question. The librarian hands you 5 pages, and 3 of the 4 crucial pages are in that stack. Your <code>Recall@5</code> is <code>3 / 4 = 0.75</code> (75%).</li>
+<li><strong>In Software Terms:</strong>
+<ul>
+<li><strong><code>Recall@k</code>:</strong> The fraction of <em>all</em> known relevant chunks that appear in the top-$k$ results:
+$$\text{Recall@}k = \frac{|\text{Retrieved}_{1..k} \cap \text{Relevant}|}{|\text{Relevant}|}$$
+If a required fact is never retrieved (<code>Recall@k = 0</code>), the LLM cannot ground its answer in it.</li>
+<li><strong><code>MRR</code> (Mean Reciprocal Rank):</strong> Measures how <em>high</em> the first relevant result appears. If the first relevant chunk is at rank 1, reciprocal rank is <code>1.0</code>; at rank 2, <code>0.5</code>; at rank 4, <code>0.25</code>.</li>
+<li><strong><code>nDCG</code> (Normalized Discounted Cumulative Gain):</strong> Rewards putting <em>all</em> relevant chunks near the top, and supports graded relevance (e.g., <code>2 = exact answer</code>, <code>1 = helpful background</code>, <code>0 = irrelevant</code>).</li>
+</ul>
+</li>
+</ul>
+<h3 id="4-context-relevance"><a class="header" href="#4-context-relevance">4. Context Relevance</a></h3>
+<ul>
+<li><strong>Everyday Analogy:</strong> A teammate forwards you a 20-page email thread when only two sentences on page 14 matter. Technically the answer is in there, but 95% of it is noise.</li>
+<li><strong>In Software Terms:</strong> <strong>Context relevance</strong> measures how much of the retrieved text is actually useful for answering the user’s question versus filler or off-topic paragraphs. High noise triggers the “lost in the middle” effect in LLMs and drives up token cost.</li>
+</ul>
+<h3 id="5-faithfulness--groundedness"><a class="header" href="#5-faithfulness--groundedness">5. Faithfulness &amp; Groundedness</a></h3>
+<ul>
+<li><strong>Everyday Analogy:</strong> A journalist writes an article based <em>only</em> on interview transcripts. If the article claims “sales doubled,” that claim is faithful only if the transcript actually says sales doubled.</li>
+<li><strong>In Software Terms:</strong> <strong>Faithfulness</strong> (often used interchangeably with <strong>groundedness</strong>) asks: <em>Are all factual claims in the generated answer directly supported by the retrieved context?</em> If the LLM adds outside facts from its training weights or invents numbers, faithfulness drops—even if the outside fact happens to be true in the real world.</li>
+</ul>
+<h3 id="6-answer-relevance"><a class="header" href="#6-answer-relevance">6. Answer Relevance</a></h3>
+<ul>
+<li><strong>Everyday Analogy:</strong> You ask <em>“What time does the train leave?”</em> and someone replies <em>“Trains are an eco-friendly mode of transportation.”</em> Every sentence is true and grounded, yet it completely dodges your question.</li>
+<li><strong>In Software Terms:</strong> <strong>Answer relevance</strong> measures whether the generated response actually addresses the user’s intent, directly and completely, without hedging or going off-topic.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart LR
+    Q["User Query"] &lt;--&gt;|"Answer Relevance"| A["Generated Answer"]
+    Q &lt;--&gt;|"Context Relevance"| C["Retrieved Context"]
+    C &lt;--&gt;|"Faithfulness and Groundedness"| A
+</code></pre>
+<h3 id="7-citation-correctness"><a class="header" href="#7-citation-correctness">7. Citation Correctness</a></h3>
+<ul>
+<li><strong>Everyday Analogy:</strong> A research paper writes <em>“Water boils at 100°C [3]”</em>, but footnote <code>[3]</code> points to a cookbook chapter about chocolate cake.</li>
+<li><strong>In Software Terms:</strong> When your prompt instructs the LLM to cite sources like <code>[doc_12]</code>, <strong>citation correctness</strong> checks two things:
+<ol>
+<li><strong>Format &amp; Existence (Deterministic):</strong> Every <code>[doc_id]</code> mentioned in the answer actually exists in the retrieved chunk list (no fabricated IDs).</li>
+<li><strong>Semantic Support:</strong> The chunk corresponding to <code>[doc_id]</code> actually supports the sentence where <code>[doc_id]</code> is cited.</li>
+</ol>
+</li>
+</ul>
+<h3 id="8-golden-datasets"><a class="header" href="#8-golden-datasets">8. Golden Datasets</a></h3>
+<ul>
+<li><strong>Everyday Analogy:</strong> A teacher’s answer key—a fixed set of exam questions with the exact textbook pages and model answers written down ahead of time.</li>
+<li><strong>In Software Terms:</strong> A <strong>golden dataset</strong> is a curated collection of <code>(query, expected_doc_ids, reference_answer)</code> tuples stored in version control (JSON/JSONL). Every time you change chunking, embeddings, or prompts, you run your pipeline against the same golden dataset to measure progress objectively.</li>
+</ul>
+<h3 id="9-evaluation-pipelines-ragas-deepeval-trulens"><a class="header" href="#9-evaluation-pipelines-ragas-deepeval-trulens">9. Evaluation Pipelines (Ragas, DeepEval, TruLens)</a></h3>
+<ul>
+<li><strong>Everyday Analogy:</strong> Instead of building a custom thermometer, barometer, and anemometer from scratch, you buy a weather station that already knows how to read standard sensors.</li>
+<li><strong>In Software Terms:</strong> Open-source RAG evaluation frameworks—such as <strong>Ragas</strong>, <strong>DeepEval</strong>, and <strong>TruLens</strong>—implement the RAG Triad metrics out of the box using structured LLM prompts and claim-decomposition pipelines. They integrate cleanly into Python test suites and CI/CD, though you should always pair them with fast, deterministic retrieval checks first.</li>
+</ul>
+<h3 id="10-llm-as-judge-and-its-biases"><a class="header" href="#10-llm-as-judge-and-its-biases">10. LLM-as-Judge and Its Biases</a></h3>
+<ul>
+<li><strong>Everyday Analogy:</strong> Asking a movie critic to grade essays. They are fast and understand nuance, but they might subconsciously favor longer essays, the first essay they read, or essays written in their own style.</li>
+<li><strong>In Software Terms:</strong> <strong>LLM-as-judge</strong> uses a strong LLM to score faithfulness, context relevance, or answer quality on a rubric. It scales far better than human review, but suffers from three well-known biases:
+<ol>
+<li><strong>Verbosity Bias:</strong> Judges tend to rate longer, more detailed answers higher even when a concise answer is better.</li>
+<li><strong>Position Bias:</strong> In pairwise comparisons (<code>Answer A</code> vs <code>Answer B</code>), judges often prefer whichever answer appears first (or last).</li>
+<li><strong>Self-Enhancement Bias:</strong> A model family (e.g., GPT-4o or Gemini) subtly prefers outputs written in its own phrasing style.</li>
+</ol>
+</li>
+<li><strong>How to Mitigate:</strong>
+<ul>
+<li>Run <strong>deterministic metrics first</strong> (<code>Recall@k</code>, <code>MRR</code>, citation-ID validity) before spending LLM tokens.</li>
+<li>Use <strong>strict binary or 1–3 point rubrics</strong> with explicit failure criteria instead of vague 1–10 scores.</li>
+<li>Run <strong>pairwise position swaps</strong> (evaluate <code>(A, B)</code> and <code>(B, A)</code> and average or require agreement).</li>
+<li>Use a <strong>different model family</strong> (or a dedicated judge prompt) than the generator when possible.</li>
+</ul>
+</li>
+</ul>
+<h3 id="11-regression-testing-with-pytest"><a class="header" href="#11-regression-testing-with-pytest">11. Regression Testing with <code>pytest</code></a></h3>
+<ul>
+<li><strong>Everyday Analogy:</strong> A smoke detector in a kitchen—you don’t wait for customers to complain about smoke; an alarm goes off the moment a toast burns.</li>
+<li><strong>In Software Terms:</strong> You wrap your golden dataset evaluation in a <code>pytest</code> suite that runs in CI. If <code>Recall@5</code> drops below a threshold (e.g., <code>0.85</code>) or any answer contains an invalid <code>[doc_id]</code> citation, the build <strong>fails</strong> before the code can be merged.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart TD
+    PR["Pull Request or Prompt Change"] --&gt; Pytest["Run pytest Evaluation Suite"]
+    Pytest --&gt; Ret["Deterministic Retrieval Check: Recall@k, Precision@k, MRR"]
+    Ret --&gt;|"Below Threshold"| Fail["CI Gate Failed"]
+    Ret --&gt;|"Pass"| Cit["Deterministic Citation Validity Check"]
+    Cit --&gt;|"Invalid doc_id"| Fail
+    Cit --&gt;|"Pass"| Judge["LLM-as-Judge: Faithfulness and Answer Relevance"]
+    Judge --&gt;|"Below Threshold"| Fail
+    Judge --&gt;|"Pass"| Merge["CI Gate Passed: Safe to Deploy"]
+</code></pre>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<h3 id="deterministic-metrics-vs-semantic-llm-metrics"><a class="header" href="#deterministic-metrics-vs-semantic-llm-metrics">Deterministic Metrics vs. Semantic LLM Metrics</a></h3>
+<p>A production evaluation suite runs in <strong>two tiers</strong> so CI stays fast, cheap, and reproducible:</p>
+<ol>
+<li><strong>Tier 1 — Deterministic &amp; Fast (Milliseconds, $0):</strong>
+<ul>
+<li><code>Recall@k</code>, <code>Precision@k</code>, <code>MRR</code>, <code>nDCG</code> compare the list of retrieved <code>doc_id</code>s against <code>expected_doc_ids</code> from the golden dataset.</li>
+<li>Citation validity extracts all <code>[doc_id]</code> tokens with a regex and verifies they are a subset of the retrieved <code>doc_id</code>s (and optionally checks that at least one citation appears when context was provided).</li>
+</ul>
+</li>
+<li><strong>Tier 2 — LLM-as-Judge (Seconds, API Cost):</strong>
+<ul>
+<li><strong>Faithfulness</strong> decomposes the generated answer into atomic claims (e.g., <em>“Claim 1: Refunds take 5 business days. Claim 2: Digital goods are non-refundable.”</em>) and checks each claim against the retrieved chunks (<code>supported</code> vs. <code>unsupported</code>).</li>
+<li><strong>Context Relevance</strong> extracts only the sentences from the retrieved chunks that are needed to answer the query and computes <code>needed_sentences / total_retrieved_sentences</code>.</li>
+</ul>
+</li>
+</ol>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong>
+<strong>How <code>nDCG@k</code> and Pairwise Position Swaps Work</strong></p>
+<ul>
+<li><strong>Discounted Cumulative Gain (<code>DCG@k</code>):</strong> Each retrieved item at 1-based rank $i$ contributes $\frac{2^{\text{rel}_i} - 1}{\log_2(i + 1)}$, where $\text{rel}_i$ is its relevance grade (e.g., <code>0</code>, <code>1</code>, or <code>2</code>). Dividing by <code>IDCG@k</code> (the DCG of the ideal sorted ranking) normalizes the score to <code>[0.0, 1.0]</code>.</li>
+<li><strong>Pairwise Swap Calibration:</strong> When comparing a baseline prompt (<code>A</code>) against a new prompt (<code>B</code>), run the judge twice: once with <code>(A, B)</code> and once with <code>(B, A)</code>. Only count a win for <code>B</code> if <code>B</code> wins in <em>both</em> orderings; otherwise record a tie. This eliminates position bias almost completely.</li>
+</ul>
+</blockquote>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-deterministic-retrieval-metrics-precisionk-recallk-mrr--citation-checker"><a class="header" href="#example-1-deterministic-retrieval-metrics-precisionk-recallk-mrr--citation-checker">Example 1: Deterministic Retrieval Metrics (<code>Precision@k</code>, <code>Recall@k</code>, <code>MRR</code>) &amp; Citation Checker</a></h3>
+<p>Save or run this standalone module (<code>rag_eval_metrics.py</code>) to compute deterministic retrieval metrics and verify <code>[doc_id]</code> citations.</p>
+<pre><code class="language-python">import re
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class RetrievalResult:
+    """Result of evaluating a single query's retrieved document IDs."""
+
+    precision_at_k: float
+    recall_at_k: float
+    reciprocal_rank: float
+
+
+def precision_at_k(retrieved_ids: list[str], expected_ids: set[str], k: int) -&gt; float:
+    """Fraction of top-k retrieved documents that are in expected_ids."""
+    if k &lt;= 0:
+        return 0.0
+    top_k = retrieved_ids[:k]
+    hits = sum(1 for doc_id in top_k if doc_id in expected_ids)
+    return hits / k
+
+
+def recall_at_k(retrieved_ids: list[str], expected_ids: set[str], k: int) -&gt; float:
+    """Fraction of expected_ids that appear in the top-k retrieved documents."""
+    if not expected_ids or k &lt;= 0:
+        return 0.0
+    top_k = retrieved_ids[:k]
+    # Deduplicate top_k with set() so duplicate chunks don't inflate recall above 1.0
+    hits = sum(1 for doc_id in set(top_k) if doc_id in expected_ids)
+    return hits / len(expected_ids)
+
+
+def reciprocal_rank(retrieved_ids: list[str], expected_ids: set[str]) -&gt; float:
+    """1 / rank (1-indexed) of the first relevant document, or 0.0 if none found."""
+    for idx, doc_id in enumerate(retrieved_ids, start=1):
+        if doc_id in expected_ids:
+            return 1.0 / idx
+    return 0.0
+
+
+def evaluate_retrieval(
+    retrieved_ids: list[str],
+    expected_ids: set[str],
+    k: int = 5,
+) -&gt; RetrievalResult:
+    """Compute Precision@k, Recall@k, and Reciprocal Rank for one query."""
+    return RetrievalResult(
+        precision_at_k=precision_at_k(retrieved_ids, expected_ids, k),
+        recall_at_k=recall_at_k(retrieved_ids, expected_ids, k),
+        reciprocal_rank=reciprocal_rank(retrieved_ids, expected_ids),
+    )
+
+
+def mean_reciprocal_rank(
+    queries_retrieved: list[list[str]],
+    queries_expected: list[set[str]],
+) -&gt; float:
+    """Average Reciprocal Rank across a dataset of queries."""
+    if not queries_retrieved:
+        return 0.0
+    scores = [
+        reciprocal_rank(ret, exp)
+        # strict=True raises ValueError if retrieved and expected lists differ in length
+        for ret, exp in zip(queries_retrieved, queries_expected, strict=True)
+    ]
+    return sum(scores) / len(scores)
+
+
+CITATION_PATTERN = re.compile(r"\[([a-zA-Z0-9_\-:#.]+)\]")
+
+
+@dataclass(frozen=True)
+class CitationCheck:
+    """Outcome of checking [doc_id] citations in a generated answer."""
+
+    cited_ids: list[str]
+    invalid_ids: list[str]
+    is_valid: bool
+
+
+def check_citations(answer: str, retrieved_ids: list[str]) -&gt; CitationCheck:
+    """Verify that every [doc_id] in the answer exists in retrieved_ids."""
+    cited = CITATION_PATTERN.findall(answer)
+    allowed = set(retrieved_ids)
+    invalid = [doc_id for doc_id in cited if doc_id not in allowed]
+    # Require at least one valid citation and zero fabricated citations
+    is_valid = len(cited) &gt; 0 and len(invalid) == 0
+    return CitationCheck(cited_ids=cited, invalid_ids=invalid, is_valid=is_valid)
+
+
+if __name__ == "__main__":
+    retrieved = ["doc_42", "doc_07", "doc_19", "doc_03", "doc_88"]
+    expected = {"doc_07", "doc_19", "doc_99"}
+
+    res = evaluate_retrieval(retrieved, expected, k=5)
+    print(f"Precision@5: {res.precision_at_k:.2f}")  # 2/5 = 0.40
+    print(f"Recall@5:    {res.recall_at_k:.2f}")     # 2/3 = 0.67
+    print(f"MRR (1 q):   {res.reciprocal_rank:.2f}") # 1/2 = 0.50
+
+    good_answer = "Annual plans are refundable within 14 days [doc_07]."
+    bad_answer = "Annual plans are refundable within 90 days [doc_999]."
+
+    print("Good citation:", check_citations(good_answer, retrieved))
+    print("Bad citation: ", check_citations(bad_answer, retrieved))
+</code></pre>
+<h3 id="example-2-pytest-regression-suite-over-a-golden-dataset"><a class="header" href="#example-2-pytest-regression-suite-over-a-golden-dataset">Example 2: <code>pytest</code> Regression Suite Over a Golden Dataset</a></h3>
+<p>This <code>pytest</code> suite (<code>test_rag_regression.py</code>) simulates a RAG pipeline and enforces CI thresholds on <code>Recall@5</code>, <code>MRR</code>, and citation validity.</p>
+<pre><code class="language-python">from dataclasses import dataclass
+import pytest
+
+from rag_eval_metrics import check_citations, evaluate_retrieval, mean_reciprocal_rank
+
+
+@dataclass(frozen=True)
+class GoldenCase:
+    """A single curated evaluation example."""
+
+    query: str
+    expected_doc_ids: set[str]
+    reference_answer: str
+
+
+GOLDEN_DATASET: list[GoldenCase] = [
+    GoldenCase(
+        query="What is the enterprise refund window?",
+        expected_doc_ids={"doc_refund_01", "doc_terms_04"},
+        reference_answer="Enterprise annual plans can be refunded within 14 days.",
+    ),
+    GoldenCase(
+        query="How do I rotate an API key?",
+        expected_doc_ids={"doc_auth_02"},
+        reference_answer="Use POST /v1/keys/rotate with an admin token.",
+    ),
+    GoldenCase(
+        query="What is the rate limit for free tier users?",
+        expected_doc_ids={"doc_limits_01"},
+        reference_answer="Free tier accounts are limited to 60 requests per minute.",
+    ),
+]
+
+
+def mock_rag_pipeline(query: str) -&gt; tuple[list[str], str]:
+    """Stand-in for your real retriever + generator during unit/CI tests."""
+    mapping = {
+        "What is the enterprise refund window?": (
+            ["doc_refund_01", "doc_faq_09", "doc_terms_04", "doc_billing_03", "doc_sla_01"],
+            "Enterprise annual plans are refundable within 14 days [doc_refund_01] per terms [doc_terms_04].",
+        ),
+        "How do I rotate an API key?": (
+            ["doc_auth_02", "doc_auth_01", "doc_users_05", "doc_logs_02", "doc_rbac_01"],
+            "Send a POST request to /v1/keys/rotate using an admin token [doc_auth_02].",
+        ),
+        "What is the rate limit for free tier users?": (
+            ["doc_limits_01", "doc_pricing_02", "doc_faq_01", "doc_sla_02", "doc_auth_01"],
+            "Free tier users are limited to 60 requests per minute [doc_limits_01].",
+        ),
+    }
+    return mapping[query]
+
+
+@pytest.mark.parametrize("case", GOLDEN_DATASET, ids=[c.query for c in GOLDEN_DATASET])
+def test_citation_validity_per_case(case: GoldenCase) -&gt; None:
+    """Every golden query must produce valid, non-fabricated citations."""
+    retrieved_ids, answer = mock_rag_pipeline(case.query)
+    citation_check = check_citations(answer, retrieved_ids)
+    assert citation_check.is_valid, (
+        f"Invalid citations {citation_check.invalid_ids} in answer: {answer}"
+    )
+
+
+def test_retrieval_regression_thresholds() -&gt; None:
+    """CI gate: fail if average Recall@5 or MRR drops below acceptable thresholds."""
+    all_retrieved: list[list[str]] = []
+    all_expected: list[set[str]] = []
+    recalls: list[float] = []
+
+    for case in GOLDEN_DATASET:
+        retrieved_ids, _ = mock_rag_pipeline(case.query)
+        result = evaluate_retrieval(retrieved_ids, case.expected_doc_ids, k=5)
+        recalls.append(result.recall_at_k)
+        all_retrieved.append(retrieved_ids)
+        all_expected.append(case.expected_doc_ids)
+
+    avg_recall_at_5 = sum(recalls) / len(recalls)
+    mrr = mean_reciprocal_rank(all_retrieved, all_expected)
+
+    assert avg_recall_at_5 &gt;= 0.85, f"Recall@5 regressed to {avg_recall_at_5:.2f}"
+    assert mrr &gt;= 0.75, f"MRR regressed to {mrr:.2f}"
+</code></pre>
+<h3 id="example-3-debiased-llm-as-judge-rubric-helper"><a class="header" href="#example-3-debiased-llm-as-judge-rubric-helper">Example 3: Debiased LLM-as-Judge Rubric Helper</a></h3>
+<p>When you add Tier 2 LLM-as-judge checks, use a structured rubric and explicit JSON output rather than asking <em>“Rate this answer 1–10.”</em></p>
+<pre><code class="language-python">from pydantic import BaseModel, Field
+
+
+class FaithfulnessVerdict(BaseModel):
+    """Structured output enforced on the LLM judge."""
+
+    claims_extracted: list[str] = Field(
+        description="Atomic factual claims found in the generated answer."
+    )
+    unsupported_claims: list[str] = Field(
+        description="Claims that are NOT directly supported by the retrieved context."
+    )
+    is_faithful: bool = Field(
+        description="True only if unsupported_claims is empty."
+    )
+
+
+def build_faithfulness_judge_prompt(context_chunks: list[str], answer: str) -&gt; str:
+    """Build a rubric-driven prompt that minimizes verbosity and style bias."""
+    joined_context = "\n---\n".join(context_chunks)
+    return (
+        "You are a strict fact-checking judge. Ignore writing style, length, and tone.\n"
+        "1. Break the ANSWER into atomic factual claims.\n"
+        "2. Check each claim ONLY against the CONTEXT below.\n"
+        "3. List any claim not explicitly supported by the CONTEXT in unsupported_claims.\n"
+        "4. Set is_faithful=true ONLY when unsupported_claims is empty.\n\n"
+        f"CONTEXT:\n{joined_context}\n\n"
+        f"ANSWER:\n{answer}\n"
+    )
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Evaluating Only on “Vibes” (Manual Spot-Checking):</strong> Testing 3–5 questions in Swagger UI and declaring victory. As soon as you change chunking or prompts, silent regressions slip into production.</li>
+<li><strong>Measuring Only Answer Quality, Not Retrieval:</strong> If <code>Recall@5</code> is <code>0.30</code>, tweaking the LLM system prompt will never fix the wrong answers—the generator never saw the right document.</li>
+<li><strong>Including Training/Test Leakage in Golden Datasets:</strong> Building a golden dataset from questions you already tuned your prompt on, and never adding real failed user queries from production logs.</li>
+<li><strong>Trusting Raw LLM-as-Judge 1–10 Scores:</strong> Uncalibrated 1–10 scores fluctuate across runs and reward verbose, padded answers. Always prefer binary/claim-level rubrics and run deterministic checks first.</li>
+<li><strong>Skipping Citation Verification:</strong> An LLM can quote a real-looking <code>[doc_14]</code> that either was not retrieved or says the exact opposite of the sentence it is attached to.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage-in-fastapi-backends"><a class="header" href="#7-real-world-usage-in-fastapi-backends">7. Real-World Usage in FastAPI Backends</a></h2>
+<p>In a FastAPI backend, evaluation shows up in two places:</p>
+<ol>
+<li><strong>Strict Response Schemas (<code>POST /ask</code>):</strong> Returning <code>citations: list[str]</code> alongside <code>answer: str</code> and running <code>check_citations(...)</code> <em>before</em> sending the response to the user (falling back to a safe refusal or logging a citation-failure metric if invalid).</li>
+<li><strong>Offline CI &amp; Nightly Eval Jobs:</strong> Keeping <code>tests/eval/golden_dataset.jsonl</code> in your repo, running Tier 1 deterministic <code>pytest</code> checks on every PR, and running Tier 2 LLM-as-judge (via Ragas/DeepEval or a custom judge) nightly or on release tags.</li>
+</ol>
+<pre><code class="language-python">from fastapi import FastAPI
+from pydantic import BaseModel
+
+from rag_eval_metrics import check_citations
+
+app = FastAPI(title="Evaluated RAG API")
+
+
+class AskRequest(BaseModel):
+    query: str
+
+
+class AskResponse(BaseModel):
+    answer: str
+    citations: list[str]
+    citation_valid: bool
+
+
+@app.post("/ask", response_model=AskResponse)
+async def ask_question(payload: AskRequest) -&gt; AskResponse:
+    """Example endpoint that validates citations before returning an answer."""
+    # In production, call your retriever + LLM here
+    retrieved_ids = ["doc_refund_01", "doc_terms_04"]
+    raw_answer = "Enterprise annual plans are refundable within 14 days [doc_refund_01]."
+
+    check = check_citations(raw_answer, retrieved_ids)
+    if not check.is_valid:
+        return AskResponse(
+            answer="I could not verify a grounded answer from the retrieved documents.",
+            citations=[],
+            citation_valid=False,
+        )
+
+    return AskResponse(
+        answer=raw_answer,
+        citations=check.cited_ids,
+        citation_valid=True,
+    )
+</code></pre>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Metric / Concept</th><th style="text-align: left">What It Measures</th><th style="text-align: left">Deterministic or LLM?</th><th style="text-align: left">Target Direction</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong><code>Precision@k</code></strong></td><td style="text-align: left">Fraction of top-$k$ retrieved chunks that are relevant</td><td style="text-align: left">Deterministic</td><td style="text-align: left">Higher (less noise)</td></tr>
+<tr><td style="text-align: left"><strong><code>Recall@k</code></strong></td><td style="text-align: left">Fraction of all relevant chunks found in top-$k$</td><td style="text-align: left">Deterministic</td><td style="text-align: left">Higher (fewer misses)</td></tr>
+<tr><td style="text-align: left"><strong><code>MRR</code></strong></td><td style="text-align: left">How high the <em>first</em> relevant chunk ranks</td><td style="text-align: left">Deterministic</td><td style="text-align: left">Closer to <code>1.0</code></td></tr>
+<tr><td style="text-align: left"><strong><code>nDCG@k</code></strong></td><td style="text-align: left">Ranking quality with graded relevance</td><td style="text-align: left">Deterministic</td><td style="text-align: left">Closer to <code>1.0</code></td></tr>
+<tr><td style="text-align: left"><strong>Citation Validity</strong></td><td style="text-align: left">Every <code>[doc_id]</code> exists in retrieved chunks</td><td style="text-align: left">Deterministic</td><td style="text-align: left"><code>100%</code> valid</td></tr>
+<tr><td style="text-align: left"><strong>Context Relevance</strong></td><td style="text-align: left">Useful signal vs. noise in retrieved text</td><td style="text-align: left">LLM-as-judge</td><td style="text-align: left">Higher</td></tr>
+<tr><td style="text-align: left"><strong>Faithfulness / Groundedness</strong></td><td style="text-align: left">Claims in answer supported by retrieved context</td><td style="text-align: left">LLM-as-judge</td><td style="text-align: left"><code>1.0</code> (zero hallucination)</td></tr>
+<tr><td style="text-align: left"><strong>Answer Relevance</strong></td><td style="text-align: left">Answer directly addresses the user’s question</td><td style="text-align: left">LLM-as-judge</td><td style="text-align: left">Higher</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Implement <code>ndcg_at_k</code>:</strong> Extend <code>rag_eval_metrics.py</code> with a <code>ndcg_at_k(retrieved_ids: list[str], relevance_grades: dict[str, int], k: int) -&gt; float</code> function and test it with graded relevance (<code>0</code>, <code>1</code>, <code>2</code>).</li>
+<li><strong>Add a Failing Golden Case:</strong> Add a 4th <code>GoldenCase</code> to <code>test_rag_regression.py</code> where <code>mock_rag_pipeline</code> returns a fabricated <code>[doc_fake_99]</code> citation, run <code>pytest</code>, and confirm the CI gate catches it.</li>
+<li><strong>Pairwise Position-Swap Judge:</strong> Write a Python helper <code>pairwise_judge(query, answer_a, answer_b, judge_fn)</code> that calls <code>judge_fn</code> twice—once as <code>(A, B)</code> and once as <code>(B, A)</code>—and returns <code>"tie"</code> if the two calls disagree.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 9, make sure you can answer <strong>yes</strong> to all of these:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can you explain the difference between <code>Precision@k</code> and <code>Recall@k</code>, and why <code>Recall@k</code> is usually the first bottleneck to fix?</li>
+<li><input disabled="" type="checkbox"> Can you name the three edges of the <strong>RAG Triad</strong>?</li>
+<li><input disabled="" type="checkbox"> Can you explain <strong>verbosity bias</strong>, <strong>position bias</strong>, and <strong>self-enhancement bias</strong> in LLM-as-judge, and how to mitigate each?</li>
+<li><input disabled="" type="checkbox"> Do you have a working <code>pytest</code> regression suite that fails when <code>Recall@5</code> or citation validity drops?</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-14-rag-knowledge-systems/ch07-advanced-rag.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-14-rag-knowledge-systems/ch09-production-rag.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-14-rag-knowledge-systems/ch07-advanced-rag.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-14-rag-knowledge-systems/ch09-production-rag.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

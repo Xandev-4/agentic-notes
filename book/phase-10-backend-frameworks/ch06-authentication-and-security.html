@@ -1,0 +1,650 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 6: Authentication and Security - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-6-authentication-and-security"><a class="header" href="#chapter-6-authentication-and-security">Chapter 6: Authentication and Security</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch05-request-and-response-handling.html">← Chapter 5: Request and Response Handling</a> | <a href="./README.html">Phase 10 Home</a> | <a href="./ch07-fastapi-websockets-and-streaming.html">Chapter 7: FastAPI WebSockets, SSE &amp; Real-Time Streaming →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Authentication proves <strong>who</strong> a user is; authorization decides <strong>what</strong> they are allowed to do; and security engineering ensures attackers cannot steal credentials, forge requests, or exploit your dependencies.</p>
+<p>FastAPI gives you clean building blocks—like <code>OAuth2PasswordBearer</code>, <code>APIKeyHeader</code>, <code>CORSMiddleware</code>, and composable <code>Depends</code> guards—without locking you into a single auth vendor. In this chapter, you’ll learn how to hash passwords properly, issue and rotate JWTs safely, integrate OAuth 2.0 / OIDC social login, enforce RBAC and object ownership, and defend against the OWASP Top 10.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<ul>
+<li><a href="./ch03-dependency-injection-middleware-and-lifecycle.html">Chapter 3: Dependency Injection, Middleware and Lifecycle</a> — <code>Depends</code>, <code>Annotated</code>, and middleware.</li>
+<li><a href="./ch04-validation-and-serialization.html">Chapter 4: Validation and Serialization</a> — Pydantic v2 DTOs (<code>UserCreate</code>, <code>UserOut</code>).</li>
+<li><a href="./ch05-request-and-response-handling.html">Chapter 5: Request and Response Handling</a> — headers, cookies, and forms.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="1-password-hashing-argon2-via-pwdlib--argon2-cffi-bcrypt"><a class="header" href="#1-password-hashing-argon2-via-pwdlib--argon2-cffi-bcrypt">1. Password Hashing (<code>Argon2</code> via <code>pwdlib</code> / <code>argon2-cffi</code>, <code>bcrypt</code>)</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> Never store passwords in plain text or fast hashes like SHA-256—that’s like locking your front door with a paperclip. Password hashes are deliberately slow, salted, and one-way.</li>
+<li><strong>Technical meaning:</strong>
+<ul>
+<li><strong>Argon2id</strong> (via <code>pwdlib[argon2]</code> or <code>argon2-cffi</code>) is the modern gold standard: it is <strong>memory-hard</strong>, making GPU/ASIC brute-force attacks expensive.</li>
+<li><strong>bcrypt</strong> is a widely supported fallback (note its 72-byte password truncation limit).</li>
+<li><strong>Event-loop tip:</strong> Password hashing is CPU-intensive by design! Run <code>hash()</code> and <code>verify()</code> inside <code>await asyncio.to_thread(...)</code> so one login doesn’t freeze your async FastAPI worker.</li>
+</ul>
+</li>
+</ul>
+<h3 id="2-sessions-signed--redis-server-side-cookies"><a class="header" href="#2-sessions-signed--redis-server-side-cookies">2. Sessions (Signed / Redis Server-Side Cookies)</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> A server-side session is a coat-check ticket: the browser holds only a random ticket ID, while the server (Redis) holds your actual coat and can cancel the ticket anytime.</li>
+<li><strong>Technical meaning:</strong> Store an opaque random session ID in an <code>HttpOnly</code> cookie and keep the user’s session state in Redis with a <strong>TTL</strong> (<em>Time-To-Live</em>, an automatic expiration timer). Unlike stateless JWTs, server-side sessions can be revoked <em>instantly</em> on logout or compromise.</li>
+</ul>
+<h3 id="3-jwt-access-and-refresh-tokens-pyjwt"><a class="header" href="#3-jwt-access-and-refresh-tokens-pyjwt">3. JWT Access and Refresh Tokens (<code>PyJWT</code>)</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> An <strong>access token</strong> is a 15-minute visitor badge (accepted at every door without calling HR). A <strong>refresh token</strong> is a secure voucher you take back to the front desk to get a fresh 15-minute badge.</li>
+<li><strong>Technical meaning:</strong> Using <code>PyJWT</code> (<code>import jwt</code>), you sign JSON claims (<code>sub</code> = subject/user ID, <code>iat</code> = issued-at timestamp, <code>exp</code> = expiration timestamp, <code>jti</code> = unique JWT ID, <code>type</code>) with <code>HS256</code> (symmetric HMAC-SHA256 with a shared secret) or <code>RS256</code> / <code>EdDSA</code> (asymmetric RSA / Ed25519 public-private key pairs, ideal when separate microservices verify tokens without holding the signing key). Keep access tokens short-lived (5–15 minutes) and refresh tokens longer-lived (7–30 days).</li>
+</ul>
+<h3 id="4-token-rotation-and-reuse-detection"><a class="header" href="#4-token-rotation-and-reuse-detection">4. Token Rotation and Reuse Detection</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> Imagine single-use boarding passes. If someone tries to scan a pass that was already used, airport security knows the pass was copied—and immediately cancels <em>every</em> pass in that trip!</li>
+<li><strong>Technical meaning:</strong> On each <code>/auth/refresh</code> call, invalidate the old refresh token and issue a brand-new refresh token (linked to the same <code>family_id</code> in Redis/DB). If an attacker or user replays an <em>already-used</em> refresh token, <strong>reuse detection</strong> triggers and revokes the entire token family, forcing re-login.</li>
+</ul>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> <strong>Why does refresh token rotation beat long-lived static refresh tokens?</strong>
+With a static refresh token, if an attacker silently steals it, both the user and the attacker can mint new access tokens until the refresh token expires weeks later. With <strong>rotation + reuse detection</strong>, whichever party refreshes <em>second</em> presents an already-used <code>jti</code>, immediately alerting the backend to revoke the entire <code>family_id</code> and log everyone out. Pair this with <strong>PKCE</strong> (<em>Proof Key for Code Exchange</em>) in OAuth 2.0 public clients so an intercepted authorization code cannot be exchanged without the original <code>code_verifier</code>.</p>
+</blockquote>
+<h3 id="5-oauth2-flows-in-fastapi-oauth2passwordbearer-oauth2passwordrequestform"><a class="header" href="#5-oauth2-flows-in-fastapi-oauth2passwordbearer-oauth2passwordrequestform">5. OAuth2 Flows in FastAPI (<code>OAuth2PasswordBearer</code>, <code>OAuth2PasswordRequestForm</code>)</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> <code>OAuth2PasswordBearer</code> is a security guard who checks the <code>Authorization: Bearer &lt;token&gt;</code> header on every request and tells Swagger UI where the login desk is.</li>
+<li><strong>Technical meaning:</strong>
+<ul>
+<li><code>oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/token")</code> extracts the Bearer token and wires up the <strong>Authorize</strong> button in Swagger UI (<code>/docs</code>).</li>
+<li><code>OAuth2PasswordRequestForm</code> parses standard form-encoded <code>username</code> and <code>password</code> fields on your <code>/auth/token</code> endpoint.</li>
+</ul>
+</li>
+</ul>
+<h3 id="6-oauth-20-and-openid-connect-with-authlib-social-login"><a class="header" href="#6-oauth-20-and-openid-connect-with-authlib-social-login">6. OAuth 2.0 and OpenID Connect with Authlib (Social Login)</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> Instead of creating a new password for every website, you show your verified government passport (Google or GitHub) and the site trusts it.</li>
+<li><strong>Technical meaning:</strong> <strong>OAuth 2.0</strong> grants delegated authorization; <strong>OpenID Connect (OIDC)</strong> adds an identity layer (a signed <code>id_token</code> JWT with <code>sub</code>, <code>email</code>). With <code>authlib</code> (<code>OAuth</code> client for Starlette/FastAPI), you implement the <strong>Authorization Code flow (with PKCE</strong>—<em>Proof Key for Code Exchange</em>, which binds the code exchange to a per-request secret—and <strong><code>state</code> CSRF check)</strong> to log users in via Google or GitHub.</li>
+</ul>
+<h3 id="7-auth-libraries-awareness-fastapi-users-authx"><a class="header" href="#7-auth-libraries-awareness-fastapi-users-authx">7. Auth Libraries Awareness (<code>fastapi-users</code>, <code>authx</code>)</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> Sometimes you want to build your own custom engine; other times you want a pre-built, tested drivetrain.</li>
+<li><strong>Technical meaning:</strong>
+<ul>
+<li><strong><code>fastapi-users</code>:</strong> Batteries-included registration, login, email verification, password reset, and OAuth2 routers for SQLAlchemy/Beanie.</li>
+<li><strong><code>authx</code>:</strong> Lightweight JWT/cookie/session management for FastAPI.</li>
+<li>Knowing when to use a library vs. writing custom <code>PyJWT</code> + <code>Depends</code> saves weeks on standard SaaS apps.</li>
+</ul>
+</li>
+</ul>
+<h3 id="8-authorization-rbac-and-dependency-guards"><a class="header" href="#8-authorization-rbac-and-dependency-guards">8. Authorization, RBAC, and Dependency Guards</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> Having a building badge (Authentication) doesn’t let you open the server room or read someone else’s HR file (Authorization).</li>
+<li><strong>Technical meaning:</strong>
+<ul>
+<li><strong>RBAC (Role-Based Access Control):</strong> Users have roles (<code>"admin"</code>, <code>"editor"</code>, <code>"viewer"</code>). Use a dependency factory <code>require_role("admin")</code> returning a <code>Depends</code> callable that checks <code>current_user.role</code> and raises <code>403 Forbidden</code>.</li>
+<li><strong>Resource ownership checks:</strong> Prevent <strong>IDOR / BOLA</strong> (Insecure Direct Object Reference) by creating a dependency like <code>get_owned_project(project_id, user)</code> that verifies <code>project.owner_id == user.id</code> (or <code>user.role == "admin"</code>).</li>
+</ul>
+</li>
+</ul>
+<h3 id="9-api-keys-apikeyheader-hashed-in-db"><a class="header" href="#9-api-keys-apikeyheader-hashed-in-db">9. API Keys (<code>APIKeyHeader</code>, Hashed in DB)</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> An API key is a spare house key for a machine or script—you never write the key’s secret on a sticky note in the database; you store only its fingerprint.</li>
+<li><strong>Technical meaning:</strong> Extract the key with <code>APIKeyHeader(name="X-API-Key")</code> using <code>Security(...)</code> (which works like <code>Depends(...)</code> but also registers the security scheme and scopes in OpenAPI/Swagger UI). Generate keys with a visible prefix (<code>sk_live_&lt;random&gt;</code>), store only <code>sha256(key)</code> (or HMAC-SHA256) in the database, look up by prefix/hash, and compare with <code>hmac.compare_digest</code> (constant-time comparison that prevents timing attacks from leaking prefix/byte matches).</li>
+</ul>
+<h3 id="10-web--api-vulnerabilities-csrf-xss-injection-ssrf"><a class="header" href="#10-web--api-vulnerabilities-csrf-xss-injection-ssrf">10. Web &amp; API Vulnerabilities (CSRF, XSS, Injection, SSRF)</a></h3>
+<ul>
+<li><strong>CSRF (Cross-Site Request Forgery):</strong> Tricking a logged-in browser into submitting a request to your API. <em>Defense:</em> Use <code>Authorization: Bearer</code> headers (not auto-sent by browsers) or, for cookie auth, <code>SameSite="lax"</code>/<code>"strict"</code> + CSRF tokens.</li>
+<li><strong>XSS (Cross-Site Scripting):</strong> Injecting malicious <code>&lt;script&gt;</code> into HTML. <em>Defense:</em> Jinja2 auto-escapes <code>{{ var }}</code> by default; never render raw unsanitized user HTML, and set <code>HttpOnly</code> on auth cookies so JS cannot read them.</li>
+<li><strong>SQL/NoSQL Injection:</strong> Concatenating user input into queries. <em>Defense:</em> Always use parameterized queries (SQLAlchemy bound parameters) and Pydantic-validated inputs.</li>
+<li><strong>SSRF (Server-Side Request Forgery):</strong> Tricking your backend into fetching internal URLs like <code>http://169.254.169.254/latest/meta-data/</code> (cloud metadata). <em>Defense:</em> Validate user-supplied URLs against an allowlist, resolve DNS, and block private/loopback/link-local IP ranges.</li>
+</ul>
+<h3 id="11-secure-cookies-httponly-secure-samesite"><a class="header" href="#11-secure-cookies-httponly-secure-samesite">11. Secure Cookies (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code>)</a></h3>
+<ul>
+<li><strong><code>HttpOnly=True</code>:</strong> JavaScript (<code>document.cookie</code>) cannot read the cookie (blocks XSS token theft).</li>
+<li><strong><code>Secure=True</code>:</strong> Cookie is sent only over HTTPS.</li>
+<li><strong><code>SameSite="lax"</code> (or <code>"strict"</code>):</strong> Blocks cross-site POST requests from sending the cookie (mitigates CSRF).</li>
+</ul>
+<h3 id="12-rate-limiting"><a class="header" href="#12-rate-limiting">12. Rate Limiting</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> A bouncer who only lets 60 people per minute through the door so one crowd can’t crush the lobby.</li>
+<li><strong>Technical meaning:</strong> Track request counts per IP or <code>user_id</code> in Redis (fixed window, sliding window, or token bucket) via a FastAPI dependency or ASGI middleware, returning <code>429 Too Many Requests</code> with a <code>Retry-After</code> header.</li>
+</ul>
+<h3 id="13-cors-misconfiguration-trap"><a class="header" href="#13-cors-misconfiguration-trap">13. CORS Misconfiguration Trap</a></h3>
+<ul>
+<li><strong>The trap:</strong> Setting <code>allow_origins=["*"]</code> together with <code>allow_credentials=True</code> in <code>CORSMiddleware</code>!</li>
+<li><strong>Why it breaks/hurts:</strong> The Fetch/CORS specification <em>forbids</em> wildcard <code>*</code> origins when credentials (cookies or <code>Authorization</code> headers) are allowed. Even worse, reflecting arbitrary <code>Origin</code> headers dynamically lets <em>any</em> malicious website make authenticated requests on behalf of your users. Always list explicit trusted origins (<code>["https://app.example.com"]</code>).</li>
+</ul>
+<h3 id="14-owasp-top-10-secrets-management--pip-audit"><a class="header" href="#14-owasp-top-10-secrets-management--pip-audit">14. OWASP Top 10, Secrets Management &amp; <code>pip-audit</code></a></h3>
+<ul>
+<li><strong>OWASP Top 10:</strong> Prioritize Broken Object Level Authorization (BOLA/IDOR), Broken Authentication, Injection, Security Misconfiguration (open <code>/docs</code> or bad CORS), SSRF, and Vulnerable Components.</li>
+<li><strong>Secrets management:</strong> Never commit <code>.env</code> files or API keys to Git. Load secrets via <code>pydantic-settings</code> from environment variables or a secret manager (AWS Secrets Manager, GCP Secret Manager, Vault), and rotate keys regularly.</li>
+<li><strong>Dependency vulnerabilities (<code>pip-audit</code>):</strong> Run <code>pip-audit</code> in CI/CD to scan <code>requirements.txt</code> / <code>pyproject.toml</code> against known CVE databases.</li>
+</ul>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>Here is the end-to-end flow for FastAPI OAuth2 login, JWT access + refresh token rotation with reuse detection, and RBAC <code>Depends</code> guards:</p>
+<pre><code class="language-mermaid">flowchart TB
+    A["POST /auth/token (OAuth2PasswordRequestForm)"] --&gt; B["Verify Argon2 Password (asyncio.to_thread)"]
+    B --&gt; C["Issue Access JWT (15m) + Refresh Token (family_id in Redis)"]
+    C --&gt; D["Client Calls Protected Route (Authorization: Bearer)"]
+    D --&gt; E["OAuth2PasswordBearer + PyJWT Decode"]
+    E --&gt; F["Depends(require_role('admin')) / Ownership Check"]
+    F --&gt;|"Authorized"| G["Route Handler"]
+    F --&gt;|"Denied"| H["401 / 403 Response"]
+    C --&gt; I["POST /auth/refresh"]
+    I --&gt; J{"Refresh Token Already Used?"}
+    J --&gt;|"No (Valid)"| K["Mark Old Used + Issue New Refresh Token"]
+    J --&gt;|"Yes (Reuse Detected!)"| L["Revoke Entire Token Family in Redis -&gt; 401"]
+</code></pre>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-argon2-password-hashing--pyjwt-access--refresh-rotation"><a class="header" href="#example-1-argon2-password-hashing--pyjwt-access--refresh-rotation">Example 1: Argon2 Password Hashing + <code>PyJWT</code> Access &amp; Refresh Rotation</a></h3>
+<pre><code class="language-python">import asyncio
+import secrets
+from datetime import UTC, datetime, timedelta
+from typing import Annotated
+
+import jwt
+from fastapi import Depends, FastAPI, HTTPException, status
+from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
+from pwdlib import PasswordHash
+from pydantic import BaseModel
+
+SECRET_KEY = "replace-with-env-secret-at-least-32-bytes"
+ALGORITHM = "HS256"
+
+app = FastAPI()
+password_hash = PasswordHash.recommended()  # Argon2id by default
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/token")
+
+# In production, store refresh token state in Redis with TTL
+REFRESH_STORE: dict[str, dict[str, object]] = {}
+
+
+class TokenPair(BaseModel):
+    access_token: str
+    refresh_token: str
+    token_type: str = "bearer"
+
+
+class RefreshRequest(BaseModel):
+    refresh_token: str
+
+
+def create_access_token(sub: str, role: str, minutes: int = 15) -&gt; str:
+    now = datetime.now(UTC)
+    payload = {
+        "sub": sub,
+        "role": role,
+        "type": "access",
+        "iat": now,
+        "exp": now + timedelta(minutes=minutes),
+    }
+    return jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
+
+
+def issue_refresh_token(sub: str, family_id: str | None = None) -&gt; str:
+    jti = secrets.token_urlsafe(32)
+    REFRESH_STORE[jti] = {
+        "sub": sub,
+        "family_id": family_id or secrets.token_hex(8),
+        "used": False,
+        "revoked": False,
+    }
+    return jti
+
+
+@app.post("/auth/token", response_model=TokenPair)
+async def login(form: Annotated[OAuth2PasswordRequestForm, Depends()]) -&gt; TokenPair:
+    # Simulated stored Argon2 hash for demo
+    stored_hash = await asyncio.to_thread(password_hash.hash, "super-secret")
+    valid = await asyncio.to_thread(password_hash.verify, form.password, stored_hash)
+    if not valid:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Bad credentials")
+
+    return TokenPair(
+        access_token=create_access_token(sub=form.username, role="admin"),
+        refresh_token=issue_refresh_token(sub=form.username),
+    )
+
+
+@app.post("/auth/refresh", response_model=TokenPair)
+async def refresh_tokens(body: RefreshRequest) -&gt; TokenPair:
+    record = REFRESH_STORE.get(body.refresh_token)
+    if not record or record["revoked"]:
+        raise HTTPException(status_code=401, detail="Invalid refresh token")
+
+    if record["used"]:
+        # Reuse detected! Revoke entire family
+        family_id = record["family_id"]
+        for item in REFRESH_STORE.values():
+            if item["family_id"] == family_id:
+                item["revoked"] = True
+        raise HTTPException(status_code=401, detail="Token reuse detected; family revoked")
+
+    record["used"] = True
+    sub = str(record["sub"])
+    return TokenPair(
+        access_token=create_access_token(sub=sub, role="admin"),
+        refresh_token=issue_refresh_token(sub=sub, family_id=str(record["family_id"])),
+    )
+</code></pre>
+<h3 id="example-2-rbac-require_role-dependency--resource-ownership-check"><a class="header" href="#example-2-rbac-require_role-dependency--resource-ownership-check">Example 2: RBAC <code>require_role</code> Dependency &amp; Resource Ownership Check</a></h3>
+<pre><code class="language-python">from typing import Annotated
+
+import jwt
+from fastapi import Depends, FastAPI, HTTPException, status
+from fastapi.security import OAuth2PasswordBearer
+from pydantic import BaseModel
+
+SECRET_KEY = "replace-with-env-secret-at-least-32-bytes"
+ALGORITHM = "HS256"
+
+app = FastAPI()
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/token")
+
+
+class CurrentUser(BaseModel):
+    username: str
+    role: str
+
+
+async def get_current_user(token: Annotated[str, Depends(oauth2_scheme)]) -&gt; CurrentUser:
+    try:
+        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+        if payload.get("type") != "access":
+            raise ValueError("Not an access token")
+        return CurrentUser(username=str(payload["sub"]), role=str(payload["role"]))
+    except (jwt.PyJWTError, KeyError, ValueError):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid or expired token",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+
+def require_role(*allowed_roles: str):
+    async def role_checker(
+        user: Annotated[CurrentUser, Depends(get_current_user)],
+    ) -&gt; CurrentUser:
+        if user.role not in allowed_roles:
+            raise HTTPException(status_code=403, detail="Insufficient permissions")
+        return user
+
+    return role_checker
+
+
+@app.delete("/admin/users/{user_id}")
+async def admin_delete_user(
+    user_id: int,
+    admin: Annotated[CurrentUser, Depends(require_role("admin"))],
+) -&gt; dict[str, object]:
+    return {"deleted_user_id": user_id, "by": admin.username}
+
+
+@app.get("/projects/{project_id}")
+async def get_project(
+    project_id: int,
+    user: Annotated[CurrentUser, Depends(get_current_user)],
+) -&gt; dict[str, object]:
+    # Simulate DB fetch
+    project_owner = "ada"
+    if project_owner != user.username and user.role != "admin":
+        raise HTTPException(status_code=403, detail="Not your project")
+    return {"project_id": project_id, "owner": project_owner}
+</code></pre>
+<h3 id="example-3-hashed-apikeyheader--safe-cors-configuration"><a class="header" href="#example-3-hashed-apikeyheader--safe-cors-configuration">Example 3: Hashed <code>APIKeyHeader</code> &amp; Safe CORS Configuration</a></h3>
+<pre><code class="language-python">import hashlib
+import hmac
+from typing import Annotated
+
+from fastapi import Depends, FastAPI, HTTPException, Security
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.security import APIKeyHeader
+
+app = FastAPI()
+
+# Safe CORS: explicit origins when allow_credentials=True
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://app.example.com"],
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "PUT", "DELETE"],
+    allow_headers=["Authorization", "Content-Type", "X-API-Key"],
+)
+
+api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
+
+# Simulated DB: prefix -&gt; sha256(full_key)
+STORED_KEY_HASHES = {
+    "sk_live_demo": hashlib.sha256(b"sk_live_demo_secret123").hexdigest(),
+}
+
+
+async def verify_api_key(
+    raw_key: Annotated[str | None, Security(api_key_header)],
+) -&gt; str:
+    if not raw_key or "_" not in raw_key:
+        raise HTTPException(status_code=401, detail="Missing or malformed API key")
+
+    prefix = "_".join(raw_key.split("_")[:3])
+    expected_hash = STORED_KEY_HASHES.get(prefix)
+    candidate_hash = hashlib.sha256(raw_key.encode()).hexdigest()
+
+    if not expected_hash or not hmac.compare_digest(candidate_hash, expected_hash):
+        raise HTTPException(status_code=401, detail="Invalid API key")
+
+    return prefix
+
+
+@app.get("/machine/metrics")
+async def machine_metrics(client: Annotated[str, Depends(verify_api_key)]) -&gt; dict[str, str]:
+    return {"client_prefix": client, "status": "ok"}
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Blocking the event loop with Argon2/bcrypt:</strong> Calling <code>password_hash.verify()</code> directly in an <code>async def</code> route freezes every other concurrent request for ~50–200 ms. Always offload to <code>await asyncio.to_thread(...)</code>.</li>
+<li><strong>Storing plaintext API keys or JWT secrets in code:</strong> If your DB leaks, plaintext API keys are immediately usable. Store only SHA-256/HMAC hashes of API keys, and load secrets from environment variables.</li>
+<li><strong>The <code>allow_origins=["*"]</code> + <code>allow_credentials=True</code> CORS trap:</strong> Browsers reject wildcard <code>*</code> with credentials, and dynamically echoing <code>Origin</code> opens your app to cross-origin credential theft. Always whitelist exact origins.</li>
+<li><strong>Skipping ownership checks (IDOR/BOLA):</strong> Checking <code>Depends(get_current_user)</code> only proves the user is logged in—it doesn’t prove they own <code>/invoices/99</code>. Always verify <code>invoice.owner_id == user.id</code> (or admin role).</li>
+<li><strong>Using long-lived access tokens with no refresh rotation:</strong> A 30-day JWT cannot be revoked easily if stolen. Use short-lived access tokens (5–15 min) paired with rotating refresh tokens.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>SaaS Backends:</strong> Argon2id password login + short-lived <code>PyJWT</code> access tokens + Redis-backed refresh token rotation + <code>require_role("owner", "admin")</code> dependencies.</li>
+<li><strong>Social Login (Google/GitHub):</strong> <code>authlib</code> handles OIDC Authorization Code + PKCE flows, then your backend issues its own internal session cookie or JWT pair.</li>
+<li><strong>CI/CD Security Gates:</strong> Running <code>pip-audit</code> on every pull request and enforcing <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite="lax"</code> cookies in production config.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Security Concept</th><th style="text-align: left">FastAPI / Python Tool</th><th style="text-align: left">Rule of Thumb</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Password hashing</td><td style="text-align: left"><code>pwdlib</code> (Argon2id) / <code>bcrypt</code></td><td style="text-align: left">Run in <code>asyncio.to_thread()</code></td></tr>
+<tr><td style="text-align: left">JWT signing</td><td style="text-align: left"><code>PyJWT</code> (<code>HS256</code> / <code>RS256</code> / <code>EdDSA</code>)</td><td style="text-align: left">Short <code>exp</code> (5–15m) for access</td></tr>
+<tr><td style="text-align: left">Refresh tokens</td><td style="text-align: left">Redis family + <code>used</code> flag</td><td style="text-align: left">Revoke whole family on reuse</td></tr>
+<tr><td style="text-align: left">OAuth2 bearer</td><td style="text-align: left"><code>OAuth2PasswordBearer(tokenUrl=...)</code></td><td style="text-align: left">Powers Swagger Authorize button</td></tr>
+<tr><td style="text-align: left">Social login</td><td style="text-align: left"><code>authlib</code> (OAuth 2.0 + OIDC)</td><td style="text-align: left">Always use PKCE + <code>state</code></td></tr>
+<tr><td style="text-align: left">RBAC &amp; Ownership</td><td style="text-align: left"><code>Depends(require_role("admin"))</code></td><td style="text-align: left">Check role AND resource owner</td></tr>
+<tr><td style="text-align: left">API keys</td><td style="text-align: left"><code>APIKeyHeader</code> + <code>sha256</code> + <code>compare_digest</code></td><td style="text-align: left">Never store raw API keys</td></tr>
+<tr><td style="text-align: left">Secure cookies</td><td style="text-align: left"><code>httponly=True, secure=True, samesite="lax"</code></td><td style="text-align: left">Protects against XSS &amp; CSRF</td></tr>
+<tr><td style="text-align: left">CORS</td><td style="text-align: left"><code>CORSMiddleware</code></td><td style="text-align: left">Explicit origins with credentials</td></tr>
+<tr><td style="text-align: left">Dependency CVEs</td><td style="text-align: left"><code>pip-audit</code></td><td style="text-align: left">Run in CI on every build</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>RBAC + Ownership Guard:</strong> Write a FastAPI <code>Depends</code> helper <code>get_owned_note(note_id, user)</code> that returns <code>404</code> if the note doesn’t exist, <code>403</code> if <code>note.owner != user.username</code>, and the note otherwise.</li>
+<li><strong>Refresh Reuse Test:</strong> Run the Example 1 <code>/auth/token</code> and <code>/auth/refresh</code> endpoints, refresh once to get a second token, and then replay the <em>first</em> refresh token. Confirm the entire family is revoked.</li>
+<li><strong>Audit Your Environment:</strong> Run <code>pip-audit</code> in your project’s virtual environment and inspect the output.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<ul>
+<li><input disabled="" type="checkbox"> Can I explain why Argon2id (via <code>pwdlib</code>/<code>argon2-cffi</code>) is preferred over SHA-256 and why it should run in <code>asyncio.to_thread</code>?</li>
+<li><input disabled="" type="checkbox"> Do I understand the difference between server-side Redis sessions and stateless JWTs?</li>
+<li><input disabled="" type="checkbox"> Can I implement JWT access/refresh token rotation with reuse detection?</li>
+<li><input disabled="" type="checkbox"> Can I wire up <code>OAuth2PasswordBearer</code>, <code>OAuth2PasswordRequestForm</code>, and Swagger’s Authorize button?</li>
+<li><input disabled="" type="checkbox"> Do I know when to use <code>authlib</code> (OIDC social login) or <code>fastapi-users</code>/<code>authx</code>?</li>
+<li><input disabled="" type="checkbox"> Can I build <code>require_role(...)</code> and ownership dependencies to prevent RBAC/IDOR bugs?</li>
+<li><input disabled="" type="checkbox"> Can I explain how to defend against CSRF, XSS, SQLi, SSRF, and the <code>allow_origins=["*"]</code> + <code>allow_credentials=True</code> CORS trap?</li>
+<li><input disabled="" type="checkbox"> Do I know how to hash API keys, configure secure cookies, add rate limiting, manage secrets, and run <code>pip-audit</code>?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch07-fastapi-websockets-and-streaming.html">Chapter 7: FastAPI WebSockets, SSE &amp; Real-Time Streaming →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-10-backend-frameworks/ch05-request-and-response-handling.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-10-backend-frameworks/ch07-fastapi-websockets-and-streaming.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-10-backend-frameworks/ch05-request-and-response-handling.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-10-backend-frameworks/ch07-fastapi-websockets-and-streaming.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

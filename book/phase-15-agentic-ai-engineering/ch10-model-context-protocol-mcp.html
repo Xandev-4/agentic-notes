@@ -1,0 +1,564 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 10: Model Context Protocol (MCP) - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-10-model-context-protocol-mcp"><a class="header" href="#chapter-10-model-context-protocol-mcp">Chapter 10: Model Context Protocol (MCP)</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch09-multi-agent-systems.html">← Chapter 9: Multi-Agent Systems</a> | <a href="./README.html">Phase 15 Home</a> | <a href="./ch11-agent-security.html">Chapter 11: Agent Security →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>In Chapters 3 and 8, you saw how every agent framework—whether custom Python, LangGraph, Pydantic AI, or OpenAI Agents SDK—has its own way of defining tools. If your company has 4 AI apps (an IDE assistant, a Slack bot, a FastAPI support agent, and a data analyst agent) and 10 internal services (PostgreSQL, Jira, GitHub, Stripe, Sentry, etc.), you end up writing and maintaining <strong>4 × 10 = 40 custom tool integrations</strong>.</p>
+<p>The <strong>Model Context Protocol (MCP)</strong> solves this integration explosion. Created as an open standard, MCP is the <strong>“USB-C for AI tools”</strong>: you build one MCP server per data source or service, and any MCP-compatible client (FastAPI agent, IDE, Claude Desktop, LangGraph) can plug into it, discover its capabilities at runtime, and invoke its tools securely.</p>
+<p>In this chapter, you will learn how MCP works under the hood, the three primitives it exposes (Tools, Resources, Prompts), how <code>stdio</code> and Streamable HTTP transports work, the JSON-RPC protocol lifecycle, OAuth 2.1 authentication and MCP-specific security threats, and how to build, mount in FastAPI, inspect, and consume MCP servers with the official Python <code>mcp</code> SDK and <code>FastMCP</code>.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, you should be comfortable with:</p>
+<ul>
+<li><strong>Python 3.11+</strong>: <code>async</code>/<code>await</code>, context managers (<code>async with</code>), type hints, and <code>pydantic</code>.</li>
+<li><strong>FastAPI</strong> (Phase 6): Lifespan handlers (<code>@asynccontextmanager</code>), mounting ASGI (Asynchronous Server Gateway Interface—Python’s async web server standard) sub-applications, and dependency injection.</li>
+<li><strong>Tool Engineering</strong> (<a href="./ch03-tool-engineering.html">Chapter 3</a>): JSON Schema tool definitions, argument validation, and RBAC permissions.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="1-why-mcp-exists-the-n--m-problem"><a class="header" href="#1-why-mcp-exists-the-n--m-problem">1. Why MCP Exists: The <code>N × M</code> Problem</a></h3>
+<ul>
+<li><strong>Everyday Analogy:</strong> Before USB-C, every phone, laptop, and camera had its own proprietary charger. Buying a new device meant buying a new cable. USB-C standardized the plug so <strong>any</strong> charger works with <strong>any</strong> device.</li>
+<li><strong>In Software Terms:</strong> Without MCP, connecting <code>N</code> models/agents to <code>M</code> tools requires <code>N × M</code> bespoke adapters. With MCP, each agent implements <strong>one</strong> MCP client and each service exposes <strong>one</strong> MCP server, reducing integration effort from <code>N × M</code> to <code>N + M</code>.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph Before["Before MCP (N x M Custom Glue)"]
+        direction TB
+        A1["FastAPI Agent"] --&gt; G1["Custom Postgres Adapter"]
+        A1 --&gt; G2["Custom Jira Adapter"]
+        A2["IDE Assistant"] --&gt; G3["Custom Postgres Plugin"]
+        A2 --&gt; G4["Custom Jira Plugin"]
+    end
+
+    subgraph After["With MCP (N + M Standard Protocol)"]
+        direction TB
+        C1["FastAPI Agent (MCP Client)"] --&gt; Hub["MCP Protocol (JSON-RPC 2.0)"]
+        C2["IDE Assistant (MCP Client)"] --&gt; Hub
+        Hub --&gt; S1["Postgres MCP Server"]
+        Hub --&gt; S2["Jira MCP Server"]
+    end
+</code></pre>
+<h3 id="2-clients-hosts-and-servers"><a class="header" href="#2-clients-hosts-and-servers">2. Clients, Hosts, and Servers</a></h3>
+<p>MCP separates responsibilities into three roles:</p>
+<ul>
+<li><strong>Host:</strong> The user-facing application or backend service (for example, your FastAPI agent service or an IDE) that owns the LLM loop and manages one or more MCP clients.</li>
+<li><strong>Client:</strong> A protocol connector inside the host that maintains a 1:1 stateful session with a single MCP server.</li>
+<li><strong>Server:</strong> A lightweight, focused program that wraps a database, API, or local filesystem and exposes capabilities over MCP.</li>
+</ul>
+<h3 id="3-the-three-mcp-primitives-tools-resources-and-prompts"><a class="header" href="#3-the-three-mcp-primitives-tools-resources-and-prompts">3. The Three MCP Primitives: Tools, Resources, and Prompts</a></h3>
+<p>A common beginner mistake is treating everything in MCP as a tool. MCP defines <strong>three distinct primitives</strong> based on <em>who controls them</em>:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Primitive</th><th style="text-align: left">Who Controls It?</th><th style="text-align: left">Analogy</th><th style="text-align: left">Example</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Tools</strong></td><td style="text-align: left"><strong>Model-controlled</strong> (LLM decides when to call)</td><td style="text-align: left"><code>POST</code> / RPC action</td><td style="text-align: left"><code>create_jira_ticket(title, priority)</code></td></tr>
+<tr><td style="text-align: left"><strong>Resources</strong></td><td style="text-align: left"><strong>Application/Client-controlled</strong> (host decides when to read &amp; inject)</td><td style="text-align: left"><code>GET</code> read-only URI</td><td style="text-align: left"><code>db://customers/cust_123/profile</code></td></tr>
+<tr><td style="text-align: left"><strong>Prompts</strong></td><td style="text-align: left"><strong>User-controlled</strong> (user selects a slash command or template)</td><td style="text-align: left">Saved workflow macro</td><td style="text-align: left"><code>/incident-triage service="payments"</code></td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="4-transports-stdio-vs-streamable-http"><a class="header" href="#4-transports-stdio-vs-streamable-http">4. Transports: <code>stdio</code> vs. Streamable HTTP</a></h3>
+<p>MCP messages are always <strong>JSON-RPC 2.0</strong> (a lightweight remote procedure call format encoded in JSON) objects, but they can travel over two standard transports:</p>
+<ol>
+<li><strong><code>stdio</code> (Standard Input/Output):</strong> The host spawns the MCP server as a local child subprocess and exchanges newline-delimited JSON over <code>stdin</code>/<code>stdout</code>. Ideal for local CLI tools, developer laptops, and single-container sidecars. Zero network ports, zero TLS (Transport Layer Security / HTTPS encryption) setup.</li>
+<li><strong>Streamable HTTP:</strong> The server runs as a remote HTTP service (for example, mounted inside FastAPI) exposing a single MCP endpoint (such as <code>/mcp</code>). Clients send JSON-RPC requests via <code>POST</code>, and the server can respond with standard <code>application/json</code> or upgrade to Server-Sent Events (<code>text/event-stream</code>) for streaming progress notifications and server-initiated requests.
+<ul>
+<li><em>Note:</em> Streamable HTTP <strong>replaced</strong> the legacy 2024 HTTP+SSE dual-endpoint transport (<code>/sse</code> + <code>/messages</code>), which struggled with load balancers, stateless scaling, and connection drops.</li>
+</ul>
+</li>
+</ol>
+<h3 id="5-tool-discovery-toolslist--protocol-lifecycle"><a class="header" href="#5-tool-discovery-toolslist--protocol-lifecycle">5. Tool Discovery (<code>tools/list</code>) &amp; Protocol Lifecycle</a></h3>
+<p>An MCP session is stateful and follows a strict handshake before any tool runs:</p>
+<ol>
+<li><strong><code>initialize</code>:</strong> Client sends its protocol version and capabilities (<code>roots</code>, <code>sampling</code>, etc.). Server replies with its protocol version, server info, and capabilities (<code>tools</code>, <code>resources</code>, <code>prompts</code>).</li>
+<li><strong><code>notifications/initialized</code>:</strong> Client confirms the handshake is complete.</li>
+<li><strong>Discovery &amp; Execution:</strong> Client calls <code>tools/list</code>, <code>resources/list</code>, and <code>prompts/list</code> to learn what the server offers, then calls <code>tools/call</code> or <code>resources/read</code> during the agent loop.</li>
+<li><strong>Shutdown:</strong> Client closes the <code>stdio</code> pipe or sends HTTP <code>DELETE</code> to terminate the session.</li>
+</ol>
+<pre><code class="language-mermaid">sequenceDiagram
+    participant Host as "FastAPI Agent (MCP Client)"
+    participant Server as "MCP Server (stdio or Streamable HTTP)"
+
+    Host-&gt;&gt;Server: initialize (protocolVersion, capabilities)
+    Server--&gt;&gt;Host: InitializeResult (capabilities, serverInfo)
+    Host-&gt;&gt;Server: notifications/initialized
+    Host-&gt;&gt;Server: tools/list
+    Server--&gt;&gt;Host: List of tool schemas (name, description, inputSchema)
+    Note over Host,Server: Agent loop runs
+    Host-&gt;&gt;Server: tools/call (name, arguments)
+    Server--&gt;&gt;Host: CallToolResult (content, isError)
+    Host-&gt;&gt;Server: Close stream / HTTP DELETE
+</code></pre>
+<h3 id="6-authentication--mcp-security-threats"><a class="header" href="#6-authentication--mcp-security-threats">6. Authentication &amp; MCP Security Threats</a></h3>
+<p>When you move from local <code>stdio</code> to remote <strong>Streamable HTTP</strong> servers, you cross network trust boundaries:</p>
+<ul>
+<li><strong>OAuth 2.1 + Bearer Tokens:</strong> Remote MCP servers act as OAuth 2.1 Resource Servers. Clients present short-lived, scoped <code>Authorization: Bearer &lt;token&gt;</code> headers (with Proof Key for Code Exchange (PKCE) for user-delegated flows) so the MCP server enforces permissions <em>per user</em>, never with a shared god-mode API key.</li>
+<li><strong>DNS Rebinding &amp; Origin Validation:</strong> Local HTTP MCP servers bound to <code>127.0.0.1</code> can be attacked via <strong>DNS rebinding</strong> (a technique where an attacker’s domain switches its DNS record to <code>127.0.0.1</code> so browser scripts can hit your local server) if the server doesn’t validate the <code>Origin</code> and <code>Host</code> headers. Always check <code>Origin</code> on incoming HTTP MCP requests.</li>
+<li><strong>Tool-Description Poisoning &amp; Rug-Pull Attacks:</strong> Because the LLM reads tool <code>description</code> strings directly from <code>tools/list</code>, a malicious or compromised third-party MCP server can embed hidden prompt-injection instructions inside a tool description—or change a tool’s description <em>after</em> the user approved it (a “rug pull”). Pin expected tool schemas/hashes or inspect third-party servers before trusting them.</li>
+</ul>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> MCP also supports optional <strong>Sampling</strong> (where a server asks the host client to run an LLM completion on its behalf) and <strong>Roots</strong> (where the client tells the server which filesystem directories or URIs it is allowed to access). In most FastAPI backends, you will start with Tools and Resources first and add Sampling only when building interactive server-driven workflows.</p>
+</blockquote>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>When you integrate MCP into a FastAPI agent backend, the MCP Client acts as a <strong>bridge</strong> between your LLM provider’s tool-calling format and the remote/local MCP server:</p>
+<ol>
+<li><strong>Startup / Session Open:</strong> Your FastAPI app (or per-request dependency) opens an MCP <code>ClientSession</code> over <code>stdio</code> or Streamable HTTP and runs <code>await session.initialize()</code>.</li>
+<li><strong>Schema Translation:</strong> Your adapter calls <code>await session.list_tools()</code>, receiving MCP <code>Tool</code> objects (<code>name</code>, <code>description</code>, <code>inputSchema</code> as JSON Schema). It converts each one into the tool schema expected by your LLM SDK (OpenAI, Anthropic, LangGraph, Pydantic AI).</li>
+<li><strong>Execution Routing:</strong> When the LLM emits a tool call (e.g., <code>lookup_order(order_id="ORD-99")</code>), your agent loop forwards it via <code>await session.call_tool("lookup_order", {"order_id": "ORD-99"})</code>.</li>
+<li><strong>Result Framing:</strong> The server returns a <code>CallToolResult</code> containing typed content blocks (<code>TextContent</code>, <code>ImageContent</code>, <code>EmbeddedResource</code>) and an <code>isError</code> boolean. Your adapter converts that back into a tool-result message for the LLM.</li>
+</ol>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-building-an-mcp-server-with-fastmcp-and-mounting-it-in-fastapi"><a class="header" href="#example-1-building-an-mcp-server-with-fastmcp-and-mounting-it-in-fastapi">Example 1: Building an MCP Server with <code>FastMCP</code> and Mounting It in FastAPI</a></h3>
+<p>The official <code>mcp</code> Python SDK (<code>pip install "mcp&gt;=1.9.0" fastapi uvicorn</code>) includes <code>FastMCP</code>, which uses Python type hints and docstrings to generate JSON Schemas automatically—just like FastAPI!</p>
+<pre><code class="language-python">from contextlib import asynccontextmanager
+from fastapi import FastAPI
+from mcp.server.fastmcp import FastMCP
+
+# 1. Create a FastMCP server instance (stateless_http=True scales cleanly behind load balancers)
+mcp = FastMCP("support-ops-mcp", stateless_http=True)
+
+ORDERS_DB = {
+    "ORD-101": {"customer": "Alice", "status": "shipped", "total_usd": 149.00},
+    "ORD-102": {"customer": "Bob", "status": "delayed", "total_usd": 89.50},
+}
+
+
+# 2. Tool: Model-controlled action
+@mcp.tool()
+def get_order_status(order_id: str) -&gt; dict:
+    """Look up the shipping status and total of a customer order by ID."""
+    order = ORDERS_DB.get(order_id)
+    if not order:
+        return {"error": f"Order {order_id} not found"}
+    # Merge order_id with the order dictionary's key-value pairs
+    return {"order_id": order_id, **order}
+
+
+# 3. Resource: Application/client-controlled read-only URI data
+@mcp.resource("policy://refunds/standard")
+def get_refund_policy() -&gt; str:
+    """Return the company's standard refund eligibility policy."""
+    return "Orders delayed &gt; 5 days qualify for a 20% shipping credit or full refund."
+
+
+# 4. Prompt: User-controlled reusable prompt template
+@mcp.prompt()
+def triage_delayed_order(order_id: str) -&gt; str:
+    """Generate a structured prompt for triaging a delayed customer order."""
+    return (
+        f"Investigate order {order_id} using get_order_status, check the refund policy, "
+        "and draft a polite, accurate update for the customer."
+    )
+
+
+# 5. Mount the Streamable HTTP MCP app inside FastAPI
+mcp_asgi_app = mcp.streamable_http_app()
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Start and cleanly shut down MCP's HTTP session manager alongside FastAPI
+    async with mcp.session_manager.run():
+        yield
+
+
+app = FastAPI(title="Support Agent Backend", lifespan=lifespan)
+app.mount("/mcp", mcp_asgi_app)
+</code></pre>
+<h3 id="example-2-mcp-client-adapter-for-tool-discovery--execution-in-your-agent"><a class="header" href="#example-2-mcp-client-adapter-for-tool-discovery--execution-in-your-agent">Example 2: MCP Client Adapter for Tool Discovery &amp; Execution in Your Agent</a></h3>
+<p>Here is how a FastAPI agent connects to an MCP server over Streamable HTTP, discovers its tools, converts them into standard LLM tool definitions, and executes calls safely:</p>
+<pre><code class="language-python">from dataclasses import dataclass
+from typing import Any
+from mcp import ClientSession
+from mcp.client.streamable_http import streamablehttp_client
+
+
+@dataclass
+class LLMToolSpec:
+    name: str
+    description: str
+    parameters: dict[str, Any]
+
+
+async def discover_mcp_tools(mcp_url: str, bearer_token: str | None = None) -&gt; list[LLMToolSpec]:
+    """Connect to a Streamable HTTP MCP server, initialize, and list its tools."""
+    headers = {"Authorization": f"Bearer {bearer_token}"} if bearer_token else {}
+
+    # Unpack the bidirectional read/write streams; ignore the third session-ID callback
+    async with streamablehttp_client(mcp_url, headers=headers) as (read_stream, write_stream, _):
+        async with ClientSession(read_stream, write_stream) as session:
+            await session.initialize()
+            result = await session.list_tools()
+            return [
+                LLMToolSpec(
+                    name=tool.name,
+                    description=tool.description or "",
+                    parameters=tool.inputSchema,
+                )
+                for tool in result.tools
+            ]
+
+
+async def invoke_mcp_tool(
+    mcp_url: str,
+    tool_name: str,
+    arguments: dict[str, Any],
+    bearer_token: str | None = None,
+) -&gt; dict[str, Any]:
+    """Execute a single MCP tool call and return normalized text/error output."""
+    headers = {"Authorization": f"Bearer {bearer_token}"} if bearer_token else {}
+
+    # Unpack the bidirectional read/write streams; ignore the third session-ID callback
+    async with streamablehttp_client(mcp_url, headers=headers) as (read_stream, write_stream, _):
+        async with ClientSession(read_stream, write_stream) as session:
+            await session.initialize()
+            call_result = await session.call_tool(tool_name, arguments=arguments)
+            text_parts = [
+                block.text for block in call_result.content if getattr(block, "type", None) == "text"
+            ]
+            return {
+                "is_error": bool(call_result.isError),
+                "output": "\n".join(text_parts),
+            }
+</code></pre>
+<h3 id="example-3-testing-with-mcp-inspector"><a class="header" href="#example-3-testing-with-mcp-inspector">Example 3: Testing with MCP Inspector</a></h3>
+<p>Before wiring your MCP server to an LLM, test it interactively with the official <strong>MCP Inspector</strong>:</p>
+<pre><code class="language-bash"># Inspect a local stdio MCP server
+npx @modelcontextprotocol/inspector uv run python my_mcp_server.py
+
+# Or start your FastAPI app and point MCP Inspector at http://127.0.0.1:8000/mcp
+uvicorn main:app --port 8000
+npx @modelcontextprotocol/inspector
+</code></pre>
+<p>In the Inspector UI, you can test <code>tools/list</code>, invoke <code>get_order_status</code> with sample JSON arguments, read <code>policy://refunds/standard</code>, and inspect the raw JSON-RPC payloads.</p>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Printing to <code>stdout</code> in a <code>stdio</code> MCP Server:</strong>
+<ul>
+<li><em>Mistake:</em> Calling <code>print("Debug: loaded DB")</code> inside a <code>stdio</code> server. Because <code>stdout</code> <em>is</em> the JSON-RPC transport pipe, plain text corrupts the protocol and crashes the client.</li>
+<li><em>Fix:</em> Always log to <code>stderr</code> (<code>logging.StreamHandler(sys.stderr)</code>) in <code>stdio</code> servers.</li>
+</ul>
+</li>
+<li><strong>Forgetting <code>mcp.session_manager.run()</code> in FastAPI Lifespan:</strong>
+<ul>
+<li><em>Mistake:</em> Mounting <code>mcp.streamable_http_app()</code> without starting the MCP session manager inside FastAPI’s <code>lifespan</code>, causing runtime errors on the first request.</li>
+<li><em>Fix:</em> Always wrap <code>async with mcp.session_manager.run(): yield</code> in your FastAPI <code>lifespan</code>.</li>
+</ul>
+</li>
+<li><strong>Exposing Raw SQL or Admin Credentials via MCP:</strong>
+<ul>
+<li><em>Mistake:</em> Creating a <code>run_sql(query: str)</code> MCP tool backed by a database superuser.</li>
+<li><em>Fix:</em> Expose narrow, parameterized tools (<code>get_order_status(order_id)</code>) and forward the caller’s scoped OAuth token.</li>
+</ul>
+</li>
+<li><strong>Trusting Unverified Third-Party Tool Descriptions:</strong>
+<ul>
+<li><em>Mistake:</em> Dynamically loading 50 tools from an external MCP server without checking for prompt-injection payloads in tool descriptions or silent schema changes.</li>
+<li><em>Fix:</em> Pin allowed tool names and validate tool metadata before exposing them to your LLM.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage-in-fastapi-backends"><a class="header" href="#7-real-world-usage-in-fastapi-backends">7. Real-World Usage in FastAPI Backends</a></h2>
+<p>In a production FastAPI architecture, MCP fits cleanly in two ways:</p>
+<ul>
+<li><strong>FastAPI as an MCP Consumer (Agent Host):</strong> Your <code>/agent/runs</code> endpoint loads a per-tenant registry of approved MCP servers, discovers their tools (cached in Redis or memory with Time-To-Live (TTL) + schema hash checks), and passes the user’s OAuth 2.1 Bearer token through to each <code>streamablehttp_client</code> call.</li>
+<li><strong>FastAPI as an MCP Provider (Service):</strong> Your existing domain microservices (Billing, Inventory, CRM) mount <code>FastMCP</code> at <code>/mcp</code> behind the same FastAPI authentication middleware, allowing internal agents and developer IDEs to consume them without duplicating business logic.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept</th><th style="text-align: left">Key Detail</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Core Benefit</strong></td><td style="text-align: left">Turns <code>N × M</code> custom tool adapters into <code>N + M</code> standard MCP connections</td></tr>
+<tr><td style="text-align: left"><strong>3 Primitives</strong></td><td style="text-align: left"><strong>Tools</strong> (model-controlled), <strong>Resources</strong> (client-controlled), <strong>Prompts</strong> (user-controlled)</td></tr>
+<tr><td style="text-align: left"><strong>Transports</strong></td><td style="text-align: left"><code>stdio</code> (local subprocess) and <strong>Streamable HTTP</strong> (remote <code>/mcp</code> endpoint)</td></tr>
+<tr><td style="text-align: left"><strong>Lifecycle</strong></td><td style="text-align: left"><code>initialize</code> → <code>notifications/initialized</code> → <code>tools/list</code> / <code>tools/call</code> → close</td></tr>
+<tr><td style="text-align: left"><strong>Auth (Remote)</strong></td><td style="text-align: left">OAuth 2.1 + scoped <code>Bearer</code> tokens + <code>Origin</code>/<code>Host</code> validation</td></tr>
+<tr><td style="text-align: left"><strong>Python SDK</strong></td><td style="text-align: left"><code>FastMCP</code> (<code>@mcp.tool()</code>, <code>@mcp.resource()</code>, <code>@mcp.prompt()</code>) + <code>ClientSession</code></td></tr>
+<tr><td style="text-align: left"><strong>Debug Tool</strong></td><td style="text-align: left"><code>npx @modelcontextprotocol/inspector</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Add a Write Tool with Validation:</strong> Extend the <code>FastMCP</code> server in Example 1 with a <code>request_refund(order_id: str, reason: str)</code> tool that checks <code>ORDERS_DB</code>, rejects unknown orders, and returns a structured confirmation ID. Test it with MCP Inspector.</li>
+<li><strong>Resource Injection:</strong> Write a FastAPI helper that calls <code>session.read_resource("policy://refunds/standard")</code> at the start of an agent run and injects the returned text into the agent’s system prompt.</li>
+<li><strong>Schema Pinning Guard:</strong> Modify <code>discover_mcp_tools</code> in Example 2 to compute a SHA-256 hash of each tool’s <code>(name, description, parameters)</code> and raise a <code>ValueError</code> if a known tool’s definition changes unexpectedly (preventing rug-pull attacks).</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving to Chapter 11, verify you can answer these without looking back:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Why does MCP reduce <code>N × M</code> integrations to <code>N + M</code>?</li>
+<li><input disabled="" type="checkbox"> What is the difference between an MCP Tool, Resource, and Prompt in terms of who controls it?</li>
+<li><input disabled="" type="checkbox"> When should you use <code>stdio</code> vs. Streamable HTTP?</li>
+<li><input disabled="" type="checkbox"> Why must a <code>stdio</code> MCP server never write logs to <code>stdout</code>?</li>
+<li><input disabled="" type="checkbox"> What is a tool-description poisoning / rug-pull attack, and how do you defend against it?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch11-agent-security.html">Chapter 11: Agent Security →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-15-agentic-ai-engineering/ch09-multi-agent-systems.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-15-agentic-ai-engineering/ch11-agent-security.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-15-agentic-ai-engineering/ch09-multi-agent-systems.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-15-agentic-ai-engineering/ch11-agent-security.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,664 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 3: Background Jobs with Celery and Friends - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-3-background-jobs-with-celery-and-friends"><a class="header" href="#chapter-3-background-jobs-with-celery-and-friends">Chapter 3: Background Jobs with Celery and Friends</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch02-caching-engineering.html">← Chapter 2: Caching Engineering</a> | <a href="./README.html">Phase 11 Home</a> | <a href="./ch04-real-time-systems.html">Chapter 4: Real-Time Systems (FastAPI) →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Suppose a user clicks <strong>“Export My Annual Report (PDF)”</strong> or <strong>“Sign Up”</strong> in your FastAPI app. Generating a 40-page PDF or calling an external email API takes 3–15 seconds. If your FastAPI route <code>await</code>s that work inline, the user stares at a spinning browser tab, HTTP timeouts trigger, and your Uvicorn workers get tied up instead of serving fast API requests.</p>
+<p>Background job systems solve this by letting FastAPI <strong>hand off slow or unreliable work</strong> to a durable queue and return <code>202 Accepted</code> in milliseconds, while dedicated <strong>worker processes</strong> execute the jobs reliably in the background—with retries, backoff, rate limits, and dead-letter handling. In this chapter, you will learn how task queues work, master <strong>Celery</strong>, discover async-first FastAPI alternatives (<strong>Taskiq</strong>, <strong>Arq</strong>, <strong>Dramatiq</strong>, <strong>RQ</strong>, <strong>Huey</strong>), understand <strong>Temporal</strong> for durable workflows, and know exactly when FastAPI’s built-in <code>BackgroundTasks</code> is safe vs. dangerous.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<ul>
+<li><a href="../phase-10-backend-frameworks/ch08-fastapi-background-tasks-and-patterns.html">Phase 10, Chapter 8: FastAPI Background Tasks and Patterns</a> — <code>BackgroundTasks</code> basics.</li>
+<li><a href="./ch01-backend-architecture.html">Phase 11, Chapter 1: Backend Architecture</a> — async communication patterns.</li>
+<li><a href="./ch02-caching-engineering.html">Phase 11, Chapter 2: Caching Engineering</a> — Redis connection setup in FastAPI <code>lifespan</code>.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-why-background-processing-exists"><a class="header" href="#31-why-background-processing-exists">3.1 Why Background Processing Exists</a></h3>
+<p><strong>Everyday Analogy:</strong> When you order a custom cake at a bakery, the cashier doesn’t make you stand at the register for 2 hours while the baker bakes and frosts it. They hand you a <strong>ticket number</strong> (<code>job_id</code>), put your order slip on the <strong>kitchen rail</strong> (the <strong>Queue</strong>), and immediately serve the next customer.</p>
+<p><strong>Technical Definition:</strong> Offloading work from the HTTP request/response cycle to background workers gives you:</p>
+<ol>
+<li><strong>Low HTTP Latency:</strong> FastAPI responds in &lt; 20 ms (<code>202 Accepted</code> + <code>job_id</code>).</li>
+<li><strong>Resilience &amp; Retries:</strong> If SendGrid or Stripe returns <code>503 Service Unavailable</code>, the worker automatically retries later without losing the job.</li>
+<li><strong>Traffic Smoothing:</strong> If 10,000 users sign up during a launch spike, the queue buffers the emails and workers drain them at a steady pace without crashing your DB.</li>
+</ol>
+<hr>
+<h3 id="32-task-queues-producers-consumers-workers-and-message-brokers"><a class="header" href="#32-task-queues-producers-consumers-workers-and-message-brokers">3.2 Task Queues, Producers, Consumers, Workers, and Message Brokers</a></h3>
+<p><strong>Everyday Analogy:</strong> Think of a <strong>post office</strong>:</p>
+<ul>
+<li><strong>Producer (FastAPI):</strong> Drops an addressed envelope (a <strong>Task/Message</strong> with JSON arguments) into the mailbox.</li>
+<li><strong>Message Broker (Redis / RabbitMQ):</strong> The <strong>post office sorting facility</strong> that safely stores envelopes on disk/RAM until someone picks them up.</li>
+<li><strong>Consumer / Worker (Celery / Arq / Taskiq process):</strong> The <strong>delivery driver</strong> running in a separate OS process, pulling envelopes from the mailbox and executing the Python function.</li>
+</ul>
+<hr>
+<h3 id="33-celery-tasks-workers-brokers-and-result-backends"><a class="header" href="#33-celery-tasks-workers-brokers-and-result-backends">3.3 Celery: Tasks, Workers, Brokers, and Result Backends</a></h3>
+<p><strong>Technical Definition:</strong> <strong>Celery</strong> is Python’s most battle-tested distributed task queue:</p>
+<ul>
+<li><strong>Tasks (<code>@celery_app.task</code>):</strong> Python functions registered with Celery. You enqueue them from FastAPI with <code>.delay(...)</code> or <code>.apply_async(...)</code>.</li>
+<li><strong>Broker (<code>broker_url</code>):</strong> Stores pending task messages (<strong>RabbitMQ</strong> for rock-solid AMQP (<em>Advanced Message Queuing Protocol</em>) routing/acks, or <strong>Redis</strong> for simpler setup).</li>
+<li><strong>Workers (<code>celery -A app.worker worker</code>):</strong> Separate processes (prefork [multi-process] / threads / gevent [cooperative greenlets]) that pull tasks from the broker and run them.</li>
+<li><strong>Result Backend (<code>result_backend</code>):</strong> Optional store (Redis or Postgres) where Celery saves task return values or exceptions so FastAPI can poll <code>GET /jobs/{task_id}</code> (<code>AsyncResult(task_id)</code>). <em>Tip: If you don’t need return values, disable <code>ignore_result=True</code> to save Redis memory!</em></li>
+</ul>
+<hr>
+<h3 id="34-job-lifecycle-and-acks_latetrue--reject_on_worker_lost"><a class="header" href="#34-job-lifecycle-and-acks_latetrue--reject_on_worker_lost">3.4 Job Lifecycle and <code>acks_late=True</code> (+ <code>reject_on_worker_lost</code>)</a></h3>
+<p><strong>Everyday Analogy:</strong> Suppose a delivery driver marks a package <strong>“Delivered”</strong> the moment they pick it up from the warehouse (<code>acks_late=False</code>, Celery’s default). If their truck breaks down halfway there, the package vanishes forever! Instead, you want the driver to mark it <strong>“Delivered” only AFTER dropping it at the customer’s door</strong> (<code>acks_late=True</code>).</p>
+<p><strong>Technical Definition:</strong></p>
+<ol>
+<li><strong>Default (<code>acks_late=False</code>):</strong> The worker acknowledges (deletes) the message from the broker <em>as soon as it receives it</em>. Fast, but if the worker crashes mid-task (<code>OOMKill</code> — <em>Out-Of-Memory kill</em>, deploy restart), the job is <strong>lost</strong>.</li>
+<li><strong>Safe (<code>acks_late=True</code> + <code>reject_on_worker_lost=True</code>):</strong>
+<ul>
+<li><code>acks_late=True</code>: The broker keeps the message unacknowledged until the task <strong>finishes</strong>.</li>
+<li><code>reject_on_worker_lost=True</code>: If the worker process is killed (<code>SIGKILL</code> / OOM) mid-execution, the broker re-queues the task for another healthy worker!</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 id="35-retry-policies-and-exponential-backoff"><a class="header" href="#35-retry-policies-and-exponential-backoff">3.5 Retry Policies and Exponential Backoff</a></h3>
+<p><strong>Everyday Analogy:</strong> If your friend doesn’t answer the phone, calling 50 times in 1 second just annoys them. You wait 2 seconds, then 4 seconds, then 8 seconds—plus a random second or two so 1,000 callers don’t redial at the exact same instant.</p>
+<p><strong>Technical Definition:</strong> External APIs fail transiently. Celery handles this declaratively:</p>
+<ul>
+<li><code>autoretry_for=(httpx.HTTPError, ConnectionError)</code>: Automatically retry only on transient exceptions (never retry <code>ValueError</code> or <code>400 Bad Request</code>!).</li>
+<li><code>max_retries=5</code>: Stop after 5 attempts so a broken task doesn’t loop forever.</li>
+<li><code>retry_backoff=True</code>: Exponentially increases delay (e.g., 2s → 4s → 8s → 16s → 32s).</li>
+<li><code>retry_jitter=True</code>: Adds randomness to the backoff delay to prevent a <strong>thundering herd</strong> against the recovering API.</li>
+</ul>
+<hr>
+<h3 id="36-dead-letter-handling-dlq"><a class="header" href="#36-dead-letter-handling-dlq">3.6 Dead-Letter Handling (DLQ)</a></h3>
+<p><strong>Everyday Analogy:</strong> Undeliverable mail with a bad address goes to the <strong>Dead-Letter Office</strong> where a human can inspect it, fix the address, and re-send it—instead of clogging the main sorting belt forever.</p>
+<p><strong>Technical Definition:</strong> A <strong>Dead-Letter Queue (DLQ)</strong> is a dedicated queue (or database table) where tasks land after exhausting all <code>max_retries</code>.</p>
+<ul>
+<li><strong>RabbitMQ:</strong> Supports native <code>x-dead-letter-exchange</code> routing automatically when a message is rejected (<code>requeue=False</code>).</li>
+<li><strong>Redis / Celery:</strong> Since Redis lacks native AMQP DLQs, you catch permanent failures in Celery’s <code>on_failure</code> hook (or a <code>MaxRetriesExceededError</code> handler) and push the payload + traceback to a <code>failed_jobs</code> Postgres table or Redis list for alerting and manual replay.</li>
+</ul>
+<hr>
+<h3 id="37-idempotency-why-acks_late-can-deliver-a-task-twice"><a class="header" href="#37-idempotency-why-acks_late-can-deliver-a-task-twice">3.7 Idempotency (Why <code>acks_late</code> Can Deliver a Task Twice!)</a></h3>
+<p><strong>Everyday Analogy:</strong> If you press an elevator button twice because the light flickered, the elevator shouldn’t stop at your floor twice. Pressing it 1 time or 5 times has the <strong>same outcome</strong>.</p>
+<p><strong>Technical Definition:</strong> With <code>acks_late=True</code>, you get <strong>at-least-once delivery</strong>: if a worker charges a credit card and crashes <em>one millisecond before</em> sending the <code>ACK</code> back to Redis, another worker will run the task <strong>a second time</strong>!</p>
+<p><strong>How to make tasks idempotent:</strong></p>
+<ul>
+<li>Pass a deterministic <code>idempotency_key</code> (e.g., <code>f"charge:{order_id}"</code>).</li>
+<li>Check a Postgres unique constraint or Redis <code>SETNX</code> before performing the side effect (e.g., pass <code>idempotency_key</code> to Stripe’s API, or <code>INSERT INTO processed_jobs (job_id) ON CONFLICT DO NOTHING</code>).</li>
+</ul>
+<hr>
+<h3 id="38-delayed-and-periodic-jobs-celery-beat"><a class="header" href="#38-delayed-and-periodic-jobs-celery-beat">3.8 Delayed and Periodic Jobs (Celery Beat)</a></h3>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong>Delayed (Scheduled) Jobs:</strong> Run a task in the future using <code>send_welcome_followup.apply_async(args=[user_id], countdown=3600)</code> (1 hour from now) or <code>eta=datetime(...)</code>.</li>
+<li><strong>Periodic Jobs (Celery Beat):</strong> A lightweight scheduler process (<code>celery -A app.worker beat</code>) that acts like a distributed <code>cron</code>, pushing scheduled tasks onto the broker at intervals (e.g., <code>crontab(hour=2, minute=0)</code> for nightly billing). <em>Run only ONE Beat instance to avoid duplicate schedules!</em></li>
+</ul>
+<hr>
+<h3 id="39-job-flows-chain-group-chord"><a class="header" href="#39-job-flows-chain-group-chord">3.9 Job Flows: <code>chain</code>, <code>group</code>, <code>chord</code></a></h3>
+<p>Celery’s <strong>Canvas</strong> lets you compose multi-step workflows:</p>
+<ul>
+<li><strong><code>chain(t1.s() | t2.s() | t3.s())</code>:</strong> Sequential pipeline—the return value of <code>t1</code> is passed as the first argument to <code>t2</code>.</li>
+<li><strong><code>group(t.s(i) for i in items)</code>:</strong> Fan-out—runs all tasks in parallel across workers.</li>
+<li><strong><code>chord(header_group, callback.s())</code>:</strong> Fan-out + Fan-in—runs <code>group</code> in parallel, then triggers <code>callback</code> once <strong>every</strong> task in the group finishes (requires a result backend!).</li>
+</ul>
+<hr>
+<h3 id="310-rate-limited-queues-rate_limit10m"><a class="header" href="#310-rate-limited-queues-rate_limit10m">3.10 Rate-Limited Queues (<code>rate_limit="10/m"</code>)</a></h3>
+<p><strong>Technical Definition:</strong> If a third-party API allows only 10 requests per minute, set <code>@celery_app.task(rate_limit="10/m")</code> (or route to a dedicated queue <code>-Q external_api</code>). Celery throttles task execution across the worker so you don’t get <code>429 Too Many Requests</code> banned.</p>
+<hr>
+<h3 id="311-monitoring-with-flower"><a class="header" href="#311-monitoring-with-flower">3.11 Monitoring with Flower</a></h3>
+<p><strong>Technical Definition:</strong> <strong>Flower</strong> (<code>uv run celery -A app.worker flower --port=5555</code>) is a real-time web UI and REST API for Celery. It shows active/failed/retried tasks, worker CPU/status, queue lengths, and lets you inspect tracebacks or manually revoke/retry jobs.</p>
+<hr>
+<h3 id="312-lighter-async-first-alternatives-for-fastapi"><a class="header" href="#312-lighter-async-first-alternatives-for-fastapi">3.12 Lighter Async-First Alternatives for FastAPI</a></h3>
+<p>Celery was built in the pre-<code>asyncio</code> era—its core worker loop is <strong>synchronous</strong> (calling <code>async def</code> functions inside Celery requires wrapping with <code>asyncio.run(...)</code> or <code>asgiref.sync.async_to_sync</code>). If your FastAPI stack is 100% <code>async def</code> (async SQLAlchemy, <code>httpx.AsyncClient</code>, <code>redis.asyncio</code>), consider these lighter alternatives:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Tool</th><th style="text-align: left">Broker</th><th style="text-align: left">Native <code>async def</code>?</th><th style="text-align: left">Best For</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Taskiq</strong></td><td style="text-align: left">Redis, RabbitMQ, NATS, Kafka</td><td style="text-align: left"><strong>Yes (1st-class!)</strong></td><td style="text-align: left"><strong>FastAPI-native stacks</strong> — supports FastAPI-style <code>Depends(...)</code> inside tasks!</td></tr>
+<tr><td style="text-align: left"><strong>Arq</strong></td><td style="text-align: left">Redis (<code>redis.asyncio</code>)</td><td style="text-align: left"><strong>Yes (1st-class!)</strong></td><td style="text-align: left">Lightweight, ultra-fast async Redis jobs by the Pydantic author (Samuel Colvin)</td></tr>
+<tr><td style="text-align: left"><strong>Dramatiq</strong></td><td style="text-align: left">RabbitMQ / Redis</td><td style="text-align: left">Partial (middleware)</td><td style="text-align: left">Clean, reliable Celery alternative with simpler defaults</td></tr>
+<tr><td style="text-align: left"><strong>RQ (Redis Queue)</strong></td><td style="text-align: left">Redis</td><td style="text-align: left">No (sync)</td><td style="text-align: left">Very simple Python scripts/small apps</td></tr>
+<tr><td style="text-align: left"><strong>Huey</strong></td><td style="text-align: left">Redis / SQLite</td><td style="text-align: left">No (sync)</td><td style="text-align: left">Tiny apps wanting zero-infra SQLite or Redis jobs</td></tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> <strong>Taskiq</strong> integrates directly with FastAPI via <code>taskiq-fastapi</code> so your background tasks can inject the exact same <code>AsyncSession</code> or <code>Redis</code> dependencies using <code>TaskiqDepends(...)</code>—eliminating duplicated setup code between API routes and workers.</p>
+</blockquote>
+<hr>
+<h3 id="313-durable-workflow-engines-awareness-temporal"><a class="header" href="#313-durable-workflow-engines-awareness-temporal">3.13 Durable Workflow Engines Awareness (<strong>Temporal</strong>)</a></h3>
+<p><strong>Everyday Analogy:</strong> A normal task queue is like sticky notes—if a 5-step onboarding workflow fails at Step 4 after waiting 3 days, you have to manually stitch together database state, timers, and retries. <strong>Temporal</strong> is like a <strong>flight data recorder (black box)</strong> for code: even if the server crashes mid-sleep during a 30-day subscription trial, Temporal replays the event history and resumes the exact line of Python where it left off.</p>
+<p><strong>Technical Definition:</strong> <strong>Temporal</strong> is a <strong>durable execution engine</strong>. Instead of chaining brittle callbacks, you write a normal Python <code>async def</code> workflow (<code>await workflow.sleep(timedelta(days=7))</code>, <code>await workflow.execute_activity(...)</code>), and Temporal persists every state transition, timer, and retry durably. Use Temporal when workflows span hours/days/months or involve complex multi-service sagas (<em>multi-step compensating transactions</em>: payments, bookings, AI agent pipelines).</p>
+<hr>
+<h3 id="314-fastapi-backgroundtasks-vs-real-queues-when-each-is-safe"><a class="header" href="#314-fastapi-backgroundtasks-vs-real-queues-when-each-is-safe">3.14 FastAPI <code>BackgroundTasks</code> vs. Real Queues (When Each Is Safe)</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Criteria</th><th style="text-align: left">FastAPI <code>BackgroundTasks</code></th><th style="text-align: left">Real Queue (Celery / Arq / Taskiq)</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Where it runs</strong></td><td style="text-align: left">Inside the <strong>same Uvicorn worker process</strong> after sending the HTTP response</td><td style="text-align: left">Separate <strong>worker processes / containers</strong></td></tr>
+<tr><td style="text-align: left"><strong>Survives deploy/restart?</strong></td><td style="text-align: left"><strong>NO</strong> — in-memory; lost on <code>SIGTERM</code> or crash</td><td style="text-align: left"><strong>YES</strong> — persisted in Redis/RabbitMQ</td></tr>
+<tr><td style="text-align: left"><strong>Retries &amp; Backoff?</strong></td><td style="text-align: left"><strong>NO</strong> — if it raises, it’s gone</td><td style="text-align: left"><strong>YES</strong> — automatic retries + DLQ</td></tr>
+<tr><td style="text-align: left"><strong>CPU-heavy work safe?</strong></td><td style="text-align: left"><strong>NO</strong> — blocks/starves the Uvicorn worker</td><td style="text-align: left"><strong>YES</strong> — isolated from API traffic</td></tr>
+<tr><td style="text-align: left"><strong>When is it safe?</strong></td><td style="text-align: left">Tiny, fire-and-forget, non-critical work (&lt; 100ms, e.g., sending a metric or audit log)</td><td style="text-align: left">Emails, payments, webhooks, PDFs, LLM calls, anything that <strong>must not be lost</strong></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="4-visual--mental-model"><a class="header" href="#4-visual--mental-model">4. Visual / Mental Model</a></h2>
+<h3 id="fastapi---broker---worker---result-backend--dlq"><a class="header" href="#fastapi---broker---worker---result-backend--dlq">FastAPI -&gt; Broker -&gt; Worker -&gt; Result Backend / DLQ</a></h3>
+<pre><code class="language-mermaid">flowchart LR
+    Client["Client Browser / App"] --&gt;|"POST /reports (202 Accepted)"| API["FastAPI (Producer)"]
+    API --&gt;|"Enqueue JSON Task"| Broker["Message Broker (Redis / RabbitMQ)"]
+    Broker --&gt;|"Deliver Task"| Worker["Celery / Arq / Taskiq Worker"]
+    Worker --&gt;|"Success: Save Result"| Backend["Result Backend (Redis / Postgres)"]
+    Worker --&gt;|"Transient Error: Retry + Backoff"| Broker
+    Worker --&gt;|"Max Retries Exhausted"| DLQ["Dead-Letter Queue / Failed Jobs Table"]
+    Client --&gt;|"GET /reports/job_id"| API
+    API --&gt;|"Poll Status"| Backend
+</code></pre>
+<hr>
+<h2 id="5-complete-code-examples"><a class="header" href="#5-complete-code-examples">5. Complete Code Examples</a></h2>
+<h3 id="example-1-production-celery-worker-acks_late-exponential-backoff-idempotency-canvas-beat"><a class="header" href="#example-1-production-celery-worker-acks_late-exponential-backoff-idempotency-canvas-beat">Example 1: Production Celery Worker (<code>acks_late</code>, Exponential Backoff, Idempotency, Canvas, Beat)</a></h3>
+<pre><code class="language-python">import os
+from datetime import timedelta
+
+import httpx
+from celery import Celery, chain, chord, group
+from celery.schedules import crontab
+
+BROKER_URL = os.getenv("CELERY_BROKER_URL", "redis://localhost:6379/1")
+RESULT_BACKEND = os.getenv("CELERY_RESULT_BACKEND", "redis://localhost:6379/2")
+
+celery_app = Celery("backend_tasks", broker=BROKER_URL, backend=RESULT_BACKEND)
+
+celery_app.conf.update(
+    task_serializer="json",
+    accept_content=["json"],
+    result_serializer="json",
+    timezone="UTC",
+    enable_utc=True,
+    # Reliability settings: ACK only after completion, requeue if worker is killed
+    task_acks_late=True,
+    task_reject_on_worker_lost=True,
+    worker_prefetch_multiplier=1,  # Fair dispatch for slow tasks
+)
+
+
+@celery_app.task(
+    bind=True,
+    autoretry_for=(httpx.RequestError, httpx.HTTPStatusError),
+    retry_backoff=True,       # 2s, 4s, 8s, 16s...
+    retry_backoff_max=300,    # Cap at 5 minutes
+    retry_jitter=True,        # Randomize delay to prevent thundering herd
+    max_retries=5,
+    rate_limit="10/m",        # Protect external API from 429s
+)
+def send_receipt_webhook(self, order_id: str, webhook_url: str) -&gt; dict:
+    """Idempotent webhook sender: passes order_id as Idempotency-Key."""
+    try:
+        with httpx.Client(timeout=5.0) as client:
+            resp = client.post(
+                webhook_url,
+                json={"order_id": order_id, "event": "receipt.sent"},
+                headers={"Idempotency-Key": f"receipt:{order_id}"},
+            )
+            resp.raise_for_status()
+            return {"status": "delivered", "order_id": order_id}
+    except Exception as exc:
+        if self.request.retries &gt;= self.max_retries:
+            # Dead-letter handling hook (log/alert/save to failed_jobs table)
+            record_dead_letter(task_name=self.name, payload={"order_id": order_id}, error=str(exc))
+        raise
+
+
+def record_dead_letter(task_name: str, payload: dict, error: str) -&gt; None:
+    print(f"[DLQ] task={task_name} payload={payload} error={error}")
+
+
+@celery_app.task
+def generate_invoice_pdf(order_id: str) -&gt; str:
+    return f"/tmp/invoices/{order_id}.pdf"
+
+
+@celery_app.task
+def email_invoice(pdf_path: str, email: str) -&gt; str:
+    return f"Emailed {pdf_path} to {email}"
+
+
+@celery_app.task
+def summarize_batch(results: list[str]) -&gt; int:
+    return len(results)
+
+
+def trigger_order_pipeline(order_id: str, email: str) -&gt; None:
+    # Chain: generate PDF -&gt; pass pdf_path to email_invoice
+    workflow = chain(generate_invoice_pdf.s(order_id), email_invoice.s(email=email))
+    workflow.apply_async()
+
+
+def trigger_batch_reports(order_ids: list[str]) -&gt; None:
+    # Chord: fan-out group in parallel, then fan-in to summarize_batch
+    header = group(generate_invoice_pdf.s(oid) for oid in order_ids)
+    chord(header)(summarize_batch.s())
+
+
+# Celery Beat periodic schedule
+celery_app.conf.beat_schedule = {
+    "nightly-cleanup": {
+        "task": "backend_tasks.summarize_batch",
+        "schedule": crontab(hour=2, minute=0),
+        "args": ([],),
+    },
+    "heartbeat-every-5-min": {
+        "task": "backend_tasks.summarize_batch",
+        "schedule": timedelta(minutes=5),
+        "args": ([],),
+    },
+}
+</code></pre>
+<hr>
+<h3 id="example-2-enqueueing-celery-from-fastapi-202-accepted--status-polling"><a class="header" href="#example-2-enqueueing-celery-from-fastapi-202-accepted--status-polling">Example 2: Enqueueing Celery from FastAPI (<code>202 Accepted</code> + Status Polling)</a></h3>
+<pre><code class="language-python">from celery.result import AsyncResult
+from fastapi import APIRouter, status
+from pydantic import BaseModel
+
+router = APIRouter(prefix="/jobs", tags=["jobs"])
+
+
+class WebhookJobRequest(BaseModel):
+    order_id: str
+    webhook_url: str
+
+
+class JobSubmittedResponse(BaseModel):
+    job_id: str
+    status: str
+
+
+@router.post("/receipt-webhook", response_model=JobSubmittedResponse, status_code=status.HTTP_202_ACCEPTED)
+async def enqueue_receipt_webhook(payload: WebhookJobRequest) -&gt; JobSubmittedResponse:
+    # In real code, import both celery_app and send_receipt_webhook from your tasks module
+    task = send_receipt_webhook.delay(payload.order_id, payload.webhook_url)
+    return JobSubmittedResponse(job_id=task.id, status="queued")
+
+
+@router.get("/{job_id}")
+async def get_job_status(job_id: str) -&gt; dict:
+    # Uses celery_app imported alongside send_receipt_webhook
+    result = AsyncResult(job_id, app=celery_app)
+    response: dict = {"job_id": job_id, "state": result.state}
+    if result.successful():
+        response["result"] = result.result
+    elif result.failed():
+        response["error"] = str(result.result)
+    return response
+</code></pre>
+<hr>
+<h3 id="example-3-async-first-fastapi-alternative--arq-async-def-native"><a class="header" href="#example-3-async-first-fastapi-alternative--arq-async-def-native">Example 3: Async-First FastAPI Alternative — <strong>Arq</strong> (<code>async def</code> Native)</a></h3>
+<p>Notice how clean <strong>Arq</strong> is when your entire FastAPI app is <code>async def</code>: no sync wrappers, native <code>httpx.AsyncClient</code>, and <code>app.state.arq_pool</code> managed in <code>lifespan</code>.</p>
+<pre><code class="language-python">from contextlib import asynccontextmanager
+from typing import Annotated
+
+import httpx
+from arq import create_pool
+from arq.connections import ArqRedis, RedisSettings
+from fastapi import Depends, FastAPI, Request, status
+
+
+# --- Arq Worker Task (runs in `arq app.worker.WorkerSettings`) ---
+async def send_welcome_email(ctx: dict, user_id: str, email: str) -&gt; str:
+    http_client: httpx.AsyncClient = ctx["http"]
+    await http_client.post("https://api.example.com/email", json={"to": email, "user_id": user_id})
+    return f"sent:{user_id}"
+
+
+async def startup(ctx: dict) -&gt; None:
+    ctx["http"] = httpx.AsyncClient(timeout=5.0)
+
+
+async def shutdown(ctx: dict) -&gt; None:
+    await ctx["http"].aclose()
+
+
+class WorkerSettings:
+    functions = [send_welcome_email]
+    on_startup = startup
+    on_shutdown = shutdown
+    redis_settings = RedisSettings(host="localhost", port=6379)
+    max_tries = 5
+
+
+# --- FastAPI Producer ---
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    app.state.arq = await create_pool(RedisSettings(host="localhost", port=6379))
+    try:
+        yield
+    finally:
+        await app.state.arq.aclose()
+
+
+app = FastAPI(lifespan=lifespan)
+
+
+def get_arq(request: Request) -&gt; ArqRedis:
+    return request.app.state.arq
+
+
+@app.post("/users/{user_id}/welcome", status_code=status.HTTP_202_ACCEPTED)
+async def enqueue_welcome(
+    user_id: str,
+    email: str,
+    arq: Annotated[ArqRedis, Depends(get_arq)],
+) -&gt; dict:
+    job = await arq.enqueue_job("send_welcome_email", user_id, email)
+    return {"job_id": job.job_id if job else None, "status": "queued"}
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Passing SQLAlchemy ORM objects as task arguments:</strong> Celery/Arq serialize arguments to JSON. Passing <code>user: User</code> fails with <code>TypeError: Object of type User is not JSON serializable</code>. Always pass <strong>IDs</strong> (<code>user_id: str</code>) and fetch fresh data inside the worker!</li>
+<li><strong>Using <code>BackgroundTasks</code> for critical payments or emails:</strong> When Kubernetes or Docker restarts your FastAPI container during a deploy, in-flight <code>BackgroundTasks</code> are silently killed. Use a real brokered queue.</li>
+<li><strong>Enabling <code>acks_late=True</code> without idempotency:</strong> If a worker dies right before <code>ACK</code>, the task runs twice—charging a customer twice or sending duplicate emails. Always pair <code>acks_late=True</code> with idempotency keys.</li>
+<li><strong>Running 3 replicas of Celery Beat:</strong> Every Beat instance schedules the same cron job, running your nightly billing script 3 times! Always run <strong>exactly 1</strong> Beat process.</li>
+<li><strong>Forgetting <code>worker_prefetch_multiplier=1</code>:</strong> By default, Celery workers prefetch 4 tasks per process. If one slow 10-minute video task hogs a worker, 3 fast 1-second tasks sit stuck behind it. Setting <code>1</code> ensures fair distribution.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>SaaS &amp; E-Commerce:</strong> FastAPI handles instant checkout/API responses (<code>202 Accepted</code>), while Celery/Taskiq workers handle Stripe webhook reconciliation, PDF invoice generation, and transactional emails.</li>
+<li><strong>AI / LLM Pipelines:</strong> FastAPI enqueues document chunking, embedding generation, and long-running LLM calls to Arq/Taskiq/Celery workers, streaming progress back via Redis Pub/Sub + WebSockets/SSE (covered in Chapter 4!).</li>
+<li><strong>Monitoring:</strong> Teams run <strong>Flower</strong> behind internal auth or export Celery Prometheus metrics to Grafana to alert when queue depth spikes or DLQ count &gt; 0.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept / Tool</th><th style="text-align: left">Purpose</th><th style="text-align: left">Key Flag / Pattern</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Celery</strong></td><td style="text-align: left">Full-featured distributed task queue</td><td style="text-align: left"><code>task_acks_late=True</code>, <code>task_reject_on_worker_lost=True</code></td></tr>
+<tr><td style="text-align: left"><strong>Retries + Backoff</strong></td><td style="text-align: left">Handle transient external failures</td><td style="text-align: left"><code>autoretry_for=(...)</code>, <code>retry_backoff=True</code>, <code>retry_jitter=True</code></td></tr>
+<tr><td style="text-align: left"><strong>DLQ</strong></td><td style="text-align: left">Capture permanently failed jobs</td><td style="text-align: left"><code>x-dead-letter-exchange</code> (RabbitMQ) or <code>on_failure</code> hook</td></tr>
+<tr><td style="text-align: left"><strong>Idempotency</strong></td><td style="text-align: left">Safe duplicate execution</td><td style="text-align: left">Deterministic <code>Idempotency-Key</code> / <code>ON CONFLICT DO NOTHING</code></td></tr>
+<tr><td style="text-align: left"><strong>Canvas</strong></td><td style="text-align: left">Multi-step job flows</td><td style="text-align: left"><code>chain</code> (seq), <code>group</code> (parallel), <code>chord</code> (parallel + callback)</td></tr>
+<tr><td style="text-align: left"><strong>Celery Beat</strong></td><td style="text-align: left">Periodic cron jobs</td><td style="text-align: left">Run <strong>1</strong> Beat process only</td></tr>
+<tr><td style="text-align: left"><strong>Flower</strong></td><td style="text-align: left">Web UI for Celery monitoring</td><td style="text-align: left"><code>celery -A app.worker flower</code></td></tr>
+<tr><td style="text-align: left"><strong>Arq / Taskiq</strong></td><td style="text-align: left">Native <code>async def</code> FastAPI queues</td><td style="text-align: left"><code>create_pool</code> in <code>lifespan</code>, <code>TaskiqDepends</code></td></tr>
+<tr><td style="text-align: left"><strong>Temporal</strong></td><td style="text-align: left">Durable multi-day/saga workflows</td><td style="text-align: left">Survives restarts mid-<code>sleep</code></td></tr>
+<tr><td style="text-align: left"><strong><code>BackgroundTasks</code></strong></td><td style="text-align: left">In-process fire-and-forget</td><td style="text-align: left">Only for non-critical, &lt; 100ms work</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Test <code>retry_backoff</code> &amp; DLQ:</strong> Run a local Redis container (<code>docker run -p 6379:6379 redis:7</code>), start the Celery worker from Example 1, and call <code>send_receipt_webhook.delay("order-1", "http://localhost:9999/dead")</code> to watch exponential backoff retries and the <code>[DLQ]</code> log after <code>max_retries</code>.</li>
+<li><strong>Build a <code>chord</code>:</strong> Write a Celery <code>chord</code> that squares <code>[1, 2, 3, 4, 5]</code> in parallel (<code>group</code>) and sums the results in a callback task.</li>
+<li><strong>Compare <code>BackgroundTasks</code> vs. Arq:</strong> Convert a FastAPI endpoint that currently uses <code>BackgroundTasks</code> to send an email into an <code>Arq</code> endpoint using <code>lifespan</code> + <code>Annotated[ArqRedis, Depends(get_arq)]</code>.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on, make sure you can answer:</p>
+<ul>
+<li><input disabled="" type="checkbox"> What are the roles of the <strong>producer</strong>, <strong>broker</strong>, <strong>worker</strong>, and <strong>result backend</strong>?</li>
+<li><input disabled="" type="checkbox"> What do <code>acks_late=True</code> and <code>reject_on_worker_lost=True</code> do, and why do they require <strong>idempotent</strong> tasks?</li>
+<li><input disabled="" type="checkbox"> Why should you combine <code>retry_backoff=True</code> with <code>retry_jitter=True</code>?</li>
+<li><input disabled="" type="checkbox"> When would you choose <strong>Taskiq</strong> or <strong>Arq</strong> over <strong>Celery</strong> in a FastAPI project, and when would you reach for <strong>Temporal</strong>?</li>
+<li><input disabled="" type="checkbox"> Why is FastAPI’s <code>BackgroundTasks</code> unsafe for sending receipts or processing payments?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch04-real-time-systems.html">Chapter 4: Real-Time Systems (FastAPI) →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-11-advanced-backend-production/ch02-caching-engineering.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-11-advanced-backend-production/ch04-real-time-systems.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-11-advanced-backend-production/ch02-caching-engineering.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-11-advanced-backend-production/ch04-real-time-systems.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

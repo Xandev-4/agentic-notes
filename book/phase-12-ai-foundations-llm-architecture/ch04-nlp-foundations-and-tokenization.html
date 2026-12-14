@@ -1,0 +1,533 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 4: NLP Foundations and Tokenization - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-4-nlp-foundations-and-tokenization"><a class="header" href="#chapter-4-nlp-foundations-and-tokenization">Chapter 4: NLP Foundations and Tokenization</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch03-numpy-neural-networks-and-math-for-llms.html">← Chapter 3: NumPy, Neural Networks and Math for LLMs</a> | <a href="./README.html">Phase 12 Home</a> | <a href="./ch05-embeddings.html">Chapter 5: Embeddings →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Computers cannot read English, Spanish, Python, or emojis directly. Inside a neural network, everything is a <strong>number</strong>—specifically, floating-point tensors flowing through matrix multiplications. Before an LLM can understand your prompt or generate a reply, there must be a <strong>translator</strong> at the front door that converts raw text into integers, and another translator at the exit that converts integers back into readable text.</p>
+<p>That translator is called a <strong>tokenizer</strong>. Understanding tokenization is not just academic theory: tokens are the <strong>currency</strong> of every LLM API. They determine how much you pay per request, how fast your FastAPI streaming response arrives, whether your prompt fits inside the model’s context window, and even why frontier LLMs famously struggle to count the <code>"r"</code>s in <code>"strawberry"</code> or do exact multi-digit arithmetic.</p>
+<p>In this chapter, you will learn how text is represented, how vocabularies work, why word-level and character-level tokenization fail, how <strong>subword tokenization</strong> (<strong>BPE</strong>, <strong>Byte-Level BPE</strong>, <strong>SentencePiece</strong>, and <strong>WordPiece</strong>) solves the trade-off, how <strong>special tokens</strong> and <strong>Jinja2 chat templates</strong> structure conversations, and how to count tokens in Python using <code>tiktoken</code> and Hugging Face <code>tokenizers</code>.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<ul>
+<li><a href="./ch03-numpy-neural-networks-and-math-for-llms.html">Chapter 3: NumPy, Neural Networks and Math for LLMs</a> — basic familiarity with integers, arrays/tensors, and lookup tables.</li>
+<li>Python 3.10+ fundamentals (strings, <code>dict</code>, <code>list</code>, <code>collections.Counter</code>).</li>
+<li>Basic familiarity with UTF-8 encoding (strings vs. <code>bytes</code> in Python).</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-text-representation-from-letters-to-numbers"><a class="header" href="#31-text-representation-from-letters-to-numbers">3.1 Text Representation: From Letters to Numbers</a></h3>
+<ul>
+<li><strong>Everyday analogy:</strong> Imagine sending a secret message using a numbered codebook where <code>1 = "hello"</code> and <code>2 = "world"</code>. Your friend does not need to read English to pass the numbers along—they just look up the integers.</li>
+<li><strong>Technical definition:</strong> Neural networks only accept numerical arrays. <strong>Text representation</strong> is the pipeline that turns a raw Unicode string (<code>str</code>) into a 1D sequence of integer IDs (<code>list[int]</code>), which the model’s first layer then converts into vectors (covered in Chapter 5).</li>
+</ul>
+<h3 id="32-vocabulary"><a class="header" href="#32-vocabulary">3.2 Vocabulary</a></h3>
+<ul>
+<li><strong>Everyday analogy:</strong> A <strong>vocabulary</strong> is the dictionary (or phrasebook) a model knows. Every entry in the dictionary has a unique page number (its <strong>Token ID</strong>).</li>
+<li><strong>Technical definition:</strong> A tokenizer’s <strong>vocabulary</strong> is a fixed, finite mapping between string/byte pieces (<strong>tokens</strong>) and integers (<code>0</code> to <code>V - 1</code>), where <code>V</code> is the <strong>vocabulary size</strong>.
+<ul>
+<li>GPT-4 (<code>cl100k_base</code>) has <code>V ≈ 100,277</code> tokens.</li>
+<li>GPT-4o (<code>o200k_base</code>) has <code>V ≈ 200,019</code> tokens.</li>
+<li>Llama 3 has <code>V = 128,256</code> tokens.</li>
+</ul>
+</li>
+<li><strong>Why <code>V</code> matters:</strong> The model’s final output layer predicts a probability for <em>every</em> item in the vocabulary. A huge <code>V</code> makes that final layer expensive; a tiny <code>V</code> makes sequences very long.</li>
+</ul>
+<h3 id="33-word-level-vs-character-level-tokenization"><a class="header" href="#33-word-level-vs-character-level-tokenization">3.3 Word-Level vs. Character-Level Tokenization</a></h3>
+<p>Before subwords, engineers tried two extremes—and both had fatal flaws:</p>
+<ol>
+<li><strong>Word-Level Tokenization:</strong> Split text on spaces and punctuation (<code>"Hello, world!"</code> → <code>["Hello", ",", "world", "!"]</code>).
+<ul>
+<li><strong>Why it breaks (OOV / Unknown words):</strong> Human language has millions of words, typos (<code>"helo"</code>), code identifiers (<code>"getUserById"</code>), and new slang. If a word isn’t in the fixed vocabulary, the tokenizer replaces it with <code>&lt;UNK&gt;</code> (Unknown). The model becomes completely blind to rare names, URLs, and typos!</li>
+<li><strong>Vocabulary explosion:</strong> Even storing 500,000 words still misses <code>"unbelievable-ish"</code> or <code>"FastAPI_v2"</code>.</li>
+</ul>
+</li>
+<li><strong>Character-Level Tokenization:</strong> Every character (<code>"a"</code>, <code>"b"</code>, <code>"!"</code>, <code>" "</code>) is a token.
+<ul>
+<li><strong>Pros:</strong> Tiny vocabulary (<code>~100–300</code> tokens for English ASCII), zero <code>&lt;UNK&gt;</code> tokens.</li>
+<li><strong>Why it breaks:</strong> Sequences become <strong>5× to 10× longer</strong>. A 500-word essay becomes ~3,000 tokens. Because Transformer attention cost grows quadratically ($O(N^2)$—doubling input length $N$ quadruples the pairwise comparisons) with sequence length $N$, character-level models are painfully slow and waste context window capacity just spelling out common words like <code>"the"</code>.</li>
+</ul>
+</li>
+</ol>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Strategy</th><th style="text-align: left">Vocab Size (<code>V</code>)</th><th style="text-align: left">Sequence Length</th><th style="text-align: left">Handles Unknown Words (OOV)?</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Word-level</strong></td><td style="text-align: left">Huge (100k–1M+)</td><td style="text-align: left">Short</td><td style="text-align: left">No (<code>&lt;UNK&gt;</code> loses information)</td></tr>
+<tr><td style="text-align: left"><strong>Character-level</strong></td><td style="text-align: left">Tiny (~256)</td><td style="text-align: left">Very Long</td><td style="text-align: left">Yes</td></tr>
+<tr><td style="text-align: left"><strong>Subword (BPE / SentencePiece)</strong></td><td style="text-align: left"><strong>Sweet Spot (32k–200k)</strong></td><td style="text-align: left"><strong>Short-to-Medium</strong></td><td style="text-align: left"><strong>Yes (falls back to bytes/chars)</strong></td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="34-subword-tokenization"><a class="header" href="#34-subword-tokenization">3.4 Subword Tokenization</a></h3>
+<ul>
+<li><strong>Everyday analogy:</strong> Think of LEGO bricks. Common words like <code>"apple"</code> or <code>"function"</code> get their own single pre-built brick. Rare or new words like <code>"unbelievability"</code> are snapped together from smaller common bricks: <code>["un", "believ", "ability"]</code>.</li>
+<li><strong>Technical definition:</strong> <strong>Subword tokenization</strong> keeps frequent whole words as single tokens, splits rare words into meaningful pieces, and falls back to individual characters or raw UTF-8 bytes for anything never seen before. Every possible string can be represented without <code>&lt;UNK&gt;</code>.</li>
+</ul>
+<h3 id="35-bpe-byte-pair-encoding-and-byte-level-bpe"><a class="header" href="#35-bpe-byte-pair-encoding-and-byte-level-bpe">3.5 BPE (Byte Pair Encoding) and Byte-Level BPE</a></h3>
+<ul>
+<li><strong>Everyday analogy:</strong> Imagine you are texting a friend and notice you type <code>"th"</code> together 1,000 times a day. You invent a shortcut symbol <code>X = "th"</code>. Next, you notice <code>"X" + "e"</code> appears everywhere, so you invent <code>Y = "the"</code>. Keep repeating this for the most frequent adjacent pairs, and you compress the whole language!</li>
+<li><strong>Technical definition:</strong> <strong>Byte Pair Encoding (BPE)</strong> starts with a base vocabulary of individual characters (or bytes) and iteratively merges the <strong>most frequent adjacent pair</strong> of tokens into a new token until the desired vocabulary size <code>V</code> is reached.</li>
+</ul>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): Step-by-Step BPE Merge Example</strong></p>
+<p>Suppose our tiny training corpus has 4 words with their counts:
+<code>{"low": 5, "lower": 2, "newest": 6, "widest": 3}</code></p>
+<ol>
+<li><strong>Start with characters</strong> (plus an end-of-word marker <code>_</code> or space):
+<ul>
+<li><code>l o w _</code> (5)</li>
+<li><code>l o w e r _</code> (2)</li>
+<li><code>n e w e s t _</code> (6)</li>
+<li><code>w i d e s t _</code> (3)</li>
+</ul>
+</li>
+<li><strong>Count adjacent pairs:</strong>
+<ul>
+<li><code>("e", "s")</code> appears in <code>newest</code> (6) + <code>widest</code> (3) = <strong>9 times</strong> (highest!)</li>
+<li><code>("s", "t")</code> = 9 times, <code>("t", "_")</code> = 9 times, <code>("l", "o")</code> = 7 times, <code>("o", "w")</code> = 7 times.</li>
+</ul>
+</li>
+<li><strong>Merge #1:</strong> Merge <code>("e", "s")</code> → <code>"es"</code>. Now <code>newest</code> is <code>n e w es t _</code>.</li>
+<li><strong>Merge #2:</strong> Next highest pair is <code>("es", "t")</code> (9 times) → <code>"est"</code>. Now <code>newest</code> is <code>n e w est _</code>, and <code>widest</code> is <code>w i d est _</code>.</li>
+<li><strong>Merge #3:</strong> Next highest pair is <code>("est", "_")</code> (9 times) → <code>"est_"</code>.</li>
+<li><strong>Merge #4:</strong> Next highest pair is <code>("l", "o")</code> (7 times) → <code>"lo"</code>, then <code>("lo", "w")</code> → <code>"low"</code>.</li>
+</ol>
+<p>After just a few merges, common suffixes like <code>"est_"</code> and roots like <code>"low"</code> become single tokens! When tokenizing a <strong>new</strong> word like <code>"lowest"</code>, the tokenizer applies the learned merge rules in order and produces <code>["low", "est_"]</code>—zero <code>&lt;UNK&gt;</code> needed.</p>
+</blockquote>
+<ul>
+<li><strong>Byte-Level BPE (used by GPT-2, GPT-3.5, GPT-4, Llama 3):</strong> Instead of starting from Unicode characters (of which there are &gt;140,000, including every emoji and script), <strong>Byte-Level BPE</strong> converts any string to raw <strong>UTF-8 bytes</strong> first. Because a byte only has <strong>256</strong> possible values (<code>0–255</code>), the base vocabulary is guaranteed to be tiny (256 tokens) and can encode <strong>any</strong> text, emoji, or binary-like symbol in the universe with zero <code>&lt;UNK&gt;</code> tokens.</li>
+</ul>
+<h3 id="36-sentencepiece-and-wordpiece-awareness"><a class="header" href="#36-sentencepiece-and-wordpiece-awareness">3.6 SentencePiece and WordPiece Awareness</a></h3>
+<ul>
+<li><strong>WordPiece (used by BERT):</strong> Very similar to BPE, except instead of merging the <em>most frequent</em> pair, it merges the pair that maximizes the <strong>likelihood</strong> of the training data (roughly: pairs that appear together much more often than by chance). Uses <code>##</code> to mark continuation subwords (e.g., <code>["play", "##ing"]</code>).</li>
+<li><strong>SentencePiece (used by Gemma, Mistral, T5, older Llama):</strong> A language-agnostic tokenizer library that treats the input as a <strong>raw Unicode stream</strong> (including spaces!) without requiring language-specific pre-splitting on whitespace. It represents spaces explicitly with a special underscore symbol <code>▁</code> (U+2581), e.g., <code>"Hello world"</code> → <code>["▁Hello", "▁world"]</code>. This makes it work cleanly for languages without spaces like Japanese and Chinese, and makes detokenization (<code>"".join(tokens).replace("▁", " ")</code>) lossless.</li>
+</ul>
+<h3 id="37-token-ids"><a class="header" href="#37-token-ids">3.7 Token IDs</a></h3>
+<ul>
+<li>Once text is split into subword tokens, each token string is mapped to its integer <strong>Token ID</strong> from the vocabulary table:
+<ul>
+<li><code>"Hello"</code> → <code>9906</code></li>
+<li><code>" world"</code> → <code>1917</code> (note the leading space is <em>part</em> of the token!)</li>
+<li><code>"!"</code> → <code>0</code></li>
+</ul>
+</li>
+<li><strong>Detokenization</strong> is the exact reverse: look up each integer ID in the vocabulary and concatenate the pieces back into a UTF-8 string.</li>
+</ul>
+<h3 id="38-special-tokens"><a class="header" href="#38-special-tokens">3.8 Special Tokens</a></h3>
+<p>Models need control signals that are <strong>not</strong> ordinary words—like “start of conversation” or “the assistant is done talking.” <strong>Special tokens</strong> are reserved IDs in the vocabulary that are never split by BPE:</p>
+<ul>
+<li><code>&lt;|bos|&gt;</code> (Beginning of Sequence, e.g., <code>&lt;s&gt;</code> or <code>&lt;|begin_of_text|&gt;</code>): Marks the start of a document or prompt.</li>
+<li><code>&lt;|eos|&gt;</code> (End of Sequence, e.g., <code>&lt;/s&gt;</code> or <code>&lt;|end_of_text|&gt;</code>): Signals the model to <strong>stop generating</strong>. Without it, an LLM would ramble forever up to the context limit.</li>
+<li><code>&lt;|pad|&gt;</code> (Padding token): Fills shorter sequences in a batch so all rows in a matrix have the same length. (Masked out during attention so padding doesn’t affect predictions.)</li>
+<li><code>&lt;|im_start|&gt;</code> / <code>&lt;|im_end|&gt;</code> (ChatML delimiters): Mark where a specific role (<code>system</code>, <code>user</code>, <code>assistant</code>) begins and ends.</li>
+<li><code>&lt;|endoftext|&gt;</code>: OpenAI’s classic document/turn boundary token.</li>
+</ul>
+<h3 id="39-chat-templates-jinja2"><a class="header" href="#39-chat-templates-jinja2">3.9 Chat Templates (Jinja2)</a></h3>
+<ul>
+<li><strong>Everyday analogy:</strong> If you hand an actor a script, you don’t just mash everyone’s lines into one paragraph—you write <code>DIRECTOR: ...</code>, <code>ALICE: ...</code>, <code>BOB: ...</code>. A <strong>chat template</strong> formats your list of <code>{"role": ..., "content": ...}</code> JSON messages into a single structured script for the LLM.</li>
+<li><strong>Technical definition:</strong> Under the hood, Chat APIs do <strong>not</strong> feed JSON arrays directly into the Transformer. They use a <strong>Jinja2 template</strong> (stored in <code>tokenizer_config.json</code> on Hugging Face) to render <code>messages</code> into one flat string with special tokens, and then tokenize that string into Token IDs.</li>
+<li>For example, ChatML-style formatting turns:
+<code>[{"role": "system", "content": "Be brief."}, {"role": "user", "content": "Hi!"}]</code>
+into:
+<pre><code class="language-text">&lt;|im_start|&gt;system
+Be brief.&lt;|im_end|&gt;
+&lt;|im_start|&gt;user
+Hi!&lt;|im_end|&gt;
+&lt;|im_start|&gt;assistant
+</code></pre>
+Notice the trailing <code>&lt;|im_start|&gt;assistant\n</code>—that cues the model to start generating the assistant’s reply!</li>
+</ul>
+<h3 id="310-why-tokens-drive-cost-latency-and-context-limits-and-llm-quirks"><a class="header" href="#310-why-tokens-drive-cost-latency-and-context-limits-and-llm-quirks">3.10 Why Tokens Drive Cost, Latency, and Context Limits (and LLM Quirks!)</a></h3>
+<ol>
+<li><strong>API Pricing:</strong> Providers bill per <strong>1M input tokens</strong> and <strong>1M output tokens</strong> (output tokens are typically 3×–5× more expensive because decoding generates one token at a time).</li>
+<li><strong>Latency:</strong> Time-to-First-Token (TTFT) scales with input tokens; total generation time scales linearly with output tokens.</li>
+<li><strong>Context Limits:</strong> A <code>128k</code> context window means <code>128,000</code> tokens (input + output combined), <strong>not</strong> 128,000 words.
+<ul>
+<li>Rule of thumb for English: <strong>1 token ≈ 0.75 words</strong> (or <strong>100 tokens ≈ 75 words</strong>, <strong>1 token ≈ 4 characters</strong>).</li>
+<li>Non-English text and dense JSON/code often use <em>more</em> tokens per word (sometimes 2–3× more!).</li>
+</ul>
+</li>
+<li><strong>Why LLMs struggle to count <code>"r"</code>s in <code>"strawberry"</code> or do exact arithmetic:</strong>
+<ul>
+<li>The model <strong>never sees the individual letters</strong> <code>s-t-r-a-w-b-e-r-r-y</code>! In <code>cl100k_base</code>, <code>"strawberry"</code> is tokenized into <code>["str", "aw", "berry"]</code> (just 3 opaque integers: <code>[496, 675, 15717]</code>). Asking an LLM how many <code>"r"</code>s are in token <code>15717</code> is like asking you how many curves are in a Chinese character you only memorized as a whole symbol.</li>
+<li>Similarly, <code>"123456"</code> might split into <code>["123", "456"]</code>, while <code>"1234567"</code> splits into <code>["1234", "567"]</code>—inconsistent digit grouping breaks positional arithmetic unless the model uses tool calling (Python) or chain-of-thought.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="4-visual--mental-model"><a class="header" href="#4-visual--mental-model">4. Visual / Mental Model</a></h2>
+<pre><code class="language-mermaid">flowchart LR
+    A["Raw Text: 'Hi, strawberry!'"] --&gt; B["Pre-tokenization &amp; UTF-8 Bytes"]
+    B --&gt; C["Subword Tokens: ['Hi', ',', ' str', 'aw', 'berry', '!']"]
+    C --&gt; D["Vocab Lookup -&gt; Token IDs: [13347, 11, 1456, 675, 15717, 0]"]
+    E["Messages JSON: system + user"] --&gt; F["Jinja2 Chat Template + Special Tokens"]
+    F --&gt; D
+    D --&gt; G["LLM Input Tensor (int64)"]
+</code></pre>
+<hr>
+<h2 id="5-complete-code-examples"><a class="header" href="#5-complete-code-examples">5. Complete Code Examples</a></h2>
+<h3 id="example-1-counting-tokens-and-inspecting-token-splits-with-tiktoken"><a class="header" href="#example-1-counting-tokens-and-inspecting-token-splits-with-tiktoken">Example 1: Counting Tokens and Inspecting Token Splits with <code>tiktoken</code></a></h3>
+<pre><code class="language-python">import tiktoken
+
+# Load the tokenizer used by GPT-4o (o200k_base) or GPT-4 (cl100k_base)
+enc = tiktoken.get_encoding("cl100k_base")
+
+samples = [
+    "Hello, world!",
+    "strawberry",
+    "FastAPI_v2_endpoint",
+    "1234567890",
+]
+
+for text in samples:
+    token_ids = enc.encode(text)
+    pieces = [enc.decode_single_token_bytes(tid).decode("utf-8", errors="replace") for tid in token_ids]
+    print(f"Text: {text!r:24} | Count: {len(token_ids):2} | Pieces: {pieces} | IDs: {token_ids}")
+</code></pre>
+<h3 id="example-2-counting-tokens-and-applying-chat-templates-with-hugging-face-tokenizers--transformers"><a class="header" href="#example-2-counting-tokens-and-applying-chat-templates-with-hugging-face-tokenizers--transformers">Example 2: Counting Tokens and Applying Chat Templates with Hugging Face <code>tokenizers</code> / <code>transformers</code></a></h3>
+<pre><code class="language-python">from tokenizers import Tokenizer
+from tokenizers.models import BPE
+from tokenizers.pre_tokenizers import ByteLevel
+from tokenizers.trainers import BpeTrainer
+
+# Train a tiny Byte-Level BPE tokenizer from scratch on a mini corpus
+corpus = [
+    "low lower lowest",
+    "newest widest",
+    "FastAPI makes Python APIs fast",
+]
+
+tokenizer = Tokenizer(BPE(unk_token="&lt;|unk|&gt;"))  # unk_token required by BPE API even with byte-level fallback
+tokenizer.pre_tokenizer = ByteLevel(add_prefix_space=False)
+trainer = BpeTrainer(
+    vocab_size=100,
+    special_tokens=["&lt;|bos|&gt;", "&lt;|eos|&gt;", "&lt;|pad|&gt;", "&lt;|unk|&gt;"],
+)
+tokenizer.train_from_iterator(corpus, trainer=trainer)
+
+encoded = tokenizer.encode("lowest FastAPI")
+print("Tokens:", encoded.tokens)
+print("IDs:   ", encoded.ids)
+</code></pre>
+<h3 id="example-3-rendering-a-chatml-style-template-with-jinja2"><a class="header" href="#example-3-rendering-a-chatml-style-template-with-jinja2">Example 3: Rendering a ChatML-Style Template with Jinja2</a></h3>
+<pre><code class="language-python">from jinja2 import Template
+
+CHATML_TEMPLATE = """{% for msg in messages %}&lt;|im_start|&gt;{{ msg.role }}
+{{ msg.content }}&lt;|im_end|&gt;
+{% endfor %}{% if add_generation_prompt %}&lt;|im_start|&gt;assistant
+{% endif %}"""
+
+messages = [
+    {"role": "system", "content": "You are a concise Python assistant."},
+    {"role": "user", "content": "What is a token?"},
+]
+
+rendered = Template(CHATML_TEMPLATE).render(
+    messages=messages,
+    add_generation_prompt=True,
+)
+print(rendered)
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Assuming 1 word = 1 token:</strong> Leading spaces, punctuation, CamelCase, JSON braces, and non-English characters all add extra tokens. Always measure with <code>tiktoken</code> or the model’s actual tokenizer before enforcing budget limits.</li>
+<li><strong>Splitting text by <code>len(text.split())</code> to enforce context limits:</strong> A JSON payload with lots of punctuation or minified code can have 3× more tokens than whitespace-separated words.</li>
+<li><strong>Forgetting chat template overhead:</strong> Every message adds ~4–7 special/role tokens (<code>&lt;|im_start|&gt;</code>, role name, newline, <code>&lt;|im_end|&gt;</code>). If you send 50 tiny turns, template overhead adds up fast.</li>
+<li><strong>Treating <code>"apple"</code> and <code>" apple"</code> as the same token:</strong> In Byte-Level BPE, the leading space is glued to the word. <code>"apple"</code> and <code>" apple"</code> have completely different Token IDs!</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>FastAPI Cost &amp; Rate-Limit Guardrails:</strong> Before calling an LLM API, run <code>tiktoken.encoding_for_model(model).encode(prompt)</code> in your FastAPI dependency or service layer to reject oversized payloads (<code>413 Payload Too Large</code>) and log estimated token costs.</li>
+<li><strong>Chunking for RAG (Phase 14):</strong> Never split documents by character count alone—split by <strong>token count</strong> (e.g., 512 tokens per chunk with 50-token overlap) so chunks fit cleanly into embedding models and LLM context windows.</li>
+<li><strong>Custom Stop Sequences:</strong> When serving open-weight models via vLLM or Ollama, configuring the right <code>stop</code> token (<code>&lt;|im_end|&gt;</code>, <code>&lt;|eot_id|&gt;</code>) prevents the model from hallucinating the next <code>user:</code> turn.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<ul>
+<li><strong>Vocabulary (<code>V</code>):</strong> Fixed map of <code>token_string ↔ token_id</code> (<code>0</code> to <code>V - 1</code>).</li>
+<li><strong>Word-level fails:</strong> OOV (<code>&lt;UNK&gt;</code>) on rare words/typos/code.</li>
+<li><strong>Char-level fails:</strong> 5–10× longer sequences, blowing up $O(N^2)$ attention cost.</li>
+<li><strong>BPE:</strong> Starts at chars/bytes, repeatedly merges the most frequent adjacent pair.</li>
+<li><strong>Byte-Level BPE:</strong> Base vocab = 256 UTF-8 bytes → zero <code>&lt;UNK&gt;</code> for any language or emoji.</li>
+<li><strong>SentencePiece:</strong> Space is <code>▁</code>; works on raw Unicode without whitespace pre-splitting.</li>
+<li><strong>Special Tokens:</strong> <code>&lt;|bos|&gt;</code>, <code>&lt;|eos|&gt;</code>, <code>&lt;|pad|&gt;</code>, <code>&lt;|im_start|&gt;</code>, <code>&lt;|endoftext|&gt;</code>.</li>
+<li><strong>Chat Template:</strong> Jinja2 converts <code>messages</code> list into one string with special tokens.</li>
+<li><strong>English Rule of Thumb:</strong> <code>1 token ≈ 0.75 words ≈ 4 characters</code>.</li>
+</ul>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Token Inspector:</strong> Using <code>tiktoken</code> (<code>cl100k_base</code> vs. <code>o200k_base</code>), compare the token counts of: (a) a 50-word English paragraph, (b) a 50-word JSON object, and (c) a 50-word Python function. Which one has the highest tokens-per-character ratio and why?</li>
+<li><strong>BPE by Hand:</strong> Given the corpus <code>{"cat": 4, "car": 3, "cart": 2}</code>, perform the first 3 BPE merges by hand and write down the resulting vocabulary and tokenized form of <code>"carp"</code>.</li>
+<li><strong>FastAPI Token Budget Helper:</strong> Write a Python function <code>check_token_budget(messages: list[dict], max_tokens: int, model: str = "gpt-4o") -&gt; int</code> that formats the messages with a ChatML template, counts tokens with <code>tiktoken</code>, and raises a <code>ValueError</code> if <code>token_count &gt; max_tokens</code>.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<ul>
+<li><input disabled="" type="checkbox"> Why do word-level tokenizers fail on typos, code identifiers, and new words, and why do character-level tokenizers hurt Transformer speed?</li>
+<li><input disabled="" type="checkbox"> How does Byte Pair Encoding (BPE) build its vocabulary, and why does <strong>Byte-Level BPE</strong> never produce <code>&lt;UNK&gt;</code> tokens?</li>
+<li><input disabled="" type="checkbox"> What is the difference between <strong>BPE</strong>, <strong>WordPiece</strong>, and <strong>SentencePiece</strong>?</li>
+<li><input disabled="" type="checkbox"> What roles do <code>&lt;|bos|&gt;</code>, <code>&lt;|eos|&gt;</code>, <code>&lt;|pad|&gt;</code>, and <code>&lt;|im_start|&gt;</code> play, and how does a <strong>Jinja2 chat template</strong> use them?</li>
+<li><input disabled="" type="checkbox"> Why can’t an LLM reliably count the <code>"r"</code>s in <code>"strawberry"</code> or add two 9-digit numbers directly in one forward pass?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch05-embeddings.html">Chapter 5: Embeddings →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-12-ai-foundations-llm-architecture/ch03-numpy-neural-networks-and-math-for-llms.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-12-ai-foundations-llm-architecture/ch05-embeddings.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-12-ai-foundations-llm-architecture/ch03-numpy-neural-networks-and-math-for-llms.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-12-ai-foundations-llm-architecture/ch05-embeddings.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

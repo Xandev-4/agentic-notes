@@ -1,0 +1,742 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 4: Structured Outputs - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-4-structured-outputs"><a class="header" href="#chapter-4-structured-outputs">Chapter 4: Structured Outputs</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch03-prompt-engineering.html">← Chapter 3: Prompt Engineering</a> | <a href="./README.html">Phase 13 Home</a> | <a href="./ch05-function-and-tool-calling.html">Chapter 5: Function and Tool Calling →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>By default, an LLM is a text-in, text-out engine. If you ask it to extract an invoice total or classify a support ticket, it might reply with:</p>
+<blockquote>
+<p><em>“Sure! Here is the JSON you asked for: <code>json\n{\"total\": \"$42.50\"}\n</code> Let me know if you need anything else!”</em></p>
+</blockquote>
+<p>That conversational wrapper breaks <code>json.loads()</code>, crashes your database insert, and leaves your frontend UI blank. In production <strong>FastAPI</strong> backends, you rarely want prose—you want <strong>predictable, strongly typed data structures</strong> that flow directly into Pydantic models, SQLAlchemy/PostgreSQL columns, React components, and downstream APIs.</p>
+<p>In this chapter, you will learn how to guarantee that an LLM returns valid, schema-compliant JSON every time—combining <strong>provider-level schema-constrained generation</strong>, <strong>Pydantic v2 validation</strong>, <strong>retry-with-error-feedback repair loops</strong>, and <strong>typed FastAPI boundaries</strong>.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong>Chapter 1–3 of Phase 13</strong> (LLM API basics, provider SDKs, prompt engineering).</li>
+<li><strong>Pydantic v2</strong> (<code>BaseModel</code>, <code>Field</code>, <code>@model_validator</code>, <code>model_validate_json()</code>, <code>model_json_schema()</code>).</li>
+<li><strong>FastAPI</strong> request/response models and async route handlers (<code>async def</code>).</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="why-structured-outputs-matter-ui-db-writes-apis"><a class="header" href="#why-structured-outputs-matter-ui-db-writes-apis">Why Structured Outputs Matter (UI, DB Writes, APIs)</a></h3>
+<p>Think of free-form LLM text like a handwritten sticky note, and structured output like a <strong>standardized customs declaration form</strong>.</p>
+<ul>
+<li><strong>UI rendering:</strong> A React dashboard needs <code>{ "sentiment": "negative", "score": 0.12 }</code> to render a red badge—not a three-paragraph essay.</li>
+<li><strong>Database writes:</strong> PostgreSQL columns expect <code>DECIMAL(10, 2)</code> or <code>INT</code>, not <code>"around forty bucks"</code>.</li>
+<li><strong>Service-to-service APIs:</strong> Downstream microservices expect deterministic contracts. If a field is missing or has the wrong type, your API returns <code>500 Internal Server Error</code> instead of <code>200 OK</code>.</li>
+</ul>
+<h3 id="json-responses-json_object-mode-vs-strict-schema"><a class="header" href="#json-responses-json_object-mode-vs-strict-schema">JSON Responses: <code>json_object</code> Mode vs. Strict Schema</a></h3>
+<p>Providers offer two very different levels of “JSON support”:</p>
+<ol>
+<li><strong>JSON Mode (<code>response_format={"type": "json_object"}</code>):</strong>
+<ul>
+<li><em>Analogy:</em> A blank sheet of lined paper with the rule <em>“Write valid JSON.”</em></li>
+<li>The model is guaranteed to emit syntactically valid JSON, <strong>but</strong> it can invent any keys, omit required fields, or put strings where integers belong. You still must prompt it with the expected shape and validate everything yourself.</li>
+</ul>
+</li>
+<li><strong>Strict Structured Outputs (<code>json_schema</code> with <code>strict: true</code>):</strong>
+<ul>
+<li><em>Analogy:</em> A printed Scantron bubble sheet where <strong>only</strong> valid boxes can be filled in.</li>
+<li>You supply a <strong>JSON Schema</strong>, and the inference engine constrains the token sampler so it is mathematically impossible for the model to emit invalid keys, wrong types, or missing required fields (assuming it doesn’t hit <code>max_tokens</code> or refuse).</li>
+</ul>
+</li>
+</ol>
+<h3 id="json-schema-basics-type-properties-required-additionalproperties-false-enum"><a class="header" href="#json-schema-basics-type-properties-required-additionalproperties-false-enum">JSON Schema Basics (<code>type</code>, <code>properties</code>, <code>required</code>, <code>additionalProperties: false</code>, <code>enum</code>)</a></h3>
+<p>JSON Schema is a standard dictionary describing the shape of JSON data:</p>
+<ul>
+<li><code>type</code>: <code>"object"</code>, <code>"array"</code>, <code>"string"</code>, <code>"integer"</code>, <code>"number"</code>, <code>"boolean"</code>, or <code>"null"</code>.</li>
+<li><code>properties</code>: Maps each field name to its sub-schema.</li>
+<li><code>required</code>: List of field names that <strong>must</strong> be present. (In OpenAI’s strict mode, <strong>every</strong> property must be listed in <code>required</code>; optional fields use <code>"type": ["string", "null"]</code>).</li>
+<li><code>additionalProperties: false</code>: Forbids the model from inventing extra keys not in <code>properties</code>. Strict mode requires this on every object!</li>
+<li><code>enum</code>: Restricts a field to an exact list of allowed values (e.g., <code>["low", "medium", "high"]</code>).</li>
+</ul>
+<h3 id="schema-constrained-generation"><a class="header" href="#schema-constrained-generation">Schema-Constrained Generation</a></h3>
+<p><strong>Everyday Analogy:</strong> Schema-constrained generation is like a <strong>fill-in-the-blank form with dropdown menus</strong>—the model literally cannot type an invalid key or option because illegal choices are greyed out.</p>
+<p>How does a model “know” it cannot emit an invalid key? It isn’t just reading your prompt harder—the serving engine actively <strong>masks out</strong> illegal tokens at every decoding step using a finite-state machine (FSM) or context-free grammar (<em>formal syntax rules defining valid JSON structure</em>).</p>
+<h3 id="pydantic-integration-sdk-parse-response_schema-and-instructor"><a class="header" href="#pydantic-integration-sdk-parse-response_schema-and-instructor">Pydantic Integration (SDK <code>.parse()</code>, <code>response_schema</code>, and <code>instructor</code>)</a></h3>
+<p>You don’t have to hand-write verbose JSON Schemas. You define a Python <code>BaseModel</code> with Pydantic v2, and let your SDK convert it to JSON Schema and parse the response back into a Python object:</p>
+<ul>
+<li><strong>OpenAI SDK:</strong> <code>client.chat.completions.parse(..., response_format=MyModel)</code> (<code>client.beta.chat.completions.parse</code> was the older alias) or <code>client.responses.parse(..., text_format=MyModel)</code>.</li>
+<li><strong>Google Gemini SDK (<code>google-genai</code>):</strong> <code>config=types.GenerateContentConfig(response_mime_type="application/json", response_schema=MyModel)</code>.</li>
+<li><strong>Anthropic SDK:</strong> Uses tool-calling with a single tool schema (or <code>instructor</code> / structured output beta) to enforce a Pydantic model.</li>
+<li><strong><code>instructor</code> library:</strong> A popular provider-agnostic wrapper around OpenAI, Anthropic, Gemini, and LiteLLM that handles schema conversion, Pydantic validation, and <strong>automatic retries with error feedback</strong>.</li>
+</ul>
+<h3 id="validation-model_validate_json--business-rule-model_validator"><a class="header" href="#validation-model_validate_json--business-rule-model_validator">Validation (<code>model_validate_json</code> &amp; Business-Rule <code>@model_validator</code>)</a></h3>
+<p>Even when the JSON syntax and types match your schema, <strong>semantic/business rules</strong> can still fail:</p>
+<ul>
+<li>Schema says <code>discount_percent</code> is an <code>int</code> and <code>price</code> is a <code>float</code>.</li>
+<li>Business logic says <code>discount_price &lt;= original_price</code>, or <code>end_date &gt; start_date</code>, or <code>items</code> list cannot be empty.
+Pydantic’s <code>model_validate_json(raw_text)</code> checks types, while <code>@model_validator(mode="after")</code> enforces cross-field business rules.</li>
+</ul>
+<h3 id="invalid-outputs-truncation-refusals-and-wrong-types"><a class="header" href="#invalid-outputs-truncation-refusals-and-wrong-types">Invalid Outputs: Truncation, Refusals, and Wrong Types</a></h3>
+<p>Things can still go wrong in production:</p>
+<ol>
+<li><strong>Truncation (<code>finish_reason == "length"</code>):</strong> The response hit <code>max_tokens</code> mid-JSON, leaving <code>{"items": [{"name": "Widg</code>—invalid JSON even under strict mode!</li>
+<li><strong>Safety Refusals:</strong> In OpenAI strict mode, if the model refuses a harmful request, <code>message.refusal</code> is populated instead of <code>message.parsed</code>.</li>
+<li><strong>Wrong Types / Semantic Errors:</strong> In non-strict <code>json_object</code> mode (or with weaker local models), the model might output <code>"price": "$19.99"</code> instead of <code>19.99</code>, or violate a business rule.</li>
+</ol>
+<h3 id="retry-and-repair-strategies"><a class="header" href="#retry-and-repair-strategies">Retry and Repair Strategies</a></h3>
+<p><strong>Everyday Analogy:</strong> Retry and repair is like a <strong>form validator highlighting the exact red-underlined field</strong>—instead of rejecting the whole user request, you hand the model the specific <code>ValidationError</code> and let it fix only the broken field.</p>
+<p>When Pydantic raises a <code>ValidationError</code>, don’t immediately fail the user’s HTTP request. Append the model’s invalid output and the exact <code>ValidationError</code> message to the conversation and ask the model to fix only the broken fields. Most frontier models self-correct on the first retry.</p>
+<h3 id="typed-application-boundaries"><a class="header" href="#typed-application-boundaries">Typed Application Boundaries</a></h3>
+<p><strong>Everyday Analogy:</strong> Typed application boundaries are like <strong>airport customs checkpoints</strong>—what the user sends in (HTTP request), what the LLM extracts (LLM output model), and what your API returns (HTTP response) each have their own distinct schema.</p>
+<p>Keep a clean separation in FastAPI between:</p>
+<ul>
+<li><strong>HTTP Request Model</strong> (what your client sends, e.g., <code>TicketAnalyzeRequest</code>),</li>
+<li><strong>LLM Output Model</strong> (what the LLM produces, e.g., <code>TicketExtraction</code>), and</li>
+<li><strong>HTTP Response Model</strong> (what your API returns, e.g., <code>TicketAnalyzeResponse</code>—which may include <code>ticket_id</code>, <code>created_at</code>, and <code>extraction</code> enriched from your database).</li>
+</ul>
+<h3 id="constrained-decoding-libraries-awareness"><a class="header" href="#constrained-decoding-libraries-awareness">Constrained Decoding Libraries Awareness</a></h3>
+<p>When you self-host open-weights models (Llama, Qwen, Mistral) with vLLM, SGLang, or llama.cpp (<em>open-source LLM inference servers</em>), these libraries power strict JSON and grammar generation under the hood:</p>
+<ul>
+<li><strong>Outlines:</strong> Pioneered FSM-based regex and JSON Schema token masking in Python.</li>
+<li><strong>Guidance:</strong> Microsoft’s library for interleaved generation and grammar constraints.</li>
+<li><strong>xgrammar:</strong> High-performance C++ context-free grammar engine used by vLLM and SGLang for near-zero-overhead structured decoding.</li>
+<li><strong>llguidance:</strong> Rust-based ultra-fast structured output engine used in modern inference servers.</li>
+</ul>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<h3 id="schema-constrained-decoding-fsm--grammar-masking"><a class="header" href="#schema-constrained-decoding-fsm--grammar-masking">Schema-Constrained Decoding (FSM / Grammar Masking)</a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong>
+Normally, an LLM produces a probability distribution (logits—<em>raw, unnormalized next-token scores</em>) over its entire vocabulary (e.g., 100,000+ tokens) and samples the next token. With <strong>constrained decoding</strong>, the inference server compiles your JSON Schema into a <strong>Finite-State Machine (FSM)</strong> or <strong>Pushdown Automaton (CFG)</strong> (<em>a grammar-aware state machine that tracks nested brackets and braces</em>) <em>before</em> generation begins.</p>
+<p>At each token step:</p>
+<ol>
+<li>The FSM tracks the current parser state (e.g., <em>“just emitted <code>{</code>, now expecting a property key quote <code>"</code> or <code>}</code>”</em>).</li>
+<li>A <strong>token mask</strong> sets the probability of every token that would violate the grammar to <code>-infinity</code> (0% chance).</li>
+<li>The sampler can <strong>only</strong> pick from valid next tokens.</li>
+</ol>
+</blockquote>
+<pre><code class="language-mermaid">flowchart LR
+    Schema["JSON Schema"] --&gt; FSM["Compile to FSM / Grammar"]
+    LLM["LLM Logits (100k+ vocab)"] --&gt; Mask["Apply Grammar Mask (-inf to illegal tokens)"]
+    FSM --&gt; Mask
+    Mask --&gt; Sample["Sample Valid Next Token"]
+    Sample --&gt; Append["Append Token &amp; Advance FSM State"]
+    Append --&gt; Check{"End of JSON?"}
+    Check -- "No" --&gt; LLM
+    Check -- "Yes" --&gt; Out["Guaranteed Valid JSON"]
+</code></pre>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong>
+Compiling a complex JSON Schema into an FSM/grammar takes time on the very first request (tens to hundreds of milliseconds). Production APIs and engines like <code>xgrammar</code> <strong>cache compiled grammars</strong> by schema hash so subsequent requests have near-zero latency overhead. Also note that OpenAI’s strict mode supports a <em>subset</em> of JSON Schema (no <code>minLength</code>, <code>pattern</code> restrictions in some versions, <code>additionalProperties: false</code> required on all objects, and all fields listed in <code>required</code>).</p>
+</blockquote>
+<h3 id="the-validation--retryrepair-loop"><a class="header" href="#the-validation--retryrepair-loop">The Validation + Retry/Repair Loop</a></h3>
+<p>Even with strict decoding, you still need a validation layer for business rules, truncation (<code>finish_reason == "length"</code>), and refusals. Here is the production flow inside a FastAPI service:</p>
+<pre><code class="language-mermaid">flowchart TD
+    Req["FastAPI Request"] --&gt; Call["Call LLM with Schema"]
+    Call --&gt; Finish{"finish_reason == length or refusal?"}
+    Finish -- "Refusal" --&gt; Err422["Return 422 / Safe Fallback"]
+    Finish -- "Truncated" --&gt; RetryCheck{"Retries left?"}
+    Finish -- "stop" --&gt; Val["Pydantic model_validate_json() + @model_validator"]
+    Val -- "Valid" --&gt; Resp["Return Typed FastAPI Response"]
+    Val -- "ValidationError" --&gt; RetryCheck
+    RetryCheck -- "Yes" --&gt; Repair["Append Error Feedback to Messages"]
+    Repair --&gt; Call
+    RetryCheck -- "No" --&gt; Err502["Raise 502 Bad Gateway / Log Alert"]
+</code></pre>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-pydantic-v2-schema-generation--business-rule-validation"><a class="header" href="#example-1-pydantic-v2-schema-generation--business-rule-validation">Example 1: Pydantic v2 Schema Generation + Business-Rule Validation</a></h3>
+<p>Let’s define a strict Pydantic model for extracting an e-commerce order summary, inspect the generated JSON Schema, and test <code>model_validate_json()</code> with a <code>@model_validator</code>.</p>
+<pre><code class="language-python">import json
+from typing import Literal
+from pydantic import BaseModel, Field, ValidationError, model_validator
+
+
+class LineItem(BaseModel):
+    model_config = {"extra": "forbid"}  # Translates to additionalProperties: false
+
+    sku: str = Field(description="Product SKU code, e.g. 'SKU-101'")
+    quantity: int = Field(ge=1, description="Number of units ordered")
+    unit_price: float = Field(gt=0, description="Price per single unit in USD")
+
+
+class OrderExtraction(BaseModel):
+    model_config = {"extra": "forbid"}
+
+    order_id: str = Field(description="Order identifier")
+    priority: Literal["standard", "express", "overnight"]
+    items: list[LineItem] = Field(min_length=1)
+    subtotal: float = Field(ge=0)
+    discount_amount: float = Field(ge=0)
+    total: float = Field(ge=0)
+
+    @model_validator(mode="after")  # Runs after fields are parsed to enforce cross-field business rules
+    def check_totals_match(self) -&gt; "OrderExtraction":
+        expected_subtotal = round(
+            sum(item.quantity * item.unit_price for item in self.items), 2
+        )
+        if abs(self.subtotal - expected_subtotal) &gt; 0.01:
+            raise ValueError(
+                f"subtotal ({self.subtotal}) does not match sum of items ({expected_subtotal})"
+            )
+        expected_total = round(self.subtotal - self.discount_amount, 2)
+        if expected_total &lt; 0:
+            raise ValueError("discount_amount cannot exceed subtotal")
+        if abs(self.total - expected_total) &gt; 0.01:
+            raise ValueError(
+                f"total ({self.total}) must equal subtotal - discount_amount ({expected_total})"
+            )
+        return self
+
+
+# 1. Inspect the JSON Schema sent to an LLM provider
+schema = OrderExtraction.model_json_schema()
+print("Generated JSON Schema keys:", list(schema.keys()))
+print("additionalProperties:", schema.get("additionalProperties"))
+
+# 2. Validate a valid JSON string from an LLM
+good_json = json.dumps({
+    "order_id": "ORD-9001",
+    "priority": "express",
+    "items": [{"sku": "SKU-101", "quantity": 2, "unit_price": 15.0}],
+    "subtotal": 30.0,
+    "discount_amount": 5.0,
+    "total": 25.0,
+})
+order = OrderExtraction.model_validate_json(good_json)
+print("Validated order:", order.order_id, "total:", order.total)
+
+# 3. Catch a business-rule violation
+bad_math_json = json.dumps({
+    "order_id": "ORD-9001",
+    "priority": "express",
+    "items": [{"sku": "SKU-101", "quantity": 2, "unit_price": 15.0}],
+    "subtotal": 30.0,
+    "discount_amount": 5.0,
+    "total": 99.0,  # Wrong total!
+})
+try:
+    OrderExtraction.model_validate_json(bad_math_json)
+except ValidationError as exc:
+    print("Caught business rule error:", exc.errors()[0]["msg"])
+</code></pre>
+<h3 id="example-2-provider-sdk-parse--response_schema-patterns-reference"><a class="header" href="#example-2-provider-sdk-parse--response_schema-patterns-reference">Example 2: Provider SDK <code>.parse()</code> / <code>response_schema</code> Patterns (Reference)</a></h3>
+<p>Here is how you pass that exact <code>OrderExtraction</code> model to the major SDKs and <code>instructor</code>:</p>
+<pre><code class="language-python"># --- OpenAI Python SDK (Chat Completions .parse) ---
+# from openai import AsyncOpenAI
+# client = AsyncOpenAI()
+# completion = await client.chat.completions.parse(  # (beta.chat.completions.parse was the older alias)
+#     model="gpt-4o-mini",
+#     messages=[{"role": "user", "content": raw_email_text}],
+#     response_format=OrderExtraction,
+# )
+# if completion.choices[0].message.refusal:
+#     raise ValueError(f"Model refused: {completion.choices[0].message.refusal}")
+# parsed: OrderExtraction = completion.choices[0].message.parsed
+
+# --- Google Gemini SDK (google-genai) ---
+# from google import genai
+# from google.genai import types
+# gemini_client = genai.Client()
+# resp = gemini_client.models.generate_content(
+#     model="gemini-2.5-flash",
+#     contents=raw_email_text,
+#     config=types.GenerateContentConfig(
+#         response_mime_type="application/json",
+#         response_schema=OrderExtraction,
+#     ),
+# )
+# parsed = OrderExtraction.model_validate_json(resp.text)
+
+# --- Instructor (Provider-agnostic with auto-retry on ValidationError) ---
+# import instructor
+# from openai import AsyncOpenAI
+# inst_client = instructor.from_openai(AsyncOpenAI())
+# parsed = await inst_client.chat.completions.create(
+#     model="gpt-4o-mini",
+#     response_model=OrderExtraction,
+#     max_retries=2,
+#     messages=[{"role": "user", "content": raw_email_text}],
+# )
+</code></pre>
+<h3 id="example-3-simulated-retry-with-error-feedback-repair-loop"><a class="header" href="#example-3-simulated-retry-with-error-feedback-repair-loop">Example 3: Simulated Retry-with-Error-Feedback Repair Loop</a></h3>
+<p>Let’s build a runnable async repair loop that detects <code>finish_reason == "length"</code>, refusals, and Pydantic <code>ValidationError</code>s, and feeds the exact error back to the LLM so it can self-correct.</p>
+<pre><code class="language-python">import asyncio
+import json
+from dataclasses import dataclass
+from typing import Any, Callable, Awaitable
+from pydantic import BaseModel, Field, ValidationError, model_validator
+
+
+class SupportTicket(BaseModel):
+    model_config = {"extra": "forbid"}
+
+    category: str = Field(description="One of: billing, technical, account")
+    urgency: int = Field(ge=1, le=5)
+    summary: str = Field(min_length=5)
+
+    @model_validator(mode="after")
+    def validate_category(self) -&gt; "SupportTicket":
+        allowed = {"billing", "technical", "account"}
+        if self.category not in allowed:
+            raise ValueError(f"category must be one of {sorted(allowed)}, got '{self.category}'")
+        return self
+
+
+@dataclass
+class MockLLMResponse:
+    content: str | None
+    finish_reason: str = "stop"
+    refusal: str | None = None
+
+
+async def extract_with_repair(
+    llm_call: Callable[[list[dict[str, str]]], Awaitable[MockLLMResponse]],  # Async fn: messages -&gt; response
+    user_text: str,
+    model_cls: type[BaseModel],
+    max_retries: int = 2,
+) -&gt; BaseModel:
+    messages: list[dict[str, str]] = [
+        {"role": "system", "content": "Extract structured ticket JSON."},
+        {"role": "user", "content": user_text},
+    ]
+
+    last_error: str = "Unknown error"
+    for attempt in range(1, max_retries + 2):  # 1 initial attempt + max_retries retries
+        resp = await llm_call(messages)
+
+        if resp.refusal:
+            raise PermissionError(f"LLM refused request: {resp.refusal}")
+
+        if resp.finish_reason == "length":
+            last_error = "Output was truncated (finish_reason=length). Return a shorter JSON."
+            messages.append({"role": "assistant", "content": resp.content or ""})
+            messages.append({"role": "user", "content": f"Error: {last_error}"})
+            continue
+
+        try:
+            return model_cls.model_validate_json(resp.content or "")
+        except ValidationError as exc:
+            last_error = str(exc)
+            print(f"[Attempt {attempt}] Validation failed, sending error feedback...")
+            messages.append({"role": "assistant", "content": resp.content or ""})
+            messages.append({
+                "role": "user",
+                "content": (
+                    f"Your JSON failed validation with this error:\n{last_error}\n"
+                    "Please fix ONLY the invalid fields and return valid JSON."
+                ),
+            })
+
+    raise ValueError(f"Failed after {max_retries + 1} attempts. Last error: {last_error}")
+
+
+async def main() -&gt; None:
+    call_count = 0
+
+    async def fake_llm(messages: list[dict[str, str]]) -&gt; MockLLMResponse:
+        nonlocal call_count  # Lets this inner function increment call_count from main()
+        call_count += 1
+        if call_count == 1:
+            # First attempt: wrong category and out-of-range urgency
+            return MockLLMResponse(
+                content=json.dumps({
+                    "category": "refunds",
+                    "urgency": 99,
+                    "summary": "Cannot pay invoice",
+                })
+            )
+        # Second attempt: LLM reads the ValidationError and repairs its output
+        return MockLLMResponse(
+            content=json.dumps({
+                "category": "billing",
+                "urgency": 4,
+                "summary": "Cannot pay invoice",
+            })
+        )
+
+    ticket = await extract_with_repair(fake_llm, "I can't pay my invoice!", SupportTicket)
+    print("Repaired &amp; validated ticket:", ticket.model_dump())
+
+
+asyncio.run(main())
+</code></pre>
+<h3 id="example-4-fastapi-endpoint-with-typed-application-boundaries"><a class="header" href="#example-4-fastapi-endpoint-with-typed-application-boundaries">Example 4: FastAPI Endpoint with Typed Application Boundaries</a></h3>
+<p>This complete FastAPI example separates the HTTP request/response models from the internal LLM extraction model.</p>
+<pre><code class="language-python">from datetime import datetime, timezone
+import json
+from typing import Literal
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, Field, ValidationError
+
+app = FastAPI(title="Structured Output Service")
+
+
+# 1. HTTP Request Boundary
+class TicketClassifyRequest(BaseModel):
+    customer_id: str = Field(min_length=1)
+    message: str = Field(min_length=5, max_length=2000)
+
+
+# 2. Internal LLM Output Boundary
+class LLMClassification(BaseModel):
+    model_config = {"extra": "forbid"}
+
+    department: Literal["billing", "support", "sales"]
+    priority: Literal["low", "medium", "high"]
+    requires_human: bool
+    short_reason: str = Field(max_length=120)
+
+
+# 3. HTTP Response Boundary (enriched with server metadata)
+class TicketClassifyResponse(BaseModel):
+    customer_id: str
+    classified_at: datetime
+    classification: LLMClassification
+
+
+async def call_llm_structured(prompt: str) -&gt; str:
+    # Simulated LLM response; replace with OpenAI/Gemini/Anthropic SDK call
+    return json.dumps({
+        "department": "billing",
+        "priority": "high",
+        "requires_human": True,
+        "short_reason": "Customer reports duplicate charge on credit card.",
+    })
+
+
+@app.post("/tickets/classify", response_model=TicketClassifyResponse)
+async def classify_ticket(payload: TicketClassifyRequest) -&gt; TicketClassifyResponse:
+    raw_json = await call_llm_structured(payload.message)
+    try:
+        llm_result = LLMClassification.model_validate_json(raw_json)
+    except ValidationError as exc:
+        raise HTTPException(
+            status_code=502,
+            detail=f"Upstream LLM returned invalid schema: {exc.error_count()} errors",
+        ) from exc
+
+    return TicketClassifyResponse(
+        customer_id=payload.customer_id,
+        classified_at=datetime.now(timezone.utc),
+        classification=llm_result,
+    )
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Using <code>json.loads()</code> without Pydantic validation:</strong>
+<ul>
+<li><code>json.loads()</code> only checks syntax. It will happily accept <code>{"age": "twenty"}</code> or <code>{}</code> and blow up later in your database layer. Always use <code>MyModel.model_validate_json(raw_text)</code>.</li>
+</ul>
+</li>
+<li><strong>Forgetting <code>extra="forbid"</code> (<code>additionalProperties: false</code>):</strong>
+<ul>
+<li>Without <code>model_config = {"extra": "forbid"}</code>, OpenAI strict mode rejects your schema, and non-strict models may sneak in hallucinated keys.</li>
+</ul>
+</li>
+<li><strong>Mixing up <code>json_object</code> mode with <code>json_schema</code> strict mode:</strong>
+<ul>
+<li><code>{"type": "json_object"}</code> does <strong>not</strong> enforce field names or types. Use <code>json_schema</code> (or <code>.parse()</code> / <code>response_schema</code>) whenever your provider supports it.</li>
+</ul>
+</li>
+<li><strong>Ignoring <code>finish_reason == "length"</code> and <code>refusal</code>:</strong>
+<ul>
+<li>If you hit <code>max_tokens</code>, the JSON is cut in half. Check <code>finish_reason</code> and <code>refusal</code> <em>before</em> calling <code>model_validate_json()</code>.</li>
+</ul>
+</li>
+<li><strong>Directly returning the LLM model as your FastAPI response:</strong>
+<ul>
+<li>Coupling your public API contract directly to the LLM’s extraction schema makes versioning painful. Keep separate Request, LLM, and Response models.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage-in-fastapi-backends"><a class="header" href="#7-real-world-usage-in-fastapi-backends">7. Real-World Usage in FastAPI Backends</a></h2>
+<p>In production FastAPI applications:</p>
+<ul>
+<li><strong>Centralize extraction in a service dependency:</strong> Create an <code>ExtractorService</code> injected via <code>Depends(...)</code> that encapsulates the provider client, retry-with-repair loop, and latency/token logging.</li>
+<li><strong>Keep schemas shallow and flat:</strong> Deeply nested recursive schemas can slow down grammar compilation or hit provider nesting limits. Prefer flat models with <code>Literal</code> enums and clear <code>Field(description=...)</code> hints.</li>
+<li><strong>Set generous <code>max_tokens</code> for structured outputs:</strong> JSON punctuation, keys, and whitespace consume tokens. Running out of <code>max_tokens</code> mid-object forces a full retry.</li>
+<li><strong>Use <code>instructor</code> or a custom repair loop for local/open models:</strong> Even with <code>xgrammar</code> or <code>Outlines</code>, business-rule <code>@model_validator</code> checks still need a 1–2 retry repair loop.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept</th><th style="text-align: left">Purpose</th><th style="text-align: left">Key Code / Setting</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>JSON Mode</strong></td><td style="text-align: left">Syntax-only valid JSON</td><td style="text-align: left"><code>response_format={"type": "json_object"}</code></td></tr>
+<tr><td style="text-align: left"><strong>Strict Schema</strong></td><td style="text-align: left">Grammar-enforced keys &amp; types</td><td style="text-align: left"><code>client.chat.completions.parse(..., response_format=Model)</code> (<code>beta</code> was older alias)</td></tr>
+<tr><td style="text-align: left"><strong>Forbid Extra Keys</strong></td><td style="text-align: left">Required by strict JSON Schema</td><td style="text-align: left"><code>model_config = {"extra": "forbid"}</code></td></tr>
+<tr><td style="text-align: left"><strong>Validate JSON</strong></td><td style="text-align: left">Parse + type check in one step</td><td style="text-align: left"><code>Model.model_validate_json(raw_str)</code></td></tr>
+<tr><td style="text-align: left"><strong>Business Rules</strong></td><td style="text-align: left">Cross-field semantic checks</td><td style="text-align: left"><code>@model_validator(mode="after")</code></td></tr>
+<tr><td style="text-align: left"><strong>Repair Loop</strong></td><td style="text-align: left">Self-correct <code>ValidationError</code></td><td style="text-align: left">Append <code>str(exc)</code> as user message and retry</td></tr>
+<tr><td style="text-align: left"><strong>OSS Engines</strong></td><td style="text-align: left">Local constrained decoding</td><td style="text-align: left"><code>Outlines</code>, <code>Guidance</code>, <code>xgrammar</code>, <code>llguidance</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Schema &amp; Validator Design:</strong> Create a Pydantic v2 <code>EventExtraction</code> model with <code>title: str</code>, <code>start_hour: int</code> (0–23), <code>end_hour: int</code> (0–23), and <code>tags: list[Literal["work", "personal", "urgent"]]</code>. Add a <code>@model_validator(mode="after")</code> that ensures <code>end_hour &gt; start_hour</code> and <code>len(tags) &gt;= 1</code>.</li>
+<li><strong>Repair Loop Test:</strong> Modify Example 3 so that the fake LLM returns a truncated JSON string (<code>finish_reason="length"</code>) on attempt 1, a <code>ValidationError</code> on attempt 2, and a valid JSON string on attempt 3. Verify <code>extract_with_repair</code> succeeds on attempt 3.</li>
+<li><strong>FastAPI Endpoint:</strong> Add a <code>POST /orders/extract</code> endpoint to Example 4 that accepts raw order text, validates it with <code>OrderExtraction</code>, and returns a <code>502</code> HTTP error if the LLM refuses or fails validation after 2 retries.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving to Chapter 5, confirm you can answer these questions:</p>
+<ul>
+<li><input disabled="" type="checkbox"> What is the difference between <code>json_object</code> mode and strict <code>json_schema</code> mode?</li>
+<li><input disabled="" type="checkbox"> How does constrained decoding (FSM/grammar masking) guarantee valid JSON tokens?</li>
+<li><input disabled="" type="checkbox"> Why do you still need <code>@model_validator</code> and a retry/repair loop even when using strict JSON Schema?</li>
+<li><input disabled="" type="checkbox"> Which three failure modes (<code>finish_reason</code>, <code>refusal</code>, <code>ValidationError</code>) must a production FastAPI endpoint handle?</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-13-llm-application-engineering/ch03-prompt-engineering.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-13-llm-application-engineering/ch05-function-and-tool-calling.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-13-llm-application-engineering/ch03-prompt-engineering.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-13-llm-application-engineering/ch05-function-and-tool-calling.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

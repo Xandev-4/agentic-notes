@@ -1,0 +1,576 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 5: HTTPS and TLS - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-5-https-and-tls"><a class="header" href="#chapter-5-https-and-tls">Chapter 5: HTTPS and TLS</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch04-http-protocol.html">← Chapter 4: HTTP Protocol</a> | <a href="./README.html">Phase 7 Home</a> | <a href="./ch06-rest-api-design.html">Chapter 6: REST API Design →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>In Chapter 4, you saw how HTTP sends requests and responses as plain text over a TCP pipe. On a local test server (<code>localhost</code>), that is harmless. On the real internet—where your packets hop through coffee-shop Wi-Fi routers, ISP switches, and public cell towers—plain HTTP is like <strong>mailing a postcard</strong>: anyone who touches the card along the way can read your password, steal your session cookie, or even cross out a dollar amount and write a different one.</p>
+<p><strong>HTTPS</strong> (<strong>HTTP Secure</strong>) puts that HTTP traffic inside an armored, tamper-proof envelope provided by <strong>TLS</strong> (<strong>Transport Layer Security</strong>).</p>
+<p>Think of HTTPS using two everyday objects:</p>
+<ul>
+<li><strong>Encryption</strong> is like writing your message in a secret code so eavesdroppers only see scrambled nonsense.</li>
+<li><strong>Digital Certificates &amp; Certificate Authorities (CAs)</strong> are like a <strong>government-issued passport</strong>: before you hand over your credit card, the server shows a signed passport proving it really is <code>bank.com</code> and not an imposter sitting at the coffee-shop router.</li>
+</ul>
+<p>By the end of this chapter, you will understand why HTTPS exists, how symmetric and asymmetric cryptography team up, how the <strong>TLS 1.3 handshake</strong> works, how certificate validation stops imposters, and how to use Python’s <code>ssl</code>, <code>certifi</code>, and <code>cryptography</code> libraries safely.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, you should be comfortable with:</p>
+<ul>
+<li>TCP connections and sockets from <a href="./ch03-tcp-and-udp.html">Chapter 3</a>.</li>
+<li>HTTP requests, responses, headers, and status codes from <a href="./ch04-http-protocol.html">Chapter 4</a>.</li>
+<li>Basic Python <code>socket</code>, <code>pathlib</code>, and <code>datetime</code> usage.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-why-https-exists"><a class="header" href="#31-why-https-exists">3.1 Why HTTPS Exists</a></h3>
+<ul>
+<li><strong>Plain-English Idea:</strong> Plain HTTP has three huge problems on an untrusted network: anyone on the path can <strong>read</strong> your data (no privacy), <strong>change</strong> your data in flight (no integrity), or <strong>pretend</strong> to be the website you wanted (no identity proof).</li>
+<li><strong>Technical Definition:</strong> <strong>HTTPS</strong> is HTTP layered over <strong>TLS</strong> (RFC 8446 for TLS 1.3), typically on TCP port <code>443</code>. TLS provides three security guarantees:
+<ol>
+<li><strong>Confidentiality:</strong> Data is encrypted so passive eavesdroppers only see ciphertext.</li>
+<li><strong>Integrity:</strong> Every record includes an authentication tag (AEAD) so any bit-flipping or tampering is immediately detected and rejected.</li>
+<li><strong>Authentication:</strong> The server proves its identity using an X.509 digital certificate signed by a trusted Certificate Authority (CA).</li>
+</ol>
+</li>
+</ul>
+<h3 id="32-encryption-plaintext-ciphertext-ciphers-and-aead"><a class="header" href="#32-encryption-plaintext-ciphertext-ciphers-and-aead">3.2 Encryption (Plaintext, Ciphertext, Ciphers, and AEAD)</a></h3>
+<ul>
+<li><strong>Plain-English Idea:</strong> Encryption scrambles readable text (<strong>plaintext</strong>) using a mathematical recipe (<strong>cipher</strong>) and a secret (<strong>key</strong>) into unreadable gibberish (<strong>ciphertext</strong>). Only someone with the right key can unscramble it back.</li>
+<li><strong>Technical Definition:</strong> Modern TLS 1.3 exclusively uses <strong>AEAD</strong> (<strong>Authenticated Encryption with Associated Data</strong>) ciphers—specifically <code>AES-128-GCM</code>, <code>AES-256-GCM</code>, and <code>ChaCha20-Poly1305</code>. AEAD encrypts the payload <em>and</em> produces an integrity tag in one pass, preventing attackers from silently modifying encrypted bytes.</li>
+</ul>
+<h3 id="33-symmetric-vs-asymmetric-cryptography"><a class="header" href="#33-symmetric-vs-asymmetric-cryptography">3.3 Symmetric vs. Asymmetric Cryptography</a></h3>
+<p>Cryptography comes in two flavors, and HTTPS needs <strong>both</strong>:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Feature</th><th style="text-align: left">Symmetric Cryptography</th><th style="text-align: left">Asymmetric (Public-Key) Cryptography</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Everyday Analogy</strong></td><td style="text-align: left"><strong>A locked safe with one shared key:</strong> both Alice and Bob hold identical copies of the same physical key.</td><td style="text-align: left"><strong>A snap-shut padlock and its unique key:</strong> anyone can snap your open padlock shut (<strong>public key</strong>), but only you hold the <strong>private key</strong> that opens it.</td></tr>
+<tr><td style="text-align: left"><strong>Keys Used</strong></td><td style="text-align: left"><strong>One shared secret key</strong> for both encryption and decryption.</td><td style="text-align: left"><strong>A matched pair:</strong> a <strong>public key</strong> (shared openly) and a <strong>private key</strong> (kept strictly secret).</td></tr>
+<tr><td style="text-align: left"><strong>Speed</strong></td><td style="text-align: left"><strong>Extremely fast</strong> (gigabytes per second using hardware AES instructions).</td><td style="text-align: left"><strong>100x–1,000x slower</strong> (heavy math on large numbers or elliptic curves).</td></tr>
+<tr><td style="text-align: left"><strong>Key Distribution Problem</strong></td><td style="text-align: left">Hard! How do you safely send the shared key to a stranger over the internet?</td><td style="text-align: left">Solved! You can broadcast your public key to the whole world without risk.</td></tr>
+<tr><td style="text-align: left"><strong>Role in TLS</strong></td><td style="text-align: left">Encrypts all actual HTTP requests and responses after the handshake.</td><td style="text-align: left">Used <em>only</em> during the TLS handshake to verify identity and agree on a shared symmetric session key.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="34-public-and-private-keys"><a class="header" href="#34-public-and-private-keys">3.4 Public and Private Keys</a></h3>
+<ul>
+<li><strong>Plain-English Idea:</strong> Your <strong>public key</strong> is like your mailing address plus an open padlock—you can print it on a business card. Your <strong>private key</strong> is the master key kept in your vault—if anyone steals it, they can impersonate you.</li>
+<li><strong>Technical Definition:</strong> In asymmetric cryptography (such as <strong>RSA</strong>, <strong>ECDSA</strong>, <strong>Ed25519</strong>, or <strong>X25519</strong> — <em>standard algorithm names; you don’t need to implement their math</em>), the public and private keys are mathematically linked:
+<ul>
+<li><strong>Key Exchange (e.g., ECDHE / X25519):</strong> Two parties combine their own ephemeral private key with the other’s ephemeral public key to compute the <strong>exact same shared secret</strong> without ever sending that secret over the wire.</li>
+<li><strong>Digital Signatures (e.g., ECDSA / RSA-PSS):</strong> The owner signs a <strong>message hash</strong> (a fixed-size cryptographic fingerprint of the data, covered in Ch 7) with their <strong>private key</strong>. Anyone with the <strong>public key</strong> can verify the signature came from that private key and that the message was not altered.</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): Forward Secrecy (PFS)</strong>
+In older TLS versions, if a server used static RSA encryption and an attacker recorded all encrypted traffic today, then stole the server’s private key 3 years later, the attacker could decrypt all 3 years of past traffic.
+<strong>TLS 1.3</strong> forbids static RSA key transport and requires <strong>ephemeral</strong> key exchange (<strong>ECDHE</strong> — Elliptic Curve Diffie-Hellman Ephemeral). Fresh temporary keys are generated for every single connection and thrown away afterward. Even if the server’s long-term private key is compromised in the future, past recorded traffic remains unreadable.</p>
+</blockquote>
+<h3 id="35-digital-certificates-x509"><a class="header" href="#35-digital-certificates-x509">3.5 Digital Certificates (X.509)</a></h3>
+<ul>
+<li><strong>Plain-English Idea:</strong> Knowing a public key is not enough. If an attacker intercepts your connection and hands you <em>their</em> public key claiming “Hey, I’m <code>bank.com</code>!”, how would you know they are lying? A <strong>digital certificate</strong> is like a <strong>passport</strong>: it binds a <strong>name</strong> (<code>bank.com</code>), a <strong>public key</strong>, and an <strong>expiration date</strong>, all <strong>stamped and signed</strong> by a trusted authority.</li>
+<li><strong>Technical Definition:</strong> TLS uses <strong>X.509 v3</strong> certificates (defined in RFC 5280), which contain:
+<ul>
+<li><strong>Subject &amp; SAN (Subject Alternative Name):</strong> The exact domain names or IPs the certificate is valid for (e.g., <code>api.example.com</code>, <code>*.example.com</code>).</li>
+<li><strong>Subject Public Key Info:</strong> The server’s public key and algorithm.</li>
+<li><strong>Validity Period:</strong> <code>notBefore</code> and <code>notAfter</code> timestamps.</li>
+<li><strong>Issuer:</strong> The Certificate Authority (CA) that verified and signed this certificate.</li>
+<li><strong>Digital Signature:</strong> The CA’s cryptographic signature over all the fields above.</li>
+</ul>
+</li>
+</ul>
+<h3 id="36-certificate-authorities-cas-and-the-chain-of-trust"><a class="header" href="#36-certificate-authorities-cas-and-the-chain-of-trust">3.6 Certificate Authorities (CAs) and the Chain of Trust</a></h3>
+<ul>
+<li><strong>Plain-English Idea:</strong> You trust a passport because you trust the government that issued it. Similarly, your laptop and browser come pre-loaded with a list of trusted <strong>Certificate Authorities (CAs)</strong> (like DigiCert, Let’s Encrypt, Sectigo, and GlobalSign).</li>
+<li><strong>Technical Definition:</strong> CAs form a <strong>Chain of Trust</strong>:
+<ol>
+<li><strong>Root CA:</strong> Kept offline in ultra-secure vaults. Its self-signed root certificate is pre-installed in your OS, browser, or Python’s <code>certifi</code> bundle (<strong>trust store</strong>).</li>
+<li><strong>Intermediate CA:</strong> Signed by the Root CA; handles day-to-day certificate signing so the Root key stays offline.</li>
+<li><strong>Leaf (Server) Certificate:</strong> Issued to <code>example.com</code> and signed by the Intermediate CA.</li>
+</ol>
+</li>
+<li><strong>Let’s Encrypt &amp; ACME:</strong> Historically, certificates cost money and required manual renewal. <strong>Let’s Encrypt</strong> (using the automated <strong>ACME</strong> protocol) made free, automated 90-day HTTPS certificates the standard across the web.</li>
+</ul>
+<h3 id="37-the-tls-13-handshake"><a class="header" href="#37-the-tls-13-handshake">3.7 The TLS 1.3 Handshake</a></h3>
+<ul>
+<li><strong>Plain-English Idea:</strong> Before sending a single HTTP byte, client and server do a quick <strong>1-round-trip</strong> introduction: they agree on the encryption recipe, exchange temporary key pieces to build a shared secret, and the server flashes its signed passport (certificate) plus a fresh signature proving it actually holds the matching private key.</li>
+<li><strong>Technical Definition (RFC 8446):</strong> TLS 1.3 streamlined the older 2-RTT TLS 1.2 handshake down to <strong>1-RTT</strong> (one round trip after TCP connects):
+<ol>
+<li><strong>ClientHello:</strong> Client sends supported TLS versions, cipher suites, <strong>SNI</strong> (Server Name Indication—the hostname it wants, since one IP may host many sites), and its <strong>key share</strong> (an ephemeral X25519/ECDHE public key).</li>
+<li><strong>ServerHello + Encrypted Handshake:</strong> Server picks a cipher suite, sends its own <strong>key share</strong> (now <em>both</em> sides can compute the shared symmetric key!), and immediately encrypts the rest of the handshake: <code>EncryptedExtensions</code>, <code>Certificate</code> (leaf + intermediate chain), <code>CertificateVerify</code> (signature over the handshake transcript using the server’s private key), and <code>Finished</code> (<strong>HMAC</strong> — a keyed cryptographic checksum verifying integrity, covered in Ch 7).</li>
+<li><strong>Client Verification &amp; Finished:</strong> Client validates the certificate chain, hostname, and <code>CertificateVerify</code> signature, sends its own <code>Finished</code> message, and <strong>immediately sends the encrypted HTTP request</strong> in the same flight!</li>
+</ol>
+</li>
+</ul>
+<pre><code class="language-mermaid">sequenceDiagram
+    participant Client
+    participant Server
+
+    Note over Client,Server: "1. TCP Connection (from Chapter 3)"
+    Client-&gt;&gt;Server: "TCP SYN"
+    Server--&gt;&gt;Client: "TCP SYN-ACK"
+    Client-&gt;&gt;Server: "TCP ACK"
+
+    Note over Client,Server: "2. TLS 1.3 Handshake (1 RTT)"
+    Client-&gt;&gt;Server: "ClientHello (SNI: api.example.com, CipherSuites, key_share)"
+    Server--&gt;&gt;Client: "ServerHello (chosen cipher, key_share)"
+    Server--&gt;&gt;Client: "{EncryptedExtensions, Certificate, CertificateVerify, Finished}"
+
+    Note over Client: "Validate CA chain, expiry, SAN hostname, &amp; signature"
+    Client-&gt;&gt;Server: "{Finished} + {Encrypted HTTP Request: GET /users}"
+    Server--&gt;&gt;Client: "{Encrypted HTTP Response: 200 OK}"
+</code></pre>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): TLS 1.3 Key Schedule &amp; 0-RTT</strong>
+Under the hood, TLS 1.3 feeds the ECDHE shared secret into <strong>HKDF</strong> (HMAC-based Key Derivation Function) to derive separate symmetric keys for handshake messages vs. application data, and separate keys for client-to-server vs. server-to-client traffic. TLS 1.3 also supports <strong>0-RTT (Zero Round-Trip Time)</strong> session resumption using a Pre-Shared Key (PSK) from a previous visit—letting clients send early HTTP data on the very first packet, though 0-RTT data is vulnerable to replay attacks so it should only be used for idempotent <code>GET</code> requests.</p>
+</blockquote>
+<h3 id="38-certificate-validation"><a class="header" href="#38-certificate-validation">3.8 Certificate Validation</a></h3>
+<p>Receiving a certificate is useless unless the client <strong>validates</strong> it. Every TLS client (browsers, <code>curl</code>, <code>httpx</code>, Python’s <code>ssl</code>) must check four things:</p>
+<ol>
+<li><strong>Trusted Chain:</strong> Does the signature chain lead back to a Root CA in our local trust store? (Stops self-signed attacker certs.)</li>
+<li><strong>Validity Dates:</strong> Is today between <code>notBefore</code> and <code>notAfter</code>? (Stops expired certs.)</li>
+<li><strong>Hostname Match:</strong> Does the requested domain match a <strong>SAN</strong> entry in the certificate (e.g., <code>api.example.com</code> or <code>*.example.com</code>)? (Stops an attacker from using their own valid cert for <code>evil.com</code> while impersonating <code>bank.com</code>.)</li>
+<li><strong>Revocation (Awareness):</strong> Has the cert been revoked early via <strong>CRL</strong> (Certificate Revocation List) or <strong>OCSP Stapling</strong> (where the server attaches a fresh timestamped “still valid” receipt from the CA)?</li>
+</ol>
+<h3 id="39-pythons-ssl-module-and-certifi"><a class="header" href="#39-pythons-ssl-module-and-certifi">3.9 Python’s <code>ssl</code> Module and <code>certifi</code></a></h3>
+<ul>
+<li><strong><code>ssl</code> (Python Standard Library):</strong> Wraps TCP sockets with TLS using OpenSSL. Always start with <code>ssl.create_default_context()</code>, which enables certificate verification, hostname checking, and strong TLS defaults (<code>PROTOCOL_TLS_CLIENT</code>).</li>
+<li><strong><code>certifi</code> (<code>pip install certifi</code>):</strong> Different operating systems store Root CAs in different places (and minimal Docker images or macOS Python installers sometimes lack an up-to-date OS CA bundle). <code>certifi</code> packages <strong>Mozilla’s curated CA certificate bundle</strong> (<code>cacert.pem</code>) as a Python library. Libraries like <code>requests</code> and <code>httpx</code> use <code>certifi.where()</code> automatically so HTTPS works consistently everywhere.</li>
+</ul>
+<h3 id="310-the-cryptography-library-awareness"><a class="header" href="#310-the-cryptography-library-awareness">3.10 The <code>cryptography</code> Library (Awareness)</a></h3>
+<ul>
+<li><strong>Plain-English Idea:</strong> <code>ssl</code> handles <em>TLS network connections</em>. If you ever need to encrypt a database field, sign a token, or generate a self-signed certificate for local testing in Python, you use the <strong><code>cryptography</code></strong> library (<code>pip install cryptography</code>).</li>
+<li><strong>Technical Definition:</strong> PyCA <code>cryptography</code> is Python’s standard, actively audited cryptographic library (backed by Rust/OpenSSL). It provides:
+<ul>
+<li><strong>High-level “recipes”:</strong> <code>Fernet</code> (symmetric authenticated encryption with safe defaults).</li>
+<li><strong>Low-level primitives (“hazmat”):</strong> <code>AESGCM</code>, <code>ChaCha20Poly1305</code>, <code>X25519</code>, <code>Ed25519</code>, <code>RSA</code>, and <code>cryptography.x509</code> for parsing or generating X.509 certificates.</li>
+<li><strong>Golden Rule:</strong> Never invent your own encryption math—use <code>Fernet</code> or <code>AESGCM</code> from <code>cryptography</code>.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>When you run <code>httpx.get("https://api.github.com/users/octocat")</code>:</p>
+<ol>
+<li><strong>DNS + TCP:</strong> Python resolves <code>api.github.com</code> to an IP address and opens a TCP connection to port <code>443</code>.</li>
+<li><strong>SSLContext Setup:</strong> <code>httpx</code> creates an <code>ssl.SSLContext</code> configured with <code>certifi.where()</code> as its trusted Root CA bundle and <code>check_hostname = True</code>.</li>
+<li><strong>TLS 1.3 Handshake:</strong> <code>ssl</code> wraps the TCP socket, sends <code>ClientHello</code> with SNI <code>api.github.com</code> and an ephemeral <code>X25519</code> key share, receives the server’s <code>key_share</code> + certificate chain, and derives the <code>AES-256-GCM</code> (or <code>ChaCha20-Poly1305</code>) session keys.</li>
+<li><strong>Validation:</strong> OpenSSL verifies the CA chain against <code>certifi</code>, checks expiry dates, checks <code>api.github.com</code> against the certificate’s SANs, and verifies <code>CertificateVerify</code>.</li>
+<li><strong>Encrypted HTTP:</strong> Only after validation succeeds does <code>httpx</code> write <code>GET /users/octocat HTTP/1.1...</code> into the TLS socket, which encrypts it into binary TLS records before calling <code>sock.sendall()</code>.</li>
+</ol>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-making-a-verified-https-connection--inspecting-the-certificate-ssl--socket"><a class="header" href="#example-1-making-a-verified-https-connection--inspecting-the-certificate-ssl--socket">Example 1: Making a Verified HTTPS Connection &amp; Inspecting the Certificate (<code>ssl</code> + <code>socket</code>)</a></h3>
+<p>This pure-stdlib script connects to a real HTTPS server over TLS, prints the negotiated TLS version and cipher, and inspects the server’s validated certificate.</p>
+<pre><code class="language-python">import socket
+import ssl
+
+
+def inspect_tls_connection(hostname: str, port: int = 443) -&gt; None:
+    # create_default_context() enforces cert validation + hostname checking
+    context = ssl.create_default_context()
+
+    with socket.create_connection((hostname, port), timeout=5.0) as raw_sock:
+        with context.wrap_socket(raw_sock, server_hostname=hostname) as tls_sock:
+            print("Negotiated protocol:", tls_sock.version())
+            print("Negotiated cipher:  ", tls_sock.cipher())
+
+            cert = tls_sock.getpeercert()
+            if cert:
+                print("Subject:", cert.get("subject"))
+                print("Issuer: ", cert.get("issuer"))
+                print("Expires:", cert.get("notAfter"))
+                print("SANs:   ", cert.get("subjectAltName"))
+
+
+if __name__ == "__main__":
+    inspect_tls_connection("example.com")
+</code></pre>
+<h3 id="example-2-using-certifi-explicitly-with-ssl-and-urllib"><a class="header" href="#example-2-using-certifi-explicitly-with-ssl-and-urllib">Example 2: Using <code>certifi</code> Explicitly with <code>ssl</code> and <code>urllib</code></a></h3>
+<p>On minimal Linux containers or macOS setups where system certificates are missing, pass <code>certifi.where()</code> to <code>cafile=</code>.</p>
+<pre><code class="language-python">import ssl
+import urllib.request
+import certifi
+
+
+def fetch_with_certifi(url: str) -&gt; int:
+    # Point Python's SSLContext to certifi's curated Mozilla CA bundle
+    ca_bundle_path = certifi.where()
+    context = ssl.create_default_context(cafile=ca_bundle_path)
+
+    req = urllib.request.Request(url, headers={"User-Agent": "PythonStudy/1.0"})
+    with urllib.request.urlopen(req, context=context, timeout=5.0) as resp:
+        return resp.status
+
+
+if __name__ == "__main__":
+    print("CA bundle path:", certifi.where())
+</code></pre>
+<h3 id="example-3-symmetric-encryption-with-cryptography-fernet-and-aesgcm"><a class="header" href="#example-3-symmetric-encryption-with-cryptography-fernet-and-aesgcm">Example 3: Symmetric Encryption with <code>cryptography</code> (<code>Fernet</code> and <code>AESGCM</code>)</a></h3>
+<p>Never roll your own crypto! Here is how <code>cryptography</code> handles symmetric encryption safely.</p>
+<pre><code class="language-python">import os
+from cryptography.fernet import Fernet
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+
+def demo_fernet() -&gt; None:
+    # Fernet uses AES-128-CBC (Cipher Block Chaining) + HMAC-SHA256 with safe defaults
+    key = Fernet.generate_key()
+    cipher = Fernet(key)
+
+    token = cipher.encrypt(b"secret API token")
+    plaintext = cipher.decrypt(token)
+    print("Fernet decrypted:", plaintext.decode("utf-8"))
+
+
+def demo_aes_gcm() -&gt; None:
+    # AES-256-GCM (an AEAD cipher like the ones used in TLS 1.3)
+    key = AESGCM.generate_key(bit_length=256)
+    aesgcm = AESGCM(key)
+    nonce = os.urandom(12)  # 96-bit unique nonce per encryption!
+    associated_data = b"user_id=42"
+
+    ciphertext = aesgcm.encrypt(nonce, b"hello TLS world", associated_data)
+    plaintext = aesgcm.decrypt(nonce, ciphertext, associated_data)
+    print("AES-GCM decrypted:", plaintext.decode("utf-8"))
+
+
+if __name__ == "__main__":
+    demo_fernet()
+    demo_aes_gcm()
+</code></pre>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): Generating a Self-Signed Dev Certificate with <code>cryptography</code></strong>
+For local HTTPS testing (<code>https://localhost:8443</code>), you can generate an Ed25519/ECDSA key and X.509 certificate in Python using <code>cryptography.x509.CertificateBuilder</code> with <code>SubjectAlternativeName([x509.DNSName("localhost")])</code>. Never use self-signed certs in production—use Let’s Encrypt or your cloud provider’s managed ACM/TLS certificates instead.</p>
+</blockquote>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Disabling verification with <code>verify=False</code> or <code>ssl._create_unverified_context()</code>:</strong>
+<ul>
+<li><em>Mistake:</em> Silencing an <code>SSLCertVerificationError</code> by turning off certificate checking (<code>requests.get(url, verify=False)</code>). This completely defeats HTTPS authentication and leaves you wide open to Man-in-the-Middle attacks!</li>
+<li><em>Fix:</em> Fix the root cause—install <code>certifi</code>, pass <code>cafile=certifi.where()</code>, or add your company’s internal Root CA to the <code>verify=</code> path.</li>
+</ul>
+</li>
+<li><strong>Omitting <code>server_hostname</code> in <code>context.wrap_socket()</code>:</strong>
+<ul>
+<li><em>Mistake:</em> Calling <code>context.wrap_socket(sock)</code> without <code>server_hostname=hostname</code>. Without it, SNI isn’t sent (many CDNs/servers return the wrong cert or drop the connection) and hostname verification cannot run.</li>
+<li><em>Fix:</em> Always pass <code>server_hostname=hostname</code>.</li>
+</ul>
+</li>
+<li><strong>Reusing the same nonce in <code>AESGCM</code>:</strong>
+<ul>
+<li><em>Mistake:</em> Hardcoding <code>nonce = b"0" * 12</code> when encrypting multiple messages with the same <code>AESGCM</code> key. Reusing a nonce with AES-GCM catastrophically breaks confidentiality and integrity.</li>
+<li><em>Fix:</em> Generate a fresh <code>os.urandom(12)</code> for every encryption, or use <code>Fernet</code> which handles nonces/<strong>IVs</strong> (<em>Initialization Vector</em> — a random starting value) automatically.</li>
+</ul>
+</li>
+<li><strong>Confusing TLS encryption with end-to-end encryption or password hashing:</strong>
+<ul>
+<li><em>Mistake:</em> Thinking “we use HTTPS, so we can store plaintext passwords in our database.” HTTPS only protects data <strong>in transit</strong> between client and server—not <strong>at rest</strong> in your database.</li>
+<li><em>Fix:</em> Always hash passwords with <code>argon2</code> or <code>bcrypt</code> (covered in Chapter 7).</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>TLS Termination at Reverse Proxies:</strong> In production, <strong>Nginx</strong>, <strong>Caddy</strong>, <strong>Cloudflare</strong>, or an <strong>AWS ALB</strong> usually terminates HTTPS at the edge (handling Let’s Encrypt / ACM certificates and TLS 1.3), then forwards plain HTTP (or internal mTLS) to your Python Uvicorn/Gunicorn workers.</li>
+<li><strong>Mutual TLS (mTLS):</strong> In zero-trust microservice architectures or banking APIs, <em>both</em> the server and the client present X.509 certificates so the server also verifies the caller’s identity at the TLS layer.</li>
+<li><strong>Strict Transport Security (HSTS):</strong> Servers send <code>Strict-Transport-Security: max-age=31536000; includeSubDomains</code> so browsers refuse to ever downgrade to plain <code>http://</code>.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept</th><th style="text-align: left">Key Takeaway</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>HTTPS</strong></td><td style="text-align: left">HTTP over TLS (port <code>443</code>); guarantees <strong>Confidentiality</strong>, <strong>Integrity</strong>, <strong>Authentication</strong></td></tr>
+<tr><td style="text-align: left"><strong>Symmetric Crypto</strong></td><td style="text-align: left">1 shared key (<code>AES-GCM</code>, <code>ChaCha20-Poly1305</code>); super fast; encrypts bulk traffic</td></tr>
+<tr><td style="text-align: left"><strong>Asymmetric Crypto</strong></td><td style="text-align: left">Public + Private key pair (<code>X25519</code>, <code>ECDSA</code>, <code>RSA</code>); slow; used in handshake only</td></tr>
+<tr><td style="text-align: left"><strong>Forward Secrecy</strong></td><td style="text-align: left">Ephemeral keys (<code>ECDHE</code>) per session; stolen server key cannot decrypt past traffic</td></tr>
+<tr><td style="text-align: left"><strong>X.509 Certificate</strong></td><td style="text-align: left">Digital passport binding <code>domain (SAN)</code> + <code>public key</code> + <code>dates</code>, signed by a CA</td></tr>
+<tr><td style="text-align: left"><strong>Certificate Authority</strong></td><td style="text-align: left">Trusted issuer (Root CA → Intermediate CA → Leaf Cert); Root CAs live in trust store</td></tr>
+<tr><td style="text-align: left"><strong>TLS 1.3 Handshake</strong></td><td style="text-align: left"><strong>1 RTT</strong>: <code>ClientHello</code> (<code>key_share</code>, SNI) → <code>ServerHello</code> + encrypted cert/verify → HTTP</td></tr>
+<tr><td style="text-align: left"><strong>Cert Validation</strong></td><td style="text-align: left">Checks: 1) Trusted CA chain, 2) Not expired, 3) Hostname matches SAN, 4) Not revoked</td></tr>
+<tr><td style="text-align: left"><strong><code>ssl</code> &amp; <code>certifi</code></strong></td><td style="text-align: left"><code>ssl.create_default_context(cafile=certifi.where())</code> for verified Python TLS</td></tr>
+<tr><td style="text-align: left"><strong><code>cryptography</code></strong></td><td style="text-align: left">PyCA library for <code>Fernet</code>, <code>AESGCM</code>, keys, and X.509 certificates</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Live TLS Inspector:</strong> Modify Example 1 (<code>inspect_tls_connection</code>) to accept a list of domains (e.g., <code>["python.org", "github.com", "pypi.org"]</code>) and print each domain’s negotiated TLS version, cipher, and certificate expiration date.</li>
+<li><strong>Hostname Mismatch Test:</strong> Connect to an IP address directly (e.g., <code>1.1.1.1</code> on port <code>443</code>) while passing <code>server_hostname="wrong.example.com"</code> to <code>wrap_socket()</code>, and catch <code>ssl.SSLCertVerificationError</code> to observe certificate validation in action.</li>
+<li><strong>Tamper Detection with <code>AESGCM</code>:</strong> In Example 3 (<code>demo_aes_gcm</code>), flip 1 byte in <code>ciphertext</code> (or change <code>associated_data</code>) before calling <code>aesgcm.decrypt(...)</code>, and observe <code>cryptography.exceptions.InvalidTag</code> being raised.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Check yourself without looking back:</p>
+<ul>
+<li><input disabled="" type="checkbox"> What are the three security guarantees HTTPS provides over plain HTTP?</li>
+<li><input disabled="" type="checkbox"> Why does TLS use <strong>both</strong> asymmetric and symmetric cryptography instead of just one?</li>
+<li><input disabled="" type="checkbox"> What are the four checks a client performs during <strong>certificate validation</strong>?</li>
+<li><input disabled="" type="checkbox"> How does <strong>TLS 1.3</strong> achieve a <strong>1-RTT</strong> handshake and <strong>Forward Secrecy</strong>?</li>
+<li><input disabled="" type="checkbox"> When should you use Python’s <code>ssl</code> + <code>certifi</code> vs. the <code>cryptography</code> library, and why should you never set <code>verify=False</code> in production?</li>
+</ul>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch06-rest-api-design.html">Chapter 6: REST API Design →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-07-networking-web-fundamentals/ch04-http-protocol.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-07-networking-web-fundamentals/ch06-rest-api-design.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-07-networking-web-fundamentals/ch04-http-protocol.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-07-networking-web-fundamentals/ch06-rest-api-design.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

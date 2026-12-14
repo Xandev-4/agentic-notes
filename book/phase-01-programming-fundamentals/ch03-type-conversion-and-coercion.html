@@ -1,0 +1,709 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 3: Type Conversion and Coercion - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-3-type-conversion-and-coercion"><a class="header" href="#chapter-3-type-conversion-and-coercion">Chapter 3: Type Conversion and Coercion</a></h1>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Imagine you are baking a cake using a recipe written in grams, but your kitchen scale only measures in ounces. Or imagine you have the number <code>25</code> written on a sticky note (text), and you need to add <code>5</code> to it in your calculator (math). You can’t feed a paper sticky note directly into a calculator—you have to <strong>convert</strong> what’s written on it into an actual number first.</p>
+<p>In Python, every piece of data has a <strong>type</strong> (like an integer <code>int</code>, a decimal <code>float</code>, text <code>str</code>, or a truth value <code>bool</code>). Sometimes Python automatically converts types behind the scenes (<strong>coercion</strong> / <strong>implicit conversion</strong>), and other times you must tell Python to convert a value yourself (<strong>casting</strong> / <strong>explicit conversion</strong>).</p>
+<p>Understanding how Python converts types—and when it refuses to—is one of the most important skills in programming. It prevents mysterious crashes (<code>TypeError</code>, <code>ValueError</code>), explains weird math quirks (<code>0.1 + 0.2</code>), and teaches you how to safely turn messy user input into clean, reliable data.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before reading this chapter, you should be comfortable with:</p>
+<ul>
+<li><strong>Variables and assignment</strong> (<code>x = 10</code>, <code>name = "Alice"</code>) from <a href="./ch01-variables-names-and-assignment.html">Chapter 1</a>.</li>
+<li><strong>Basic Python data types</strong> (<code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>, <code>None</code>) from <a href="./ch02-built-in-scalar-types-and-values.html">Chapter 2</a>.</li>
+<li>Basic arithmetic (<code>+</code>, <code>-</code>, <code>*</code>) and using <code>print()</code> and <code>type()</code> to inspect values.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-explicit-conversion-int-float-str-bool-list-tuple-set"><a class="header" href="#31-explicit-conversion-int-float-str-bool-list-tuple-set">3.1 Explicit Conversion (<code>int()</code>, <code>float()</code>, <code>str()</code>, <code>bool()</code>, <code>list()</code>, <code>tuple()</code>, <code>set()</code>)</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Explicit conversion is like taking a Euro bill to a currency exchange counter and explicitly asking: <em>“Please convert this into US Dollars.”</em> Nothing happens by accident—you are in full control and asking for a specific new form.</p>
+<p><strong>Technical Definition:</strong>
+Explicit type conversion (often called <em>type casting</em>) uses Python’s built-in constructor functions—<code>int()</code>, <code>float()</code>, <code>str()</code>, <code>bool()</code>, <code>list()</code>, <code>tuple()</code>, and <code>set()</code>—to create a new object of the target type from an existing value.</p>
+<ul>
+<li><strong><code>int(x)</code></strong>: Converts a number or a numeric string into a whole integer. Note: when given a <code>float</code>, <code>int()</code> <strong>truncates</strong> (chops off) the decimal part toward zero—it does <em>not</em> round!</li>
+<li><strong><code>float(x)</code></strong>: Converts an integer or numeric string into a floating-point (decimal) number.</li>
+<li><strong><code>str(x)</code></strong>: Converts <em>almost any</em> Python object into its human-readable text representation.</li>
+<li><strong><code>bool(x)</code></strong>: Converts any value to <code>True</code> or <code>False</code> according to Python’s truthiness rules.</li>
+<li><strong><code>list(x)</code></strong>, <strong><code>tuple(x)</code></strong>, <strong><code>set(x)</code></strong>: Convert any <em>iterable</em> (a collection you can loop over, like a string, list, tuple, or range) into a <code>list</code> (ordered, changeable), <code>tuple</code> (ordered, unchangeable), or <code>set</code> (unordered, unique items only).</li>
+</ul>
+<pre><code class="language-python">print(int(3.9))         # 3  (decimal part is chopped off, not rounded!)
+print(int(-3.9))        # -3 (chopped toward zero)
+print(int("42"))        # 42
+print(float(5))         # 5.0
+print(float("3.14"))    # 3.14
+print(str(100))         # "100"
+print(bool(0))          # False
+print(bool("hello"))    # True
+
+print(list("abc"))      # ['a', 'b', 'c']
+print(tuple([1, 2, 3])) # (1, 2, 3)
+print(set([1, 2, 2, 3]))# {1, 2, 3} (duplicates removed!)
+</code></pre>
+<blockquote>
+<p><strong>Note:</strong> Calling <code>int("3.14")</code> raises a <code>ValueError</code> because <code>"3.14"</code> is not a whole-number string. To convert <code>"3.14"</code> to an integer, convert it to <code>float</code> first: <code>int(float("3.14"))</code> -&gt; <code>3</code>.</p>
+</blockquote>
+<hr>
+<h3 id="32-implicit-numeric-promotion"><a class="header" href="#32-implicit-numeric-promotion">3.2 Implicit Numeric Promotion</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Suppose you pour a small cup of water (<code>int</code>) into a large measuring pitcher (<code>float</code>) and add a splash of juice (<code>float</code>). To hold everything without spilling or losing precision, the final measurement is tracked in the larger, more detailed pitcher (<code>float</code>).</p>
+<p><strong>Technical Definition:</strong>
+When you mix different numeric types in an arithmetic operation (such as <code>int</code> and <code>float</code>, or <code>bool</code> and <code>int</code>), Python automatically <em>promotes</em> the narrower type to the wider type so no precision is lost. This is called <strong>implicit type conversion</strong> or <strong>coercion</strong>.</p>
+<p>The numeric promotion hierarchy in Python is:
+<code>bool</code> -&gt; <code>int</code> -&gt; <code>float</code> -&gt; <code>complex</code></p>
+<pre><code class="language-python">result1 = 5 + 2.0      # int + float -&gt; float (7.0)
+result2 = True + 4     # bool + int  -&gt; int   (5, because True == 1)
+result3 = False + 2.5  # bool + float -&gt; float (2.5, because False == 0)
+result4 = 3 + 4j       # int + complex -&gt; complex (3+4j)
+
+print(type(result1))   # &lt;class 'float'&gt;
+print(type(result2))   # &lt;class 'int'&gt;
+</code></pre>
+<p>Also, regular division <code>/</code> <em>always</em> produces a <code>float</code> in Python 3, even when dividing two integers evenly:</p>
+<pre><code class="language-python">print(10 / 2)          # 5.0 (&lt;class 'float'&gt;)
+</code></pre>
+<hr>
+<h3 id="33-no-implicit-strint-coercion-and-typeerror"><a class="header" href="#33-no-implicit-strint-coercion-and-typeerror">3.3 No Implicit <code>str</code>/<code>int</code> Coercion and <code>TypeError</code></a></h3>
+<p><strong>Everyday Analogy:</strong>
+Imagine someone hands you a piece of paper with <code>"5"</code> written on it and five actual apples, and asks: <em>“What is paper-5 plus 5 apples?”</em> Did they want the number <code>10</code>, or did they want <code>"55"</code> written on paper? Because it’s ambiguous, a careful assistant refuses to guess and asks you to clarify.</p>
+<p><strong>Technical Definition:</strong>
+Unlike languages such as JavaScript or PHP, Python is <strong>strongly typed</strong>. It refuses to guess whether <code>"5" + 3</code> means numeric addition (<code>8</code>) or string concatenation (<code>"53"</code>). Mixing <code>str</code> and <code>int</code> with <code>+</code> raises a <code>TypeError</code>.</p>
+<pre><code class="language-python">age = 25
+# print("I am " + age + " years old")  # TypeError: can only concatenate str (not "int") to str
+
+# Fix 1: Explicit conversion
+print("I am " + str(age) + " years old")
+
+# Fix 2: f-string (recommended! Automatically calls str() cleanly)
+print(f"I am {age} years old")
+</code></pre>
+<p>And if you want math instead of text:</p>
+<pre><code class="language-python">user_input = "5"
+# print(user_input + 3)      # TypeError!
+print(int(user_input) + 3)   # 8
+</code></pre>
+<hr>
+<h3 id="34-truthiness-protocol-__bool__-and-__len__"><a class="header" href="#34-truthiness-protocol-__bool__-and-__len__">3.4 Truthiness Protocol: <code>__bool__</code> and <code>__len__</code></a></h3>
+<blockquote>
+<p><strong>Beginner Note:</strong> For now, you only need to call <code>str()</code>, <code>repr()</code>, <code>int()</code>, and <code>bool()</code>. Treat <code>__dunder__</code> names (<code>__bool__</code>, <code>__len__</code>, <code>__str__</code>, <code>__repr__</code>) as under-the-hood info—you won’t need to write them yourself until Phase 2!</p>
+</blockquote>
+<p><strong>Everyday Analogy:</strong>
+Imagine checking if a box has anything useful inside. If the box is a light switch, you just look at whether it’s ON or OFF. If the box is a backpack, you look inside to see if it has any items—an empty backpack is “nothing” (<code>False</code>), while a backpack with at least one book is “something” (<code>True</code>).</p>
+<p><strong>Technical Definition:</strong>
+In Python, any object can be tested for truthiness (e.g., in an <code>if</code> statement or <code>bool(obj)</code>). Behind the scenes, Python checks two <strong>secret hooks</strong> (officially called <em>dunder methods</em>—short for “double underscore” methods, which you’ll build yourself in Phase 2):</p>
+<ol>
+<li>First, Python looks for <code>__bool__()</code>. If the object defines it, Python calls it and expects <code>True</code> or <code>False</code>.</li>
+<li>If <code>__bool__()</code> is not defined, Python falls back to <code>__len__()</code>. If <code>__len__()</code> returns <code>0</code>, the object is considered <code>False</code>; if it returns anything greater than <code>0</code>, the object is <code>True</code>.</li>
+<li>If <em>neither</em> <code>__bool__()</code> nor <code>__len__()</code> is defined, the object defaults to <code>True</code>.</li>
+</ol>
+<p><strong>Always Falsy values in Python:</strong></p>
+<ul>
+<li><code>False</code>, <code>None</code></li>
+<li>Zero of any numeric type: <code>0</code>, <code>0.0</code>, <code>0j</code></li>
+<li>Empty sequences and collections: <code>""</code>, <code>[]</code>, <code>()</code>, <code>{}</code>, <code>set()</code>, <code>range(0)</code></li>
+</ul>
+<pre><code class="language-python">print(bool(""))          # False (__len__ returns 0)
+print(bool("hi"))        # True  (__len__ returns 2)
+print(bool([]))          # False (__len__ returns 0)
+print(bool([0]))         # True  (__len__ returns 1! The list is NOT empty)
+print(bool(0))           # False (__bool__ returns False)
+print(bool(None))        # False (__bool__ returns False)
+</code></pre>
+<hr>
+<h3 id="35-__str__-vs-__repr__"><a class="header" href="#35-__str__-vs-__repr__">3.5 <code>__str__</code> vs <code>__repr__</code></a></h3>
+<p><strong>Everyday Analogy:</strong>
+Think of a car. For a regular driver, the car’s <strong>display</strong> (<code>__str__</code>) says <em>“2024 Red Sedan”</em>. For a mechanic in a repair shop, the car’s <strong>inspection label</strong> (<code>__repr__</code>) says <em>“Vehicle(make=‘Toyota’, year=2024, color=‘Red’, vin=‘1HGCM82633A’)”</em>. One is friendly for humans; the other is exact and unambiguous for developers.</p>
+<p><strong>Technical Definition:</strong>
+Python objects have two secret hooks for turning themselves into text:</p>
+<ul>
+<li><strong><code>__str__()</code></strong>: Returns the <strong>informal, human-readable</strong> string representation. Used by <code>str(obj)</code> and <code>print(obj)</code>.</li>
+<li><strong><code>__repr__()</code></strong>: Returns the <strong>official, unambiguous, developer-focused</strong> string representation (ideally valid Python code that could recreate the object). Used by <code>repr(obj)</code> and when you inspect a variable in the interactive Python shell.</li>
+</ul>
+<p>If an object only defines <code>__repr__</code> and not <code>__str__</code>, Python falls back to <code>__repr__</code> when <code>str()</code> or <code>print()</code> is called.</p>
+<p>Look at how <code>str()</code> and <code>repr()</code> behave differently on a string or a <code>datetime</code> object:</p>
+<pre><code class="language-python">text = "Hello\nWorld"
+print(str(text))
+# Output:
+# Hello
+# World
+
+print(repr(text))
+# Output: 'Hello\nWorld'  (shows quotes and the literal \n!)
+
+import datetime
+today = datetime.date(2026, 12, 11)
+print(str(today))   # 2026-12-11
+print(repr(today))  # datetime.date(2026, 12, 11)
+</code></pre>
+<hr>
+<h3 id="36-__int__-__float__-and-__index__"><a class="header" href="#36-__int__-__float__-and-__index__">3.6 <code>__int__</code>, <code>__float__</code>, and <code>__index__</code></a></h3>
+<p><strong>Everyday Analogy:</strong>
+Imagine a VIP pass that can be scanned at different gates. One gate asks <em>“What is your whole-number ID?”</em> (<code>__int__</code>), another asks <em>“What is your exact decimal balance?”</em> (<code>__float__</code>), and a third gate—the seating-row scanner—refuses approximations and asks <em>“Are you strictly an exact whole position number?”</em> (<code>__index__</code>).</p>
+<p><strong>Technical Definition:</strong>
+These three secret hooks tell Python how an object converts into numbers:</p>
+<ul>
+<li><strong><code>__int__()</code></strong>: Called by <code>int(obj)</code>. Converts an object to an <code>int</code> (even if information like decimals is lost, e.g., <code>float.__int__</code> drops <code>.9</code> from <code>3.9</code>).</li>
+<li><strong><code>__float__()</code></strong>: Called by <code>float(obj)</code>. Converts an object to a <code>float</code>.</li>
+<li><strong><code>__index__()</code></strong>: Called when Python needs an <strong>exact, lossless integer</strong>—such as indexing a list (<code>my_list[i]</code>), slicing (<code>my_list[a:b]</code>), or converting to binary/hex (<code>bin(x)</code>, <code>hex(x)</code>).</li>
+</ul>
+<p>Why does <code>__index__</code> exist separately from <code>__int__</code>? Because <code>3.9</code> has <code>__int__()</code> (it can be truncated to <code>3</code>), but it does <strong>not</strong> have <code>__index__()</code>! Python refuses to let you write <code>my_list[3.9]</code> because <code>3.9</code> is not an exact position—silently truncating it could hide a serious bug.</p>
+<pre><code class="language-python">items = ["a", "b", "c", "d"]
+print(items[2])        # 'c' (int implements __index__)
+print(items[True])     # 'b' (bool is a subclass of int, so True == 1 implements __index__)
+# print(items[2.0])    # TypeError: list indices must be integers or slices, not float
+print(bin(10))         # '0b1010' (uses __index__)
+</code></pre>
+<hr>
+<h3 id="37-parsing-numbers-from-strings-and-handling-valueerror"><a class="header" href="#37-parsing-numbers-from-strings-and-handling-valueerror">3.7 Parsing Numbers from Strings and Handling <code>ValueError</code></a></h3>
+<p><strong>Everyday Analogy:</strong>
+Reading a handwritten price tag: <code>"$19.99"</code> or <code>"  42  "</code> or <code>"free"</code>. If someone hands you <code>"  42  "</code>, you can ignore the spaces and read <code>42</code>. If someone hands you <code>"free"</code>, you can’t turn it into a number—you have to handle that gracefully instead of panicking.</p>
+<p><strong>Technical Definition:</strong>
+<em>Parsing</em> means reading text and extracting a structured value (like a number). <code>int()</code> and <code>float()</code> automatically strip leading/trailing whitespace, and <code>int(text, base)</code> can even parse numbers in other bases (like binary <code>base=2</code> or hexadecimal <code>base=16</code>).</p>
+<p>If the string cannot be parsed as a valid number, Python raises a <strong><code>ValueError</code></strong>.</p>
+<pre><code class="language-python">print(int("  42  "))       # 42 (whitespace ignored)
+print(int("1010", 2))      # 10 (binary string -&gt; integer)
+print(int("FF", 16))       # 255 (hex string -&gt; integer)
+print(float("  -3.14 "))   # -3.14
+print(float("inf"))        # inf (special float infinity)
+</code></pre>
+<p>Common pitfalls that raise <code>ValueError</code>:</p>
+<pre><code class="language-python"># int("3.14")     # ValueError: invalid literal for int() with base 10: '3.14'
+# int("1,000")    # ValueError: commas are not allowed in numeric strings!
+# int("")         # ValueError: empty string
+# float("abc")    # ValueError: not a number
+</code></pre>
+<p>To handle bad input safely, clean the string first (e.g., <code>.strip()</code>, <code>.replace(",", "")</code>) and wrap the conversion in a <code>try / except ValueError</code> block <em>(a safety net that catches errors instead of crashing — covered fully in Ch 11)</em>:</p>
+<pre><code class="language-python">raw = " 1,250 "
+cleaned = raw.strip().replace(",", "")
+try:
+    amount = int(cleaned)
+    print(f"Parsed amount: {amount}")
+except ValueError:
+    print("Please enter a valid whole number.")
+</code></pre>
+<hr>
+<h3 id="38-rounding-round-with-bankers-rounding-floor-ceil-trunc"><a class="header" href="#38-rounding-round-with-bankers-rounding-floor-ceil-trunc">3.8 Rounding: <code>round()</code> with Banker’s Rounding, <code>floor</code>, <code>ceil</code>, <code>trunc</code></a></h3>
+<p><strong>Everyday Analogy:</strong>
+Imagine standing on a number line between two whole numbers, say <code>2</code> and <code>3</code>:</p>
+<ul>
+<li><strong><code>math.floor()</code></strong> always steps <strong>down</strong> toward negative infinity (like an elevator going to the floor below).</li>
+<li><strong><code>math.ceil()</code></strong> always steps <strong>up</strong> toward positive infinity (like looking up at the ceiling above you).</li>
+<li><strong><code>math.trunc()</code></strong> simply <strong>chops off</strong> the decimal part, moving toward zero.</li>
+<li><strong><code>round()</code></strong> goes to the nearest whole number—and when a number is <em>exactly halfway</em> (<code>.5</code>), Python uses <strong>Banker’s Rounding</strong> (round to the nearest <strong>even</strong> number) so that rounding thousands of numbers doesn’t bias the total upward!</li>
+</ul>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><code>round(number, ndigits=None)</code>: Built-in function using <strong>round-half-to-even</strong> (Banker’s rounding).</li>
+<li><code>math.floor(x)</code>: Returns the largest integer <code>&lt;= x</code>.</li>
+<li><code>math.ceil(x)</code>: Returns the smallest integer <code>&gt;= x</code>.</li>
+<li><code>math.trunc(x)</code>: Drops the fractional part (same as <code>int(x)</code> for floats).</li>
+</ul>
+<pre><code class="language-python">import math
+
+# Banker's rounding (round half to even):
+print(round(2.5))   # 2 (2 is even!)
+print(round(3.5))   # 4 (4 is even!)
+print(round(2.51))  # 3 (not halfway, rounds normally)
+print(round(3.14159, 2))  # 3.14 (2 decimal places)
+
+# Negative numbers highlight the difference between floor and trunc!
+print(math.floor(3.7))    # 3
+print(math.ceil(3.1))     # 4
+print(math.trunc(3.7))    # 3
+
+print(math.floor(-3.2))   # -4 (more negative = lower floor)
+print(math.ceil(-3.2))    # -3 (less negative = higher ceiling)
+print(math.trunc(-3.2))   # -3 (chops off .2 toward zero)
+</code></pre>
+<blockquote>
+<p><strong>Note on <code>round()</code> with floats:</strong> Because binary floats can’t represent every decimal exactly (e.g., <code>2.675</code> is actually <code>2.6749999999999998...</code> in memory), <code>round(2.675, 2)</code> gives <code>2.67</code> instead of <code>2.68</code>. For exact financial rounding, use <code>decimal.Decimal</code>!</p>
+</blockquote>
+<hr>
+<h3 id="39-comparing-across-types"><a class="header" href="#39-comparing-across-types">3.9 Comparing Across Types</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Can you ask <em>“Is the number 5 equal to the word ‘five’?”</em> You can definitely answer <em>“No, they are not equal”</em> (<code>False</code>). Can you ask <em>“Is 5 greater than ‘apple’?”</em> That question doesn’t make any sense—comparing apples and numbers for size is meaningless!</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong>Equality (<code>==</code> and <code>!=</code>)</strong> works across <em>any</em> two types without crashing:
+<ul>
+<li>Numeric types compare by mathematical value: <code>5 == 5.0</code> is <code>True</code>, <code>1 == True</code> is <code>True</code>, <code>0 == False</code> is <code>True</code>.</li>
+<li>Unrelated types are simply unequal: <code>5 == "5"</code> is <code>False</code>.</li>
+</ul>
+</li>
+<li><strong>Ordering (<code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>)</strong> works between compatible numeric types (<code>int</code>, <code>float</code>, <code>bool</code>), but raises <strong><code>TypeError</code></strong> when comparing incompatible types (like <code>int</code> and <code>str</code>, or <code>None</code> and <code>int</code>).</li>
+</ul>
+<pre><code class="language-python">print(5 == 5.0)     # True
+print(1 == True)    # True
+print(5 == "5")     # False (never raises an error)
+print(5 &lt; 5.5)      # True (int and float can be ordered)
+
+# print(5 &lt; "10")   # TypeError: '&lt;' not supported between instances of 'int' and 'str'
+# print(None &lt; 0)   # TypeError: '&lt;' not supported between instances of 'NoneType' and 'int'
+</code></pre>
+<hr>
+<h3 id="310-coercion-puzzles-true--true-01--02-5--3"><a class="header" href="#310-coercion-puzzles-true--true-01--02-5--3">3.10 Coercion Puzzles (<code>True + True</code>, <code>0.1 + 0.2</code>, <code>"5" * 3</code>)</a></h3>
+<p>Let’s solve three famous Python “gotchas” that surprise beginners:</p>
+<ol>
+<li><strong><code>True + True</code> -&gt; <code>2</code></strong>
+<ul>
+<li><strong>Why?</strong> In Python, <code>bool</code> is a subclass of <code>int</code> (<code>isinstance(True, int)</code> is <code>True</code>). <code>True</code> acts like <code>1</code> and <code>False</code> acts like <code>0</code> in math. So <code>True + True</code> is <code>1 + 1 = 2</code>.</li>
+</ul>
+</li>
+<li><strong><code>0.1 + 0.2</code> -&gt; <code>0.30000000000000004</code></strong>
+<ul>
+<li><strong>Why?</strong> Computers store <code>float</code>s in binary (base 2), not decimal (base 10). Just as <code>1/3</code> is <code>0.33333...</code> forever in decimal, <code>0.1</code> and <code>0.2</code> repeat forever in binary. The tiny rounding difference at the 17th decimal place becomes visible when added! Use <code>math.isclose(0.1 + 0.2, 0.3)</code> or <code>decimal.Decimal("0.1") + decimal.Decimal("0.2")</code> when exactness matters.</li>
+</ul>
+</li>
+<li><strong><code>"5" * 3</code> -&gt; <code>"555"</code></strong>
+<ul>
+<li><strong>Why?</strong> While <code>"5" + 3</code> is a <code>TypeError</code>, multiplying a string by an integer means <strong>repetition</strong>! <code>"5" * 3</code> repeats <code>"5"</code> three times. Similarly, <code>[0] * 4</code> creates <code>[0, 0, 0, 0]</code>.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 id="311-lbyl-vs-eafp-for-conversions"><a class="header" href="#311-lbyl-vs-eafp-for-conversions">3.11 LBYL vs EAFP for Conversions</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Imagine you want to cross a frozen pond:</p>
+<ul>
+<li><strong>LBYL (Look Before You Leap):</strong> You tap the ice with a stick, measure its thickness, check the weather forecast, and <em>then</em> step onto it.</li>
+<li><strong>EAFP (Easier to Ask Forgiveness than Permission):</strong> You step onto the pond ready to catch yourself if a crack appears.</li>
+</ul>
+<p><strong>Technical Definition:</strong>
+There are two coding styles for safely converting data:</p>
+<ol>
+<li><strong>LBYL (Look Before You Leap):</strong> Check conditions <em>before</em> converting (e.g., using <code>.isdigit()</code>).</li>
+<li><strong>EAFP (Easier to Ask Forgiveness than Permission):</strong> Try the conversion inside <code>try / except ValueError</code> and handle failure if it happens.</li>
+</ol>
+<p>In Python, <strong>EAFP is generally preferred</strong> for conversions! Why? Because LBYL checks like <code>.isdigit()</code> have tricky edge cases:</p>
+<ul>
+<li><code>"-42".isdigit()</code> is <code>False</code> (because of the minus sign <code>-</code>!).</li>
+<li><code>"3.14".isdigit()</code> is <code>False</code> (because of the dot <code>.</code>!).</li>
+<li><code>"²".isdigit()</code> (superscript 2) is <code>True</code>, even though <code>int("²")</code> crashes with <code>ValueError</code>!</li>
+</ul>
+<pre><code class="language-python"># LBYL (Fragile! Fails on negative numbers like "-5")
+text = "-5"
+if text.isdigit():
+    num = int(text)
+else:
+    num = None
+print("LBYL result:", num)  # None (Oops! -5 IS a valid integer!)
+
+# EAFP (Pythonic, clean, handles negatives, whitespace, and edge cases)
+try:
+    num = int(text)
+except ValueError:
+    num = None
+print("EAFP result:", num)  # -5
+</code></pre>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph LBYL["LBYL: Look Before You Leap"]
+        L1["Input text"] --&gt; L2{"if text.isdigit()"}
+        L2 -- "True" --&gt; L3["int(text)"]
+        L2 -- "False" --&gt; L4["Handle invalid (e.g. '-5' fails!)"]
+    end
+    subgraph EAFP["EAFP: Ask Forgiveness"]
+        E1["Input text"] --&gt; E2["try: int(text)"]
+        E2 -- "Success" --&gt; E3["Use integer"]
+        E2 -- "ValueError" --&gt; E4["except ValueError: handle error"]
+    end
+</code></pre>
+<hr>
+<h3 id="312-best-practices-for-avoiding-conversion-bugs"><a class="header" href="#312-best-practices-for-avoiding-conversion-bugs">3.12 Best Practices for Avoiding Conversion Bugs</a></h3>
+<ol>
+<li><strong>Convert at the boundary:</strong> Parse <code>input()</code>, JSON, CSV, or environment variables into proper types (<code>int</code>, <code>float</code>, <code>bool</code>) <em>immediately</em> when they enter your program, rather than carrying strings around.</li>
+<li><strong>Use <code>f-strings</code> for display:</strong> Instead of <code>"Total: " + str(total)</code>, write <code>f"Total: {total}"</code>—it’s cleaner and never causes <code>TypeError</code>.</li>
+<li><strong>Never use <code>float</code> for money:</strong> Use <code>decimal.Decimal</code> (initialized from strings, like <code>Decimal("19.99")</code>) or store cents as <code>int</code> (<code>1999</code>).</li>
+<li><strong>Watch out for <code>bool("False")</code>:</strong> Calling <code>bool("False")</code> returns <code>True</code> because <code>"False"</code> is a non-empty string! To parse boolean text, check explicitly: <code>text.strip().lower() in ("true", "1", "yes")</code>.</li>
+<li><strong>Use EAFP (<code>try/except ValueError</code>)</strong> rather than <code>.isdigit()</code> when parsing user input.</li>
+<li><strong>Use <code>math.isclose()</code></strong> instead of <code>==</code> when comparing floating-point results.</li>
+</ol>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>When you call a conversion function like <code>int(x)</code> or <code>str(x)</code>, Python doesn’t have one giant <code>if/elif</code> list inside the language. Instead, it uses <strong>protocols</strong> (agreed-upon secret hooks/dunder methods):</p>
+<ol>
+<li>You call <code>str(obj)</code>.</li>
+<li>Python asks <code>obj</code>: <em>“Do you have a <code>__str__</code> method?”</em> If yes, it runs <code>obj.__str__()</code>. If not, it falls back to <code>obj.__repr__()</code>.</li>
+<li>You call <code>bool(obj)</code> (or write <code>if obj:</code>).</li>
+<li>Python asks <code>obj</code>: <em>“Do you have <code>__bool__</code>?”</em> If yes, it runs it. If not, <em>“Do you have <code>__len__</code>?”</em> If yes, it checks whether <code>len(obj) != 0</code>. Otherwise, it returns <code>True</code>.</li>
+<li>You write <code>a + b</code> where <code>a</code> is an <code>int</code> and <code>b</code> is a <code>float</code>.</li>
+<li>Python asks <code>a</code> (<code>int.__add__(b)</code>): <em>“Do you know how to add a <code>float</code>?”</em> The <code>int</code> replies <code>NotImplemented</code>. Python then turns to <code>b</code> (<code>float.__radd__(a)</code>): <em>“Do you know how to add an <code>int</code>?”</em> The <code>float</code> promotes <code>a</code> to a <code>float</code> and returns the <code>float</code> sum!</li>
+</ol>
+<p>This design makes Python extensible: any new type you create in Phase 2 can plug seamlessly into <code>int()</code>, <code>str()</code>, <code>bool()</code>, and <code>+</code> just by defining these hooks.</p>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-safe-receipt-total-calculator-handling-user-input"><a class="header" href="#example-1-safe-receipt-total-calculator-handling-user-input">Example 1: Safe Receipt Total Calculator (Handling User Input)</a></h3>
+<pre><code class="language-python">def parse_price(raw_text: str) -&gt; float | None:
+    """Safely parse a price string like '$19.99' or ' 1,200.50 ' into a float."""
+    cleaned = raw_text.strip().lstrip("$").replace(",", "")
+    try:
+        return float(cleaned)
+    except ValueError:
+        return None
+
+# Step 1: Test with messy real-world inputs
+inputs = ["$19.99", " 1,200.50 ", "free", "-5.00"]
+prices = []
+
+for item in inputs:
+    parsed = parse_price(item)
+    if parsed is not None and parsed &gt;= 0:
+        prices.append(parsed)
+    else:
+        print(f"Skipping invalid price: {item!r}")
+
+# Step 2: Sum and format
+total = sum(prices)
+print(f"Valid prices: {prices}")
+print(f"Total: ${total:.2f}")
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Skipping invalid price: 'free'
+Skipping invalid price: '-5.00'
+Valid prices: [19.99, 1200.5]
+Total: $1220.49
+</code></pre>
+<h3 id="example-2-exploring-round-floor-ceil-trunc-side-by-side"><a class="header" href="#example-2-exploring-round-floor-ceil-trunc-side-by-side">Example 2: Exploring <code>round()</code>, <code>floor()</code>, <code>ceil()</code>, <code>trunc()</code> Side by Side</a></h3>
+<pre><code class="language-python">import math
+
+numbers = [2.5, 3.5, 2.7, -2.5, -2.7]
+
+print(f"{'Num':&gt;6} | {'round':&gt;5} | {'floor':&gt;5} | {'ceil':&gt;5} | {'trunc':&gt;5}")
+print("-" * 38)
+for n in numbers:
+    print(f"{n:&gt;6} | {round(n):&gt;5} | {math.floor(n):&gt;5} | {math.ceil(n):&gt;5} | {math.trunc(n):&gt;5}")
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">   Num | round | floor |  ceil | trunc
+--------------------------------------
+   2.5 |     2 |     2 |     3 |     2
+   3.5 |     4 |     3 |     4 |     3
+   2.7 |     3 |     2 |     3 |     2
+  -2.5 |    -2 |    -3 |    -2 |    -2
+  -2.7 |    -3 |    -3 |    -2 |    -2
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Expecting <code>bool("False")</code> to be <code>False</code>:</strong>
+<ul>
+<li><code>"False"</code> is a 5-character string, so <code>bool("False")</code> is <code>True</code>! Only an <em>empty</em> string <code>""</code> is <code>False</code>.</li>
+</ul>
+</li>
+<li><strong>Calling <code>int("3.14")</code> directly:</strong>
+<ul>
+<li><code>int()</code> only accepts whole-number strings. Use <code>int(float("3.14"))</code> or <code>round(float("3.14"))</code>.</li>
+</ul>
+</li>
+<li><strong>Forgetting <code>input()</code> always returns a <code>str</code>:</strong>
+<ul>
+<li><code>age = input("Age: ")</code> followed by <code>age + 1</code> crashes with <code>TypeError</code>. Always convert: <code>age = int(input("Age: "))</code>.</li>
+</ul>
+</li>
+<li><strong>Assuming <code>round(2.5)</code> gives <code>3</code>:</strong>
+<ul>
+<li>Python uses Banker’s rounding (<code>round(2.5) == 2</code>, <code>round(3.5) == 4</code>) to avoid upward bias.</li>
+</ul>
+</li>
+<li><strong>Using <code>.isdigit()</code> to validate numbers:</strong>
+<ul>
+<li><code>"-5".isdigit()</code> and <code>"3.14".isdigit()</code> both return <code>False</code>. Use <code>try / except ValueError</code> (EAFP) instead.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>Web APIs &amp; JSON:</strong> Data from web forms or query parameters (<code>/search?page=2&amp;limit=50</code>) arrives as strings. Backends convert <code>"2"</code> to <code>int</code> and handle <code>ValueError</code> by returning an HTTP <code>400 Bad Request</code> error.</li>
+<li><strong>Environment Variables:</strong> Configuration values like <code>PORT=8000</code> or <code>DEBUG=true</code> are always read from the OS as strings (<code>os.environ["PORT"]</code>) and must be explicitly parsed into <code>int</code> or <code>bool</code>.</li>
+<li><strong>Financial &amp; E-commerce Systems:</strong> Prices are converted from strings to <code>Decimal</code> or integer cents to avoid <code>0.1 + 0.2 != 0.3</code> rounding bugs.</li>
+<li><strong>Data Cleaning (CSV/Excel):</strong> Empty cells (<code>""</code>) or <code>"N/A"</code> strings are safely parsed using EAFP (<code>try / except ValueError</code>) into <code>float</code> or <code>None</code>.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Conversion / Concept</th><th style="text-align: left">Syntax / Example</th><th style="text-align: left">Result</th><th style="text-align: left">Notes</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">To integer</td><td style="text-align: left"><code>int("42")</code>, <code>int(3.9)</code></td><td style="text-align: left"><code>42</code>, <code>3</code></td><td style="text-align: left">Truncates floats toward zero; <code>ValueError</code> on <code>"3.9"</code></td></tr>
+<tr><td style="text-align: left">To float</td><td style="text-align: left"><code>float("3.14")</code>, <code>float(5)</code></td><td style="text-align: left"><code>3.14</code>, <code>5.0</code></td><td style="text-align: left">Handles <code>"inf"</code>, <code>"-inf"</code>, <code>"nan"</code></td></tr>
+<tr><td style="text-align: left">To string</td><td style="text-align: left"><code>str(123)</code></td><td style="text-align: left"><code>"123"</code></td><td style="text-align: left">Calls <code>__str__</code>, falls back to <code>__repr__</code></td></tr>
+<tr><td style="text-align: left">To boolean</td><td style="text-align: left"><code>bool("")</code>, <code>bool([0])</code></td><td style="text-align: left"><code>False</code>, <code>True</code></td><td style="text-align: left">Calls <code>__bool__</code>, falls back to <code>__len__ != 0</code></td></tr>
+<tr><td style="text-align: left">To collection</td><td style="text-align: left"><code>list("ab")</code>, <code>set([1,1])</code></td><td style="text-align: left"><code>['a','b']</code>, <code>{1}</code></td><td style="text-align: left"><code>set()</code> removes duplicates</td></tr>
+<tr><td style="text-align: left">Numeric promotion</td><td style="text-align: left"><code>3 + 2.0</code>, <code>True + 2</code></td><td style="text-align: left"><code>5.0</code>, <code>3</code></td><td style="text-align: left"><code>bool</code> -&gt; <code>int</code> -&gt; <code>float</code> -&gt; <code>complex</code></td></tr>
+<tr><td style="text-align: left">Banker’s rounding</td><td style="text-align: left"><code>round(2.5)</code>, <code>round(3.5)</code></td><td style="text-align: left"><code>2</code>, <code>4</code></td><td style="text-align: left">Ties round to nearest <strong>even</strong> integer</td></tr>
+<tr><td style="text-align: left">Floor / Ceil / Trunc</td><td style="text-align: left"><code>floor(-3.2)</code>, <code>ceil(-3.2)</code></td><td style="text-align: left"><code>-4</code>, <code>-3</code></td><td style="text-align: left"><code>trunc(-3.2)</code> is <code>-3</code> (toward zero)</td></tr>
+<tr><td style="text-align: left">Safe parsing</td><td style="text-align: left"><code>try: int(s) except ValueError:</code></td><td style="text-align: left"><code>int</code> or fallback</td><td style="text-align: left">EAFP style; preferred over <code>.isdigit()</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>String-to-Int Trap:</strong> Predict the output of <code>int(float("7.9"))</code> vs <code>int("7.9")</code>. Run both in Python to verify.</li>
+<li><strong>Truthiness Detective:</strong> Which of these evaluate to <code>True</code>? <code>[False]</code>, <code>""</code>, <code>" "</code>, <code>0.0</code>, <code>None</code>, <code>(0,)</code>. Check with <code>bool()</code>.</li>
+<li><strong>Safe Boolean Parser — Challenge (uses <code>def</code> from Ch 10 &amp; <code>raise</code> from Ch 11):</strong> Write a function <code>parse_bool(text: str) -&gt; bool</code> that returns <code>True</code> for <code>"true"</code>, <code>"yes"</code>, <code>"1"</code> (case-insensitive, ignoring whitespace), <code>False</code> for <code>"false"</code>, <code>"no"</code>, <code>"0"</code>, and raises <code>ValueError</code> for anything else.</li>
+<li><strong>Banker’s Rounding Test:</strong> Loop over <code>[0.5, 1.5, 2.5, 3.5, 4.5]</code> and print <code>round(x)</code> vs <code>math.floor(x + 0.5)</code> to see the difference.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving to <a href="./ch04-operators.html">Chapter 4: Operators</a>, make sure you can answer <strong>yes</strong> to all of these:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I explain why <code>"5" + 3</code> raises <code>TypeError</code>, while <code>5 + 3.0</code> works automatically?</li>
+<li><input disabled="" type="checkbox"> Do I know the difference between <code>__str__</code> (human-friendly) and <code>__repr__</code> (developer-exact)?</li>
+<li><input disabled="" type="checkbox"> Can I explain how <code>bool(obj)</code> uses <code>__bool__</code> and <code>__len__</code>?</li>
+<li><input disabled="" type="checkbox"> Do I know why <code>round(2.5)</code> returns <code>2</code> and how <code>floor</code>, <code>ceil</code>, and <code>trunc</code> behave on negative numbers?</li>
+<li><input disabled="" type="checkbox"> Can I safely parse untrusted strings into numbers using EAFP (<code>try / except ValueError</code>)?</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-01-programming-fundamentals/ch02-built-in-scalar-types-and-values.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-01-programming-fundamentals/ch04-operators.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-01-programming-fundamentals/ch02-built-in-scalar-types-and-values.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-01-programming-fundamentals/ch04-operators.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

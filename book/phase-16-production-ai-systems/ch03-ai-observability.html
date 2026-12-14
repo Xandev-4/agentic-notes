@@ -1,0 +1,731 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 3: AI Observability - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-3-ai-observability"><a class="header" href="#chapter-3-ai-observability">Chapter 3: AI Observability</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch02-ai-workload-management.html">← Chapter 2: AI Workload Management</a> | <a href="./README.html">Phase 16 Home</a> | <a href="./ch04-ai-evaluation-infrastructure.html">Chapter 4: AI Evaluation Infrastructure →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>In traditional web backends, observability answers three questions: <em>Did the request return <code>200 OK</code>? How many milliseconds did the SQL query take? Which line threw an exception?</em></p>
+<p>In production AI systems built with <strong>FastAPI</strong>, those questions are no longer enough. An LLM endpoint can return <code>200 OK</code> in 1.8 seconds and still be completely broken: it may have hallucinated, burned $0.45 on an unnecessary 4-step agent loop, leaked a customer’s email address into third-party logs, or hit a silent <code>max_tokens</code> truncation (<code>finish_reason="length"</code>).</p>
+<p><strong>AI Observability</strong> extends standard distributed tracing, metrics, and structured logging into the probabilistic world of prompts, tokens, RAG retrievals, tool calls, and multi-step agent trajectories—while scrubbing sensitive data <em>before</em> a single byte leaves your FastAPI process.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before diving into AI observability, you should be comfortable with:</p>
+<ul>
+<li><strong>FastAPI middleware and dependency injection</strong> (<code>Request</code>, <code>Response</code>, <code>BaseHTTPMiddleware</code> or pure ASGI [Asynchronous Server Gateway Interface — Python’s async web server standard] middleware).</li>
+<li><strong>Python <code>contextvars</code></strong> (async-safe per-request storage) for propagating request-scoped metadata across <code>async</code>/<code>await</code> boundaries.</li>
+<li><strong>Basic OpenTelemetry concepts</strong> (traces, spans, parent-child span relationships, attributes, and exporters).</li>
+<li><strong>Async background workers</strong> from <a href="./ch02-ai-workload-management.html">Chapter 2: AI Workload Management</a> (e.g., Arq or Celery workers executing long-running AI jobs).</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-request-tracing-correlation-across-fastapi--worker--llm"><a class="header" href="#31-request-tracing-correlation-across-fastapi--worker--llm">3.1 Request Tracing (Correlation Across FastAPI → Worker → LLM)</a></h3>
+<p><strong>Analogy:</strong> Imagine ordering a custom cake at a bakery. The cashier writes order <code>#4821</code> on a ticket, hands it to the baker, who hands it to the decorator, who hands it to the delivery driver. No matter who you ask, <code>#4821</code> links every step together.</p>
+<p>In a FastAPI AI backend, a single user request often hops from an HTTP endpoint → an Arq/Celery background worker → a vector database → an LLM gateway → external tool APIs. <strong>Trace IDs</strong> (and <strong>Correlation IDs</strong>) are that <code>#4821</code> ticket: generated at the FastAPI edge (or accepted from an upstream <code>traceparent</code> [W3C standard HTTP header carrying trace/span IDs] header) and propagated into every worker job, log line, and LLM call.</p>
+<h3 id="32-model-call-tracing"><a class="header" href="#32-model-call-tracing">3.2 Model Call Tracing</a></h3>
+<p><strong>Analogy:</strong> A flight data recorder (“black box”) doesn’t just log “the plane flew”; it logs altitude, airspeed, fuel burn, and why the landing gear deployed.</p>
+<p>For every LLM call, a model span records:</p>
+<ul>
+<li><strong>Model &amp; Parameters:</strong> <code>model="gpt-4o-mini"</code>, <code>temperature=0.2</code>, <code>max_tokens=1024</code>.</li>
+<li><strong>TTFT (Time to First Token):</strong> How long the user waited before seeing the <em>first</em> streamed token.</li>
+<li><strong>Total Latency:</strong> How long until the final token arrived.</li>
+<li><strong><code>finish_reason</code>:</strong> Why generation stopped (<code>"stop"</code>, <code>"length"</code>, <code>"tool_calls"</code>, <code>"content_filter"</code>). A spike in <code>"length"</code> means responses are being silently cut off!</li>
+</ul>
+<h3 id="33-prompt-and-response-logging-with-opt-out--redaction"><a class="header" href="#33-prompt-and-response-logging-with-opt-out--redaction">3.3 Prompt and Response Logging (with Opt-Out / Redaction)</a></h3>
+<p><strong>Analogy:</strong> A bank records customer support calls for quality assurance, but pauses the recording—or beeps out the audio—when the customer reads their credit card number.</p>
+<p>Logging raw prompts and completions makes debugging 10x faster, <em>but</em> prompts frequently contain PII (Personally Identifiable Information), secrets, or regulated data (HIPAA [healthcare], GDPR [EU privacy], PCI [payment cards]). Production AI backends must support:</p>
+<ol>
+<li><strong>Automatic PII/secret scrubbing</strong> before storage.</li>
+<li><strong>Tenant-level or route-level opt-out</strong> (e.g., <code>log_prompts=False</code> for Zero Data Retention enterprise tenants, logging only metadata like token counts and latency).</li>
+</ol>
+<h3 id="34-token-usage-input-output-cached_input"><a class="header" href="#34-token-usage-input-output-cached_input">3.4 Token Usage (<code>input</code>, <code>output</code>, <code>cached_input</code>)</a></h3>
+<p><strong>Analogy:</strong> Electricity billing where off-peak power is cheaper than peak power.</p>
+<p>Modern LLM providers bill separately for:</p>
+<ul>
+<li><strong><code>input_tokens</code></strong>: Fresh prompt tokens sent to the model.</li>
+<li><strong><code>cached_input_tokens</code></strong>: Repeated system prompts or few-shot prefixes served from provider prompt cache (typically 50%–90% cheaper).</li>
+<li><strong><code>output_tokens</code></strong>: Generated tokens (usually 3x–10x more expensive per token than input tokens).</li>
+</ul>
+<p>Tracking all three separately is mandatory for accurate cost attribution and cache-hit optimization.</p>
+<h3 id="35-cost-tracking-decimal-microdollar-ledger"><a class="header" href="#35-cost-tracking-decimal-microdollar-ledger">3.5 Cost Tracking (<code>Decimal</code> Microdollar Ledger)</a></h3>
+<p><strong>Analogy:</strong> Counting every cent in an accounting ledger instead of rounding to the nearest dollar with floating-point approximations.</p>
+<p>A single LLM call might cost <code>$0.000142</code>. Using Python <code>float</code> across millions of calls introduces binary rounding drift (<code>0.1 + 0.2 != 0.3</code>). Instead, production AI backends compute costs using Python’s <code>decimal.Decimal</code> or integer <strong>microdollars</strong> (<code>1 USD = 1,000,000 microdollars</code>, i.e., <code>1e-6</code> USD) in an append-only usage ledger.</p>
+<h3 id="36-latency-monitoring-p50--p95--p99-ttft-vs-tpot"><a class="header" href="#36-latency-monitoring-p50--p95--p99-ttft-vs-tpot">3.6 Latency Monitoring (<code>p50</code> / <code>p95</code> / <code>p99</code>, TTFT vs. TPOT)</a></h3>
+<p><strong>Analogy:</strong> Average commute time lies if 9 days take 20 minutes and 1 day takes 3 hours. Percentiles tell the truth.</p>
+<ul>
+<li><strong><code>p50</code> (median):</strong> Typical experience for half your users.</li>
+<li><strong><code>p95</code> / <code>p99</code>:</strong> Tail latency—what your unluckiest 5% and 1% of users endure.</li>
+<li><strong>TTFT (Time to First Token):</strong> Perceived responsiveness when streaming.</li>
+<li><strong>TPOT (Time Per Output Token):</strong> Reading speed once streaming starts: <code>(total_latency - ttft) / max(output_tokens - 1, 1)</code>.</li>
+</ul>
+<h3 id="37-tool-execution-tracing"><a class="header" href="#37-tool-execution-tracing">3.7 Tool Execution Tracing</a></h3>
+<p><strong>Analogy:</strong> Tracking each pit stop during a race—how long it took to change tires versus refuel.</p>
+<p>When an agent calls <code>search_knowledge_base()</code> or <code>query_orders_db()</code>, each tool invocation gets its own child span capturing tool name, sanitized arguments, execution duration, success/failure status, and output size.</p>
+<h3 id="38-agent-trajectory-logging"><a class="header" href="#38-agent-trajectory-logging">3.8 Agent Trajectory Logging</a></h3>
+<p><strong>Analogy:</strong> Recording the turn-by-turn GPS route a driver took, not just the starting address and destination.</p>
+<p>Agents make dynamic decisions: <em>Think → Call Tool A → Observe Error → Retry Tool A → Call Tool B → Final Answer</em>. <strong>Trajectory logging</strong> captures the ordered sequence of steps, step count, loop detections, and reasoning/action transitions so you can diagnose <em>why</em> an agent wandered off course.</p>
+<h3 id="39-error-classification"><a class="header" href="#39-error-classification">3.9 Error Classification</a></h3>
+<p><strong>Analogy:</strong> A hospital triage nurse categorizes arrivals (cardiac, trauma, mild fever) instead of writing “sick person” on every chart.</p>
+<p>Grouping every failure as HTTP <code>500</code> hides actionable patterns. AI telemetry classifies failures into explicit buckets:</p>
+<ul>
+<li><strong><code>rate_limit</code></strong>: Upstream <code>429</code> / quota exhaustion (action: backoff, route to fallback provider).</li>
+<li><strong><code>timeout</code></strong>: Model or tool exceeded deadline (action: tighten <code>max_tokens</code>, check streaming).</li>
+<li><strong><code>validation_error</code></strong>: Structured output failed Pydantic schema validation (action: inspect prompt/schema).</li>
+<li><strong><code>tool_error</code></strong>: External API/DB tool crashed or returned invalid payload (action: fix tool wrapper).</li>
+</ul>
+<h3 id="310-sensitive-data-redaction-in-process-scrubbing"><a class="header" href="#310-sensitive-data-redaction-in-process-scrubbing">3.10 Sensitive-Data Redaction (In-Process Scrubbing)</a></h3>
+<p><strong>Analogy:</strong> Shredding confidential documents <em>inside</em> your office before putting the bag on the curb for recycling.</p>
+<p>Never rely on your observability vendor to redact PII <em>after</em> you send them the span. Scrubbing <strong>must</strong> happen inside your FastAPI/worker process <em>before</em> spans are exported over the network.</p>
+<h3 id="311-opentelemetry-genai-semantic-conventions--ecosystem-tools"><a class="header" href="#311-opentelemetry-genai-semantic-conventions--ecosystem-tools">3.11 OpenTelemetry GenAI Semantic Conventions &amp; Ecosystem Tools</a></h3>
+<p><strong>Analogy:</strong> Universal shipping container dimensions—any crane at any port can lift them.</p>
+<p>OpenTelemetry (OTel) defines standardized <strong>GenAI Semantic Conventions</strong> (<code>gen_ai.*</code> attributes) so your FastAPI spans work seamlessly with any OTel-compatible backend:</p>
+<ul>
+<li><code>gen_ai.system</code> (e.g., <code>"openai"</code>, <code>"anthropic"</code>, <code>"vertex_ai"</code>)</li>
+<li><code>gen_ai.request.model</code> (e.g., <code>"gpt-4o-mini"</code>)</li>
+<li><code>gen_ai.usage.input_tokens</code>, <code>gen_ai.usage.output_tokens</code></li>
+<li><code>gen_ai.response.finish_reasons</code></li>
+</ul>
+<p>Popular AI observability platforms that ingest these traces include <strong>Langfuse</strong> (open-source, self-hostable, prompt/eval/cost-focused), <strong>LangSmith</strong> (deep LangChain/LangGraph tracing and dataset workflows), and <strong>Arize Phoenix</strong> (open-source OTel-native tracing, embeddings/RAG inspection, and evaluation).</p>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>When a request enters FastAPI, an <strong>ASGI middleware</strong> extracts or creates a <code>trace_id</code> and stores it in a Python <code>contextvars.ContextVar</code>. Because <code>asyncio</code> automatically copies <code>ContextVar</code> state across <code>await</code> boundaries and <code>asyncio.create_task</code>, every downstream service—RAG retrieval, LLM gateway, and tool executor—inherits the active trace without passing <code>trace_id</code> manually through every function signature. When work is handed off to an Arq or Celery worker, the <code>trace_id</code> is serialized into the job payload and restored at worker startup.</p>
+<h3 id="diagram-1-distributed-genai-trace-tree-fastapi--worker--rag--agent--tool"><a class="header" href="#diagram-1-distributed-genai-trace-tree-fastapi--worker--rag--agent--tool">Diagram 1: Distributed GenAI Trace Tree (FastAPI → Worker → RAG → Agent → Tool)</a></h3>
+<pre><code class="language-mermaid">flowchart TD
+    Client["Client Request"] --&gt; FastAPI["FastAPI Middleware (trace_id=tr_9f2a)"]
+    FastAPI --&gt; Queue["Arq / Celery Job Enqueue (propagates trace_id)"]
+    Queue --&gt; Worker["Background Worker Root Span"]
+    Worker --&gt; Agent["Agent Trajectory Span (steps=3)"]
+    Agent --&gt; RAG["RAG Retrieval Span (top_k=5, 42ms)"]
+    Agent --&gt; LLM1["Model Span: Plan (TTFT=210ms, in=850, out=95)"]
+    Agent --&gt; Tool["Tool Span: query_billing_db (118ms, status=ok)"]
+    Agent --&gt; LLM2["Model Span: Final Answer (TTFT=190ms, cached=600, out=240)"]
+</code></pre>
+<p>Before any span leaves the process, a <strong>Span Processor</strong> intercepts completed spans, runs regex + structural redaction across prompt/response/tool attributes, computes exact microdollar cost into a <code>Decimal</code> ledger, and exports only scrubbed telemetry.</p>
+<h3 id="diagram-2-pii-redacted-telemetry-export-pipeline"><a class="header" href="#diagram-2-pii-redacted-telemetry-export-pipeline">Diagram 2: PII-Redacted Telemetry Export Pipeline</a></h3>
+<pre><code class="language-mermaid">flowchart LR
+    App["FastAPI / Worker Span Emitter"] --&gt; Proc["In-Process Span Processor"]
+    Proc --&gt; Check{"opt_out == true?"}
+    Check -- Yes --&gt; Strip["Drop prompt &amp; response bodies"]
+    Check -- No --&gt; Scrub["Regex + Secret Redactor (Email, SSN, API Keys, JWT)"]
+    Strip --&gt; Cost["Decimal Microdollar Cost Ledger"]
+    Scrub --&gt; Cost
+    Cost --&gt; OTel["OTel Exporter (OTLP [OpenTelemetry Protocol] / HTTP)"]
+    OTel --&gt; Langfuse["Langfuse / LangSmith / Arize Phoenix"]
+</code></pre>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong>
+In high-throughput FastAPI backends (&gt;500 req/s), synchronous regex redaction on huge 100k-token prompts can block the <code>asyncio</code> event loop. Production systems mitigate this by: (1) truncating logged bodies above a configurable byte cap (e.g., 16 KB) before redaction, (2) using pre-compiled <code>re.Pattern</code> objects or Rust-backed Presidio/regex engines, and (3) exporting via OTel’s <code>BatchSpanProcessor</code> in a dedicated background thread so network I/O never stalls FastAPI request handlers.</p>
+</blockquote>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-in-process-pii-redactor-decimal-microdollar-ledger--otel-genai-span-recorder"><a class="header" href="#example-1-in-process-pii-redactor-decimal-microdollar-ledger--otel-genai-span-recorder">Example 1: In-Process PII Redactor, <code>Decimal</code> Microdollar Ledger &amp; OTel GenAI Span Recorder</a></h3>
+<p>This self-contained module implements:</p>
+<ul>
+<li>Automatic in-process PII &amp; API-key scrubbing (<code>sk-...</code>, emails, phone numbers, bearer tokens).</li>
+<li>Opt-out mode (<code>log_prompts=False</code>) for Zero Data Retention tenants.</li>
+<li><code>Decimal</code> microdollar cost calculation supporting <code>input</code>, <code>cached_input</code>, and <code>output</code> tokens.</li>
+<li>OpenTelemetry GenAI semantic attributes (<code>gen_ai.system</code>, <code>gen_ai.request.model</code>, <code>gen_ai.usage.input_tokens</code>, etc.).</li>
+<li>Error classification (<code>rate_limit</code>, <code>timeout</code>, <code>validation_error</code>, <code>tool_error</code>).</li>
+</ul>
+<pre><code class="language-python">from __future__ import annotations
+
+import re
+import time
+import uuid
+from contextlib import contextmanager
+from contextvars import ContextVar
+from dataclasses import dataclass, field
+from decimal import Decimal, ROUND_HALF_UP
+from typing import Any, Iterator
+
+# ContextVar with default=None avoids sharing a mutable `{}` across contexts; read with `_trace_ctx.get() or {}`
+_trace_ctx: ContextVar[dict[str, Any] | None] = ContextVar("trace_ctx", default=None)
+
+# Pre-compiled patterns for fast in-process redaction BEFORE export
+_REDACTION_RULES: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"\bsk-[A-Za-z0-9_-]{16,}\b"), "[REDACTED_API_KEY]"),
+    (re.compile(r"\bBearer\s+[A-Za-z0-9._-]{16,}\b", re.IGNORECASE), "Bearer [REDACTED_TOKEN]"),
+    (re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"), "[REDACTED_EMAIL]"),
+    (re.compile(r"\b\d{3}-\d{2}-\d{4}\b"), "[REDACTED_SSN]"),
+]
+
+
+def redact_sensitive_text(text: str, max_chars: int = 8000) -&gt; str:
+    """Scrub secrets and PII in-process before any telemetry leaves the server."""
+    clipped = text[:max_chars]
+    for pattern, replacement in _REDACTION_RULES:
+        clipped = pattern.sub(replacement, clipped)
+    return clipped
+
+
+# Pricing per 1M tokens in USD (exact Decimal arithmetic)
+MODEL_PRICING_PER_1M: dict[str, dict[str, Decimal]] = {
+    "gpt-4o-mini": {
+        "input": Decimal("0.15"),
+        "cached_input": Decimal("0.075"),
+        "output": Decimal("0.60"),
+    },
+    "claude-3-5-sonnet": {
+        "input": Decimal("3.00"),
+        "cached_input": Decimal("0.30"),
+        "output": Decimal("15.00"),
+    },
+}
+
+MICRODOLLARS_PER_USD = Decimal("1000000")
+
+
+def calculate_microdollars(
+    model: str,
+    input_tokens: int,
+    output_tokens: int,
+    cached_input_tokens: int = 0,
+) -&gt; int:
+    """Compute exact cost in integer microdollars (1 USD = 1,000,000 microdollars)."""
+    prices = MODEL_PRICING_PER_1M.get(
+        model,
+        {"input": Decimal("1.00"), "cached_input": Decimal("0.50"), "output": Decimal("2.00")},
+    )
+    # Note: Anthropic's `input_tokens` excludes `cache_read_input_tokens`, so provider
+    # adapters should normalize `input_tokens` to total input tokens before calling.
+    billable_fresh_input = max(input_tokens - cached_input_tokens, 0)
+    usd_cost = (
+        (Decimal(billable_fresh_input) * prices["input"])
+        + (Decimal(cached_input_tokens) * prices["cached_input"])
+        + (Decimal(output_tokens) * prices["output"])
+    ) / Decimal("1000000")
+    # Round half-up to the nearest integer microdollar (0 decimal places)
+    micros = (usd_cost * MICRODOLLARS_PER_USD).quantize(Decimal("1"), rounding=ROUND_HALF_UP)
+    return int(micros)
+
+
+def classify_ai_error(exc: Exception) -&gt; str:
+    """Map raw exceptions into actionable AI error categories."""
+    msg = str(exc).lower()
+    name = type(exc).__name__.lower()
+    if "429" in msg or "rate" in msg:
+        return "rate_limit"
+    if isinstance(exc, TimeoutError) or "timeout" in name or "timed out" in msg:
+        return "timeout"
+    if "validation" in name or "schema" in msg:
+        return "validation_error"
+    if "tool" in name or "tool" in msg:
+        return "tool_error"
+    return "internal_error"
+
+
+@dataclass
+class GenAISpan:
+    trace_id: str
+    span_id: str
+    parent_span_id: str | None
+    name: str
+    attributes: dict[str, Any] = field(default_factory=dict)
+    duration_ms: float = 0.0
+    status: str = "ok"
+    error_category: str | None = None
+
+
+class InMemoryTelemetrySink:
+    """Collects redacted OTel-style spans and maintains a Decimal microdollar ledger."""
+
+    def __init__(self) -&gt; None:
+        self.spans: list[GenAISpan] = []
+        self.total_microdollars: int = 0
+
+    def record_span(self, span: GenAISpan) -&gt; None:
+        # Enforce redaction on prompt/response/tool payloads right before export
+        ctx = _trace_ctx.get() or {}
+        opt_out = bool(ctx.get("opt_out_prompt_logging", False))
+
+        for sensitive_key in ("gen_ai.prompt", "gen_ai.completion", "tool.arguments", "tool.output"):
+            if sensitive_key in span.attributes:
+                if opt_out:
+                    span.attributes[sensitive_key] = "[REDACTED_BY_TENANT_OPT_OUT]"
+                elif isinstance(span.attributes[sensitive_key], str):
+                    span.attributes[sensitive_key] = redact_sensitive_text(
+                        span.attributes[sensitive_key]
+                    )
+
+        cost_micros = span.attributes.get("gen_ai.cost.microdollars", 0)
+        if isinstance(cost_micros, int):
+            self.total_microdollars += cost_micros
+        self.spans.append(span)
+
+    # @contextmanager lets callers use `with sink.start_span(...) as span:` and auto-records on exit
+    @contextmanager
+    def start_span(self, name: str, parent_span_id: str | None = None) -&gt; Iterator[GenAISpan]:
+        ctx = _trace_ctx.get() or {}
+        trace_id = ctx.get("trace_id") or f"tr_{uuid.uuid4().hex[:12]}"
+        span = GenAISpan(
+            trace_id=trace_id,
+            span_id=f"sp_{uuid.uuid4().hex[:8]}",
+            parent_span_id=parent_span_id,
+            name=name,
+        )
+        start = time.perf_counter()
+        try:
+            # Pause here and hand `span` to the `with` block body; resume on exit or exception
+            yield span
+        except Exception as exc:
+            span.status = "error"
+            span.error_category = classify_ai_error(exc)
+            span.attributes["error.type"] = type(exc).__name__
+            span.attributes["error.category"] = span.error_category
+            raise
+        finally:
+            span.duration_ms = round((time.perf_counter() - start) * 1000, 2)
+            self.record_span(span)
+
+
+if __name__ == "__main__":
+    sink = InMemoryTelemetrySink()
+    # `.set()` returns a reset token so `finally` restores the prior ContextVar state cleanly
+    token = _trace_ctx.set({"trace_id": "tr_demo_001", "opt_out_prompt_logging": False})
+    try:
+        with sink.start_span("gen_ai.chat") as span:
+            span.attributes["gen_ai.system"] = "openai"
+            span.attributes["gen_ai.request.model"] = "gpt-4o-mini"
+            span.attributes["gen_ai.prompt"] = (
+                "Email alice@example.com using key sk-1234567890abcdef123456"
+            )
+            span.attributes["gen_ai.usage.input_tokens"] = 1200
+            span.attributes["gen_ai.usage.cached_input_tokens"] = 800
+            span.attributes["gen_ai.usage.output_tokens"] = 250
+            span.attributes["gen_ai.response.finish_reasons"] = ["stop"]
+            span.attributes["gen_ai.ttft_ms"] = 185.4
+            span.attributes["gen_ai.cost.microdollars"] = calculate_microdollars(
+                "gpt-4o-mini", input_tokens=1200, output_tokens=250, cached_input_tokens=800
+            )
+    finally:
+        _trace_ctx.reset(token)
+
+    recorded = sink.spans[0]
+    print("Trace:", recorded.trace_id, "| Duration ms:", recorded.duration_ms)
+    print("Sanitized prompt:", recorded.attributes["gen_ai.prompt"])
+    print("Ledger microdollars:", sink.total_microdollars)
+</code></pre>
+<h3 id="example-2-fastapi-middleware--agent-trajectory--tool-tracing-endpoint"><a class="header" href="#example-2-fastapi-middleware--agent-trajectory--tool-tracing-endpoint">Example 2: FastAPI Middleware + Agent Trajectory &amp; Tool Tracing Endpoint</a></h3>
+<p>This runnable FastAPI app injects <code>X-Trace-Id</code> into every request, tracks an agent trajectory (<code>plan -&gt; tool -&gt; synthesize</code>), computes TPOT, and exposes <code>/metrics/latency</code> for <code>p50</code>/<code>p95</code>/<code>p99</code> monitoring.</p>
+<pre><code class="language-python">from __future__ import annotations
+
+import asyncio
+import math
+import time
+import uuid
+from typing import Any
+
+from fastapi import FastAPI, Request, Response
+from pydantic import BaseModel
+
+# Reuse helpers from Example 1 in real projects (inlined minimally for standalone run)
+from contextvars import ContextVar
+
+trace_id_var: ContextVar[str] = ContextVar("trace_id", default="")
+app = FastAPI(title="Observable AI Backend")
+
+# In-memory latency samples (ms) for percentile calculation
+LATENCY_SAMPLES_MS: list[float] = []
+TRAJECTORY_LOG: list[dict[str, Any]] = []
+
+
+def percentile(values: list[float], pct: float) -&gt; float:
+    """Compute nearest-rank percentile (e.g., p50, p95, p99)."""
+    if not values:
+        return 0.0
+    ordered = sorted(values)
+    # Nearest-rank formula: ceil(pct/100 * N) converted to a clamped 0-based index
+    idx = max(0, min(len(ordered) - 1, math.ceil((pct / 100.0) * len(ordered)) - 1))
+    return round(ordered[idx], 2)
+
+
+# Note: `@app.middleware("http")` uses BaseHTTPMiddleware under the hood; for SSE
+# `StreamingResponse` routes, prefer pure ASGI middleware to avoid response buffering.
+@app.middleware("http")
+async def trace_context_middleware(request: Request, call_next: Any) -&gt; Response:
+    """Inject or propagate trace_id and record end-to-end request latency."""
+    incoming_trace = request.headers.get("X-Trace-Id") or f"tr_{uuid.uuid4().hex[:12]}"
+    token = trace_id_var.set(incoming_trace)
+    start = time.perf_counter()
+    try:
+        response: Response = await call_next(request)
+    finally:
+        elapsed_ms = round((time.perf_counter() - start) * 1000, 2)
+        LATENCY_SAMPLES_MS.append(elapsed_ms)
+        trace_id_var.reset(token)
+
+    response.headers["X-Trace-Id"] = incoming_trace
+    return response
+
+
+class AgentRequest(BaseModel):
+    query: str
+    tenant_opt_out: bool = False
+
+
+async def traced_tool_call(tool_name: str, query: str) -&gt; dict[str, Any]:
+    """Simulate a traced tool execution."""
+    start = time.perf_counter()
+    await asyncio.sleep(0.02)
+    duration_ms = round((time.perf_counter() - start) * 1000, 2)
+    return {"tool": tool_name, "duration_ms": duration_ms, "hits": 3}
+
+
+@app.post("/v1/agent/ask")
+async def ask_agent(payload: AgentRequest) -&gt; dict[str, Any]:
+    """Execute a 2-step agent trajectory and emit structured observability telemetry."""
+    trace_id = trace_id_var.get()
+    trajectory: list[dict[str, Any]] = []
+
+    # Step 1: Tool call
+    tool_res = await traced_tool_call("kb_search", payload.query)
+    trajectory.append({"step": 1, "action": "tool_call", "detail": tool_res})
+
+    # Step 2: Simulated streamed LLM call with TTFT and TPOT
+    llm_start = time.perf_counter()
+    await asyncio.sleep(0.03)  # Time to first token
+    ttft_ms = round((time.perf_counter() - llm_start) * 1000, 2)
+    await asyncio.sleep(0.04)  # Remaining output tokens
+    total_llm_ms = round((time.perf_counter() - llm_start) * 1000, 2)
+    output_tokens = 120
+    tpot_ms = round((total_llm_ms - ttft_ms) / max(output_tokens - 1, 1), 3)
+
+    trajectory.append(
+        {
+            "step": 2,
+            "action": "llm_synthesis",
+            "model": "gpt-4o-mini",
+            "ttft_ms": ttft_ms,
+            "tpot_ms": tpot_ms,
+            "finish_reason": "stop",
+        }
+    )
+
+    TRAJECTORY_LOG.append(
+        {
+            "trace_id": trace_id,
+            "prompt_logged": not payload.tenant_opt_out,
+            "steps": trajectory,
+        }
+    )
+
+    return {
+        "trace_id": trace_id,
+        "answer": f"Synthesized answer from {tool_res['hits']} documents.",
+        "telemetry": {"ttft_ms": ttft_ms, "tpot_ms": tpot_ms, "steps": len(trajectory)},
+    }
+
+
+@app.get("/metrics/latency")
+async def get_latency_metrics() -&gt; dict[str, float | int]:
+    """Expose p50, p95, and p99 request latencies."""
+    return {
+        "count": len(LATENCY_SAMPLES_MS),
+        "p50_ms": percentile(LATENCY_SAMPLES_MS, 50),
+        "p95_ms": percentile(LATENCY_SAMPLES_MS, 95),
+        "p99_ms": percentile(LATENCY_SAMPLES_MS, 99),
+    }
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Redacting <em>after</em> export (or forgetting tool arguments):</strong> Teams scrub <code>gen_ai.prompt</code> but leave <code>tool.arguments={"email": "bob@corp.com"}</code> unredacted, leaking PII anyway. Scrub <em>all</em> text-bearing span attributes in-process before export.</li>
+<li><strong>Using <code>float</code> for LLM cost aggregation:</strong> Summing <code>$0.000012</code> in IEEE-754 floats (standard binary floating-point numbers) across millions of requests causes billing reconciliation drift. Always use <code>Decimal</code> or integer microdollars.</li>
+<li><strong>Logging only <code>total_latency</code> without <code>TTFT</code> or <code>finish_reason</code>:</strong> A 4-second streaming response feels instant if <code>TTFT</code> is 180 ms, whereas a 1.5-second non-streaming response feels sluggish. Similarly, missing <code>finish_reason="length"</code> hides silent answer truncation.</li>
+<li><strong>Blocking the FastAPI event loop with synchronous telemetry HTTP calls:</strong> Never <code>requests.post(...)</code> to Langfuse/OTel inside an <code>async def</code> route. Use async/batched exporters (<code>BatchSpanProcessor</code>).</li>
+<li><strong>Tracking only <code>input_tokens</code> and ignoring <code>cached_input_tokens</code>:</strong> Overstates spend by 2x–10x on prompt-cached workloads and hides cache-hit regressions.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage-in-fastapi-backends"><a class="header" href="#7-real-world-usage-in-fastapi-backends">7. Real-World Usage in FastAPI Backends</a></h2>
+<p>In production FastAPI deployments:</p>
+<ul>
+<li><strong>FastAPI Edge:</strong> Pure ASGI middleware reads incoming <code>traceparent</code> / <code>X-Trace-Id</code>, sets <code>ContextVar</code>, and attaches <code>X-Trace-Id</code> to the HTTP response so frontend bug reports map directly to backend traces.</li>
+<li><strong>Background Workers:</strong> When enqueuing an Arq or Celery job, serialize <code>trace_id</code> into job metadata and restore it in the worker’s <code>on_job_start</code> hook.</li>
+<li><strong>Observability Stack:</strong> Export OTel <code>gen_ai.*</code> spans via OTLP to <strong>Langfuse</strong>, <strong>LangSmith</strong>, or <strong>Arize Phoenix</strong> for trace waterfalls, while writing <code>Decimal</code> microdollar records to PostgreSQL for tenant billing and quota enforcement.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept</th><th style="text-align: left">What to Record / Do</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Request Tracing</strong></td><td style="text-align: left"><code>trace_id</code> via <code>ContextVar</code> across FastAPI → Worker → LLM</td></tr>
+<tr><td style="text-align: left"><strong>Model Span</strong></td><td style="text-align: left"><code>gen_ai.system</code>, <code>gen_ai.request.model</code>, <code>TTFT</code>, <code>TPOT</code>, <code>finish_reason</code></td></tr>
+<tr><td style="text-align: left"><strong>Token Accounting</strong></td><td style="text-align: left"><code>input_tokens</code>, <code>cached_input_tokens</code>, <code>output_tokens</code></td></tr>
+<tr><td style="text-align: left"><strong>Cost Ledger</strong></td><td style="text-align: left"><code>Decimal</code> or integer microdollars (<code>1 USD = 1,000,000</code> micros)</td></tr>
+<tr><td style="text-align: left"><strong>Latency Metrics</strong></td><td style="text-align: left"><code>p50</code>, <code>p95</code>, <code>p99</code>; separate <code>TTFT</code> from <code>TPOT</code></td></tr>
+<tr><td style="text-align: left"><strong>Error Buckets</strong></td><td style="text-align: left"><code>rate_limit</code>, <code>timeout</code>, <code>validation_error</code>, <code>tool_error</code></td></tr>
+<tr><td style="text-align: left"><strong>Redaction Rule</strong></td><td style="text-align: left">Scrub PII/keys <em>in-process</em> before spans leave FastAPI</td></tr>
+<tr><td style="text-align: left"><strong>Tools</strong></td><td style="text-align: left">OpenTelemetry GenAI (<code>gen_ai.*</code>), Langfuse, LangSmith, Arize Phoenix</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Extend the Redactor:</strong> Add a regex rule to <code>redact_sensitive_text()</code> that redacts credit-card-like 16-digit numbers (<code>\b(?:\d[ -]*?){13,16}\b</code>) and verify with unit tests that normal integers like <code>2025</code> are untouched.</li>
+<li><strong>Worker Trace Propagation:</strong> Write a FastAPI endpoint that enqueues a simulated job dict <code>{"trace_id": trace_id_var.get(), "task": "summarize"}</code> and a worker coroutine that restores <code>trace_id_var</code> before logging a child span.</li>
+<li><strong>Cache-Hit Ratio Metric:</strong> Update <code>InMemoryTelemetrySink</code> to compute <code>cache_hit_ratio = cached_input_tokens / input_tokens</code> across all recorded model spans.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>You have mastered AI Observability when you can:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Propagate a single <code>trace_id</code> across FastAPI, background workers, RAG, tools, and LLM calls.</li>
+<li><input disabled="" type="checkbox"> Emit OpenTelemetry <code>gen_ai.*</code> attributes including <code>TTFT</code>, <code>TPOT</code>, <code>finish_reason</code>, and <code>cached_input_tokens</code>.</li>
+<li><input disabled="" type="checkbox"> Scrub PII and API keys <em>in-process</em> before telemetry leaves your server, with per-tenant opt-out support.</li>
+<li><input disabled="" type="checkbox"> Track exact LLM spend using a <code>Decimal</code> microdollar ledger and classify errors into <code>rate_limit</code>, <code>timeout</code>, <code>validation_error</code>, and <code>tool_error</code>.</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-16-production-ai-systems/ch02-ai-workload-management.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-16-production-ai-systems/ch04-ai-evaluation-infrastructure.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-16-production-ai-systems/ch02-ai-workload-management.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-16-production-ai-systems/ch04-ai-evaluation-infrastructure.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

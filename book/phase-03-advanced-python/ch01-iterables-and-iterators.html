@@ -1,0 +1,733 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 1: Iterables and Iterators - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-1-iterables-and-iterators"><a class="header" href="#chapter-1-iterables-and-iterators">Chapter 1: Iterables and Iterators</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="../phase-02-objects-data-model-internals/capstone-project.html">← Phase 2 Capstone</a> | <a href="./README.html">Phase 3 Home</a> | <a href="./ch02-generators.html">Chapter 2: Generators →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Almost every Python program spends a lot of time walking through data one item at a time: lines in a log file, rows from a database query, tokens streamed from an LLM, or records in a JSON array. When you write <code>for item in items:</code>, Python does something remarkably clean under the hood—it does not care whether <code>items</code> is a <code>list</code>, a <code>dict</code>, a <code>str</code>, an open file, or a custom stream over a network socket.</p>
+<p>That uniformity is powered by Python’s <strong>iteration protocol</strong>—a small, two-method contract (<code>__iter__</code> and <code>__next__</code>) that separates <em>the collection you want to walk through</em> (<strong>iterable</strong>) from <em>the cursor tracking where you currently are</em> (<strong>iterator</strong>).</p>
+<p>Understanding this protocol unlocks:</p>
+<ul>
+<li>Why some objects can be looped over multiple times (<code>list</code>, <code>tuple</code>, <code>range</code>) while others silently run dry after one pass (files, <code>zip</code>, <code>map</code>, generators).</li>
+<li>How <strong>lazy iteration</strong> lets you process gigabytes of data in $O(1)$ memory (<em>constant memory, regardless of size</em>).</li>
+<li>How to wield <code>itertools</code>—Python’s C-speed standard-library toolkit for building data pipelines without temporary lists.</li>
+<li>How <code>collections.abc</code> and the legacy <code>__getitem__</code> protocol fit into Python’s type system.</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong>Loops and built-in collections</strong> (Phase 1) — <code>for</code> loops, <code>list</code>, <code>tuple</code>, <code>dict</code>, <code>set</code>, <code>range</code>.</li>
+<li><strong>Classes and dunder methods</strong> (Phase 2, <a href="../phase-02-objects-data-model-internals/ch01-oop-fundamentals.html">Chapter 1</a> &amp; <a href="../phase-02-objects-data-model-internals/ch03-the-python-data-model.html">Chapter 3</a>) — <code>__init__</code>, <code>__len__</code>, <code>__getitem__</code>, and how Python invokes special methods.</li>
+<li><strong>Exceptions</strong> (Phase 1) — <code>try</code> / <code>except</code> / <code>raise</code>.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-iterable-vs-iterator"><a class="header" href="#31-iterable-vs-iterator">3.1 Iterable vs. Iterator</a></h3>
+<p><strong>Everyday Analogy:</strong> Think of a <strong>book</strong> versus a <strong>bookmark</strong>.</p>
+<ul>
+<li>A <strong>book</strong> (an <strong>iterable</strong>) holds all the pages. You can read it today, hand it to a friend to read from page 1 tomorrow, or place three different bookmarks in it at the same time so three people can read at different paces.</li>
+<li>A <strong>bookmark</strong> (an <strong>iterator</strong>) remembers <em>one specific current position</em> in that book. Each time you ask it for the next page, it gives you that page and moves forward by one. Once the bookmark reaches the back cover, it is finished—it cannot rewind on its own.</li>
+</ul>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong></p>
+<ul>
+<li>An <strong>iterable</strong> is any object capable of returning an iterator when passed to <code>iter(obj)</code>. Practically, it implements <code>__iter__()</code> (or the legacy <code>__getitem__()</code> sequence protocol).</li>
+<li>An <strong>iterator</strong> is an object that represents a stream of data and remembers its state during iteration. It implements <strong>both</strong> <code>__iter__()</code> (returning <code>self</code>) and <code>__next__()</code> (returning the next item or raising <code>StopIteration</code>).</li>
+</ul>
+<pre><code class="language-python">nums = [10, 20, 30]         # Iterable (the book)
+
+it1 = iter(nums)            # Iterator #1 (bookmark A)
+it2 = iter(nums)            # Iterator #2 (bookmark B)
+
+print(next(it1))            # 10
+print(next(it1))            # 20
+print(next(it2))            # 10  (independent position!)
+print(iter(it1) is it1)     # True (an iterator's __iter__ returns self)
+</code></pre>
+<blockquote>
+<p><strong>Key Rule:</strong> Every <strong>iterator</strong> is also an <strong>iterable</strong> (because it has <code>__iter__</code>), so you can pass an iterator directly to a <code>for</code> loop. However, most <strong>iterables</strong> (like <code>list</code>, <code>str</code>, <code>dict</code>, <code>range</code>) are <strong>not</strong> iterators—they create a <em>fresh</em> iterator each time you call <code>iter()</code>.</p>
+</blockquote>
+<hr>
+<h3 id="32-the-iteration-protocol-__iter__-and-__next__"><a class="header" href="#32-the-iteration-protocol-__iter__-and-__next__">3.2 The Iteration Protocol: <code>__iter__</code> and <code>__next__</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Imagine a <strong>vending machine</strong> with a “Start / Reset” button (<code>__iter__</code>) and a “Dispense Next Item” lever (<code>__next__</code>). Calling <code>for x in machine:</code> first presses the Start button to get a dispenser, then pulls the Dispense lever repeatedly until the machine signals “Empty!” (<code>StopIteration</code>).</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong>
+When Python executes <code>for item in obj:</code>, it performs these exact steps:</p>
+<ol>
+<li>Calls <code>iterator = iter(obj)</code> (which invokes <code>obj.__iter__()</code>).</li>
+<li>Repeatedly calls <code>next(iterator)</code> (which invokes <code>iterator.__next__()</code>).</li>
+<li>Assigns each returned value to <code>item</code> and runs the loop body.</li>
+<li>Catches <code>StopIteration</code> silently and exits the loop cleanly.</li>
+</ol>
+<pre><code class="language-mermaid">flowchart TD
+    A["for item in obj"] --&gt; B["it = iter(obj)"]
+    B --&gt; C["Call next(it)"]
+    C --&gt; D{"StopIteration raised?"}
+    D -- "No" --&gt; E["Bind value to item and run loop body"]
+    E --&gt; C
+    D -- "Yes" --&gt; F["Exit loop cleanly"]
+</code></pre>
+<p>You can write the exact equivalent of a <code>for</code> loop using <code>while True</code>:</p>
+<pre><code class="language-python">colors = ["red", "green", "blue"]
+it = iter(colors)
+
+while True:
+    try:
+        color = next(it)
+    except StopIteration:
+        break
+    print(color)
+</code></pre>
+<hr>
+<h3 id="33-stopiteration"><a class="header" href="#33-stopiteration">3.3 <code>StopIteration</code></a></h3>
+<p><strong>Everyday Analogy:</strong> <code>StopIteration</code> is the <strong>“End of Tape” click</strong> on an old cassette player—not a broken machine, just the normal signal that there are no more tracks left.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong>
+<code>StopIteration</code> is a built-in exception (subclass of <code>Exception</code>) raised by <code>__next__()</code> to signal that an iterator has no more items to produce. Once an iterator raises <code>StopIteration</code>, <strong>every subsequent call to <code>next()</code> must continue raising <code>StopIteration</code></strong>—an iterator never resets or wraps around on its own.</p>
+<pre><code class="language-python">it = iter([1, 2])
+print(next(it))   # 1
+print(next(it))   # 2
+print(next(it))   # Raises StopIteration
+</code></pre>
+<blockquote>
+<p><strong>Caution:</strong> Never let <code>StopIteration</code> escape accidentally from inside a generator or <code>__next__</code> when you did not mean to end iteration—and never catch <code>Exception</code> blindly around <code>next()</code> thinking it only catches errors; <code>StopIteration</code> inherits from <code>Exception</code>.</p>
+</blockquote>
+<hr>
+<h3 id="34-iter-with-a-sentinel-and-next-with-a-default"><a class="header" href="#34-iter-with-a-sentinel-and-next-with-a-default">3.4 <code>iter()</code> with a Sentinel and <code>next()</code> with a Default</a></h3>
+<p>Both <code>iter()</code> and <code>next()</code> have a lesser-known second argument that makes everyday code much cleaner.</p>
+<h4 id="two-argument-itercallable-sentinel"><a class="header" href="#two-argument-itercallable-sentinel">Two-Argument <code>iter(callable, sentinel)</code></a></h4>
+<p><strong>Everyday Analogy:</strong> Think of a <strong>security guard checking IDs at a gate</strong> until someone shows the secret “STOP” badge (<code>sentinel</code>). You don’t know how many people will arrive, only when to stop.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong>
+<code>iter(callable_obj, sentinel)</code> returns a <code>callable_iterator</code>. On each <code>next()</code>, it calls <code>callable_obj()</code> with <strong>zero arguments</strong>:</p>
+<ul>
+<li>If the result <code>== sentinel</code>, it raises <code>StopIteration</code>.</li>
+<li>Otherwise, it yields the result.</li>
+</ul>
+<pre><code class="language-python">from functools import partial
+
+# Read a binary file in fixed 4 KiB chunks until b"" (EOF)
+with open("data.bin", "rb") as f:
+    for chunk in iter(partial(f.read, 4096), b""):
+        process(chunk)
+</code></pre>
+<p>This avoids clunky <code>while True: chunk = f.read(4096); if not chunk: break</code> boilerplate.</p>
+<h4 id="two-argument-nextiterator-default"><a class="header" href="#two-argument-nextiterator-default">Two-Argument <code>next(iterator, default)</code></a></h4>
+<p><strong>Everyday Analogy:</strong> Asking a librarian for the next book on a shelf, with the instruction: <em>“If the shelf is empty, just hand me <code>None</code> instead of sounding the alarm.”</em></p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong>
+<code>next(iterator, default)</code> returns <code>default</code> instead of raising <code>StopIteration</code> when the iterator is exhausted.</p>
+<pre><code class="language-python">it = iter(["first"])
+print(next(it, "fallback"))  # 'first'
+print(next(it, "fallback"))  # 'fallback' (no StopIteration!)
+
+# Common idiom: get the first matching item or None
+users = [{"id": 1, "active": False}, {"id": 2, "active": True}]
+first_active = next((u for u in users if u["active"]), None)
+print(first_active)  # {'id': 2, 'active': True}
+</code></pre>
+<hr>
+<h3 id="35-custom-iterators"><a class="header" href="#35-custom-iterators">3.5 Custom Iterators</a></h3>
+<p><strong>Everyday Analogy:</strong> Building your own <strong>ticket dispenser</strong> at a deli counter: each pull gives the next number (<code>1</code>, <code>2</code>, <code>3</code>…) until the roll runs out at <code>max_num</code>.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong>
+To create a custom iterator class, implement:</p>
+<ul>
+<li><code>__iter__(self)</code> → returns <code>self</code>.</li>
+<li><code>__next__(self)</code> → updates internal state and returns the next value, or raises <code>StopIteration</code> when done.</li>
+</ul>
+<pre><code class="language-python">class Countdown:
+    """Count down from start to 1."""
+
+    def __init__(self, start: int) -&gt; None:
+        self.current = start
+
+    def __iter__(self) -&gt; "Countdown":
+        return self
+
+    def __next__(self) -&gt; int:
+        if self.current &lt;= 0:
+            raise StopIteration
+        value = self.current
+        self.current -= 1
+        return value
+
+
+for n in Countdown(3):
+    print(n)  # 3, 2, 1
+</code></pre>
+<h4 id="separating-the-iterable-from-the-iterator-reusable-containers"><a class="header" href="#separating-the-iterable-from-the-iterator-reusable-containers">Separating the Iterable from the Iterator (Reusable Containers)</a></h4>
+<p>Notice a limitation above: if you loop over the <em>same</em> <code>Countdown(3)</code> object twice, the second loop prints nothing because <code>self.current</code> is already <code>0</code>. To make a <strong>reusable iterable</strong> (like <code>list</code> or <code>range</code>), keep the data/config in the iterable class and return a <em>new</em> iterator instance from <code>__iter__()</code>:</p>
+<pre><code class="language-python">class CountdownRange:
+    """Reusable iterable that produces fresh Countdown iterators."""
+
+    def __init__(self, start: int) -&gt; None:
+        self.start = start
+
+    def __iter__(self) -&gt; Countdown:
+        return Countdown(self.start)
+
+
+cr = CountdownRange(3)
+print(list(cr))  # [3, 2, 1]
+print(list(cr))  # [3, 2, 1] — works every time!
+</code></pre>
+<hr>
+<h3 id="36-lazy-iteration"><a class="header" href="#36-lazy-iteration">3.6 Lazy Iteration</a></h3>
+<p><strong>Everyday Analogy:</strong> Compare <strong>downloading an entire 4K movie before watching frame 1</strong> (eager) versus <strong>streaming it frame by frame as you watch</strong> (lazy). Streaming starts immediately and uses a tiny fixed buffer in memory, even if the movie is 10 hours long.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong>
+<strong>Lazy iteration</strong> means computing or fetching the next value <strong>only when <code>next()</code> is called</strong>, rather than materializing all values upfront in a <code>list</code> or <code>tuple</code>.</p>
+<pre><code class="language-python"># Eager: allocates a list of 10,000,000 integers in RAM (~80+ MB)
+eager = [x * x for x in range(10_000_000)]
+
+# Lazy: range() and map() compute each square on demand (~48 bytes!)
+lazy = map(lambda x: x * x, range(10_000_000))
+</code></pre>
+<p>In Python 3, <code>range()</code>, <code>map()</code>, <code>filter()</code>, <code>zip()</code>, <code>enumerate()</code>, <code>reversed()</code>, and open file objects are all lazy.</p>
+<hr>
+<h3 id="37-built-in-iterables"><a class="header" href="#37-built-in-iterables">3.7 Built-in Iterables</a></h3>
+<p>Here are the built-in iterables you use every day and what <code>iter()</code> produces for each:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Built-in Type</th><th style="text-align: left">Iterable or Iterator?</th><th style="text-align: left">Reusable?</th><th style="text-align: left">Notes</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>list</code>, <code>tuple</code>, <code>str</code>, <code>bytes</code></td><td style="text-align: left">Iterable</td><td style="text-align: left">Yes</td><td style="text-align: left">Indexed sequences; <code>iter()</code> returns a fresh <code>list_iterator</code>, etc.</td></tr>
+<tr><td style="text-align: left"><code>dict</code></td><td style="text-align: left">Iterable</td><td style="text-align: left">Yes</td><td style="text-align: left">Iterating yields <strong>keys</strong> in insertion order; <code>.values()</code> and <code>.items()</code> return dynamic <strong>dict views</strong>.</td></tr>
+<tr><td style="text-align: left"><code>set</code>, <code>frozenset</code></td><td style="text-align: left">Iterable</td><td style="text-align: left">Yes</td><td style="text-align: left">Yields unique elements (arbitrary hash order).</td></tr>
+<tr><td style="text-align: left"><code>range(start, stop, step)</code></td><td style="text-align: left">Iterable</td><td style="text-align: left">Yes</td><td style="text-align: left">Lazy arithmetic sequence; supports <code>len()</code>, indexing, and <code>in</code> in $O(1)$ (<em>constant time/memory, regardless of size</em>)!</td></tr>
+<tr><td style="text-align: left"><code>open(...)</code> file object</td><td style="text-align: left"><strong>Iterator</strong></td><td style="text-align: left"><strong>No</strong></td><td style="text-align: left">Yields one line at a time lazily; exhausted at EOF.</td></tr>
+<tr><td style="text-align: left"><code>enumerate()</code>, <code>zip()</code>, <code>map()</code>, <code>filter()</code>, <code>reversed()</code></td><td style="text-align: left"><strong>Iterator</strong></td><td style="text-align: left"><strong>No</strong></td><td style="text-align: left">Lazy wrappers; exhausted after one pass.</td></tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<p><strong>Python 3.10+ Note on <code>zip(..., strict=True)</code>:</strong> By default, <code>zip(a, b)</code> silently stops at the shortest iterable. Passing <code>strict=True</code> raises <code>ValueError</code> if one iterable ends before the other—essential for catching mismatched data lengths in backend pipelines.</p>
+</blockquote>
+<hr>
+<h3 id="38-unpacking-and--with-iterables"><a class="header" href="#38-unpacking-and--with-iterables">3.8 Unpacking and <code>*</code> with Iterables</a></h3>
+<p><strong>Everyday Analogy:</strong> Unpacking is like <strong>opening a grocery bag and placing each item directly onto its labeled spot on the counter</strong>, with <code>*rest</code> acting as a <strong>catch-all basket</strong> for whatever is left over.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong>
+Iterable unpacking works on <strong>any</strong> iterable (not just lists or tuples):</p>
+<pre><code class="language-python"># Basic unpacking from any iterable (here a generator / map)
+first, second, third = map(int, ["10", "20", "30"])
+
+# Starred unpacking (*rest) always produces a list (even if empty)
+head, *middle, tail = range(1, 6)
+print(head, middle, tail)  # 1 [2, 3, 4] 5
+
+# Unpacking into function calls or container literals
+a = (1, 2)
+b = {3, 4}
+combined = [*a, *b, 5]     # [1, 2, 3, 4, 5]
+</code></pre>
+<blockquote>
+<p><strong>Watch out:</strong> Unpacking <code>a, *rest = infinite_iter</code> will hang or exhaust memory because <code>*rest</code> must collect all remaining items into a <code>list</code>.</p>
+</blockquote>
+<hr>
+<h3 id="39-iterator-exhaustion-pitfalls"><a class="header" href="#39-iterator-exhaustion-pitfalls">3.9 Iterator Exhaustion Pitfalls</a></h3>
+<p>This is one of the top sources of subtle bugs for intermediate Python developers. Because an iterator is <strong>single-use</strong>, passing it into two operations silently leaves the second one empty:</p>
+<pre><code class="language-python">scores = map(int, ["90", "85", "95"])  # scores is an iterator!
+
+count = len(list(scores))   # Consumes all items -&gt; count = 3
+total = sum(scores)         # Iterator is now EXHAUSTED -&gt; total = 0!
+</code></pre>
+<p><strong>Three common ways this bites you:</strong></p>
+<ol>
+<li><strong>Checking truthiness or length before looping:</strong> <code>if list(it): for x in it: ...</code> consumes <code>it</code> inside <code>list(it)</code>.</li>
+<li><strong>Logging / debugging:</strong> <code>print(list(it))</code> during debugging empties <code>it</code> before your real code runs.</li>
+<li><strong>Reusing <code>zip()</code>, <code>map()</code>, <code>filter()</code>, or file objects</strong> across two loops.</li>
+</ol>
+<p><strong>How to avoid it:</strong></p>
+<ul>
+<li>If the data is small and you need multiple passes, materialize once: <code>data = list(scores)</code>.</li>
+<li>If the data is a stream you cannot store, compute everything in a <strong>single pass</strong> or re-create the iterable (e.g., pass a factory function or a reusable iterable).</li>
+</ul>
+<hr>
+<h3 id="310-itertools-in-depth"><a class="header" href="#310-itertools-in-depth">3.10 <code>itertools</code> in Depth</a></h3>
+<p>The <code>itertools</code> module provides fast, memory-efficient iterator building blocks implemented in C. Let’s cover the most important ones in depth.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Function</th><th style="text-align: left">Signature / Purpose</th><th style="text-align: left">Lazy?</th><th style="text-align: left">Python Version Note</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>count(start=0, step=1)</code></td><td style="text-align: left">Infinite arithmetic progression</td><td style="text-align: left">Yes</td><td style="text-align: left">All</td></tr>
+<tr><td style="text-align: left"><code>cycle(iterable)</code></td><td style="text-align: left">Repeats elements of <code>iterable</code> forever (caches a copy!)</td><td style="text-align: left">Yes</td><td style="text-align: left">All</td></tr>
+<tr><td style="text-align: left"><code>islice(iterable, start, stop, step)</code></td><td style="text-align: left">Slices any iterator without indexing</td><td style="text-align: left">Yes</td><td style="text-align: left">All</td></tr>
+<tr><td style="text-align: left"><code>chain.from_iterable(iterables)</code></td><td style="text-align: left">Flattens one level of nested iterables lazily</td><td style="text-align: left">Yes</td><td style="text-align: left">All</td></tr>
+<tr><td style="text-align: left"><code>accumulate(iterable, func=operator.add, *, initial=None)</code></td><td style="text-align: left">Running totals / running reductions</td><td style="text-align: left">Yes</td><td style="text-align: left"><code>initial</code> in 3.8+</td></tr>
+<tr><td style="text-align: left"><code>groupby(iterable, key=None)</code></td><td style="text-align: left">Groups <strong>consecutive</strong> equal keys</td><td style="text-align: left">Yes</td><td style="text-align: left">All</td></tr>
+<tr><td style="text-align: left"><code>tee(iterable, n=2)</code></td><td style="text-align: left">Splits one iterator into <code>n</code> independent iterators</td><td style="text-align: left">Yes</td><td style="text-align: left">All</td></tr>
+<tr><td style="text-align: left"><code>pairwise(iterable)</code></td><td style="text-align: left">Overlapping adjacent pairs <code>(s[0], s[1]), (s[1], s[2])...</code></td><td style="text-align: left">Yes</td><td style="text-align: left"><strong>3.10+</strong></td></tr>
+<tr><td style="text-align: left"><code>batched(iterable, n, *, strict=False)</code></td><td style="text-align: left">Non-overlapping chunks of size <code>n</code></td><td style="text-align: left">Yes</td><td style="text-align: left"><strong><code>batched</code> in 3.12+; <code>strict</code> in 3.13+</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p>Let’s see each one in action with clean examples:</p>
+<h4 id="1-count-and-cycle-infinite-iterators"><a class="header" href="#1-count-and-cycle-infinite-iterators">1. <code>count</code> and <code>cycle</code> (Infinite Iterators)</a></h4>
+<pre><code class="language-python">from itertools import count, cycle, islice
+
+# Pair items with 1-based IDs without building a range
+for idx, name in zip(count(100, 10), ["alice", "bob", "carol"]):
+    print(idx, name)  # (100, 'alice'), (110, 'bob'), (120, 'carol')
+
+# Round-robin worker assignment
+workers = cycle(["worker-a", "worker-b", "worker-c"])
+print([next(workers) for _ in range(5)])
+# ['worker-a', 'worker-b', 'worker-c', 'worker-a', 'worker-b']
+</code></pre>
+<blockquote>
+<p><strong>Memory Note:</strong> <code>cycle()</code> stores a copy of all elements from the input iterable so it can repeat them—do not pass an infinite or huge stream into <code>cycle()</code>.</p>
+</blockquote>
+<h4 id="2-islice-slicing-any-iterator"><a class="header" href="#2-islice-slicing-any-iterator">2. <code>islice</code> (Slicing Any Iterator)</a></h4>
+<p>You cannot write <code>my_iter[2:5]</code>, because iterators do not support indexing. Use <code>islice</code>:</p>
+<pre><code class="language-python">from itertools import islice
+
+# Take items at index 2, 3, 4 from an infinite count
+print(list(islice(count(0), 2, 5)))  # [2, 3, 4]
+</code></pre>
+<h4 id="3-chainfrom_iterable-lazy-flattening"><a class="header" href="#3-chainfrom_iterable-lazy-flattening">3. <code>chain.from_iterable</code> (Lazy Flattening)</a></h4>
+<p>Prefer <code>chain.from_iterable(nested)</code> over <code>chain(*nested)</code>—<code>*nested</code> unpacks the outer iterable eagerly in memory, whereas <code>from_iterable</code> pulls outer sub-iterables one by one lazily:</p>
+<pre><code class="language-python">from itertools import chain
+
+pages = [["a", "b"], ["c"], ["d", "e"]]
+print(list(chain.from_iterable(pages)))  # ['a', 'b', 'c', 'd', 'e']
+</code></pre>
+<h4 id="4-accumulate-running-totals-and-states"><a class="header" href="#4-accumulate-running-totals-and-states">4. <code>accumulate</code> (Running Totals and States)</a></h4>
+<pre><code class="language-python">from itertools import accumulate
+import operator
+
+sales = [100, 250, 50]
+print(list(accumulate(sales)))                     # [100, 350, 400]
+print(list(accumulate(sales, operator.mul)))       # [100, 25000, 1250000]
+print(list(accumulate(sales, initial=1000)))       # [1000, 1100, 1350, 1400]
+</code></pre>
+<h4 id="5-groupby-consecutive-grouping--sort-first"><a class="header" href="#5-groupby-consecutive-grouping--sort-first">5. <code>groupby</code> (Consecutive Grouping — Sort First!)</a></h4>
+<p><strong>Critical Gotcha:</strong> <code>itertools.groupby</code> only groups <strong>adjacent</strong> items with the same key (like Unix <code>uniq</code>), NOT all matching items globally like SQL <code>GROUP BY</code>! Always sort by the same <code>key</code> first if your data is not already grouped.</p>
+<pre><code class="language-python">from itertools import groupby
+
+logs = [
+    ("INFO", "started"),
+    ("ERROR", "timeout"),
+    ("ERROR", "retry failed"),
+    ("INFO", "recovered"),
+]
+
+# Unsorted: INFO appears in two separate groups!
+for level, group in groupby(logs, key=lambda x: x[0]):
+    print(level, [msg for _, msg in group])
+# INFO ['started']
+# ERROR ['timeout', 'retry failed']
+# INFO ['recovered']
+</code></pre>
+<p>Also note: each <code>group</code> sub-iterator shares the underlying iterator with <code>groupby</code>. Advancing the outer loop immediately invalidates the previous <code>group</code>—so consume or <code>list(group)</code> inside the loop body!</p>
+<h4 id="6-tee-forking-an-iterator"><a class="header" href="#6-tee-forking-an-iterator">6. <code>tee</code> (Forking an Iterator)</a></h4>
+<p><code>tee(iterable, n=2)</code> returns <code>n</code> independent iterators backed by an internal FIFO buffer:</p>
+<pre><code class="language-python">from itertools import tee
+
+it1, it2 = tee(iter([1, 2, 3, 4]), 2)
+print(next(it1))  # 1
+print(list(it2))  # [1, 2, 3, 4]
+print(list(it1))  # [2, 3, 4]
+</code></pre>
+<blockquote>
+<p><strong>Caution:</strong> Once <code>tee()</code> splits an iterator, <strong>do not use the original <code>iterable</code></strong>, or the <code>tee</code> copies will miss items. Also, if one tee advances far ahead of another, the shared buffer grows to hold all intermediate items in memory.</p>
+</blockquote>
+<h4 id="7-pairwise-python-310-and-batched-python-312--stricttrue-in-313"><a class="header" href="#7-pairwise-python-310-and-batched-python-312--stricttrue-in-313">7. <code>pairwise</code> (Python 3.10+) and <code>batched</code> (Python 3.12+ / <code>strict=True</code> in 3.13+)</a></h4>
+<pre><code class="language-python">from itertools import pairwise, batched
+
+temps = [20, 23, 21, 25]
+deltas = [b - a for a, b in pairwise(temps)]
+print(deltas)  # [3, -2, 4]
+
+# Batching API requests into groups of 3 (Python 3.12+)
+ids = [1, 2, 3, 4, 5, 6, 7]
+print(list(batched(ids, 3)))
+# [(1, 2, 3), (4, 5, 6), (7,)]
+
+# Python 3.13+: strict=True raises ValueError if the last batch is shorter than n
+# list(batched(ids, 3, strict=True))  -&gt; ValueError: batched(): incomplete batch
+</code></pre>
+<hr>
+<h3 id="311-the-legacy-sequence-protocol-via-__getitem__"><a class="header" href="#311-the-legacy-sequence-protocol-via-__getitem__">3.11 The Legacy Sequence Protocol via <code>__getitem__</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Before universal USB-C ports (<code>__iter__</code>), older devices still worked via an adapter: if you could ask an object for item <code>0</code>, item <code>1</code>, item <code>2</code>… until it said “Out of range!”, Python could still walk through it.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong>
+If a class does <strong>not</strong> define <code>__iter__()</code>, but <strong>does</strong> define <code>__getitem__(self, index)</code> accepting non-negative integers <code>0, 1, 2, ...</code> and raising <code>IndexError</code> when out of bounds, <code>iter(obj)</code> falls back to creating a built-in <code>seq_iterator</code> that calls <code>obj[0]</code>, <code>obj[1]</code>, <code>obj[2]</code>, … until <code>IndexError</code> is caught and converted to <code>StopIteration</code>.</p>
+<pre><code class="language-python">class LegacyPlaylist:
+    def __init__(self, songs: list[str]) -&gt; None:
+        self._songs = songs
+
+    def __getitem__(self, index: int) -&gt; str:
+        return self._songs[index]  # Raises IndexError when index &gt;= len
+
+
+pl = LegacyPlaylist(["Track A", "Track B"])
+for song in pl:       # Works even without __iter__!
+    print(song)
+</code></pre>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> <code>isinstance(pl, collections.abc.Iterable)</code> returns <code>False</code> for <code>LegacyPlaylist</code> because <code>Iterable</code> checks for <code>__iter__</code>! Always prefer implementing <code>__iter__</code> in modern Python code.</p>
+</blockquote>
+<hr>
+<h3 id="312-collectionsabc-iterable-iterator-sequence"><a class="header" href="#312-collectionsabc-iterable-iterator-sequence">3.12 <code>collections.abc</code>: <code>Iterable</code>, <code>Iterator</code>, <code>Sequence</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Think of <code>collections.abc</code> as <strong>official building permits / checklists</strong> that tell you what capabilities an object promises to support.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong>
+The <code>collections.abc</code> module defines Abstract Base Classes (ABCs) for containers and iteration:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">ABC</th><th style="text-align: left">Required Methods</th><th style="text-align: left">Mixin / Provided Methods</th><th style="text-align: left">Examples</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>Iterable</code></td><td style="text-align: left"><code>__iter__</code></td><td style="text-align: left">—</td><td style="text-align: left"><code>list</code>, <code>dict</code>, <code>set</code>, <code>str</code>, generators</td></tr>
+<tr><td style="text-align: left"><code>Iterator</code></td><td style="text-align: left"><code>__iter__</code>, <code>__next__</code></td><td style="text-align: left"><code>__iter__</code> (returns <code>self</code>)</td><td style="text-align: left"><code>iter([])</code>, generators, file objects</td></tr>
+<tr><td style="text-align: left"><code>Sequence</code></td><td style="text-align: left"><code>__getitem__</code>, <code>__len__</code></td><td style="text-align: left"><code>__contains__</code>, <code>__iter__</code>, <code>__reversed__</code>, <code>index</code>, <code>count</code></td><td style="text-align: left"><code>list</code>, <code>tuple</code>, <code>str</code>, <code>range</code></td></tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-python">from collections.abc import Iterable, Iterator, Sequence
+
+print(isinstance([1, 2], Iterable))   # True
+print(isinstance([1, 2], Iterator))   # False (lists don't have __next__)
+print(isinstance([1, 2], Sequence))   # True
+
+it = iter([1, 2])
+print(isinstance(it, Iterable))       # True (Iterator inherits from Iterable)
+print(isinstance(it, Iterator))       # True
+print(isinstance(it, Sequence))       # False (no __len__ or __getitem__)
+</code></pre>
+<p>When writing function type hints, accept the <strong>most general</strong> ABC you actually need (usually <code>Iterable[T]</code>), not <code>list[T]</code>, so callers can pass tuples, sets, or generators without converting them.</p>
+<hr>
+<h3 id="313-iterator-vs-generator"><a class="header" href="#313-iterator-vs-generator">3.13 Iterator vs. Generator</a></h3>
+<p><strong>Everyday Analogy:</strong> Writing a custom iterator class is like <strong>building a mechanical clock from gears (<code>__iter__</code>, <code>__next__</code>, state attributes, <code>StopIteration</code>)</strong>. A generator is like <strong>writing a normal function with <code>yield</code> and letting Python build the clockwork automatically</strong>.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong></p>
+<ul>
+<li>Every <strong>generator</strong> is an <strong>iterator</strong> (<code>isinstance(gen, Iterator)</code> is <code>True</code>).</li>
+<li>A custom <strong>iterator class</strong> gives you explicit object attributes, custom methods, and <code>pickle</code>/copy control.</li>
+<li>A <strong>generator</strong> (using <code>yield</code> or <code>(x for x in ...)</code>), which we cover in depth in <a href="./ch02-generators.html">Chapter 2</a>, automatically implements <code>__iter__</code>, <code>__next__</code>, state preservation across pauses, and <code>StopIteration</code>.</li>
+</ul>
+<hr>
+<h2 id="4-real-world-backend-example-streaming--batching-log-ingestion"><a class="header" href="#4-real-world-backend-example-streaming--batching-log-ingestion">4. Real-World Backend Example: Streaming &amp; Batching Log Ingestion</a></h2>
+<p>In a backend service or LLM RAG ingestion pipeline, you never want to load a 5 GB JSONL file into memory just to send embedding batches to an API:</p>
+<pre><code class="language-python">from itertools import batched, islice
+from pathlib import Path
+
+
+def stream_non_empty_lines(path: Path):
+    with path.open("r", encoding="utf-8") as f:
+        for line in f:
+            stripped = line.strip()
+            if stripped:
+                yield stripped
+
+
+# Stream lines in batches of 100, stopping after first 5 batches (500 lines)
+# Memory usage stays O(batch_size), regardless of file size!
+for batch in islice(batched(stream_non_empty_lines(Path("events.jsonl")), 100), 5):
+    send_to_embedding_api(batch)
+</code></pre>
+<blockquote>
+<p><strong>Note:</strong> <code>yield</code> is covered in depth in <a href="./ch02-generators.html">Chapter 2</a>, and <code>send_to_embedding_api(batch)</code> is a placeholder function representing your API call.</p>
+</blockquote>
+<hr>
+<h2 id="5-common-pitfalls--anti-patterns"><a class="header" href="#5-common-pitfalls--anti-patterns">5. Common Pitfalls &amp; Anti-Patterns</a></h2>
+<ol>
+<li><strong>Exhausting an iterator twice:</strong> Checking <code>if any(it):</code> or <code>len(list(it))</code> before iterating over <code>it</code> leaves <code>it</code> empty.</li>
+<li><strong>Forgetting to sort before <code>itertools.groupby</code>:</strong> <code>groupby</code> only merges <em>consecutive</em> matching keys.</li>
+<li><strong>Using <code>chain(*nested)</code> instead of <code>chain.from_iterable(nested)</code>:</strong> <code>*nested</code> forces Python to unpack the entire outer iterable into a tuple of arguments upfront, breaking laziness if <code>nested</code> is huge or infinite.</li>
+<li><strong>Infinite loop with <code>cycle()</code> on a growing/huge iterable:</strong> <code>cycle</code> caches every yielded item in an internal list.</li>
+<li><strong>Mutating a <code>list</code> or <code>dict</code> while iterating over it:</strong> Changing a <code>dict</code> size during iteration raises <code>RuntimeError: dictionary changed size during iteration</code>; mutating a <code>list</code> skips elements or shifts indices. Iterate over a copy or build a new collection.</li>
+</ol>
+<hr>
+<h2 id="6-quick-cheat-sheet"><a class="header" href="#6-quick-cheat-sheet">6. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Tool / Concept</th><th style="text-align: left">What It Does</th><th style="text-align: left">Key Gotcha</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>iter(obj)</code> / <code>next(it)</code></td><td style="text-align: left">Calls <code>__iter__()</code> / <code>__next__()</code></td><td style="text-align: left"><code>iter(fn, sentinel)</code> stops at sentinel; <code>next(it, default)</code> avoids <code>StopIteration</code>.</td></tr>
+<tr><td style="text-align: left">Custom Iterator</td><td style="text-align: left">Class with <code>__iter__</code> + <code>__next__</code></td><td style="text-align: left">Single-use unless <code>__iter__</code> on a container returns a fresh iterator.</td></tr>
+<tr><td style="text-align: left"><code>zip(a, b, strict=True)</code></td><td style="text-align: left">Pairs items, errors on mismatch</td><td style="text-align: left">Available in Python 3.10+.</td></tr>
+<tr><td style="text-align: left"><code>itertools.islice(it, start, stop)</code></td><td style="text-align: left">Slices any iterator lazily</td><td style="text-align: left">Does not support negative indices.</td></tr>
+<tr><td style="text-align: left"><code>itertools.chain.from_iterable(it)</code></td><td style="text-align: left">Flattens 1 level lazily</td><td style="text-align: left">Prefer over <code>chain(*it)</code>.</td></tr>
+<tr><td style="text-align: left"><code>itertools.groupby(it, key)</code></td><td style="text-align: left">Groups consecutive equal keys</td><td style="text-align: left">Sort by <code>key</code> first if needed; consume each group inside the loop.</td></tr>
+<tr><td style="text-align: left"><code>itertools.batched(it, n, strict=...)</code></td><td style="text-align: left">Fixed-size tuples of <code>n</code> items</td><td style="text-align: left">Added in 3.12; <code>strict=True</code> added in 3.13.</td></tr>
+<tr><td style="text-align: left"><code>itertools.pairwise(it)</code></td><td style="text-align: left">Overlapping <code>(a, b)</code> pairs</td><td style="text-align: left">Added in 3.10; yields nothing if <code>len &lt; 2</code>.</td></tr>
+<tr><td style="text-align: left"><code>collections.abc</code></td><td style="text-align: left"><code>Iterable</code>, <code>Iterator</code>, <code>Sequence</code></td><td style="text-align: left">Legacy <code>__getitem__</code>-only classes fail <code>isinstance(..., Iterable)</code>.</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="7-practice-exercises"><a class="header" href="#7-practice-exercises">7. Practice Exercises</a></h2>
+<ol>
+<li><strong>Reusable vs. Single-Use:</strong> Write a <code>StepRange(start, stop, step)</code> class that is a <em>reusable</em> iterable (can be looped over multiple times) without inheriting from <code>range</code> or converting to a <code>list</code>.</li>
+<li><strong>Sentinel Reader:</strong> Use two-argument <code>iter(callable, sentinel)</code> to read lines from <code>io.StringIO("alpha\nbeta\nSTOP\ngamma\n")</code> (<em>an in-memory fake text file</em>) until <code>"STOP\n"</code> is reached.</li>
+<li><strong>Sliding Window &amp; Batching:</strong> Given <code>prices = [10, 12, 11, 15, 14, 18]</code>, use <code>itertools.pairwise</code> to compute the percentage change between consecutive days, and <code>itertools.batched</code> (with <code>n=2</code>) to pair them into 2-day windows.</li>
+<li><strong><code>groupby</code> Log Aggregator:</strong> Given an unsorted list of <code>(service_name, latency_ms)</code> tuples, sort them by <code>service_name</code> and use <code>itertools.groupby</code> to compute the average latency per service.</li>
+</ol>
+<hr>
+<h2 id="8-mastery-checkpoint"><a class="header" href="#8-mastery-checkpoint">8. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 2, make sure you can answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I explain the difference between an <strong>iterable</strong> (book) and an <strong>iterator</strong> (bookmark)?</li>
+<li><input disabled="" type="checkbox"> Can I trace how <code>for x in obj:</code> uses <code>iter()</code>, <code>next()</code>, and <code>StopIteration</code>?</li>
+<li><input disabled="" type="checkbox"> Do I know how <code>iter(fn, sentinel)</code> and <code>next(it, default)</code> work?</li>
+<li><input disabled="" type="checkbox"> Can I write a custom iterator class and make a container reusable across multiple loops?</li>
+<li><input disabled="" type="checkbox"> Can I spot and fix iterator exhaustion bugs?</li>
+<li><input disabled="" type="checkbox"> Can I use <code>islice</code>, <code>chain.from_iterable</code>, <code>accumulate</code>, <code>groupby</code>, <code>tee</code>, <code>pairwise</code>, and <code>batched</code> (<code>strict=True</code> in 3.13+) properly?</li>
+<li><input disabled="" type="checkbox"> Do I understand the legacy <code>__getitem__</code> protocol and how <code>Iterable</code>, <code>Iterator</code>, and <code>Sequence</code> in <code>collections.abc</code> relate?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch02-generators.html">Chapter 2: Generators →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-03-advanced-python/index.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-03-advanced-python/ch02-generators.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-03-advanced-python/index.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-03-advanced-python/ch02-generators.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

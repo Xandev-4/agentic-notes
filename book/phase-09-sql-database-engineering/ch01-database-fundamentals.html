@@ -1,0 +1,616 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 1: Database Fundamentals - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-1-database-fundamentals"><a class="header" href="#chapter-1-database-fundamentals">Chapter 1: Database Fundamentals</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="../phase-08-runtime-stdlib-internals/capstone-project.html">← Phase 8 Capstone</a> | <a href="./README.html">Phase 9 Home</a> | <a href="./ch02-sql-fundamentals.html">Chapter 2: SQL Fundamentals →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Up until now, whenever your Python program needed to remember something after exiting, you either kept it in RAM (which disappears the instant the process stops) or dumped it into a JSON/CSV file on disk.</p>
+<p>Files work for small scripts, but they break down the moment you build a real backend:</p>
+<ul>
+<li>What happens if two FastAPI requests try to write to <code>users.json</code> at the exact same millisecond? One overwrites the other.</li>
+<li>What if you need to find a single user out of 5 million without loading a 2 GB JSON file into memory?</li>
+<li>What if an order references a user ID that was deleted, or a price is accidentally saved as <code>-50.00</code>?</li>
+</ul>
+<p>A <strong>relational database</strong> solves all of these problems at once. Think of it as <strong>a collection of spreadsheets with strict rules, automatic cross-references, and a traffic controller</strong> that lets thousands of users read and write safely at the same time.</p>
+<p>By the end of this chapter, you will clearly understand:</p>
+<ul>
+<li><strong>What a database is</strong> and the difference between a <strong>DBMS</strong> and an <strong>RDBMS</strong>.</li>
+<li><strong>The relational model</strong> and how <strong>tables, rows, and columns</strong> represent real-world entities.</li>
+<li><strong>Core data types</strong> in <strong>PostgreSQL</strong> and <strong>SQLite</strong> (<code>INTEGER</code>/<code>BIGINT</code>, <code>NUMERIC</code>/<code>DECIMAL</code>, <code>TEXT</code>, <code>TIMESTAMPTZ</code>, <code>BOOLEAN</code>, <code>UUID</code>, <code>JSONB</code>).</li>
+<li><strong>Schemas</strong> (PostgreSQL’s <code>public</code> schema vs. multi-schema namespaces).</li>
+<li><strong>Constraints</strong> (<code>NOT NULL</code>, <code>CHECK</code>, <code>DEFAULT</code>, <code>UNIQUE</code>, <code>PRIMARY KEY</code>, <code>FOREIGN KEY</code> with <code>ON DELETE CASCADE</code>, <code>ON DELETE SET NULL</code>, and <code>ON DELETE RESTRICT</code>).</li>
+<li><strong>How to run SQLite from Python (<code>sqlite3</code>)</strong> as a zero-setup learning sandbox (including enabling <code>PRAGMA foreign_keys = ON;</code>).</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<ul>
+<li>Basic Python (<code>dict</code>, <code>list</code>, functions, <code>with</code> context managers) from Phases 1–3.</li>
+<li>Familiarity with JSON and file storage from <a href="../phase-08-runtime-stdlib-internals/ch02-file-system-and-paths.html">Phase 8, Chapter 2</a>.</li>
+<li>Python 3.10+ installed (SQLite comes built into Python’s standard library via <code>sqlite3</code> — no extra install needed for this chapter).</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-what-is-a-database"><a class="header" href="#31-what-is-a-database">3.1 What Is a Database?</a></h3>
+<p><strong>Everyday analogy:</strong> Imagine a busy library. If you just pile 100,000 books on the floor, you <em>technically</em> have storage, but finding one book takes hours. A library organizes books on labeled shelves, maintains an index card catalog, and enforces checkout rules so two people don’t walk away with the same copy.</p>
+<p><strong>Technical definition:</strong> A <strong>database</strong> is an organized collection of structured data stored electronically on disk (or in memory) so it can be retrieved, updated, and managed efficiently and reliably.</p>
+<h3 id="32-dbms-vs-rdbms"><a class="header" href="#32-dbms-vs-rdbms">3.2 DBMS vs. RDBMS</a></h3>
+<p>People often say “database” when they actually mean the software that manages it.</p>
+<ul>
+<li><strong>DBMS (Database Management System):</strong> The engine software that sits between your application and the raw bytes on disk. It handles reading, writing, caching, backups, and access control. Examples include file-based stores, document databases (MongoDB), key-value stores (Redis), and graph databases (Neo4j).</li>
+<li><strong>RDBMS (Relational Database Management System):</strong> A specialized DBMS built on the <strong>relational model</strong> — storing data in tables (relations) with strict schemas, data types, constraints, and SQL as the query language. Examples: <strong>PostgreSQL</strong>, <strong>SQLite</strong>, <strong>MySQL</strong>, <strong>MariaDB</strong>, <strong>Oracle</strong>, <strong>SQL Server</strong>.</li>
+</ul>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Feature</th><th style="text-align: left">General DBMS (e.g., MongoDB, Redis)</th><th style="text-align: left">RDBMS (e.g., PostgreSQL, SQLite)</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Data layout</strong></td><td style="text-align: left">Documents, key-value pairs, graphs, etc.</td><td style="text-align: left">Structured <strong>tables</strong> (rows &amp; columns)</td></tr>
+<tr><td style="text-align: left"><strong>Schema enforcement</strong></td><td style="text-align: left">Often flexible / schema-optional</td><td style="text-align: left">Strict schema &amp; column types enforced on write</td></tr>
+<tr><td style="text-align: left"><strong>Relationships</strong></td><td style="text-align: left">Usually application-managed or embedded</td><td style="text-align: left">Native <strong>Foreign Keys</strong> &amp; <strong>JOINs</strong></td></tr>
+<tr><td style="text-align: left"><strong>Query language</strong></td><td style="text-align: left">Engine-specific APIs or query dialects</td><td style="text-align: left">Standardized <strong>SQL</strong></td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="33-the-relational-model"><a class="header" href="#33-the-relational-model">3.3 The Relational Model</a></h3>
+<p>In 1970, Edgar F. Codd proposed the <strong>relational model</strong>: instead of storing data in custom, tangled pointer trees, store everything as simple mathematical <strong>relations</strong> (which we call <strong>tables</strong>) and link them together using matching values (keys).</p>
+<p>Why did this idea win the software industry?</p>
+<ol>
+<li><strong>Independence:</strong> Your Python code asks <em>what</em> data it wants (<code>SELECT email FROM users WHERE id = 42</code>), not <em>how</em> to seek bytes on the hard drive.</li>
+<li><strong>No duplicated truth:</strong> Instead of copying a user’s name and address onto every single order they place, you store the user once in <code>users</code> and put a <code>user_id</code> reference on <code>orders</code>.</li>
+<li><strong>Guaranteed integrity:</strong> The database refuses to save invalid or orphaned data—even if a buggy client script tries.</li>
+</ol>
+<h3 id="34-tables-rows-and-columns"><a class="header" href="#34-tables-rows-and-columns">3.4 Tables, Rows, and Columns</a></h3>
+<p><strong>Everyday analogy:</strong> Think of a spreadsheet tab named <code>users</code>:</p>
+<ul>
+<li>The <strong>table</strong> is the whole spreadsheet tab (<code>users</code>).</li>
+<li>Each <strong>column</strong> is a vertical field with a name and a strict type (e.g., <code>id</code>, <code>email</code>, <code>created_at</code>).</li>
+<li>Each <strong>row</strong> (also called a <strong>record</strong> or <strong>tuple</strong>) is one horizontal entry representing a single user.</li>
+</ul>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: center"><code>id</code> (BIGINT)</th><th style="text-align: left"><code>email</code> (TEXT)</th><th style="text-align: center"><code>is_active</code> (BOOLEAN)</th><th style="text-align: left"><code>created_at</code> (TIMESTAMPTZ)</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: center"><code>1</code></td><td style="text-align: left"><code>ada@example.com</code></td><td style="text-align: center"><code>true</code></td><td style="text-align: left"><code>2026-01-10 09:15:00+00</code></td></tr>
+<tr><td style="text-align: center"><code>2</code></td><td style="text-align: left"><code>grace@example.com</code></td><td style="text-align: center"><code>true</code></td><td style="text-align: left"><code>2026-01-11 14:30:00+00</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>Unlike a loose Excel sheet where someone can type <code>"N/A"</code> into a price column, an RDBMS forces every cell in a column to obey that column’s <strong>data type</strong> and <strong>constraints</strong>.</p>
+<h3 id="35-data-types-postgresql-vs-sqlite"><a class="header" href="#35-data-types-postgresql-vs-sqlite">3.5 Data Types (PostgreSQL vs. SQLite)</a></h3>
+<p>Choosing the right column type saves storage, prevents bugs, and makes queries faster. Below are the essential types you will use in 95% of backend tables, comparing <strong>PostgreSQL</strong> (production standard) with <strong>SQLite</strong> (local learning sandbox):</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept</th><th style="text-align: left">PostgreSQL Type</th><th style="text-align: left">SQLite Type / Storage</th><th style="text-align: left">Why &amp; When to Use</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Whole numbers</strong></td><td style="text-align: left"><code>INTEGER</code> (4 bytes, up to ~2.1B) / <code>BIGINT</code> (8 bytes)</td><td style="text-align: left"><code>INTEGER</code> (up to 8-byte signed int)</td><td style="text-align: left">Counts, quantities, IDs. Use <code>BIGINT</code> for IDs in production so you never hit 2.1 billion.</td></tr>
+<tr><td style="text-align: left"><strong>Exact decimals</strong></td><td style="text-align: left"><code>NUMERIC(10, 2)</code> or <code>DECIMAL(10, 2)</code></td><td style="text-align: left"><code>TEXT</code> or <code>INTEGER</code> (store cents!) — avoid <code>REAL</code> for money</td><td style="text-align: left"><strong>Money &amp; financial math.</strong> Never use <code>FLOAT</code>/<code>REAL</code> for money (<code>0.1 + 0.2 != 0.3</code>).</td></tr>
+<tr><td style="text-align: left"><strong>Strings</strong></td><td style="text-align: left"><code>TEXT</code> (unlimited) or <code>VARCHAR(n)</code></td><td style="text-align: left"><code>TEXT</code></td><td style="text-align: left">Names, emails, descriptions. In PostgreSQL, <code>TEXT</code> has identical performance to <code>VARCHAR(n)</code>—use <code>TEXT</code> + <code>CHECK</code> length if needed.</td></tr>
+<tr><td style="text-align: left"><strong>Timestamps</strong></td><td style="text-align: left"><code>TIMESTAMPTZ</code> (<code>TIMESTAMP WITH TIME ZONE</code>)</td><td style="text-align: left"><code>TEXT</code> (ISO-8601 UTC string) or <code>INTEGER</code> (Unix epoch)</td><td style="text-align: left"><strong>Always use <code>TIMESTAMPTZ</code> in PostgreSQL</strong>, never bare <code>TIMESTAMP</code>. It stores UTC and handles timezones cleanly.</td></tr>
+<tr><td style="text-align: left"><strong>True / False</strong></td><td style="text-align: left"><code>BOOLEAN</code> (<code>true</code> / <code>false</code>)</td><td style="text-align: left"><code>INTEGER</code> (<code>0</code> or <code>1</code>)</td><td style="text-align: left">Flags like <code>is_active</code>, <code>is_verified</code>.</td></tr>
+<tr><td style="text-align: left"><strong>Unique IDs</strong></td><td style="text-align: left"><code>UUID</code> (16 bytes native)</td><td style="text-align: left"><code>TEXT</code> (36 chars) or <code>BLOB</code> (16 bytes)</td><td style="text-align: left">Public-facing IDs (<code>550e8400-e29b-41d4-a716-446655440000</code>) so users can’t guess <code>/users/1</code>, <code>/users/2</code>.</td></tr>
+<tr><td style="text-align: left"><strong>Flexible JSON</strong></td><td style="text-align: left"><code>JSONB</code> (binary, indexable)</td><td style="text-align: left"><code>TEXT</code> (with <code>json_*</code> functions)</td><td style="text-align: left">Semi-structured metadata (webhook payloads, user preferences). Prefer real columns for core fields.</td></tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> SQLite uses <strong>dynamic typing (type affinity)</strong> by default—you can technically insert <code>'hello'</code> into an <code>INTEGER</code> column unless you declare the table with <code>STRICT</code> (available since SQLite 3.37.0). PostgreSQL is always strictly typed. In this chapter’s Python examples, we will use <code>STRICT</code> in SQLite so it behaves like PostgreSQL!</p>
+</blockquote>
+<h3 id="36-schemas-namespaces-inside-a-database"><a class="header" href="#36-schemas-namespaces-inside-a-database">3.6 Schemas (Namespaces Inside a Database)</a></h3>
+<p><strong>Everyday analogy:</strong> If a <strong>database</strong> is a filing cabinet and <strong>tables</strong> are folders, a <strong>schema</strong> is a drawer inside that cabinet. You can have a <code>billing</code> drawer with a <code>invoices</code> folder and an <code>auth</code> drawer with a <code>users</code> folder—all inside the same database.</p>
+<ul>
+<li><strong>PostgreSQL:</strong> Every database starts with a default schema called <code>public</code>. When you write <code>SELECT * FROM users;</code>, PostgreSQL checks your <code>search_path</code> (which defaults to <code>public</code>) and resolves it to <code>public.users</code>. Larger apps use multiple schemas—such as <code>auth.users</code>, <code>billing.invoices</code>, and <code>analytics.events</code>—to organize tables and isolate permissions.</li>
+<li><strong>SQLite:</strong> Does not have multi-schema namespaces inside a single file in the same way (the main database file is implicitly called <code>main</code>).</li>
+</ul>
+<h3 id="37-constraints-not-null-check-default"><a class="header" href="#37-constraints-not-null-check-default">3.7 Constraints (<code>NOT NULL</code>, <code>CHECK</code>, <code>DEFAULT</code>)</a></h3>
+<p><strong>Everyday analogy:</strong> Constraints are the <strong>bouncers at the door</strong> of your table. Even if your Python app has a bug and sends bad data, the database rejects it before it ever touches the disk.</p>
+<ul>
+<li><strong><code>NOT NULL</code>:</strong> Forbids empty (<code>NULL</code>) values. Example: <code>email TEXT NOT NULL</code>.</li>
+<li><strong><code>DEFAULT</code>:</strong> Supplies a fallback value when an <code>INSERT</code> omits that column. Example: <code>is_active BOOLEAN NOT NULL DEFAULT TRUE</code>, <code>created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()</code>.</li>
+<li><strong><code>CHECK</code>:</strong> Enforces a custom boolean rule on every row. Example:
+<ul>
+<li><code>price_cents INTEGER NOT NULL CHECK (price_cents &gt;= 0)</code> (no negative prices!)</li>
+<li><code>status TEXT NOT NULL CHECK (status IN ('pending', 'paid', 'cancelled'))</code></li>
+</ul>
+</li>
+</ul>
+<h3 id="38-primary-keys-identity-vs-serial-uuid"><a class="header" href="#38-primary-keys-identity-vs-serial-uuid">3.8 Primary Keys (<code>IDENTITY</code> vs. <code>SERIAL</code>, <code>UUID</code>)</a></h3>
+<p>Every table needs a <strong>Primary Key (PK)</strong>—a column (or combination of columns) that <strong>uniquely identifies every row</strong> and is <strong>never <code>NULL</code></strong>. Think of it like a passport number: two people can share the same name, but never the same passport number.</p>
+<p>In PostgreSQL, there are three common ways to generate primary keys:</p>
+<ol>
+<li><strong><code>GENERATED ALWAYS AS IDENTITY</code> (Modern SQL Standard — Recommended):</strong>
+<pre><code class="language-sql">id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY
+</code></pre>
+The database automatically increments <code>1, 2, 3, ...</code> and prevents accidental manual overrides.</li>
+<li><strong><code>SERIAL</code> / <code>BIGSERIAL</code> (Legacy PostgreSQL shorthand):</strong>
+<pre><code class="language-sql">id BIGSERIAL PRIMARY KEY
+</code></pre>
+Still widely seen in older tutorials and migrations, but <code>GENERATED ALWAYS AS IDENTITY</code> is cleaner, standard SQL, and safer.</li>
+<li><strong><code>UUID</code> (Universally Unique Identifier):</strong>
+<pre><code class="language-sql">id UUID PRIMARY KEY DEFAULT gen_random_uuid()
+</code></pre>
+Great when IDs are exposed in public URLs (so competitors can’t count your users) or generated across multiple services. <em>(In Chapter 5, we’ll compare <code>UUIDv4</code> vs. <code>UUIDv7</code> for B-tree index locality!)</em></li>
+</ol>
+<p>In SQLite, an integer primary key is written as <code>id INTEGER PRIMARY KEY</code> (which automatically aliases SQLite’s internal <code>rowid</code> and auto-increments).</p>
+<h3 id="39-foreign-keys--on-delete-actions"><a class="header" href="#39-foreign-keys--on-delete-actions">3.9 Foreign Keys &amp; <code>ON DELETE</code> Actions</a></h3>
+<p><strong>Everyday analogy:</strong> Suppose you have a <code>users</code> table and an <code>orders</code> table. Every order has a <code>user_id</code> pointing back to <code>users(id)</code>. A <strong>Foreign Key (FK)</strong> is a rule saying: <em>“You cannot create an order for <code>user_id = 999</code> unless user <code>999</code> actually exists in <code>users</code>.”</em></p>
+<pre><code class="language-mermaid">erDiagram
+    USERS ||--o{ ORDERS : "places (1:N)"
+    USERS {
+        bigint id PK
+        text email UK
+        text full_name
+        timestamptz created_at
+    }
+    ORDERS {
+        bigint id PK
+        bigint user_id FK
+        integer total_cents
+        text status
+    }
+</code></pre>
+<p>What should happen if someone tries to <strong>delete</strong> a user who already has orders? You control this with <strong><code>ON DELETE</code></strong> actions:</p>
+<ol>
+<li><strong><code>ON DELETE RESTRICT</code> (or <code>NO ACTION</code> — safe default):</strong>
+<ul>
+<li><strong>Behavior:</strong> Refuses to delete the user if any orders still reference them.</li>
+<li><strong>Use when:</strong> You never want to silently lose financial or audit records (e.g., <code>orders</code>, <code>invoices</code>).</li>
+</ul>
+</li>
+<li><strong><code>ON DELETE CASCADE</code>:</strong>
+<ul>
+<li><strong>Behavior:</strong> Deleting the user automatically deletes all their child rows too.</li>
+<li><strong>Use when:</strong> Child rows make no sense without the parent (e.g., <code>order_items</code> belonging to an <code>order</code>, or <code>comments</code> belonging to a deleted <code>post</code>).</li>
+</ul>
+</li>
+<li><strong><code>ON DELETE SET NULL</code>:</strong>
+<ul>
+<li><strong>Behavior:</strong> Keeps the child row, but sets its foreign key column (<code>user_id</code>) to <code>NULL</code> (so the column must allow <code>NULL</code>).</li>
+<li><strong>Use when:</strong> You want to keep the record for analytics even if the author deletes their account (e.g., <code>audit_logs.actor_id</code>).</li>
+</ul>
+</li>
+</ol>
+<h3 id="310-unique-constraints-single--composite"><a class="header" href="#310-unique-constraints-single--composite">3.10 Unique Constraints (Single &amp; Composite)</a></h3>
+<p>A <strong><code>UNIQUE</code></strong> constraint guarantees no two rows have the same value (or combination of values):</p>
+<ul>
+<li><strong>Single-column <code>UNIQUE</code>:</strong> <code>email TEXT NOT NULL UNIQUE</code> — no two users can register the same email.</li>
+<li><strong>Composite <code>UNIQUE</code>:</strong> <code>UNIQUE (user_id, product_id)</code> — a user can add a product to their wishlist once, not twice, even though many users can wishlist the same product and one user can wishlist many products.</li>
+</ul>
+<h3 id="311-sqlite-from-python-sqlite3-as-a-learning-sandbox"><a class="header" href="#311-sqlite-from-python-sqlite3-as-a-learning-sandbox">3.11 SQLite from Python (<code>sqlite3</code>) as a Learning Sandbox</a></h3>
+<p>Python includes <code>sqlite3</code> in its standard library, making it the fastest way to practice SQL locally without installing a server.</p>
+<p><strong>Critical gotcha:</strong> By default, SQLite <strong>ignores Foreign Key constraints</strong> for backwards compatibility! You <strong>must</strong> run:</p>
+<pre><code class="language-sql">PRAGMA foreign_keys = ON;
+</code></pre>
+<p>on every new connection if you want SQLite to enforce <code>FOREIGN KEY</code> and <code>ON DELETE</code> rules.</p>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>When you send a <code>CREATE TABLE</code> or <code>INSERT</code> statement to an RDBMS:</p>
+<ol>
+<li><strong>Parser:</strong> Checks SQL syntax and turns your text into a parse tree.</li>
+<li><strong>Catalog / Metadata Check:</strong> Looks up table definitions, column types, and constraints (<code>NOT NULL</code>, <code>CHECK</code>, <code>UNIQUE</code>, <code>FOREIGN KEY</code>).</li>
+<li><strong>Constraint Enforcement (Before Commit):</strong>
+<ul>
+<li>Evaluates <code>DEFAULT</code> expressions for omitted columns.</li>
+<li>Casts/validates column types.</li>
+<li>Runs <code>CHECK</code> expressions.</li>
+<li>Checks <code>PRIMARY KEY</code> and <code>UNIQUE</code> indexes for duplicates.</li>
+<li>Checks <code>FOREIGN KEY</code> parent tables to confirm referenced IDs exist.</li>
+</ul>
+</li>
+<li><strong>Storage:</strong> Only if <em>every</em> check passes does the engine write the row to its data pages (in PostgreSQL, 8 KB heap pages + Write-Ahead Log; in SQLite, B-tree pages inside a single <code>.db</code> file).</li>
+</ol>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-production-postgresql-schema-ddl"><a class="header" href="#example-1-production-postgresql-schema-ddl">Example 1: Production PostgreSQL Schema (<code>DDL</code>)</a></h3>
+<p>Here is how you would define <code>users</code>, <code>products</code>, and <code>orders</code> in <strong>PostgreSQL</strong>:</p>
+<pre><code class="language-sql">CREATE SCHEMA IF NOT EXISTS app;
+
+CREATE TABLE app.users (
+    id          BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    email       TEXT NOT NULL UNIQUE,
+    full_name   TEXT NOT NULL,
+    is_active   BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    CONSTRAINT chk_email_nonempty CHECK (LENGTH(TRIM(email)) &gt; 3)
+);
+
+CREATE TABLE app.products (
+    id           BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    sku          TEXT NOT NULL UNIQUE,
+    name         TEXT NOT NULL,
+    price_cents  INTEGER NOT NULL CHECK (price_cents &gt;= 0),
+    metadata     JSONB NOT NULL DEFAULT '{}'::jsonb
+);
+
+CREATE TABLE app.orders (
+    id           BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id      BIGINT NOT NULL REFERENCES app.users(id) ON DELETE RESTRICT,
+    status       TEXT NOT NULL DEFAULT 'pending'
+                 CHECK (status IN ('pending', 'paid', 'cancelled')),
+    total_cents  INTEGER NOT NULL CHECK (total_cents &gt;= 0),
+    created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+</code></pre>
+<h3 id="example-2-running-the-same-rules-in-python-sqlite3-with-strict--pragma-foreign_keys--on"><a class="header" href="#example-2-running-the-same-rules-in-python-sqlite3-with-strict--pragma-foreign_keys--on">Example 2: Running the Same Rules in Python <code>sqlite3</code> (with <code>STRICT</code> &amp; <code>PRAGMA foreign_keys = ON</code>)</a></h3>
+<p>Save or run this script directly in Python. Notice how <code>sqlite3</code> enforces <code>CHECK</code>, <code>UNIQUE</code>, <code>NOT NULL</code>, and <code>ON DELETE RESTRICT</code> / <code>CASCADE</code> when configured properly:</p>
+<pre><code class="language-python">import sqlite3
+
+with sqlite3.connect(":memory:") as conn:
+    # 1. CRITICAL: Enable Foreign Key enforcement for this connection!
+    conn.execute("PRAGMA foreign_keys = ON;")
+
+    # 2. Create STRICT tables so types are enforced like PostgreSQL
+    conn.executescript(
+        """
+        CREATE TABLE users (
+            id         INTEGER PRIMARY KEY,
+            email      TEXT NOT NULL UNIQUE,
+            full_name  TEXT NOT NULL,
+            is_active  INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1))
+        ) STRICT;
+
+        CREATE TABLE orders (
+            id           INTEGER PRIMARY KEY,
+            user_id      INTEGER NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
+            status       TEXT NOT NULL DEFAULT 'pending'
+                         CHECK (status IN ('pending', 'paid', 'cancelled')),
+            total_cents  INTEGER NOT NULL CHECK (total_cents &gt;= 0)
+        ) STRICT;
+
+        CREATE TABLE order_items (
+            id          INTEGER PRIMARY KEY,
+            order_id    INTEGER NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+            sku         TEXT NOT NULL,
+            qty         INTEGER NOT NULL CHECK (qty &gt; 0),
+            UNIQUE (order_id, sku)
+        ) STRICT;
+        """
+    )
+
+    # 3. Insert valid data
+    conn.execute(
+        "INSERT INTO users (email, full_name) VALUES (?, ?);",
+        ("ada@example.com", "Ada Lovelace"),
+    )
+    conn.execute(
+        "INSERT INTO orders (user_id, status, total_cents) VALUES (?, ?, ?);",
+        (1, "paid", 4999),
+    )
+    conn.execute(
+        "INSERT INTO order_items (order_id, sku, qty) VALUES (?, ?, ?);",
+        (1, "BOOK-PY-01", 2),
+    )
+
+    # 4. Test CHECK constraint (negative price -&gt; IntegrityError)
+    try:
+        conn.execute(
+            "INSERT INTO orders (user_id, total_cents) VALUES (?, ?);",
+            (1, -100),
+        )
+    except sqlite3.IntegrityError as exc:
+        print("CHECK blocked bad row:", exc)
+
+    # 5. Test ON DELETE RESTRICT (cannot delete user with existing orders)
+    try:
+        conn.execute("DELETE FROM users WHERE id = 1;")
+    except sqlite3.IntegrityError as exc:
+        print("ON DELETE RESTRICT blocked user delete:", exc)
+
+    # 6. Test ON DELETE CASCADE (deleting order deletes its order_items)
+    conn.execute("DELETE FROM orders WHERE id = 1;")
+    remaining_items = conn.execute("SELECT COUNT(*) FROM order_items;").fetchone()[0]
+    print("Remaining order_items after order delete:", remaining_items)
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Forgetting <code>PRAGMA foreign_keys = ON;</code> in SQLite:</strong> Without it, SQLite silently accepts invalid <code>user_id</code> values and ignores <code>ON DELETE CASCADE</code> / <code>RESTRICT</code>.</li>
+<li><strong>Storing money as <code>FLOAT</code> / <code>REAL</code>:</strong> Floating-point binary rounding turns <code>$19.99</code> into <code>19.989999999999998</code>. Always store <strong>integer cents</strong> (<code>INTEGER</code> / <code>BIGINT</code>) or exact <strong><code>NUMERIC(10, 2)</code></strong>.</li>
+<li><strong>Using <code>TIMESTAMP</code> instead of <code>TIMESTAMPTZ</code> in PostgreSQL:</strong> Bare <code>TIMESTAMP</code> drops timezone context and causes subtle daylight-saving / UTC bugs in production.</li>
+<li><strong>Using string formatting (<code>f"..."</code>) to put values into SQL:</strong> Never do <code>f"SELECT * FROM users WHERE email = '{email}'"</code>. That causes <strong>SQL Injection</strong> vulnerabilities. Always use parameterized queries (<code>?</code> in <code>sqlite3</code>, <code>$1</code> in <code>asyncpg</code>, <code>%s</code> in <code>psycopg</code>).</li>
+<li><strong>Overusing <code>ON DELETE CASCADE</code>:</strong> Putting <code>CASCADE</code> on <code>users -&gt; orders</code> means deleting one user account wipes out your financial history. Use <code>RESTRICT</code> for financial/audit tables.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>FastAPI + PostgreSQL backends:</strong> Production services define schemas using SQLAlchemy models and <strong>Alembic</strong> migrations, which emit these exact <code>CREATE TABLE</code>, <code>CHECK</code>, <code>UNIQUE</code>, and <code>FOREIGN KEY (... ON DELETE ...)</code> DDL statements.</li>
+<li><strong>SQLite in tests and local dev:</strong> Many Python teams run <code>pytest</code> against an in-memory SQLite database (<code>:memory:</code>) for fast unit tests, while keeping PostgreSQL in Docker for integration tests and production.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Keyword / Concept</th><th style="text-align: left">Purpose</th><th style="text-align: left">Example</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>PRIMARY KEY</code></td><td style="text-align: left">Unique, non-null row identifier</td><td style="text-align: left"><code>id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY</code></td></tr>
+<tr><td style="text-align: left"><code>FOREIGN KEY</code></td><td style="text-align: left">Links child row to parent row</td><td style="text-align: left"><code>user_id BIGINT REFERENCES users(id) ON DELETE RESTRICT</code></td></tr>
+<tr><td style="text-align: left"><code>NOT NULL</code></td><td style="text-align: left">Disallows missing values</td><td style="text-align: left"><code>email TEXT NOT NULL</code></td></tr>
+<tr><td style="text-align: left"><code>UNIQUE</code></td><td style="text-align: left">Disallows duplicate values</td><td style="text-align: left"><code>UNIQUE (order_id, sku)</code></td></tr>
+<tr><td style="text-align: left"><code>CHECK</code></td><td style="text-align: left">Enforces custom boolean rule</td><td style="text-align: left"><code>CHECK (price_cents &gt;= 0)</code></td></tr>
+<tr><td style="text-align: left"><code>DEFAULT</code></td><td style="text-align: left">Fallback value when omitted</td><td style="text-align: left"><code>created_at TIMESTAMPTZ DEFAULT NOW()</code></td></tr>
+<tr><td style="text-align: left"><code>PRAGMA foreign_keys = ON;</code></td><td style="text-align: left">Enables FK checks in SQLite</td><td style="text-align: left">Run once per <code>sqlite3</code> connection</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Schema Design:</strong> Write a SQLite <code>STRICT</code> schema with two tables: <code>authors</code> (<code>id</code>, <code>name</code>, <code>email</code> unique) and <code>books</code> (<code>id</code>, <code>author_id</code>, <code>title</code>, <code>published_year</code> with a <code>CHECK (published_year &gt;= 1450)</code>). Decide whether <code>ON DELETE</code> should be <code>RESTRICT</code> or <code>CASCADE</code> and justify why.</li>
+<li><strong>Composite Unique:</strong> Add a <code>book_reviews</code> table where each <code>user_id</code> can review each <code>book_id</code> at most once, with a <code>rating</code> constrained between <code>1</code> and <code>5</code>.</li>
+<li><strong>Python Verification:</strong> Write a Python <code>sqlite3</code> script that enables <code>PRAGMA foreign_keys = ON;</code>, inserts valid rows, and verifies with <code>try/except sqlite3.IntegrityError</code> that invalid ratings (<code>6</code>) and duplicate reviews are rejected.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 2, make sure you can answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I explain the difference between a <strong>database</strong>, a <strong>DBMS</strong>, and an <strong>RDBMS</strong>?</li>
+<li><input disabled="" type="checkbox"> Do I know what <strong>tables</strong>, <strong>rows</strong>, and <strong>columns</strong> represent in the relational model?</li>
+<li><input disabled="" type="checkbox"> Can I pick the right <strong>PostgreSQL</strong> and <strong>SQLite</strong> data types for IDs, money, text, timestamps (<code>TIMESTAMPTZ</code>), booleans, UUIDs, and JSON (<code>JSONB</code>)?</li>
+<li><input disabled="" type="checkbox"> Do I understand what a <strong>schema</strong> (like <code>public</code> vs. <code>billing</code>) is in PostgreSQL?</li>
+<li><input disabled="" type="checkbox"> Can I write <strong><code>NOT NULL</code></strong>, <strong><code>DEFAULT</code></strong>, <strong><code>CHECK</code></strong>, and single/composite <strong><code>UNIQUE</code></strong> constraints?</li>
+<li><input disabled="" type="checkbox"> Do I know the difference between <strong><code>GENERATED ALWAYS AS IDENTITY</code></strong>, <strong><code>SERIAL</code></strong>, and <strong><code>UUID</code></strong> primary keys?</li>
+<li><input disabled="" type="checkbox"> Can I explain <strong><code>ON DELETE RESTRICT</code></strong>, <strong><code>ON DELETE CASCADE</code></strong>, and <strong><code>ON DELETE SET NULL</code></strong>?</li>
+<li><input disabled="" type="checkbox"> Do I remember to run <strong><code>PRAGMA foreign_keys = ON;</code></strong> on every <code>sqlite3</code> connection?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch02-sql-fundamentals.html">Chapter 2: SQL Fundamentals →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-09-sql-database-engineering/index.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-09-sql-database-engineering/ch02-sql-fundamentals.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-09-sql-database-engineering/index.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-09-sql-database-engineering/ch02-sql-fundamentals.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

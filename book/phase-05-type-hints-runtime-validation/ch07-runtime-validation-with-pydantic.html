@@ -1,0 +1,850 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 7: Runtime Validation with Pydantic - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-7-runtime-validation-with-pydantic"><a class="header" href="#chapter-7-runtime-validation-with-pydantic">Chapter 7: Runtime Validation with Pydantic</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch06-classes-dataclasses-and-typed-oop.html">← Chapter 6: Classes, Dataclasses and Typed OOP</a> | <a href="./README.html">Phase 5 Home</a> | <a href="./ch08-typing-tooling-and-configuration.html">Chapter 8: Typing Tooling and Configuration →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Up through Chapter 6, you used Python type hints to catch bugs <strong>before your code ever runs</strong>—inside your editor and in <code>mypy</code> or <code>pyright</code>. That is <strong>static type checking</strong>.</p>
+<p>But the moment your backend opens a port to the internet, reads a <code>.env</code> file, or calls a third-party REST API, static type checkers cannot help you. A JSON payload arriving over HTTP does not care what your type hints say. If a client sends <code>"age": "twenty"</code> instead of <code>"age": 20</code>, Python will happily store <code>"twenty"</code> in an <code>age: int</code> attribute—until your code crashes three functions later with a confusing <code>TypeError</code>.</p>
+<p><strong>Pydantic v2</strong> bridges that gap. It turns your Python type annotations into a <strong>high-speed runtime border patrol</strong> written in Rust (<code>pydantic-core</code>), validating, coercing, and serializing untrusted data at every system boundary.</p>
+<p>By the end of this chapter, you will know how to:</p>
+<ul>
+<li>Explain <strong>why Python type hints are ignored at runtime</strong> and why <strong>system boundaries</strong> need runtime validation.</li>
+<li>Model and validate structured data with Pydantic v2 <strong><code>BaseModel</code></strong>, <strong><code>Field()</code></strong> constraints, and <strong><code>ConfigDict</code></strong>.</li>
+<li>Distinguish <strong>validation</strong>, <strong>parsing/coercion</strong>, and <strong>strict mode</strong>.</li>
+<li>Write custom <strong><code>@field_validator</code></strong> and <strong><code>@model_validator</code></strong> hooks.</li>
+<li>Validate standalone types (lists, dicts, unions, <code>TypedDict</code>) with <strong><code>TypeAdapter</code></strong>.</li>
+<li>Serialize models with <strong><code>model_dump()</code></strong>, <strong><code>model_dump_json()</code></strong>, <strong>aliases</strong>, and <strong><code>@computed_field</code></strong>.</li>
+<li>Build <strong>discriminated unions</strong>, <strong>generic models</strong>, and <strong>JSON Schemas</strong> (<code>model_json_schema()</code>).</li>
+<li>Manage and validate <strong>environment variables and settings</strong> with <strong><code>pydantic-settings</code></strong>.</li>
+<li>Format <strong><code>ValidationError</code></strong> cleanly and compare Pydantic with <strong><code>msgspec</code></strong>, <strong><code>attrs</code> + <code>cattrs</code></strong>, and plain <strong><code>dataclasses</code></strong>.</li>
+<li>Build <strong>typed HTTP client wrappers</strong> that never leak raw <code>dict[str, Any]</code> into your business logic.</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong>Chapters 1–6 of Phase 5</strong> — <code>Annotated</code>, <code>Literal</code>, <code>Union</code> (<code>A | B</code>), generics (<code>[T]</code>), <code>TypedDict</code>, and <code>dataclasses</code>.</li>
+<li><strong>JSON and HTTP basics</strong> — dictionaries, lists, status codes, and environment variables.</li>
+<li><strong>Exception handling</strong> (<code>try</code> / <code>except</code>) from Phase 1.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-why-type-hints-are-not-enforced-at-runtime"><a class="header" href="#31-why-type-hints-are-not-enforced-at-runtime">3.1 Why Type Hints Are Not Enforced at Runtime</a></h3>
+<p><strong>Everyday Analogy: Road Signs vs. Speed Bumps</strong>
+Python type hints are like <strong>speed limit signs</strong> on a highway. A traffic camera (<code>mypy</code> / <code>pyright</code>) can read the sign and ticket you before you leave the garage, but the sign itself is just painted metal—it cannot physically stop a car from going 120 mph. If you want something to physically force cars to slow down at the entrance to a school zone, you need a <strong>speed bump</strong> (runtime validation).</p>
+<p><strong>Exact Python 3.13 / 3.14 Rules:</strong>
+By design (PEP 484), Python treats type annotations as metadata stored on <code>__annotations__</code> (or lazily evaluated via <code>__annotate__</code> in Python 3.14 / PEP 649). The CPython interpreter <strong>never</strong> checks that arguments or attributes match their annotations at runtime.</p>
+<pre><code class="language-python">def charge_card(amount_cents: int) -&gt; str:
+    return f"Charged {amount_cents} cents"
+
+
+# Python runs this without raising any error!
+print(charge_card("not a number"))  # type: ignore[arg-type]
+</code></pre>
+<p>Even with <code>@dataclass</code>, Python stores <code>"not a number"</code> into an <code>int</code> field without complaining. That is intentional—checking every function call at runtime would make Python dramatically slower.</p>
+<hr>
+<h3 id="32-why-runtime-validation-is-necessary-at-system-boundaries"><a class="header" href="#32-why-runtime-validation-is-necessary-at-system-boundaries">3.2 Why Runtime Validation Is Necessary at System Boundaries</a></h3>
+<p><strong>Everyday Analogy: Airport Customs / Bouncer at the Door</strong>
+Inside your house (your internal application modules), you trust your family—you don’t ask your sibling for a passport every time they walk from the kitchen to the living room. That’s <strong>static type checking</strong>: once data is already inside your system as trusted Python objects, <code>mypy</code> and <code>pyright</code> verify that your functions pass those objects around consistently.</p>
+<p>At the <strong>front door</strong> (your <strong>system boundaries</strong>), strangers walk in off the street:</p>
+<ul>
+<li>Incoming HTTP request bodies, query parameters, and headers</li>
+<li>Responses from third-party APIs or webhooks</li>
+<li>Environment variables and <code>.env</code> / YAML / TOML config files</li>
+<li>Messages pulled from Kafka, RabbitMQ, or Redis queues</li>
+<li>Rows or JSONB blobs read from external files or legacy databases</li>
+</ul>
+<p>You put a <strong>bouncer / airport customs officer (Pydantic)</strong> at the door. Every piece of untrusted data is inspected, cleaned, and converted into a verified Python object <em>once</em> at the boundary. Everything downstream receives a guaranteed-valid object.</p>
+<pre><code class="language-mermaid">flowchart LR
+    Ext["Untrusted External Data (JSON / Env / API)"] --&gt;|"1. Airport Customs (Pydantic v2)"| Val{"Valid?"}
+    Val --&gt;|"No"| Err["ValidationError (422 / Fail-Fast)"]
+    Val --&gt;|"Yes"| Mod["Trusted BaseModel Instance"]
+    Mod --&gt;|"2. Static Types Only (mypy / pyright)"| Core["Internal Business Logic"]
+    Core --&gt; Out["model_dump_json() Outbound Boundary"]
+</code></pre>
+<hr>
+<h3 id="33-pydantic-v2-basemodel"><a class="header" href="#33-pydantic-v2-basemodel">3.3 Pydantic v2 <code>BaseModel</code></a></h3>
+<p><strong>Everyday Analogy: A Smart Blueprint with a Built-In Inspector</strong>
+A <code>dataclass</code> is a blank form: whatever you write on it, it accepts. A Pydantic <code>BaseModel</code> is a form with an <strong>inspector standing right beside it</strong>—the moment you instantiate the class, every field is checked, coerced if safe, and locked into the declared types.</p>
+<p><strong>Exact Pydantic v2 Rules:</strong>
+Subclass <code>pydantic.BaseModel</code> and declare fields using standard type annotations.</p>
+<pre><code class="language-python">from datetime import datetime
+from pydantic import BaseModel
+
+
+class User(BaseModel):
+    id: int
+    email: str
+    is_active: bool = True
+    created_at: datetime
+
+
+user = User(
+    id="42",  # Coerced from str to int!
+    email="ada@example.com",
+    created_at="2026-01-15T09:30:00Z",  # Parsed into datetime!
+)
+print(user.id, type(user.id))  # 42 &lt;class 'int'&gt;
+print(user.created_at.year)    # 2026
+</code></pre>
+<p>Key <code>BaseModel</code> constructors:</p>
+<ul>
+<li><code>User(**data)</code> — validate from keyword arguments.</li>
+<li><code>User.model_validate(data)</code> — validate from a <code>dict</code> or another object (with <code>from_attributes=True</code>).</li>
+<li><code>User.model_validate_json(raw_bytes_or_str)</code> — parse JSON and validate in <strong>one single Rust pass</strong> (no intermediate <code>json.loads()</code> needed!).</li>
+</ul>
+<hr>
+<h3 id="34-fields-defaults-and-field-constraints"><a class="header" href="#34-fields-defaults-and-field-constraints">3.4 Fields, Defaults, and <code>Field()</code> Constraints</a></h3>
+<p><strong>Everyday Analogy: Form Rules on a Passport Application</strong>
+Saying “Date of Birth must be a date” isn’t enough—you also want rules like <em>“Age must be at least 18”</em>, <em>“Username must be 3–20 characters”</em>, and <em>“Each new account gets its own empty list of roles, not a shared list.”</em></p>
+<p><strong>Exact Pydantic v2 Rules:</strong>
+Use <code>pydantic.Field(...)</code> (directly or inside <code>Annotated[...]</code>) to set defaults, numeric/string constraints, metadata, and <code>default_factory</code> for mutable defaults.</p>
+<pre><code class="language-python">from typing import Annotated
+from uuid import UUID, uuid4
+from pydantic import BaseModel, Field
+
+PositiveInt = Annotated[int, Field(gt=0)]
+
+
+class Product(BaseModel):
+    # Mutable default: ALWAYS use default_factory, never tags: list[str] = []
+    id: UUID = Field(default_factory=uuid4)
+    sku: str = Field(min_length=3, max_length=20, pattern=r"^[A-Z0-9-]+$")
+    price_cents: PositiveInt
+    discount_pct: float = Field(default=0.0, ge=0.0, le=100.0)
+    tags: list[str] = Field(default_factory=list, max_length=10)
+    description: str | None = Field(default=None, description="Optional product summary")
+</code></pre>
+<p>Common <code>Field()</code> constraint arguments:</p>
+<ul>
+<li><strong>Numbers:</strong> <code>gt</code> (<code>&gt;</code>), <code>ge</code> (<code>&gt;=</code>), <code>lt</code> (<code>&lt;</code>), <code>le</code> (<code>&lt;=</code>), <code>multiple_of</code>.</li>
+<li><strong>Strings / Sequences:</strong> <code>min_length</code>, <code>max_length</code>.</li>
+<li><strong>Strings only:</strong> <code>pattern</code> (regex).</li>
+<li><strong>Defaults:</strong> <code>default=...</code>, <code>default_factory=...</code> (takes a zero-argument callable).</li>
+<li><strong>Metadata for JSON Schema / OpenAPI:</strong> <code>title</code>, <code>description</code>, <code>examples</code>.</li>
+</ul>
+<blockquote>
+<p><strong>Tip:</strong> Putting <code>Field(...)</code> inside <code>Annotated[int, Field(gt=0)]</code> lets you reuse the constrained type across multiple models cleanly and plays nicely with <code>mypy</code> / <code>pyright</code>!</p>
+</blockquote>
+<hr>
+<h3 id="35-validation-vs-parsing-and-coercion-strict-mode"><a class="header" href="#35-validation-vs-parsing-and-coercion-strict-mode">3.5 Validation vs. Parsing and Coercion; Strict Mode</a></h3>
+<p><strong>Everyday Analogy: Flexible Receptionist vs. Strict Security Guard</strong></p>
+<ul>
+<li><strong>Lax mode (default in Pydantic):</strong> A helpful receptionist. If you hand over <code>"42"</code> for an <code>int</code> field or <code>"true"</code> for a <code>bool</code> field (common in query strings and env vars), Pydantic <strong>coerces</strong> (parses) it into <code>42</code> and <code>True</code>.</li>
+<li><strong>Strict mode:</strong> A strict security guard. <code>"42"</code> is a <code>str</code>, NOT an <code>int</code>—rejected immediately!</li>
+</ul>
+<p><strong>Exact Pydantic v2 Rules:</strong>
+Pydantic v2 does <strong>lax coercion</strong> by default, but only when the conversion is unambiguous (for example, <code>"123"</code> → <code>123</code> works, <code>"12.5"</code> → <code>int</code> fails because it would lose <code>.5</code>; <code>12.0</code> → <code>int</code> works, <code>12.5</code> → <code>int</code> fails).</p>
+<p>You can enable <strong>strict mode</strong> at three levels:</p>
+<ol>
+<li><strong>Per-model:</strong> <code>model_config = ConfigDict(strict=True)</code></li>
+<li><strong>Per-call:</strong> <code>Model.model_validate(data, strict=True)</code> or <code>Model.model_validate_json(raw, strict=True)</code></li>
+<li><strong>Per-field:</strong> Use <code>StrictInt</code>, <code>StrictStr</code>, <code>StrictBool</code>, <code>StrictFloat</code>, or <code>Field(strict=True)</code>.</li>
+</ol>
+<pre><code class="language-python">from pydantic import BaseModel, ConfigDict, StrictInt, ValidationError
+
+
+class LaxOrder(BaseModel):
+    qty: int
+
+
+class StrictOrder(BaseModel):
+    model_config = ConfigDict(strict=True)
+    qty: int
+
+
+class MixedOrder(BaseModel):
+    qty: StrictInt  # Only this field is strict
+    note: str
+
+
+print(LaxOrder(qty="3").qty)  # 3 (coerced)
+
+try:
+    StrictOrder(qty="3")
+except ValidationError as exc:
+    print("Strict rejected string:", exc.errors()[0]["type"])  # int_type
+</code></pre>
+<p>Note that in JSON (<code>model_validate_json</code>), <code>strict=True</code> still allows ISO datetime strings to parse into <code>datetime</code> and JSON strings into <code>UUID</code> because JSON has no native <code>datetime</code> or <code>UUID</code> type.</p>
+<hr>
+<h3 id="36-validators-field_validator-model_validator"><a class="header" href="#36-validators-field_validator-model_validator">3.6 Validators (<code>@field_validator</code>, <code>@model_validator</code>)</a></h3>
+<p><strong>Everyday Analogy: Custom Inspection Checkpoints</strong>
+Built-in <code>Field()</code> checks handle single-field rules like length or range. Sometimes you need custom logic:</p>
+<ul>
+<li><em>“Normalize this email to lowercase before checking it”</em> → <strong><code>@field_validator(..., mode="before")</code></strong></li>
+<li><em>“Make sure the password isn’t <code>'password123'</code> after it’s parsed as a string”</em> → <strong><code>@field_validator(..., mode="after")</code></strong></li>
+<li><em>“Make sure <code>end_date</code> is after <code>start_date</code>”</em> (cross-field check!) → <strong><code>@model_validator(mode="after")</code></strong></li>
+</ul>
+<p><strong>Exact Pydantic v2 Rules:</strong></p>
+<ul>
+<li><code>@field_validator("field_name", ...)</code> is a <code>@classmethod</code> that receives <code>(cls, value)</code> (and optionally <code>info: ValidationInfo</code> to inspect already-validated fields via <code>info.data</code>).</li>
+<li><code>@model_validator(mode="after")</code> is an <strong>instance method</strong> <code>(self) -&gt; Self</code> that runs after all fields are validated.</li>
+<li><code>@model_validator(mode="before")</code> is a <code>@classmethod</code> <code>(cls, data: Any) -&gt; Any</code> that inspects raw input before fields are parsed.</li>
+</ul>
+<pre><code class="language-python">from datetime import date
+from typing import Self
+from pydantic import BaseModel, field_validator, model_validator
+
+
+class Booking(BaseModel):
+    guest_email: str
+    check_in: date
+    check_out: date
+
+    @field_validator("guest_email", mode="before")
+    @classmethod
+    def normalize_email(cls, v: object) -&gt; object:
+        if isinstance(v, str):
+            return v.strip().lower()
+        return v
+
+    @field_validator("guest_email", mode="after")
+    @classmethod
+    def must_contain_at(cls, v: str) -&gt; str:
+        if "@" not in v:
+            raise ValueError("guest_email must contain '@'")
+        return v
+
+    @model_validator(mode="after")
+    def check_dates(self) -&gt; Self:
+        if self.check_out &lt;= self.check_in:
+            raise ValueError("check_out must be after check_in")
+        return self
+</code></pre>
+<blockquote>
+<p><strong>Note:</strong> Prefer stacking <code>@field_validator</code> <em>above</em> <code>@classmethod</code> for <code>mypy</code>/<code>pyright</code> compatibility, and raise <code>ValueError</code> (or <code>AssertionError</code>) inside validators—Pydantic catches it and wraps it into a structured <code>ValidationError</code>.</p>
+</blockquote>
+<hr>
+<h3 id="37-typeadapter"><a class="header" href="#37-typeadapter">3.7 <code>TypeAdapter</code></a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> <code>TypeAdapter</code> lets you use Pydantic’s Rust validation engine on <em>any</em> Python type—<code>list[User]</code>, <code>dict[str, int]</code>, unions, <code>TypedDict</code>, or standard <code>@dataclass</code>—without creating a wrapper <code>BaseModel</code>.</p>
+</blockquote>
+<p><strong>Everyday Analogy: A Portable Handheld Scanner</strong>
+A <code>BaseModel</code> is a fixed airport security gate. A <strong><code>TypeAdapter</code></strong> is a handheld security scanner you can point at <em>any</em> luggage—like a bare <code>list[User]</code> returned by an API—without building a wrapper class around it.</p>
+<p><strong>Exact Pydantic v2 Rules:</strong>
+Instantiate <code>TypeAdapter(SomeType)</code> <strong>once</strong> at module level (creating it builds the Rust schema, so reuse it rather than recreating it inside a hot loop).</p>
+<pre><code class="language-python">from pydantic import BaseModel, TypeAdapter
+
+
+class Item(BaseModel):
+    sku: str
+    qty: int
+
+
+# Create once at module level and reuse
+ItemListAdapter = TypeAdapter(list[Item])
+
+raw_json = b'[{"sku": "A1", "qty": "2"}, {"sku": "B2", "qty": 5}]'
+items: list[Item] = ItemListAdapter.validate_json(raw_json)
+print(items[0].qty)  # 2
+
+# Also serializes back to JSON bytes directly:
+json_bytes = ItemListAdapter.dump_json(items)
+</code></pre>
+<hr>
+<h3 id="38-serialization-model_dump-model_dump_json-aliases-computed_field"><a class="header" href="#38-serialization-model_dump-model_dump_json-aliases-computed_field">3.8 Serialization: <code>model_dump</code>, <code>model_dump_json</code>, Aliases, <code>@computed_field</code></a></h3>
+<p><strong>Everyday Analogy: Packing a Suitcase for Two Different Trips</strong>
+Inside your Python app, you want snake_case names (<code>first_name</code>) and Python <code>datetime</code> objects. When sending data out to a JavaScript frontend, you need camelCase (<code>firstName</code>), JSON strings, maybe without internal fields like <code>password_hash</code>, plus derived fields like <code>full_name</code>.</p>
+<p><strong>Exact Pydantic v2 Rules:</strong></p>
+<ul>
+<li><code>model.model_dump()</code> → returns a Python <code>dict</code> (supports <code>exclude={"secret"}</code>, <code>include={...}</code>, <code>exclude_none=True</code>, <code>by_alias=True</code>, <code>mode="json"</code>).</li>
+<li><code>model.model_dump_json()</code> → returns a JSON <code>str</code> directly from Rust (much faster than <code>json.dumps(model.model_dump())</code>).</li>
+<li><strong>Aliases:</strong>
+<ul>
+<li><code>alias="firstName"</code> — used for both input and output (when <code>by_alias=True</code>).</li>
+<li><code>validation_alias="first_name_in"</code> — input only.</li>
+<li><code>serialization_alias="firstName"</code> — output only.</li>
+<li><code>ConfigDict(populate_by_name=True)</code> — lets you pass <em>either</em> the Python field name or the alias when creating the model.</li>
+</ul>
+</li>
+<li><strong><code>@computed_field</code>:</strong> Decorate a <code>@property</code> so it is included in <code>model_dump()</code>, <code>model_dump_json()</code>, and <code>model_json_schema()</code>.</li>
+</ul>
+<pre><code class="language-python">from pydantic import BaseModel, ConfigDict, Field, computed_field
+
+
+class UserOut(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    first_name: str = Field(serialization_alias="firstName")
+    last_name: str = Field(serialization_alias="lastName")
+    password_hash: str = Field(exclude=True)  # Never serialized!
+
+    @computed_field
+    @property
+    def full_name(self) -&gt; str:
+        return f"{self.first_name} {self.last_name}"
+
+
+u = UserOut(first_name="Ada", last_name="Lovelace", password_hash="hashed")
+print(u.model_dump(by_alias=True))
+# {'firstName': 'Ada', 'lastName': 'Lovelace', 'full_name': 'Ada Lovelace'}
+print(u.model_dump_json(by_alias=True))
+</code></pre>
+<hr>
+<h3 id="39-discriminated-unions"><a class="header" href="#39-discriminated-unions">3.9 Discriminated Unions</a></h3>
+<p><strong>Everyday Analogy: Express Lane by Ticket Color</strong>
+If a union has 5 possible event types (<code>UserCreated | OrderPaid | RefundIssued | ...</code>), checking each one from top to bottom is slow and produces noisy errors (“it failed all 5 schemas!”). If every event has a <code>"type"</code> tag, Pydantic jumps straight to the matching model in <strong>O(1)</strong> time.</p>
+<p><strong>Exact Pydantic v2 Rules:</strong>
+Give each member model a <code>Literal[...]</code> tag field, then annotate the union with <code>Annotated[A | B, Field(discriminator="tag_field")]</code>.</p>
+<pre><code class="language-python">from typing import Annotated, Literal
+from pydantic import BaseModel, Field
+
+
+class CardPayment(BaseModel):
+    method: Literal["card"]
+    last4: str = Field(min_length=4, max_length=4)
+
+
+class BankTransfer(BaseModel):
+    method: Literal["bank"]
+    iban: str
+
+
+Payment = Annotated[CardPayment | BankTransfer, Field(discriminator="method")]
+
+
+class Checkout(BaseModel):
+    order_id: str
+    payment: Payment
+
+
+c = Checkout.model_validate(
+    {"order_id": "ord_1", "payment": {"method": "card", "last4": "4242"}}
+)
+print(type(c.payment).__name__)  # CardPayment
+</code></pre>
+<hr>
+<h3 id="310-generic-models"><a class="header" href="#310-generic-models">3.10 Generic Models</a></h3>
+<p><strong>Everyday Analogy: A Reusable Envelope</strong>
+Instead of writing <code>UserPage</code>, <code>ProductPage</code>, and <code>OrderPage</code> separately, you write one generic <code>Page[T]</code> envelope that validates both the pagination metadata and every item inside <code>items: list[T]</code>.</p>
+<p><strong>Exact Pydantic v2 Rules (Python 3.12+ / 3.13+):</strong>
+In Pydantic v2.10+, you can use PEP 695 generic syntax (<code>class Page[T](BaseModel):</code>) or the classic <code>Generic[T]</code> base class.</p>
+<pre><code class="language-python">from pydantic import BaseModel
+
+
+class UserSummary(BaseModel):
+    id: int
+    name: str
+
+
+class Page[T](BaseModel):
+    items: list[T]
+    total: int
+    page: int = 1
+
+
+user_page = Page[UserSummary].model_validate(
+    {
+        "items": [{"id": "1", "name": "Grace"}],
+        "total": 1,
+    }
+)
+print(user_page.items[0].id)  # 1 (validated as int!)
+</code></pre>
+<hr>
+<h3 id="311-settings-management--environment-variable-validation-pydantic-settings"><a class="header" href="#311-settings-management--environment-variable-validation-pydantic-settings">3.11 Settings Management &amp; Environment Variable Validation (<code>pydantic-settings</code>)</a></h3>
+<p><strong>Everyday Analogy: Pre-Flight Checklist</strong>
+A pilot does not wait until the plane is at 30,000 feet to discover the fuel gauge is unplugged. Your backend should not wait until 3:00 AM when a user hits <code>/checkout</code> to crash with <code>KeyError: 'STRIPE_API_KEY'</code>.</p>
+<p><strong>Exact <code>pydantic-settings</code> Rules:</strong>
+Install <code>pydantic-settings</code> (<code>pip install pydantic-settings</code>) and subclass <code>BaseSettings</code>. It automatically reads environment variables (case-insensitive by default), <code>.env</code> files, and secrets directories, and validates them at startup.</p>
+<pre><code class="language-python">from pydantic import Field, PostgresDsn, SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    app_env: str = "development"
+    port: int = Field(default=8000, ge=1, le=65535)
+    database_url: PostgresDsn  # Pydantic's built-in PostgreSQL connection-string validator
+    api_secret: SecretStr  # Masked as '**********' in logs and repr()!
+
+
+# Call at startup; crashes immediately with a clear error if misconfigured
+# settings = Settings()
+</code></pre>
+<p>Using <code>SecretStr</code> prevents accidental leaks when printing <code>settings</code> or logging exceptions.</p>
+<hr>
+<h3 id="312-error-handling-and-validationerror-formatting"><a class="header" href="#312-error-handling-and-validationerror-formatting">3.12 Error Handling and <code>ValidationError</code> Formatting</a></h3>
+<p>When validation fails, Pydantic raises <code>pydantic.ValidationError</code>. You can inspect:</p>
+<ul>
+<li><code>exc.error_count()</code> — number of validation failures.</li>
+<li><code>exc.errors()</code> — list of dicts, each with <code>type</code>, <code>loc</code> (tuple path like <code>("items", 0, "price")</code>), <code>msg</code>, and <code>input</code>.</li>
+<li><code>exc.json()</code> — JSON string of errors.</li>
+</ul>
+<pre><code class="language-python">from pydantic import BaseModel, Field, ValidationError
+
+
+class Signup(BaseModel):
+    username: str = Field(min_length=3)
+    age: int = Field(ge=18)
+
+
+def format_validation_errors(exc: ValidationError) -&gt; list[dict[str, str]]:
+    return [
+        {
+            "field": ".".join(str(part) for part in err["loc"]),
+            "message": err["msg"],
+            "code": err["type"],
+        }
+        for err in exc.errors()
+    ]
+
+
+try:
+    Signup(username="ab", age=15)
+except ValidationError as exc:
+    print(format_validation_errors(exc))
+</code></pre>
+<hr>
+<h3 id="313-json-schema-generation-model_json_schema"><a class="header" href="#313-json-schema-generation-model_json_schema">3.13 JSON Schema Generation (<code>model_json_schema</code>)</a></h3>
+<p>Every <code>BaseModel</code> and <code>TypeAdapter</code> can export a standard <strong>JSON Schema (Draft 2020-12)</strong> dictionary via <code>.model_json_schema()</code> or <code>.json_schema()</code>.</p>
+<ul>
+<li>FastAPI uses this automatically to generate <code>/docs</code> (OpenAPI / Swagger).</li>
+<li>AI agent frameworks use this to tell LLMs the exact JSON shape for structured outputs / tool calling.</li>
+</ul>
+<pre><code class="language-python">import json
+from pydantic import BaseModel, Field
+
+
+class SearchQuery(BaseModel):
+    query: str = Field(min_length=1, description="Search keywords")
+    limit: int = Field(default=10, ge=1, le=100)
+
+
+print(json.dumps(SearchQuery.model_json_schema(), indent=2))
+</code></pre>
+<hr>
+<h3 id="314-performance-and-the-rust-core-pydantic-core"><a class="header" href="#314-performance-and-the-rust-core-pydantic-core">3.14 Performance and the Rust Core (<code>pydantic-core</code>)</a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> Pydantic v1 was pure Python and could be a bottleneck on large JSON payloads. Pydantic v2 rewrote the entire validation and serialization engine in <strong>Rust</strong> (<code>pydantic-core</code>).</p>
+</blockquote>
+<p>Why this matters in practice:</p>
+<ol>
+<li><strong>5x–50x faster</strong> than Pydantic v1.</li>
+<li><strong><code>model_validate_json(raw_bytes)</code></strong> parses JSON and validates types <em>inside Rust</em> without creating intermediate Python <code>dict</code> objects—always prefer it over <code>model_validate(json.loads(raw_bytes))</code>.</li>
+<li><strong><code>model_dump_json()</code></strong> serializes directly from Rust to UTF-8 JSON.</li>
+<li><strong>Reuse <code>TypeAdapter</code> instances</strong> at module level instead of recreating them per request.</li>
+</ol>
+<hr>
+<h3 id="315-alternatives-msgspec-attrs--cattrs-plain-dataclasses"><a class="header" href="#315-alternatives-msgspec-attrs--cattrs-plain-dataclasses">3.15 Alternatives: <code>msgspec</code>, <code>attrs</code> + <code>cattrs</code>, Plain <code>dataclasses</code></a></h3>
+<p>Pydantic is the default choice for Python web APIs (FastAPI, Litestar) and LLM apps, but it is not the only tool:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Tool</th><th style="text-align: left">Speed</th><th style="text-align: left">Validation</th><th style="text-align: left">JSON Schema</th><th style="text-align: left">Best For</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Pydantic v2</strong></td><td style="text-align: left">Very Fast (Rust)</td><td style="text-align: left">Rich (validators, coercion, <code>Field</code>)</td><td style="text-align: left">Built-in</td><td style="text-align: left">Web APIs, settings, LLM structured output</td></tr>
+<tr><td style="text-align: left"><strong><code>msgspec</code></strong></td><td style="text-align: left">Fastest (C extension)</td><td style="text-align: left">Fast type/constraint validation</td><td style="text-align: left">Built-in</td><td style="text-align: left">Ultra-high-throughput microservices, MessagePack/JSON</td></tr>
+<tr><td style="text-align: left"><strong><code>attrs</code> + <code>cattrs</code></strong></td><td style="text-align: left">Fast</td><td style="text-align: left">Explicit converters (<code>cattrs</code>)</td><td style="text-align: left">Via plugins</td><td style="text-align: left">Clean domain models decoupled from serialization</td></tr>
+<tr><td style="text-align: left"><strong>Plain <code>dataclasses</code></strong></td><td style="text-align: left">Fast instantiation</td><td style="text-align: left">None at runtime</td><td style="text-align: left">None</td><td style="text-align: left">Internal data transfer <em>inside</em> already-validated boundaries</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h3 id="316-typed-http-client-wrappers"><a class="header" href="#316-typed-http-client-wrappers">3.16 Typed HTTP Client Wrappers</a></h3>
+<p>Never let <code>response.json()</code> return an untyped <code>dict[str, Any]</code> into your application! Wrap external HTTP calls in a typed client method that validates the response at the boundary using <code>model_validate_json</code>.</p>
+<pre><code class="language-python">from pydantic import BaseModel
+
+
+class WeatherResponse(BaseModel):
+    city: str
+    temp_c: float
+    condition: str
+
+
+class WeatherClient:
+    def get_weather(self, raw_response_body: bytes) -&gt; WeatherResponse:
+        # In real code: resp = self._http.get(...); resp.raise_for_status()
+        # Validate immediately at the boundary:
+        return WeatherResponse.model_validate_json(raw_response_body)
+</code></pre>
+<p>If the third-party API unexpectedly renames <code>temp_c</code> to <code>temperature</code>, your wrapper raises <code>ValidationError</code> immediately at the HTTP boundary instead of failing mysteriously somewhere deep in your billing or UI code.</p>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>When you define a <code>BaseModel</code> subclass, Pydantic’s metaclass inspects your class annotations (including <code>Annotated</code> metadata and <code>Field</code> constraints) <strong>once at class definition time</strong> and compiles a <strong>core schema</strong> tree. That core schema is handed to <code>pydantic-core</code> (Rust), which builds a fast validator and serializer state machine.</p>
+<p>When you call <code>User.model_validate_json(payload)</code>:</p>
+<ol>
+<li>Rust tokenizes the JSON bytes directly without allocating Python <code>dict</code>s.</li>
+<li>Each token is checked and coerced against the compiled schema in Rust.</li>
+<li>Custom Python <code>@field_validator</code> / <code>@model_validator</code> hooks are called only if you defined them.</li>
+<li>If anything fails, all errors are collected into a <code>ValidationError</code> with exact <code>loc</code> paths; otherwise, a <code>User</code> instance is constructed.</li>
+</ol>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<p>Let’s put everything together into a realistic <strong>webhook + config</strong> example:</p>
+<ol>
+<li>Validate startup config with <code>BaseSettings</code>.</li>
+<li>Validate an incoming webhook payload using a discriminated union and <code>@model_validator</code>.</li>
+<li>Serialize a clean response with <code>exclude</code> and <code>@computed_field</code>.</li>
+</ol>
+<pre><code class="language-python">from typing import Annotated, Literal
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, computed_field
+
+
+class OrderCreated(BaseModel):
+    event_type: Literal["order.created"]
+    order_id: str
+    amount_cents: int = Field(gt=0)
+    internal_trace_id: str = Field(exclude=True)
+
+    @computed_field
+    @property
+    def amount_dollars(self) -&gt; float:
+        return round(self.amount_cents / 100, 2)
+
+
+class OrderRefunded(BaseModel):
+    event_type: Literal["order.refunded"]
+    order_id: str
+    reason: str = Field(min_length=3)
+
+
+WebhookEvent = Annotated[
+    OrderCreated | OrderRefunded,
+    Field(discriminator="event_type"),
+]
+
+
+class WebhookEnvelope(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    webhook_id: str
+    event: WebhookEvent
+
+
+raw_payload = b'''
+{
+  "webhook_id": "wh_99",
+  "event": {
+    "event_type": "order.created",
+    "order_id": "ord_123",
+    "amount_cents": 2599,
+    "internal_trace_id": "secret-trace-xyz"
+  }
+}
+'''
+
+try:
+    envelope = WebhookEnvelope.model_validate_json(raw_payload)
+    print(envelope.event.model_dump_json())
+except ValidationError as exc:
+    print(exc.json())
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Mutable defaults without <code>default_factory</code>:</strong> Writing <code>tags: list[str] = []</code> in older tools caused shared-list bugs; in Pydantic v2, always write <code>tags: list[str] = Field(default_factory=list)</code> for clarity and consistency.</li>
+<li><strong>Calling <code>json.loads()</code> before <code>model_validate()</code>:</strong> Use <code>Model.model_validate_json(raw_bytes)</code> directly—it skips Python dict allocation and is significantly faster.</li>
+<li><strong>Creating <code>TypeAdapter(...)</code> inside a loop or request handler:</strong> Instantiate <code>TypeAdapter(list[User])</code> once at module level and reuse it.</li>
+<li><strong>Forgetting <code>@classmethod</code> under <code>@field_validator</code>:</strong> <code>@field_validator</code> must wrap <code>@classmethod</code>, whereas <code>@model_validator(mode="after")</code> is an instance method taking <code>self</code>.</li>
+<li><strong>Silently ignoring extra fields when you meant to reject them:</strong> By default, Pydantic ignores unknown keys (<code>extra="ignore"</code>). Set <code>ConfigDict(extra="forbid")</code> on strict API request models if unknown fields should return a 422 error.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>FastAPI / Litestar:</strong> Request bodies, query params, and response models are Pydantic <code>BaseModel</code>s—giving you automatic validation, 422 error responses, and OpenAPI docs.</li>
+<li><strong>Configuration at Startup:</strong> Every production service validates <code>PORT</code>, <code>DATABASE_URL</code>, and API keys with <code>pydantic-settings</code> before binding a socket.</li>
+<li><strong>LLM Structured Outputs:</strong> OpenAI, Anthropic, and Gemini SDKs accept <code>BaseModel</code> classes directly (via <code>model_json_schema()</code>) and return validated Python objects.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Task</th><th style="text-align: left">Pydantic v2 API</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Define a model</td><td style="text-align: left"><code>class User(BaseModel): ...</code></td></tr>
+<tr><td style="text-align: left">Model configuration</td><td style="text-align: left"><code>model_config = ConfigDict(strict=True, extra="forbid")</code></td></tr>
+<tr><td style="text-align: left">Field constraints &amp; defaults</td><td style="text-align: left"><code>Field(gt=0, min_length=3, default_factory=list)</code></td></tr>
+<tr><td style="text-align: left">Validate dict / JSON</td><td style="text-align: left"><code>User.model_validate(d)</code> / <code>User.model_validate_json(b)</code></td></tr>
+<tr><td style="text-align: left">Validate non-model type</td><td style="text-align: left"><code>TypeAdapter(list[User]).validate_json(b)</code></td></tr>
+<tr><td style="text-align: left">Custom field / cross-field check</td><td style="text-align: left"><code>@field_validator("x")</code> / <code>@model_validator(mode="after")</code></td></tr>
+<tr><td style="text-align: left">Serialize to dict / JSON</td><td style="text-align: left"><code>u.model_dump(by_alias=True)</code> / <code>u.model_dump_json()</code></td></tr>
+<tr><td style="text-align: left">Computed output field</td><td style="text-align: left"><code>@computed_field</code> + <code>@property</code></td></tr>
+<tr><td style="text-align: left">Discriminated union</td><td style="text-align: left"><code>Annotated[A | B, Field(discriminator="kind")]</code></td></tr>
+<tr><td style="text-align: left">Settings &amp; <code>.env</code> validation</td><td style="text-align: left"><code>class Settings(BaseSettings): ...</code></td></tr>
+<tr><td style="text-align: left">Export JSON Schema</td><td style="text-align: left"><code>User.model_json_schema()</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Strict Registration Model:</strong> Create a <code>RegisterRequest(BaseModel)</code> with <code>username</code> (<code>min_length=3</code>, <code>max_length=20</code>, alphanumeric regex), <code>age</code> (<code>ge=13</code>), and <code>password</code> + <code>confirm_password</code>. Add a <code>@model_validator(mode="after")</code> that raises <code>ValueError</code> if the passwords do not match.</li>
+<li><strong>Webhook Discriminated Union:</strong> Model <code>EmailSent</code> (<code>kind: Literal["email"]</code>, <code>recipient: str</code>) and <code>SmsSent</code> (<code>kind: Literal["sms"]</code>, <code>phone: str</code>), combine them with <code>Field(discriminator="kind")</code>, and validate a JSON list of mixed events using <code>TypeAdapter(list[NotificationEvent])</code>.</li>
+<li><strong>Startup Settings:</strong> Write a <code>ServiceSettings(BaseSettings)</code> class with <code>debug: bool = False</code>, <code>max_workers: int = Field(default=4, ge=1, le=32)</code>, and <code>api_token: SecretStr</code>. Test it with <code>monkeypatch.setenv(...)</code> in <code>pytest</code> and verify <code>ValidationError</code> is raised when <code>max_workers=0</code>.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 8, make sure you can answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I explain why Python type hints are not enforced at runtime and why system boundaries need Pydantic?</li>
+<li><input disabled="" type="checkbox"> Can I define a <code>BaseModel</code> with <code>Field()</code> constraints, <code>default_factory</code>, and <code>ConfigDict</code> options (<code>strict</code>, <code>extra="forbid"</code>, <code>populate_by_name</code>)?</li>
+<li><input disabled="" type="checkbox"> Do I know when to use <code>@field_validator</code> vs. <code>@model_validator(mode="after")</code>?</li>
+<li><input disabled="" type="checkbox"> Can I validate standalone types like <code>list[Model]</code> using a module-level <code>TypeAdapter</code>?</li>
+<li><input disabled="" type="checkbox"> Can I serialize models with <code>model_dump()</code>, <code>model_dump_json()</code>, aliases, <code>exclude=True</code>, and <code>@computed_field</code>?</li>
+<li><input disabled="" type="checkbox"> Can I build a discriminated union, a generic <code>BaseModel</code>, and a <code>BaseSettings</code> class for environment variable validation?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch08-typing-tooling-and-configuration.html">Chapter 8: Typing Tooling and Configuration →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-05-type-hints-runtime-validation/ch06-classes-dataclasses-and-typed-oop.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-05-type-hints-runtime-validation/ch08-typing-tooling-and-configuration.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-05-type-hints-runtime-validation/ch06-classes-dataclasses-and-typed-oop.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-05-type-hints-runtime-validation/ch08-typing-tooling-and-configuration.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

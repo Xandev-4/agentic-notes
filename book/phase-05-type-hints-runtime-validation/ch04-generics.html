@@ -1,0 +1,721 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 4: Generics - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-4-generics"><a class="header" href="#chapter-4-generics">Chapter 4: Generics</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch03-functions-type-narrowing-and-protocols.html">← Chapter 3: Functions, Type Narrowing and Protocols</a> | <a href="./README.html">Phase 5 Home</a> | <a href="./ch05-advanced-typing.html">Chapter 5: Advanced Typing →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Suppose you write a helper function <code>first(items)</code> that returns the first element of a list. If you annotate <code>items: list[Any] -&gt; Any</code>, you throw away type safety—the caller loses all autocomplete and bug checking on the returned value. If you annotate <code>items: list[object] -&gt; object</code>, the caller only knows they got an <code>object</code>, even when they passed <code>list[User]</code>.</p>
+<p><strong>Generics</strong> solve this problem. They let you write a function, class, type alias, or protocol <strong>once</strong>, while preserving the exact type relationship between its inputs and outputs.</p>
+<p>By the end of this chapter, you will know how to:</p>
+<ul>
+<li>Explain <strong>why generics exist</strong> using the placeholder-box mental model.</li>
+<li>Write generic functions, classes, and type aliases using <strong>modern PEP 695 syntax</strong> (<code>def f[T](x: T) -&gt; T</code>) and recognize legacy <code>TypeVar</code> syntax.</li>
+<li>Restrict generic types with <strong>bounds</strong> (<code>T: Base</code>) and <strong>constraints</strong> (<code>T: (int, str)</code>).</li>
+<li>Type decorators cleanly with <strong><code>ParamSpec</code></strong> and <strong><code>Concatenate</code></strong>.</li>
+<li>Type variable-length tuples/shapes with <strong><code>TypeVarTuple</code></strong>.</li>
+<li>Understand <strong>variance</strong> (<strong>covariant</strong>, <strong>contravariant</strong>, <strong>invariant</strong>) and how PEP 695 infers it automatically.</li>
+<li>Use <strong>default type parameters</strong> (PEP 696, Python 3.13+).</li>
+<li>Build <strong>generic protocols</strong> and avoid common <strong>type inference pitfalls</strong>.</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong>Chapters 1–3 of Phase 5</strong> — <code>Any</code> vs. <code>object</code>, <code>Callable</code>, <code>Protocol</code>, and <code>Self</code>.</li>
+<li><strong>Decorators</strong> (Phase 3) — wrapping functions with <code>functools.wraps</code>.</li>
+<li><strong>Classes and inheritance</strong> (Phase 2) — subclasses and method overriding.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-why-generics-exist"><a class="header" href="#31-why-generics-exist">3.1 Why Generics Exist</a></h3>
+<p><strong>Everyday Analogy: Placeholder Boxes <code>[T]</code></strong>
+Imagine a shipping label template with a blank placeholder box <code>[T]</code>:
+<em>“Whatever type <code>[T]</code> you put <strong>in</strong> the box, you get that exact same type <code>[T]</code> <strong>out</strong> of the box.”</em></p>
+<ul>
+<li>If you pass a <code>list[int]</code>, <code>[T]</code> becomes <code>int</code>, and the return type is <code>int</code>.</li>
+<li>If you pass a <code>list[User]</code>, <code>[T]</code> becomes <code>User</code>, and the return type is <code>User</code>.</li>
+</ul>
+<p>Without generics, you would either:</p>
+<ol>
+<li>Duplicate the function for every type (<code>first_int</code>, <code>first_str</code>, <code>first_user</code>), or</li>
+<li>Use <code>Any</code> / <code>object</code> and lose the specific type information at the call site.</li>
+</ol>
+<hr>
+<h3 id="32-typevar-and-the-pep-695-syntax-def-ftx-t---t"><a class="header" href="#32-typevar-and-the-pep-695-syntax-def-ftx-t---t">3.2 <code>TypeVar</code> and the PEP 695 Syntax (<code>def f[T](x: T) -&gt; T</code>)</a></h3>
+<p><strong>Exact Python 3.12+ / 3.13+ Rules:</strong>
+Before Python 3.12, you had to declare a <code>TypeVar("T")</code> at module level and reference it in your function. <strong>PEP 695 (Python 3.12+)</strong> introduced a much cleaner inline syntax using square brackets <code>[T]</code> right after the function or class name.</p>
+<pre><code class="language-python">from typing import TypeVar
+
+# Modern PEP 695 syntax (Python 3.12+, recommended):
+def first[T](items: list[T]) -&gt; T:
+    return items[0]
+
+
+# Legacy TypeVar syntax (Python &lt; 3.12, still common in existing codebases):
+T_legacy = TypeVar("T_legacy")
+
+
+def first_legacy(items: list[T_legacy]) -&gt; T_legacy:
+    return items[0]
+
+
+num = first([10, 20, 30])         # Inferred as int
+name = first(["ada", "grace"])    # Inferred as str
+</code></pre>
+<p>Notice that <code>[T]</code> is <strong>scoped to <code>first</code></strong>: it cannot collide with another function’s <code>[T]</code>, and you don’t need to import <code>TypeVar</code> at all.</p>
+<hr>
+<h3 id="33-generic-classes"><a class="header" href="#33-generic-classes">3.3 Generic Classes</a></h3>
+<p><strong>Everyday Analogy: A Labeled Storage Container</strong>
+A <code>Page[T]</code> (paginated API response) or <code>Repository[T]</code> (database repository) works the same way regardless of whether it holds <code>User</code>, <code>Order</code>, or <code>Invoice</code>. You parameterize the class with <code>[T]</code> so every instance knows what it holds.</p>
+<pre><code class="language-python">from dataclasses import dataclass
+
+
+@dataclass
+class Page[T]:
+    items: list[T]
+    total: int
+    has_next: bool
+
+    def first_or_none(self) -&gt; T | None:
+        return self.items[0] if self.items else None
+
+
+user_page: Page[str] = Page(items=["ada", "linus"], total=2, has_next=False)
+first_user = user_page.first_or_none()  # Inferred as str | None
+</code></pre>
+<p><em>(In legacy Python &lt; 3.12, generic classes inherited from <code>Generic[T]</code>: <code>class Page(Generic[T]): ...</code>.)</em></p>
+<hr>
+<h3 id="34-bounds-and-constraints"><a class="header" href="#34-bounds-and-constraints">3.4 Bounds and Constraints</a></h3>
+<p><strong>Everyday Analogy: “Must Be at Least a Vehicle” vs. “Only Car or Boat”</strong>
+Sometimes a generic function cannot accept <em>literally anything</em>—it needs a method or attribute on <code>T</code>.</p>
+<ul>
+<li><strong>Upper Bound (<code>T: Base</code>):</strong> <code>T</code> can be <code>Base</code> <strong>or any subclass of <code>Base</code></strong>. (Like: <em>“Any Vehicle, including Car, Truck, or Motorcycle.”</em>)</li>
+<li><strong>Constraints (<code>T: (A, B)</code>):</strong> <code>T</code> must be <strong>exactly</strong> one of the listed types (or a subtype that resolves to one of them, <em>not</em> a union <code>A | B</code>). (Like: <em>“Only <code>str</code> or <code>bytes</code>—nothing else.”</em>)</li>
+</ul>
+<pre><code class="language-python">from typing import Protocol
+
+
+class HasId(Protocol):
+    id: str
+
+
+# Upper bound: T must satisfy HasId (works for any subclass/structural match)
+def index_by_id[T: HasId](records: list[T]) -&gt; dict[str, T]:
+    return {r.id: r for r in records}
+
+
+# Constraint: T must be either str or bytes (not str | bytes mixed)
+def ensure_prefix[T: (str, bytes)](value: T, prefix: T) -&gt; T:
+    if value.startswith(prefix):
+        return value
+    return prefix + value
+
+
+ensure_prefix("users/42", "/")     # Inferred as str
+ensure_prefix(b"users/42", b"/")   # Inferred as bytes
+</code></pre>
+<blockquote>
+<p><strong>Bound vs. Constraint:</strong> Use a <strong>bound</strong> (<code>[T: Base]</code>) 95% of the time—it is open to new subclasses and Protocols. Use <strong>constraints</strong> (<code>[T: (str, bytes)]</code>) only when a function works identically on two unrelated types whose operations (like <code>+</code> on <code>str</code> vs <code>bytes</code>) must match each other.</p>
+</blockquote>
+<hr>
+<h3 id="35-paramspec-and-concatenate-for-typing-decorators"><a class="header" href="#35-paramspec-and-concatenate-for-typing-decorators">3.5 <code>ParamSpec</code> and <code>Concatenate</code> for Typing Decorators</a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> You can skim this section on a first read and return to it whenever you write a decorator that wraps functions with arbitrary parameters. <em>(Note: Required later for the Phase 5 Capstone!)</em></p>
+</blockquote>
+<p><strong>Everyday Analogy: A Valet Ticket That Remembers Your Exact Car</strong>
+If you write a <code>@log_timing</code> decorator using <code>Callable[..., R]</code>, the <code>...</code> erases the wrapped function’s parameter names and types—so callers lose autocomplete and type checking on arguments! <code>ParamSpec</code> (<code>**P</code> in PEP 695) is a <strong>photocopy of the entire parameter list</strong> <code>(a: int, b: str = "x") -&gt; R</code>, preserving every argument name, default, and type through the decorator.</p>
+<p><code>Concatenate[FirstArg, P]</code> goes one step further: it lets a decorator <strong>inject</strong> (or remove) a leading argument—for example, injecting a <code>Request</code> or <code>Session</code> object before passing through the rest of <code>P</code>.</p>
+<pre><code class="language-python">from collections.abc import Callable
+from functools import wraps
+import time
+
+
+# Modern PEP 695 ParamSpec syntax: `**P` (`R` is the return type; `*args: P.args, **kwargs: P.kwargs` is required instead of `*args: P` because `P` captures both positional and keyword parameters together)
+def timed[**P, R](fn: Callable[P, R]) -&gt; Callable[P, R]:
+    @wraps(fn)
+    def wrapper(*args: P.args, **kwargs: P.kwargs) -&gt; R:
+        start = time.perf_counter()
+        try:
+            return fn(*args, **kwargs)
+        finally:
+            elapsed = time.perf_counter() - start
+            print(f"{fn.__name__} took {elapsed:.4f}s")
+
+    return wrapper
+
+
+@timed
+def add(x: int, y: int) -&gt; int:
+    return x + y
+
+
+# Callers still get full checking for `(x: int, y: int) -&gt; int`!
+result = add(2, 3)
+</code></pre>
+<p>Now here is <code>Concatenate</code> (used when a decorator supplies the first argument, such as a <code>db_session: str</code>):</p>
+<pre><code class="language-python">from collections.abc import Callable
+from functools import wraps
+from typing import Concatenate
+
+
+def with_session[**P, R](
+    fn: Callable[Concatenate[str, P], R],
+) -&gt; Callable[P, R]:
+    @wraps(fn)
+    def wrapper(*args: P.args, **kwargs: P.kwargs) -&gt; R:
+        session = "session_123"
+        return fn(session, *args, **kwargs)
+
+    return wrapper
+
+
+@with_session
+def fetch_user(session: str, user_id: int) -&gt; str:
+    return f"{session}:user:{user_id}"
+
+
+# Notice `session` is already provided by the decorator; caller only passes `user_id`!
+msg = fetch_user(42)
+</code></pre>
+<hr>
+<h3 id="36-typevartuple-variadic-generics-pep-646"><a class="header" href="#36-typevartuple-variadic-generics-pep-646">3.6 <code>TypeVarTuple</code> (Variadic Generics, PEP 646)</a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> <code>TypeVarTuple</code> is mainly needed for numerical/tensor libraries (<code>Array[Batch, Height, Width]</code>) or variadic tuple/pipeline helpers. Skim this for awareness.</p>
+</blockquote>
+<p><strong>Everyday Analogy: <code>*args</code> for Types</strong>
+Just as <code>*args</code> captures any number of positional <em>values</em>, <code>TypeVarTuple</code> (<code>*Ts</code> in PEP 695) captures any number of positional <em>types</em> inside a <code>tuple[...]</code> or generic class.</p>
+<pre><code class="language-python"># Modern PEP 695 TypeVarTuple syntax: `*Ts`
+def prepend[Head, *Ts](head: Head, rest: tuple[*Ts]) -&gt; tuple[Head, *Ts]:
+    return (head, *rest)
+
+
+# Inferred as tuple[str, int, bool]!
+row = prepend("id", (42, True))
+</code></pre>
+<p><em>(In legacy Python &lt; 3.12, you wrote <code>Ts = TypeVarTuple("Ts")</code> and <code>tuple[Head, *Ts]</code> or <code>Unpack[Ts]</code>.)</em></p>
+<hr>
+<h3 id="37-variance-covariant-contravariant-and-invariant"><a class="header" href="#37-variance-covariant-contravariant-and-invariant">3.7 Variance: Covariant, Contravariant, and Invariant</a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> Variance explains why <code>list[Dog]</code> is <strong>not</strong> a <code>list[Animal]</code>, even though <code>Dog</code> is an <code>Animal</code>. With PEP 695 (<code>class Box[T]:</code>), Python type checkers <strong>infer variance automatically</strong>, so you rarely need to configure it manually—but understanding it prevents confusing mypy/pyright errors!</p>
+</blockquote>
+<p><strong>Everyday Analogy: Producers vs. Consumers vs. Read-Write Boxes</strong>
+Suppose <code>Dog</code> is a subclass of <code>Animal</code>. Can you pass a <code>Box[Dog]</code> where a <code>Box[Animal]</code> is expected?</p>
+<ol>
+<li><strong>Covariant (Read-Only / Producer):</strong> <em>“If I only <strong>take items out</strong> of the box (<code>Sequence[T]</code>, <code>Iterator[T]</code>), expecting an <code>Animal</code> and getting a <code>Dog</code> is completely safe!”</em> → <code>Sequence[Dog]</code> <strong>is</strong> a subtype of <code>Sequence[Animal]</code>.</li>
+<li><strong>Contravariant (Write-Only / Consumer):</strong> <em>“If I only <strong>put items into</strong> a handler (<code>Callable[[T], None]</code>), a handler that accepts <strong>any</strong> <code>Animal</code> can safely accept a <code>Dog</code>—so <code>Handler[Animal]</code> works where <code>Handler[Dog]</code> is expected!”</em> → The direction flips!</li>
+<li><strong>Invariant (Read &amp; Write):</strong> <em>“If you can <strong>both read and write</strong> (<code>list[T]</code>, <code>dict[K, V]</code>), it must match <strong>exactly</strong>.”</em> Why? If <code>list[Dog]</code> were treated as <code>list[Animal]</code>, someone could <code>.append(Cat())</code> into your <code>list[Dog]</code>!</li>
+</ol>
+<pre><code class="language-mermaid">flowchart LR
+    Sub["Dog is a subtype of Animal"] --&gt; Cov["Covariant (Read-only, e.g. Sequence[T]): Sequence[Dog] is assignable to Sequence[Animal]"]
+    Sub --&gt; Contra["Contravariant (Write-only, e.g. Callable[[T], None]): Handler[Animal] is assignable to Handler[Dog]"]
+    Sub --&gt; Inv["Invariant (Read/Write, e.g. list[T]): list[Dog] != list[Animal]"]
+</code></pre>
+<pre><code class="language-python">from collections.abc import Callable, Sequence
+
+
+class Animal:
+    pass
+
+
+class Dog(Animal):
+    def bark(self) -&gt; None:
+        print("Woof!")
+
+
+def inspect_animals(animals: Sequence[Animal]) -&gt; None:
+    print(len(animals))
+
+
+def mutate_animals(animals: list[Animal]) -&gt; None:
+    animals.append(Animal())
+
+
+dogs: list[Dog] = [Dog()]
+inspect_animals(dogs)  # OK! Sequence is covariant (read-only)
+# mutate_animals(dogs) # Type error! list is invariant (read/write)
+
+
+def run_dog_handler(fn: Callable[[Dog], None]) -&gt; None:
+    fn(Dog())
+
+
+def handle_any_animal(a: Animal) -&gt; None:
+    print(a)
+
+
+run_dog_handler(handle_any_animal)  # OK! Callable argument is contravariant
+</code></pre>
+<p>With <strong>PEP 695</strong> (<code>class ReadOnlyBox[T]:</code>), type checkers automatically infer <code>T</code> as covariant, contravariant, or invariant based on how <code>T</code> is used in methods. (In legacy <code>TypeVar("T", covariant=True)</code>, you had to declare it by hand.)</p>
+<hr>
+<h3 id="38-default-type-parameters-pep-696-python-313"><a class="header" href="#38-default-type-parameters-pep-696-python-313">3.8 Default Type Parameters (PEP 696, Python 3.13+)</a></h3>
+<p><strong>Everyday Analogy: Sensible Defaults for Type Arguments</strong>
+Just like function parameters can have default values (<code>port: int = 5432</code>), <strong>PEP 696 (Python 3.13+)</strong> lets type parameters have defaults (<code>[T = str]</code>). Callers who care can specify <code>Response[User]</code>; callers who don’t can just write <code>Response</code> and get <code>Response[dict[str, object]]</code> automatically!</p>
+<pre><code class="language-python">from dataclasses import dataclass
+
+
+@dataclass
+class ApiResponse[PayloadT = dict[str, object]]:
+    status: int
+    data: PayloadT
+
+
+# Uses the default type parameter: PayloadT = dict[str, object]
+raw_resp: ApiResponse = ApiResponse(status=200, data={"ok": True})
+
+# Overrides the default type parameter: PayloadT = list[str]
+names_resp: ApiResponse[list[str]] = ApiResponse(status=200, data=["ada", "grace"])
+</code></pre>
+<hr>
+<h3 id="39-generic-protocols"><a class="header" href="#39-generic-protocols">3.9 Generic Protocols</a></h3>
+<p>You can combine <code>Protocol</code> (Chapter 3) with <code>[T]</code> to define <strong>generic structural interfaces</strong>—one of the cleanest patterns in Python architecture (e.g., <code>Repository[T]</code>, <code>Serializer[T]</code>).</p>
+<pre><code class="language-python">from typing import Protocol
+
+
+class Repository[T](Protocol):
+    def get(self, item_id: str) -&gt; T | None: ...
+    def save(self, item: T) -&gt; None: ...
+
+
+class User:
+    def __init__(self, id: str, email: str) -&gt; None:
+        self.id = id
+        self.email = email
+
+
+class InMemoryUserRepo:
+    def __init__(self) -&gt; None:
+        self._data: dict[str, User] = {}
+
+    def get(self, item_id: str) -&gt; User | None:
+        return self._data.get(item_id)
+
+    def save(self, item: User) -&gt; None:
+        self._data[item.id] = item
+
+
+def load_or_fail[T](repo: Repository[T], item_id: str) -&gt; T:
+    item = repo.get(item_id)
+    if item is None:
+        raise LookupError(f"Missing {item_id}")
+    return item
+
+
+repo = InMemoryUserRepo()
+repo.save(User("u1", "ada@example.com"))
+user = load_or_fail(repo, "u1")  # Inferred as User!
+</code></pre>
+<hr>
+<h3 id="310-generic-type-aliases"><a class="header" href="#310-generic-type-aliases">3.10 Generic Type Aliases</a></h3>
+<p>Using PEP 695 <code>type</code> statements (Python 3.12+), you can create <strong>generic type aliases</strong> that are lazily evaluated and clean to read:</p>
+<pre><code class="language-python">type Result[T, E = Exception] = tuple[T, None] | tuple[None, E]
+type JsonDict[V = object] = dict[str, V]
+
+
+def parse_port(raw: str) -&gt; Result[int, str]:
+    if raw.isdigit():
+        return (int(raw), None)
+    return (None, f"Invalid port: {raw!r}")
+</code></pre>
+<hr>
+<h3 id="311-inference-pitfalls"><a class="header" href="#311-inference-pitfalls">3.11 Inference Pitfalls</a></h3>
+<p>Type checkers are smart, but three common patterns trip up generic inference:</p>
+<ol>
+<li><strong>Empty container literals (<code>[]</code>, <code>{}</code>):</strong>
+If you write <code>items = []</code>, the type checker doesn’t know what <code>T</code> is until you annotate <code>items: list[str] = []</code>.</li>
+<li><strong>Invariant <code>list[Sub]</code> passed to <code>list[Base]</code>:</strong>
+As we saw in Section 3.7, <code>list[Dog]</code> cannot be passed to <code>list[Animal]</code>. <em>Fix:</em> Accept <code>Sequence[Animal]</code> or <code>Iterable[Animal]</code> for read-only parameters.</li>
+<li><strong>Unconstrained <code>T</code> inferred too broadly (<code>object</code> or <code>Any</code>):</strong>
+If you write <code>def merge[T](a: list[T], b: list[T]) -&gt; list[T]: ...</code> and call <code>merge([1], ["a"])</code>, some checkers infer <code>T = object</code> or <code>T = int | str</code>. Be explicit or use a bound if you didn’t intend mixed types.</li>
+</ol>
+<hr>
+<h3 id="312-typing-common-decorator-patterns"><a class="header" href="#312-typing-common-decorator-patterns">3.12 Typing Common Decorator Patterns</a></h3>
+<p>In real backends, you will mostly write three kinds of decorators:</p>
+<ol>
+<li><strong>Transparent decorator</strong> (preserves exact signature): use <code>def dec[**P, R](fn: Callable[P, R]) -&gt; Callable[P, R]</code>.</li>
+<li><strong>Decorator with arguments</strong> (factory <code>@retry(attempts=3)</code>):
+The factory returns a decorator!</li>
+<li><strong>Decorator that transforms the return type</strong> (e.g., <code>@to_json</code> turning <code>-&gt; R</code> into <code>-&gt; str</code>, or <code>@async_wrap</code> turning <code>-&gt; R</code> into <code>-&gt; Awaitable[R]</code>): keep <code>**P</code> and change <code>R</code>!</li>
+</ol>
+<pre><code class="language-python">from collections.abc import Callable
+from functools import wraps
+from typing import Protocol
+
+
+class RetryDecorator(Protocol):
+    def __call__[**P, R](self, fn: Callable[P, R]) -&gt; Callable[P, R]: ...
+
+
+def retry(attempts: int = 3) -&gt; RetryDecorator:
+    def decorator[**P, R](fn: Callable[P, R]) -&gt; Callable[P, R]:
+        @wraps(fn)
+        def wrapper(*args: P.args, **kwargs: P.kwargs) -&gt; R:
+            last_err: Exception | None = None
+            for _ in range(attempts):
+                try:
+                    return fn(*args, **kwargs)
+                except Exception as exc:
+                    last_err = exc
+            assert last_err is not None
+            raise last_err
+
+        return wrapper
+
+    return decorator
+
+
+@retry(attempts=2)
+def call_api(endpoint: str) -&gt; dict[str, str]:
+    return {"endpoint": endpoint}
+</code></pre>
+<hr>
+<h2 id="4-deep-dive-real-world-backend-pattern-generic-result--paginated-service"><a class="header" href="#4-deep-dive-real-world-backend-pattern-generic-result--paginated-service">4. Deep Dive: Real-World Backend Pattern (Generic Result &amp; Paginated Service)</a></h2>
+<p>Putting <strong>PEP 695 generics</strong>, <strong>default type parameters (PEP 696)</strong>, <strong>generic protocols</strong>, and <strong><code>ParamSpec</code></strong> together:</p>
+<pre><code class="language-python">from collections.abc import Callable
+from dataclasses import dataclass
+from functools import wraps
+from typing import Protocol
+
+
+@dataclass(frozen=True)
+class Paginated[T, MetaT = dict[str, int]]:
+    items: list[T]
+    meta: MetaT
+
+
+class ReadRepo[T](Protocol):
+    def list_all(self) -&gt; list[T]: ...
+
+
+def audit[**P, R](fn: Callable[P, R]) -&gt; Callable[P, R]:
+    @wraps(fn)
+    def wrapper(*args: P.args, **kwargs: P.kwargs) -&gt; R:
+        print(f"[AUDIT] calling {fn.__name__}")
+        return fn(*args, **kwargs)
+
+    return wrapper
+
+
+@audit
+def fetch_page[T](repo: ReadRepo[T], limit: int = 20) -&gt; Paginated[T]:
+    items = repo.list_all()[:limit]
+    return Paginated(items=items, meta={"count": len(items), "limit": limit})
+</code></pre>
+<hr>
+<h2 id="5-common-pitfalls--best-practices"><a class="header" href="#5-common-pitfalls--best-practices">5. Common Pitfalls &amp; Best Practices</a></h2>
+<ol>
+<li><strong>Pitfall: Using <code>list[Base]</code> for read-only function parameters.</strong>
+<ul>
+<li><em>Fix:</em> Use <code>Sequence[Base]</code> or <code>Iterable[Base]</code> so callers can pass <code>list[Sub]</code>.</li>
+</ul>
+</li>
+<li><strong>Pitfall: Typing decorators with <code>Callable[..., Any]</code>.</strong>
+<ul>
+<li><em>Fix:</em> Use <code>**P</code> (<code>ParamSpec</code>) and <code>R</code> so callers keep full argument and return type checking.</li>
+</ul>
+</li>
+<li><strong>Pitfall: Mixing up bounds <code>[T: Base]</code> and constraints <code>[T: (A, B)]</code>.</strong>
+<ul>
+<li><em>Fix:</em> Prefer bounds (<code>[T: Base]</code>) whenever you want any subtype or <code>Protocol</code> match.</li>
+</ul>
+</li>
+<li><strong>Best Practice: Prefer PEP 695 (<code>def f[T]</code>, <code>class Box[T]</code>, <code>type Alias[T]</code>) on Python 3.12+.</strong>
+<ul>
+<li>It eliminates boilerplate <code>TypeVar</code> declarations and automatically handles variance.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="6-quick-reference"><a class="header" href="#6-quick-reference">6. Quick Reference</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Feature</th><th style="text-align: left">Modern PEP 695 / 696 Syntax</th><th style="text-align: left">Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Generic function</td><td style="text-align: left"><code>def f[T](x: T) -&gt; T:</code></td><td style="text-align: left">Preserve input-to-output type</td></tr>
+<tr><td style="text-align: left">Generic class</td><td style="text-align: left"><code>class Box[T]:</code></td><td style="text-align: left">Parameterized container/service</td></tr>
+<tr><td style="text-align: left">Upper bound</td><td style="text-align: left"><code>def f[T: Base](x: T) -&gt; T:</code></td><td style="text-align: left"><code>T</code> must be <code>Base</code> or subtype</td></tr>
+<tr><td style="text-align: left">Type constraints</td><td style="text-align: left"><code>def f[T: (int, str)](x: T) -&gt; T:</code></td><td style="text-align: left"><code>T</code> must be <code>int</code> or <code>str</code></td></tr>
+<tr><td style="text-align: left"><code>ParamSpec</code></td><td style="text-align: left"><code>def dec[**P, R](fn: Callable[P, R]) -&gt; Callable[P, R]:</code></td><td style="text-align: left">Preserve decorator parameters</td></tr>
+<tr><td style="text-align: left"><code>Concatenate</code></td><td style="text-align: left"><code>Callable[Concatenate[Ctx, P], R]</code></td><td style="text-align: left">Add/remove leading parameter</td></tr>
+<tr><td style="text-align: left"><code>TypeVarTuple</code></td><td style="text-align: left"><code>def f[*Ts](xs: tuple[*Ts]) -&gt; ...:</code></td><td style="text-align: left">Variadic tuple/shape types</td></tr>
+<tr><td style="text-align: left">Default type param</td><td style="text-align: left"><code>class Resp[T = dict[str, object]]:</code></td><td style="text-align: left">Optional type argument (3.13+, PEP 696)</td></tr>
+<tr><td style="text-align: left">Generic alias</td><td style="text-align: left"><code>type Pair[T] = tuple[T, T]</code></td><td style="text-align: left">Reusable parameterized alias</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="7-exercises"><a class="header" href="#7-exercises">7. Exercises</a></h2>
+<ol>
+<li><strong>Generic <code>chunked</code> Helper:</strong> Write <code>def chunked[T](items: Sequence[T], size: int) -&gt; list[list[T]]:</code> using PEP 695 syntax. Verify that <code>chunked([1, 2, 3, 4], 2)</code> is inferred as <code>list[list[int]]</code>.</li>
+<li><strong>Variance Fix:</strong> Write a function <code>total_bytes(buffers: list[bytes | bytearray]) -&gt; int</code>—then notice why passing <code>list[bytes]</code> fails! Fix the parameter type using <code>Sequence</code> so <code>list[bytes]</code> works cleanly.</li>
+<li><strong>Decorator with <code>ParamSpec</code>:</strong> Write a <code>@catch_and_default(default)</code> decorator factory using <code>[**P, R]</code> that catches <code>ValueError</code> and returns <code>default: R</code> while preserving <code>P</code>.</li>
+<li><strong>Default Type Parameter (Python 3.13+):</strong> Create <code>class CacheEntry[V = str]:</code> holding <code>value: V</code> and <code>ttl_seconds: int</code>, and instantiate both <code>CacheEntry</code> (defaulting to <code>str</code>) and <code>CacheEntry[int]</code>.</li>
+</ol>
+<hr>
+<h2 id="8-mastery-checkpoint"><a class="header" href="#8-mastery-checkpoint">8. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 5, make sure you can answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I explain why generics exist instead of <code>Any</code> or <code>object</code>?</li>
+<li><input disabled="" type="checkbox"> Can I write generic functions, classes, protocols, and type aliases using PEP 695 (<code>[T]</code>) syntax?</li>
+<li><input disabled="" type="checkbox"> Do I know the difference between an upper bound (<code>[T: Base]</code>) and type constraints (<code>[T: (A, B)]</code>)?</li>
+<li><input disabled="" type="checkbox"> Can I type a decorator (and a decorator factory) using <code>**P</code> (<code>ParamSpec</code>) and <code>Concatenate</code>?</li>
+<li><input disabled="" type="checkbox"> Can I explain covariance, contravariance, and invariance—and why <code>list[Dog]</code> is not a <code>list[Animal]</code>?</li>
+<li><input disabled="" type="checkbox"> Do I know what <code>TypeVarTuple</code> (<code>*Ts</code>) and PEP 696 default type parameters (<code>[T = ...]</code>) are for?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch05-advanced-typing.html">Chapter 5: Advanced Typing →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-05-type-hints-runtime-validation/ch03-functions-type-narrowing-and-protocols.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-05-type-hints-runtime-validation/ch05-advanced-typing.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-05-type-hints-runtime-validation/ch03-functions-type-narrowing-and-protocols.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-05-type-hints-runtime-validation/ch05-advanced-typing.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

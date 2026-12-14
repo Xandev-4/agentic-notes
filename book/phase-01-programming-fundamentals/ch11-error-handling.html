@@ -1,0 +1,763 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 11: Error Handling &amp; Exceptions - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-11-error-handling--exceptions"><a class="header" href="#chapter-11-error-handling--exceptions">Chapter 11: Error Handling &amp; Exceptions</a></h1>
+<blockquote>
+<p><strong>Phase 1: Programming Fundamentals</strong><br><strong>Target Python Version:</strong> Python 3.13 / 3.14</p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Imagine you are following a recipe to bake a cake. Everything is going smoothly until you open the fridge and realize you are out of eggs. You do not just stare at the empty shelf forever or throw the entire kitchen away—you handle the surprise. Maybe you walk to the store, substitute applesauce, or politely tell your guests that dessert is delayed.</p>
+<p>In programming, things go wrong all the time: a user types <code>"hello"</code> when you asked for their age, a file you expected to read was deleted, a Wi-Fi connection drops halfway through downloading data, or a program tries to divide a number by zero. Without error handling, your Python program immediately crashes and prints a scary wall of red text.</p>
+<p><strong>Error handling</strong> is how you teach your program to anticipate surprises, recover gracefully when possible, clean up any mess it made (like closing open files), and report clear, helpful messages when it truly cannot continue.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before diving into this chapter, you should be comfortable with:</p>
+<ul>
+<li>Variables, basic data types (<code>int</code>, <code>str</code>, <code>list</code>, <code>dict</code>), and type conversion (<code>int("42")</code>)</li>
+<li>Conditional statements (<code>if</code>, <code>elif</code>, <code>else</code>) and loops (<code>for</code>, <code>while</code>)</li>
+<li>Defining and calling functions (<code>def</code>, <code>return</code>)</li>
+<li>Basic awareness of classes and inheritance (introduced briefly here as a copy-paste pattern for custom exceptions, and covered deeply in Phase 2)</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-what-is-an-exception"><a class="header" href="#31-what-is-an-exception">3.1 What Is an Exception?</a></h3>
+<p><strong>Everyday Analogy:</strong><br>Think of driving a car on a highway. Normally, you keep moving forward. Suddenly, a tire blows out. You cannot keep driving normally—you have to pull over to the shoulder and deal with the flat tire before you can continue. An <strong>exception</strong> is Python’s “flat tire” signal: it interrupts the normal line-by-line flow of your program because something unexpected happened.</p>
+<p><strong>Official Technical Definition (Python Docs):</strong><br>An <strong>exception</strong> is an event detected during program execution that disrupts the normal flow of instructions. In Python, every exception is an <strong>object</strong> (an instance of a class derived from <code>BaseException</code>) that carries information about what went wrong, where it happened, and optional context or notes.</p>
+<hr>
+<h3 id="32-syntax-errors-vs-exceptions"><a class="header" href="#32-syntax-errors-vs-exceptions">3.2 Syntax Errors vs. Exceptions</a></h3>
+<p><strong>Everyday Analogy:</strong></p>
+<ul>
+<li>A <strong>syntax error</strong> is like writing a sentence in English with broken grammar: <em>“Store the to milk buy.”</em> Nobody can even start following your instructions because the sentence makes no sense.</li>
+<li>An <strong>exception</strong> is a grammatically correct sentence that turns out to be impossible to carry out: <em>“Open the red safe in the basement.”</em> The instruction is perfectly clear, but when you get to the basement, the safe is locked or missing.</li>
+</ul>
+<p><strong>Official Technical Definition:</strong></p>
+<ul>
+<li><strong>Syntax Error (<code>SyntaxError</code>):</strong> Detected by Python’s parser <strong>before</strong> the program runs. The source code violates Python’s grammar rules (e.g., missing colon <code>:</code>, mismatched parentheses, invalid indentation <code>IndentationError</code>).</li>
+<li><strong>Exception (Runtime Error):</strong> Occurs <strong>while</strong> the syntactically valid program is executing (e.g., <code>1 / 0</code> raises <code>ZeroDivisionError</code>).</li>
+</ul>
+<pre><code class="language-python"># SyntaxError: caught before execution begins
+# if True
+#     print("Missing colon")
+
+# Exception: valid syntax, fails at runtime
+number = int("not_a_number")  # Raises ValueError at runtime
+</code></pre>
+<hr>
+<h3 id="33-the-exception-hierarchy-baseexception-exception-oserror-lookuperror-arithmeticerror"><a class="header" href="#33-the-exception-hierarchy-baseexception-exception-oserror-lookuperror-arithmeticerror">3.3 The Exception Hierarchy (<code>BaseException</code>, <code>Exception</code>, <code>OSError</code>, <code>LookupError</code>, <code>ArithmeticError</code>)</a></h3>
+<p><strong>Everyday Analogy:</strong><br>Think of a hospital’s triage system. At the top is “Medical Issue.” Under that are broad categories like “Injury” or “Illness.” Under “Injury” are specific cases like “Broken Arm” or “Sprained Ankle.” Grouping exceptions in a family tree lets you say either <em>“Handle any broken arm”</em> or <em>“Handle any injury at all.”</em></p>
+<p><strong>Official Technical Definition:</strong><br>Python organizes all built-in exceptions into a class inheritance tree rooted at <code>BaseException</code>:</p>
+<pre><code class="language-text">BaseException
+ ├── SystemExit             (sys.exit() was called)
+ ├── KeyboardInterrupt      (User pressed Ctrl+C)
+ ├── GeneratorExit          (Generator/coroutine closed)
+ ├── BaseExceptionGroup     (Group of BaseExceptions, Python 3.11+)
+ └── Exception              &lt;-- Base class for almost all catchable errors
+      ├── ArithmeticError
+      │    ├── ZeroDivisionError
+      │    ├── OverflowError
+      │    └── FloatingPointError
+      ├── LookupError
+      │    ├── IndexError
+      │    └── KeyError
+      ├── OSError           (File/network/OS failures)
+      │    ├── FileNotFoundError
+      │    ├── PermissionError
+      │    └── TimeoutError
+      ├── ValueError
+      ├── TypeError
+      ├── AttributeError
+      ├── ImportError
+      │    └── ModuleNotFoundError
+      └── ExceptionGroup    (Group of Exceptions, Python 3.11+)
+</code></pre>
+<pre><code class="language-mermaid">flowchart TD
+    BE["BaseException"] --&gt; SE["SystemExit"]
+    BE --&gt; KI["KeyboardInterrupt"]
+    BE --&gt; EX["Exception"]
+    EX --&gt; OS["OSError"]
+    EX --&gt; LK["LookupError"]
+    LK --&gt; KE["KeyError"]
+    LK --&gt; IE["IndexError"]
+    EX --&gt; AR["ArithmeticError"]
+    AR --&gt; ZD["ZeroDivisionError"]
+    EX --&gt; VE["ValueError"]
+    EX --&gt; TE["TypeError"]
+</code></pre>
+<p><strong>Why this hierarchy matters:</strong></p>
+<ul>
+<li><code>BaseException</code> sits at the very top, including system-level signals like <code>KeyboardInterrupt</code> (Ctrl+C) and <code>SystemExit</code>. You almost <strong>never</strong> catch <code>BaseException</code> directly because doing so would prevent users from stopping your program with Ctrl+C!</li>
+<li><code>Exception</code> is the parent of all “normal” errors your code should catch.</li>
+<li>Intermediate base classes like <code>ArithmeticError</code>, <code>LookupError</code>, and <code>OSError</code> let you catch a whole family of related errors at once (for example, catching <code>LookupError</code> catches both <code>IndexError</code> and <code>KeyError</code>).</li>
+</ul>
+<hr>
+<h3 id="34-common-built-in-exception-types"><a class="header" href="#34-common-built-in-exception-types">3.4 Common Built-in Exception Types</a></h3>
+<p>Here are the exceptions you will encounter most often in everyday Python:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Exception</th><th style="text-align: left">Analogy</th><th style="text-align: left">Technical Meaning</th><th style="text-align: left">Common Trigger</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong><code>TypeError</code></strong></td><td style="text-align: left">Trying to plug a toaster into a garden hose.</td><td style="text-align: left">An operation or function is applied to an object of an inappropriate type.</td><td style="text-align: left"><code>"age: " + 25</code> or <code>len(42)</code></td></tr>
+<tr><td style="text-align: left"><strong><code>ValueError</code></strong></td><td style="text-align: left">Handing a cashier a Monopoly bill—it’s paper, just the wrong value.</td><td style="text-align: left">Right type, but an inappropriate value.</td><td style="text-align: left"><code>int("abc")</code> or <code>math.sqrt(-1)</code></td></tr>
+<tr><td style="text-align: left"><strong><code>KeyError</code></strong></td><td style="text-align: left">Looking up <code>"unicorn"</code> in a dictionary that only has <code>"cat"</code> and <code>"dog"</code>.</td><td style="text-align: left">A mapping (<code>dict</code>) key is not found in the set of existing keys.</td><td style="text-align: left"><code>{"a": 1}["b"]</code></td></tr>
+<tr><td style="text-align: left"><strong><code>IndexError</code></strong></td><td style="text-align: left">Asking for the 10th item on a 3-item grocery list.</td><td style="text-align: left">A sequence subscript (list/tuple index) is out of range.</td><td style="text-align: left"><code>[10, 20][5]</code></td></tr>
+<tr><td style="text-align: left"><strong><code>AttributeError</code></strong></td><td style="text-align: left">Asking a bicycle to <code>honk()</code> when it has no horn.</td><td style="text-align: left">An attribute reference or assignment fails on an object.</td><td style="text-align: left"><code>"hello".append("!")</code></td></tr>
+<tr><td style="text-align: left"><strong><code>ImportError</code></strong></td><td style="text-align: left">Trying to borrow a book from the library that isn’t on the shelf.</td><td style="text-align: left">The <code>import</code> statement fails to load a module or a name from it. (<code>ModuleNotFoundError</code> is its subclass when the module itself doesn’t exist.)</td><td style="text-align: left"><code>from math import fake_func</code> or <code>import nonexistent_pkg</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h3 id="35-try-except-else-and-finally"><a class="header" href="#35-try-except-else-and-finally">3.5 <code>try</code>, <code>except</code>, <code>else</code>, and <code>finally</code></a></h3>
+<p><strong>Everyday Analogy:</strong><br>Imagine cooking soup on a stove:</p>
+<ul>
+<li><strong><code>try</code></strong>: Attempt to simmer the soup.</li>
+<li><strong><code>except</code></strong>: If it boils over, turn down the heat and wipe the rim.</li>
+<li><strong><code>else</code></strong>: If it did <em>not</em> boil over, add the secret seasoning.</li>
+<li><strong><code>finally</code></strong>: Whether it boiled over or succeeded, <strong>always</strong> turn off the stove when you leave the kitchen.</li>
+</ul>
+<p><strong>Official Technical Definition:</strong><br>Python’s exception-handling block has four optional clauses (only <code>try</code> and at least one <code>except</code> or <code>finally</code> are required):</p>
+<pre><code class="language-python">try:
+    # Code that might raise an exception
+    raw = input("Enter a divisor: ")
+    result = 100 / int(raw)
+except ValueError:
+    # Runs ONLY if ValueError occurred in the try block
+    print("Please enter a valid integer.")
+except ZeroDivisionError:
+    # Runs ONLY if ZeroDivisionError occurred in the try block
+    print("You cannot divide by zero.")
+else:
+    # Runs ONLY if NO exception occurred in the try block
+    print(f"Success! Result is {result}")
+finally:
+    # ALWAYS runs—whether an exception occurred, was caught, or wasn't caught
+    print("Calculation attempt finished.")
+</code></pre>
+<p><strong>Why use <code>else</code> instead of putting everything inside <code>try</code>?</strong><br>Keeping the <code>try</code> block as small as possible prevents you from accidentally catching an exception from code you didn’t intend to guard. <code>else</code> runs only when the risky <code>try</code> code succeeded.</p>
+<p>You can also catch multiple exception types in a single <code>except</code> using a tuple, and bind the exception object using <code>as</code>:</p>
+<pre><code class="language-python">try:
+    value = int("abc")
+except (ValueError, TypeError) as err:
+    print(f"Conversion failed: {err}")
+</code></pre>
+<pre><code class="language-mermaid">flowchart TD
+    Try["Run try block"] --&gt; Check{"Exception raised?"}
+    Check -- "Yes, matches except" --&gt; Except["Run matching except block"]
+    Check -- "Yes, no match" --&gt; Finally
+    Check -- "No" --&gt; Else["Run else block"]
+    Except --&gt; Finally["Run finally block (always)"]
+    Else --&gt; Finally
+</code></pre>
+<hr>
+<h3 id="36-raising-exceptions-raise-and-bare-raise"><a class="header" href="#36-raising-exceptions-raise-and-bare-raise">3.6 Raising Exceptions (<code>raise</code>) and Bare <code>raise</code></a></h3>
+<p><strong>Everyday Analogy:</strong><br>Suppose you are a quality-control inspector at a factory. If you spot a cracked bottle on the conveyor belt, you pull the emergency stop cord yourself rather than waiting for the bottle to explode later. That is <code>raise</code>. If another worker pulls the cord, you inspect the issue, log it in your notebook, and pull the cord again so the plant manager upstairs knows too—that is bare <code>raise</code>.</p>
+<p><strong>Official Technical Definition:</strong></p>
+<ul>
+<li><strong><code>raise ExceptionType("message")</code></strong>: Explicitly triggers an exception. Use this to enforce preconditions or signal invalid states.</li>
+<li><strong>Bare <code>raise</code></strong>: Used <em>inside</em> an <code>except</code> block to re-raise the exact exception that was just caught, preserving its original type, message, and traceback.</li>
+</ul>
+<pre><code class="language-python">def set_age(age: int) -&gt; int:
+    if age &lt; 0:
+        raise ValueError(f"Age cannot be negative, got {age}")
+    return age
+
+try:
+    set_age(-5)
+except ValueError as err:
+    print(f"Logging error for audit: {err}")
+    raise  # Re-raises the exact same ValueError with original traceback
+</code></pre>
+<hr>
+<h3 id="37-custom-exception-classes-and-hierarchies"><a class="header" href="#37-custom-exception-classes-and-hierarchies">3.7 Custom Exception Classes and Hierarchies</a></h3>
+<p><strong>Everyday Analogy:</strong><br>Generic error labels like “Something went wrong” are like a doctor writing “Sick” on every chart. Creating custom exceptions is like giving your app its own medical chart labels: <code>InsufficientFundsError</code>, <code>AccountLockedError</code>, all grouped under <code>BankingError</code>.</p>
+<p><strong>Official Technical Definition:</strong><br>You define a custom exception by subclassing <code>Exception</code> (never <code>BaseException</code> for normal application errors). For libraries or larger apps, create a base exception class for your domain and inherit specific errors from it.</p>
+<pre><code class="language-python">class BankError(Exception):
+    """Base exception for all banking errors."""
+
+class InsufficientFundsError(BankError):
+    """Raised when a withdrawal exceeds the available balance."""
+    def __init__(self, balance: float, amount: float) -&gt; None:
+        self.balance = balance
+        self.amount = amount
+        super().__init__(f"Cannot withdraw ${amount:.2f}; balance is ${balance:.2f}")
+
+class AccountLockedError(BankError):
+    """Raised when an operation is attempted on a frozen account."""
+</code></pre>
+<p>Callers can now catch <code>InsufficientFundsError</code> specifically, or catch <code>BankError</code> to handle any error from your banking module.</p>
+<hr>
+<h3 id="38-exception-chaining-raise--from--__cause__-__context__"><a class="header" href="#38-exception-chaining-raise--from--__cause__-__context__">3.8 Exception Chaining (<code>raise ... from ...</code>, <code>__cause__</code>, <code>__context__</code>)</a></h3>
+<p><strong>Everyday Analogy:</strong><br>If a delivery truck is late because a bridge collapsed, you don’t just say <em>“Package delayed”</em> and hide the bridge collapse—nor do you just say <em>“Bridge collapsed”</em> without explaining why the package is late. You report both: <em>“Package delayed <strong>caused by</strong> bridge collapse.”</em></p>
+<p><strong>Official Technical Definition:</strong><br>Python tracks two attributes on exception objects to preserve the chain of events:</p>
+<ol>
+<li><strong><code>__context__</code> (Implicit Chaining):</strong> If a new exception is raised <em>while</em> handling another exception inside an <code>except</code> block, Python automatically attaches the original exception to <code>__context__</code> (“During handling of the above exception, another exception occurred:”).</li>
+<li><strong><code>__cause__</code> (Explicit Chaining via <code>raise NewError(...) from original_err</code>):</strong> Explicitly declares that <code>NewError</code> was directly caused by <code>original_err</code> (“The above exception was the direct cause of the following exception:”).</li>
+<li><strong>Suppressing Context (<code>raise NewError(...) from None</code>):</strong> Hides the underlying <code>__context__</code> from the traceback when the internal detail is irrelevant or noisy to the caller.</li>
+</ol>
+<pre><code class="language-python">class ConfigError(Exception):
+    pass
+
+def load_port(raw: str) -&gt; int:
+    try:
+        return int(raw)
+    except ValueError as err:
+        # Explicit chaining: preserves original ValueError in __cause__
+        raise ConfigError(f"Invalid port number: {raw!r}") from err
+</code></pre>
+<hr>
+<h3 id="39-tracebacks-and-the-traceback-module"><a class="header" href="#39-tracebacks-and-the-traceback-module">3.9 Tracebacks and the <code>traceback</code> Module</a></h3>
+<p><strong>Everyday Analogy:</strong><br>A <strong>traceback</strong> is like a breadcrumb trail in reverse. When a hiker gets lost at the top of a mountain, the traceback shows every trail marker they passed—from the trailhead (<code>main()</code>) through the fork (<code>load_user()</code>) all the way to the cliff (<code>parse_age()</code>).</p>
+<p><strong>Official Technical Definition:</strong><br>A <strong>traceback</strong> is the stack trace printed when an unhandled exception occurs, showing the call stack (file names, line numbers, function names, and source lines) from the outermost call down to the exact line that raised the error.</p>
+<p>Python’s built-in <code>traceback</code> module lets you inspect, format, or log tracebacks programmatically without crashing:</p>
+<pre><code class="language-python">import traceback
+
+try:
+    1 / 0
+except ZeroDivisionError:
+    tb_text = traceback.format_exc()
+    print("Captured traceback string:\n", tb_text)
+</code></pre>
+<hr>
+<h3 id="310-exceptiongroup-and-except-pep-654-python-311"><a class="header" href="#310-exceptiongroup-and-except-pep-654-python-311">3.10 <code>ExceptionGroup</code> and <code>except*</code> (PEP 654, Python 3.11+)</a></h3>
+<blockquote>
+<p><strong>Deep Dive / Advanced (Skim for Now):</strong> <code>ExceptionGroup</code> and <code>except*</code> are mostly used in concurrent/async code and batch validators. Skim this section so you recognize the syntax when you see it later.</p>
+</blockquote>
+<p><strong>Everyday Analogy:</strong><br>Suppose you send three friends to pick up three different items for a party. One comes back saying the bakery was closed, and another says the florist ran out of roses. Instead of only hearing about the bakery and ignoring the florist, you want a single report listing <em>all</em> the problems that happened at the same time.</p>
+<p><strong>Official Technical Definition:</strong><br>Introduced in Python 3.11 (PEP 654), <code>ExceptionGroup</code> (and <code>BaseExceptionGroup</code>) bundles multiple exceptions raised concurrently (such as in <code>asyncio.TaskGroup</code> or batch validators) into a single exception object.</p>
+<p>The <strong><code>except*</code></strong> syntax handles matching subsets of exceptions from an <code>ExceptionGroup</code>. Unlike regular <code>except</code> (where at most one branch runs), <strong>multiple <code>except*</code> clauses can run</strong> for the same <code>ExceptionGroup</code>, each peeling off the exception types it matches. Any unmatched exceptions continue propagating.</p>
+<pre><code class="language-python">def validate_user(data: dict) -&gt; None:
+    errors: list[Exception] = []
+    if not data.get("email"):
+        errors.append(ValueError("Email is required"))
+    if not isinstance(data.get("age"), int):
+        errors.append(TypeError("Age must be an integer"))
+    if errors:
+        raise ExceptionGroup("Validation failed", errors)
+
+try:
+    validate_user({"email": "", "age": "twenty"})
+except* ValueError as eg:
+    print("Value issues:", [str(e) for e in eg.exceptions])
+except* TypeError as eg:
+    print("Type issues:", [str(e) for e in eg.exceptions])
+</code></pre>
+<p>Note: You cannot mix regular <code>except</code> and <code>except*</code> in the same <code>try</code> statement.</p>
+<hr>
+<h3 id="311-exception-notes-add_note-python-311"><a class="header" href="#311-exception-notes-add_note-python-311">3.11 Exception Notes (<code>add_note</code>, Python 3.11+)</a></h3>
+<p><strong>Everyday Analogy:</strong><br>Imagine sticking a yellow Post-it note onto an error report as it passes through your office: <em>“Tried 3 times at 2:15 PM for user_id=42.”</em> You don’t rewrite the whole report; you just attach extra context.</p>
+<p><strong>Official Technical Definition:</strong><br>Since Python 3.11 (PEP 678), every <code>BaseException</code> has an <code>add_note(note: str)</code> method. It appends a string to the exception’s <code>__notes__</code> list, which Python automatically prints below the exception message in tracebacks.</p>
+<pre><code class="language-python">for attempt in range(1, 4):
+    try:
+        raise ConnectionError("Server timed out")
+    except ConnectionError as err:
+        err.add_note(f"Attempt #{attempt} failed")
+        if attempt == 3:
+            raise
+</code></pre>
+<hr>
+<h3 id="312-context-managers-for-cleanup-preview"><a class="header" href="#312-context-managers-for-cleanup-preview">3.12 Context Managers for Cleanup (Preview)</a></h3>
+<p><strong>Everyday Analogy:</strong><br>Instead of writing a reminder on your hand to lock the front door every time you leave, you install a self-closing, auto-locking door. Even if you run out in a panic, the door locks behind you automatically.</p>
+<p><strong>Official Technical Definition:</strong><br>A <strong>context manager</strong> (used with the <code>with</code> statement) guarantees that setup and teardown/cleanup logic runs automatically—even if an exception occurs inside the <code>with</code> block. Under the hood, <code>with</code> replaces repetitive <code>try ... finally</code> cleanup blocks by calling <code>__enter__()</code> on entry and <code>__exit__()</code> on exit.</p>
+<pre><code class="language-python"># Automatic cleanup: file is ALWAYS closed, even if an error happens inside
+with open("notes.txt", "w", encoding="utf-8") as f:
+    f.write("Hello!")
+# Here, f.closed is guaranteed to be True
+</code></pre>
+<p><em>(We will explore file I/O and context managers in detail in Chapter 12.)</em></p>
+<hr>
+<h3 id="313-eafp-vs-lbyl"><a class="header" href="#313-eafp-vs-lbyl">3.13 EAFP vs. LBYL</a></h3>
+<p><strong>Everyday Analogy:</strong></p>
+<ul>
+<li><strong>LBYL (Look Before You Leap):</strong> Before stepping into a puddle, you poke it with a stick, measure its depth, and check the weather forecast.</li>
+<li><strong>EAFP (Easier to Ask for Forgiveness than Permission):</strong> You take the step; if your shoe gets wet, you dry it off.</li>
+</ul>
+<p><strong>Official Technical Definition:</strong></p>
+<ul>
+<li><strong>LBYL:</strong> A coding style that explicitly checks preconditions using <code>if</code> statements before performing an operation.</li>
+<li><strong>EAFP:</strong> A Pythonic coding style that assumes the common case will succeed and uses <code>try</code>/<code>except</code> to handle failures.</li>
+</ul>
+<pre><code class="language-python">user = {"name": "Alice"}
+
+# LBYL style (2 dictionary lookups)
+if "age" in user:
+    age = user["age"]
+else:
+    age = 0
+
+# EAFP style (Pythonic: 1 lookup in the common case, avoids race conditions)
+try:
+    age = user["age"]
+except KeyError:
+    age = 0
+</code></pre>
+<p><strong>Why Python prefers EAFP:</strong> It is often faster when errors are rare, avoids checking conditions twice, and prevents <strong>TOCTOU (Time-Of-Check to Time-Of-Use)</strong> race conditions (a subtle bug where something changes between checking and using it)—for example, checking <code>os.path.exists(file)</code> and then opening it, only for another program to delete the file in the millisecond between the two lines!</p>
+<hr>
+<h3 id="314-assert-and-when-not-to-use-it"><a class="header" href="#314-assert-and-when-not-to-use-it">3.14 <code>assert</code> and When Not to Use It</a></h3>
+<p><strong>Everyday Analogy:</strong><br><code>assert</code> is like a smoke detector installed by the building’s architect to verify structural wiring during construction—not a security guard checking visitor IDs at the front desk.</p>
+<p><strong>Official Technical Definition:</strong><br>The <code>assert condition, message</code> statement evaluates <code>condition</code>; if <code>False</code>, it raises <code>AssertionError(message)</code>.</p>
+<p><strong>CRITICAL RULE — When NOT to use <code>assert</code>:</strong></p>
+<ol>
+<li><strong>Never use <code>assert</code> to validate user input, permissions, or external data.</strong> When Python runs in optimized mode (<code>python -O</code> or <code>python -OO</code>), <strong>all <code>assert</code> statements are completely stripped out and ignored!</strong></li>
+<li><strong>Use <code>assert</code> only for internal developer sanity checks / invariants</strong> (things that should be mathematically impossible unless <em>your own code</em> has a bug) and in unit tests.</li>
+</ol>
+<pre><code class="language-python"># BAD: Can be bypassed with `python -O`!
+def withdraw(amount: float) -&gt; None:
+    assert amount &gt; 0, "Amount must be positive"
+
+# GOOD: Always enforced, even with `python -O`
+def withdraw_safe(amount: float) -&gt; None:
+    if amount &lt;= 0:
+        raise ValueError("Amount must be positive")
+</code></pre>
+<hr>
+<h3 id="315-why-bare-except-and-swallowed-exceptions-are-dangerous"><a class="header" href="#315-why-bare-except-and-swallowed-exceptions-are-dangerous">3.15 Why Bare <code>except:</code> and Swallowed Exceptions Are Dangerous</a></h3>
+<p><strong>Everyday Analogy:</strong><br>Putting a piece of black tape over the “Check Engine” light in your car doesn’t fix the engine—it just ensures you won’t know anything is wrong until the car catches fire on the highway.</p>
+<p><strong>Official Technical Definition:</strong></p>
+<ol>
+<li><strong>Bare <code>except:</code></strong> catches <em>everything</em> inheriting from <code>BaseException</code>, including <code>KeyboardInterrupt</code> (so the user cannot Ctrl+C out of your script) and <code>SystemExit</code>. It also hides typos like <code>NameError</code> or <code>AttributeError</code> in your own code!</li>
+<li><strong>Swallowing exceptions (<code>except Exception: pass</code>)</strong> silently discards errors without logging, recovering, or re-raising, causing silent data corruption or mysterious bugs far away from the real cause.</li>
+</ol>
+<pre><code class="language-python"># DANGEROUS: catches Ctrl+C, typos, and hides every bug
+try:
+    do_something()
+except:
+    pass
+
+# SAFE: catch specific expected errors and handle or log them
+try:
+    do_something()
+except ValueError as err:
+    print(f"Invalid input ignored: {err}")
+</code></pre>
+<hr>
+<h3 id="316-the-warnings-module"><a class="header" href="#316-the-warnings-module">3.16 The <code>warnings</code> Module</a></h3>
+<p><strong>Everyday Analogy:</strong><br>An exception is a <strong>red traffic light</strong>—you must stop right now. A <strong>warning</strong> is a <strong>yellow caution sign</strong> saying <em>“Bridge under construction next month”</em>—you can keep driving today, but you should plan to update your route soon.</p>
+<p><strong>Official Technical Definition:</strong><br>Python’s built-in <code>warnings</code> module emits non-fatal alerts (such as <code>DeprecationWarning</code>, <code>UserWarning</code>, or <code>RuntimeWarning</code>) without halting execution.</p>
+<pre><code class="language-python">import warnings
+
+def old_api() -&gt; str:
+    warnings.warn(
+        "old_api() is deprecated and will be removed in v2.0; use new_api() instead.",
+        DeprecationWarning,
+        stacklevel=2,  # Points the warning to the caller's line, not inside old_api
+    )
+    return "legacy data"
+</code></pre>
+<hr>
+<h3 id="317-best-practices-summary"><a class="header" href="#317-best-practices-summary">3.17 Best Practices Summary</a></h3>
+<ol>
+<li><strong>Catch the most specific exception possible</strong> (<code>ValueError</code>, <code>FileNotFoundError</code>), not <code>Exception</code> or bare <code>except:</code>.</li>
+<li><strong>Keep <code>try</code> blocks tiny</strong>—only wrap the exact line(s) that might fail, and use <code>else</code> for code that should run only on success.</li>
+<li><strong>Never swallow exceptions silently</strong>—either recover meaningfully, log the error, or re-raise it.</li>
+<li><strong>Use <code>raise ... from err</code></strong> when translating a low-level error into a domain-specific custom exception.</li>
+<li><strong>Prefer <code>with</code> (context managers)</strong> over manual <code>try ... finally</code> for files, locks, and network connections.</li>
+<li><strong>Never use <code>assert</code> for runtime data validation or security checks.</strong></li>
+</ol>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<blockquote>
+<p><strong>Deep Dive / Advanced (Skim for Now):</strong> Stack unwinding and Python 3.11+ Zero-Cost Exceptions are runtime internals—great for understanding performance, but optional on a first read.</p>
+</blockquote>
+<p>When an exception is raised inside a function, Python does <strong>stack unwinding</strong>:</p>
+<ol>
+<li>Python creates the exception object (e.g., <code>ZeroDivisionError("division by zero")</code>) and attaches a traceback frame pointing to the current line.</li>
+<li>It checks if the current line is inside a <code>try</code> block with a matching <code>except</code> (using <code>isinstance(exc, CaughtType)</code>—which is why catching <code>LookupError</code> also catches <code>KeyError</code>).</li>
+<li>If no matching <code>except</code> is found in the current function, Python <strong>exits the current function immediately</strong> (still running any <code>finally</code> blocks along the way!) and hands the exception to the caller function, appending that caller’s frame to the traceback.</li>
+<li>This repeats up the call stack until either a matching <code>except</code> handles it, or it reaches the top level of the program—at which point Python prints the full traceback to <code>stderr</code> and terminates with a non-zero exit code.</li>
+</ol>
+<p><strong>Performance Note (Python 3.11+ Zero-Cost Exceptions):</strong><br>In Python 3.11 and later (including 3.13/3.14), entering a <code>try</code> block has virtually <strong>zero runtime overhead</strong> when no exception is raised. You only pay a small cost when an exception actually occurs. This makes EAFP both clean and fast!</p>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-robust-config-reader-with-custom-exceptions--chaining"><a class="header" href="#example-1-robust-config-reader-with-custom-exceptions--chaining">Example 1: Robust Config Reader with Custom Exceptions &amp; Chaining</a></h3>
+<pre><code class="language-python">from pathlib import Path
+
+class ConfigError(Exception):
+    """Base error for configuration problems."""
+
+class MissingConfigError(ConfigError):
+    """Raised when the config file does not exist."""
+
+class InvalidConfigError(ConfigError):
+    """Raised when config contents cannot be parsed."""
+
+
+def read_timeout_seconds(path: str) -&gt; int:
+    config_path = Path(path)
+    try:
+        raw_text = config_path.read_text(encoding="utf-8").strip()
+    except FileNotFoundError as err:
+        raise MissingConfigError(f"Config file not found: {path}") from err
+
+    try:
+        timeout = int(raw_text)
+    except ValueError as err:
+        raise InvalidConfigError(f"Expected integer timeout, got {raw_text!r}") from err
+
+    if timeout &lt;= 0:
+        raise InvalidConfigError(f"Timeout must be positive, got {timeout}")
+    return timeout
+
+
+try:
+    seconds = read_timeout_seconds("missing.txt")
+except ConfigError as err:
+    print(f"Configuration problem: {err}")
+    if err.__cause__:
+        print(f"Root cause: {type(err.__cause__).__name__}: {err.__cause__}")
+</code></pre>
+<h3 id="example-2-batch-processing-with-exceptiongroup-except-and-add_note"><a class="header" href="#example-2-batch-processing-with-exceptiongroup-except-and-add_note">Example 2: Batch Processing with <code>ExceptionGroup</code>, <code>except*</code>, and <code>add_note</code></a></h3>
+<pre><code class="language-python">def parse_all_ports(raw_ports: list[str]) -&gt; list[int]:
+    ports: list[int] = []
+    errors: list[Exception] = []
+
+    for index, raw in enumerate(raw_ports):
+        try:
+            port = int(raw)
+            if not (1 &lt;= port &lt;= 65535):
+                raise ValueError(f"Port {port} out of valid range 1-65535")
+            ports.append(port)
+        except ValueError as err:
+            err.add_note(f"Occurred at list index {index} (input={raw!r})")
+            errors.append(err)
+
+    if errors:
+        raise ExceptionGroup("Failed to parse one or more ports", errors)
+    return ports
+
+
+try:
+    result = parse_all_ports(["80", "abc", "99999", "443"])
+except* ValueError as eg:
+    print(f"Found {len(eg.exceptions)} invalid port(s):")
+    for exc in eg.exceptions:
+        print(f"  - {exc} | notes: {getattr(exc, '__notes__', [])}")
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Catching too broadly (<code>except:</code> or <code>except Exception: pass</code>)</strong><br><em>Fix:</em> Catch specific exceptions and log or handle them meaningfully.</li>
+<li><strong>Wrapping 50 lines of code in one giant <code>try</code> block</strong><br><em>Fix:</em> Wrap only the 1–3 risky lines; put follow-up logic in <code>else</code>.</li>
+<li><strong>Writing <code>except ValueError, TypeError:</code> instead of <code>except (ValueError, TypeError):</code></strong><br><em>Fix:</em> Always use parentheses around multiple exception types!</li>
+<li><strong>Using <code>assert</code> to check user input or API parameters</strong><br><em>Fix:</em> Use <code>if ...: raise ValueError(...)</code> so <code>python -O</code> cannot disable validation.</li>
+<li><strong>Re-raising with <code>raise err</code> instead of bare <code>raise</code> inside <code>except</code></strong><br><em>Fix:</em> Bare <code>raise</code> preserves the original traceback cleanly without adding an extra frame.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>Web APIs (FastAPI / Django):</strong> Custom exception hierarchies (e.g., <code>NotFoundError</code>, <code>UnauthorizedError</code>) map cleanly to HTTP status codes (<code>404</code>, <code>401</code>) in a global error handler.</li>
+<li><strong>Data Pipelines &amp; ETL:</strong> Batch validators collect all row errors into an <code>ExceptionGroup</code> with <code>add_note(f"row={i}")</code> so engineers can fix all bad rows in one pass instead of one at a time.</li>
+<li><strong>Database &amp; File Operations:</strong> Context managers (<code>with conn.transaction():</code>) ensure transactions roll back automatically on any exception and commit only when the block succeeds.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Construct / Tool</th><th style="text-align: left">Purpose</th><th style="text-align: left">Key Rule</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>try ... except E as err:</code></td><td style="text-align: left">Catch specific exception <code>E</code></td><td style="text-align: left">Keep <code>try</code> minimal; avoid bare <code>except:</code></td></tr>
+<tr><td style="text-align: left"><code>else:</code></td><td style="text-align: left">Runs only if <code>try</code> raised nothing</td><td style="text-align: left">Prevents accidentally catching unrelated errors</td></tr>
+<tr><td style="text-align: left"><code>finally:</code></td><td style="text-align: left">Always runs (success or failure)</td><td style="text-align: left">Use for guaranteed cleanup (or prefer <code>with</code>)</td></tr>
+<tr><td style="text-align: left"><code>raise</code> (bare)</td><td style="text-align: left">Re-raises current exception</td><td style="text-align: left">Use inside <code>except</code> to preserve traceback</td></tr>
+<tr><td style="text-align: left"><code>raise New() from old</code></td><td style="text-align: left">Explicit exception chaining</td><td style="text-align: left">Sets <code>__cause__</code> to <code>old</code></td></tr>
+<tr><td style="text-align: left"><code>raise New() from None</code></td><td style="text-align: left">Suppresses implicit context</td><td style="text-align: left">Hides noisy internal <code>__context__</code></td></tr>
+<tr><td style="text-align: left"><code>ExceptionGroup</code> / <code>except*</code></td><td style="text-align: left">Bundle &amp; handle multiple errors</td><td style="text-align: left">Multiple <code>except*</code> blocks can match</td></tr>
+<tr><td style="text-align: left"><code>err.add_note("...")</code></td><td style="text-align: left">Attach extra context string</td><td style="text-align: left">Displayed in tracebacks via <code>__notes__</code></td></tr>
+<tr><td style="text-align: left"><code>traceback.format_exc()</code></td><td style="text-align: left">Get traceback as a string</td><td style="text-align: left">Great for structured logging</td></tr>
+<tr><td style="text-align: left"><code>warnings.warn(msg, Cat)</code></td><td style="text-align: left">Non-fatal alert</td><td style="text-align: left">Use <code>stacklevel=2</code> inside helper functions</td></tr>
+<tr><td style="text-align: left"><code>assert cond, msg</code></td><td style="text-align: left">Internal developer invariant</td><td style="text-align: left">Stripped under <code>python -O</code>; never for user input</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Safe Integer Prompt:</strong> Write a function <code>ask_int(prompt: str) -&gt; int</code> that keeps asking the user for input until they enter a valid integer, catching <code>ValueError</code> and printing a friendly retry message.</li>
+<li><strong>Custom Exception with Chaining (Challenge):</strong> Write <code>load_json_key(path: str, key: str)</code> that reads a JSON file and returns <code>data[key]</code>. Catch <code>FileNotFoundError</code>, <code>json.JSONDecodeError</code>, and <code>KeyError</code>, and raise a custom <code>ConfigLoadError</code> using <code>raise ... from err</code>.</li>
+<li><strong>Multi-Error Validator (Challenge):</strong> Write a function <code>validate_password(pw: str)</code> that checks at least 3 rules (minimum length 8, contains a digit, contains an uppercase letter). Collect all violated rules as <code>ValueError</code>s, attach a note with <code>add_note</code>, and raise an <code>ExceptionGroup</code> if any failed. Catch it with <code>except* ValueError</code>.</li>
+</ol>
+<details>
+<summary>Sample Solution for Exercise 3</summary>
+<pre><code class="language-python">def validate_password(pw: str) -&gt; None:
+    errors: list[ValueError] = []
+    if len(pw) &lt; 8:
+        err = ValueError("Password must be at least 8 characters long")
+        err.add_note(f"Current length: {len(pw)}")
+        errors.append(err)
+    if not any(ch.isdigit() for ch in pw):
+        errors.append(ValueError("Password must contain at least one digit"))
+    if not any(ch.isupper() for ch in pw):
+        errors.append(ValueError("Password must contain at least one uppercase letter"))
+    if errors:
+        raise ExceptionGroup("Password validation failed", errors)
+
+try:
+    validate_password("abc")
+except* ValueError as eg:
+    for e in eg.exceptions:
+        print("Error:", e, getattr(e, "__notes__", []))
+</code></pre>
+</details>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 12, verify you can answer these without looking back:</p>
+<ul>
+<li><input disabled="" type="checkbox"> What is the difference between a <code>SyntaxError</code> and an exception?</li>
+<li><input disabled="" type="checkbox"> Why should you inherit custom exceptions from <code>Exception</code> instead of <code>BaseException</code>?</li>
+<li><input disabled="" type="checkbox"> What is the exact execution order of <code>try</code>, <code>except</code>, <code>else</code>, and <code>finally</code> when no error occurs vs. when an error occurs?</li>
+<li><input disabled="" type="checkbox"> What is the difference between <code>__cause__</code> and <code>__context__</code>?</li>
+<li><input disabled="" type="checkbox"> Why is <code>assert</code> unsafe for validating user input or API requests?</li>
+<li><input disabled="" type="checkbox"> When would you use <code>ExceptionGroup</code> and <code>except*</code> instead of a single <code>raise</code>?</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-01-programming-fundamentals/ch10-functions.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-01-programming-fundamentals/ch12-built-in-functions-and-stdlib.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-01-programming-fundamentals/ch10-functions.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-01-programming-fundamentals/ch12-built-in-functions-and-stdlib.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

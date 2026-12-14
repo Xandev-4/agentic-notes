@@ -1,0 +1,742 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 4: HTTP Protocol - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-4-http-protocol"><a class="header" href="#chapter-4-http-protocol">Chapter 4: HTTP Protocol</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch03-tcp-and-udp.html">← Chapter 3: TCP and UDP</a> | <a href="./README.html">Phase 7 Home</a> | <a href="./ch05-https-and-tls.html">Chapter 5: HTTPS and TLS →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>In Chapter 3, you saw how <strong>TCP</strong> gives two programs a reliable pipe of raw bytes. But raw bytes alone don’t tell a server <em>what</em> you want (“fetch user #42”, “create an order”, “stream live prices”) or <em>how</em> the server should format its answer (HTML, JSON, an image, or an error).</p>
+<p><strong>HTTP</strong> (<strong>Hypertext Transfer Protocol</strong>) is the shared language spoken over that pipe.</p>
+<p>Think of HTTP like a <strong>restaurant waiter’s order slip</strong>:</p>
+<ul>
+<li><strong>You (the Client)</strong> fill out a clear slip: <em>what action you want</em> (“GET me the menu” or “POST this new order”), <em>special instructions</em> (<strong>headers</strong>, like “no peanuts” or “JSON please”), and optionally <em>ingredients/details</em> (the <strong>request body</strong>).</li>
+<li><strong>The Kitchen (the Server)</strong> reads the slip, prepares the result, and sends back a tray with a <strong>status code</strong> (<code>200 OK</code> — here is your food; <code>404 Not Found</code> — not on the menu; <code>500 Internal Server Error</code> — the oven broke), <strong>headers</strong> (what kind of food is on the tray), and the <strong>response body</strong> (the food itself).</li>
+<li><strong>Statelessness:</strong> The waiter has total amnesia between trips. Every new slip must include everything needed to identify you (like a <strong>cookie</strong> or <strong>auth token</strong>).</li>
+</ul>
+<p>By the end of this chapter, you will understand every core piece of HTTP—from raw wire text, methods, status codes, cookies, keep-alive, HTTP/1.1 vs. HTTP/2 vs. HTTP/3, CORS, SSE, and WebSockets—and know when to use <code>urllib</code>, <code>requests</code>, <code>httpx</code>, and <code>aiohttp</code> in Python.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, you should be comfortable with:</p>
+<ul>
+<li>TCP connections and sockets from <a href="./ch03-tcp-and-udp.html">Chapter 3</a>.</li>
+<li>URLs and DNS resolution from <a href="./ch02-dns.html">Chapter 2</a>.</li>
+<li>Python dictionaries, <code>json.dumps()</code> / <code>json.loads()</code>, context managers (<code>with</code> / <code>async with</code>), and <code>asyncio</code> basics.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-http-fundamentals"><a class="header" href="#31-http-fundamentals">3.1 HTTP Fundamentals</a></h3>
+<ul>
+<li><strong>Plain-English Idea:</strong> HTTP is an <strong>application-layer</strong> request–response protocol. The client always speaks first (sends a request), and the server replies (sends a response).</li>
+<li><strong>Technical Definition (RFC 9110):</strong> HTTP is a stateless, application-layer protocol for distributed, collaborative, hypermedia information systems. In HTTP/1.1, messages are human-readable UTF-8/ASCII text headers followed by an optional binary or text body, carried over TCP (port <code>80</code> for HTTP, port <code>443</code> for HTTPS).</li>
+</ul>
+<h3 id="32-requests-and-responses"><a class="header" href="#32-requests-and-responses">3.2 Requests and Responses</a></h3>
+<p>Every HTTP/1.1 message has <strong>three parts</strong>:</p>
+<ol>
+<li><strong>Start line</strong> (Request line or Status line)</li>
+<li><strong>Headers</strong> (<code>Key: Value</code> pairs, ending with a blank line <code>\r\n\r\n</code>)</li>
+<li><strong>Optional body</strong> (e.g., JSON payload, form data, HTML, or binary bytes)</li>
+</ol>
+<p><strong>Example Raw HTTP/1.1 Request:</strong></p>
+<pre><code class="language-http">POST /api/users HTTP/1.1
+Host: api.example.com
+Content-Type: application/json
+Content-Length: 27
+
+{"name": "Ada", "role": "dev"}
+</code></pre>
+<p><strong>Example Raw HTTP/1.1 Response:</strong></p>
+<pre><code class="language-http">HTTP/1.1 201 Created
+Content-Type: application/json
+Content-Length: 36
+
+{"id": 42, "name": "Ada", "role": "dev"}
+</code></pre>
+<pre><code class="language-mermaid">sequenceDiagram
+    participant Client as "Client (Browser / Python)"
+    participant Server as "Server (API / Web App)"
+
+    Note over Client,Server: Standard HTTP Request-Response
+    Client-&gt;&gt;Server: "POST /api/users (Headers + JSON Body)"
+    Server--&gt;&gt;Client: "201 Created (Headers + JSON Body)"
+</code></pre>
+<h3 id="33-request-methods-get-post-put-patch-delete-head-options"><a class="header" href="#33-request-methods-get-post-put-patch-delete-head-options">3.3 Request Methods (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code>, <code>HEAD</code>, <code>OPTIONS</code>)</a></h3>
+<p>HTTP <strong>methods</strong> (verbs) tell the server what action the client wants to perform on a resource:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Method</th><th style="text-align: left">Plain-English Meaning</th><th style="text-align: left">Has Body?</th><th style="text-align: left">Safe?</th><th style="text-align: left">Idempotent?</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong><code>GET</code></strong></td><td style="text-align: left">Read/fetch a resource</td><td style="text-align: left">No (conventionally)</td><td style="text-align: left">Yes</td><td style="text-align: left">Yes</td></tr>
+<tr><td style="text-align: left"><strong><code>POST</code></strong></td><td style="text-align: left">Create a new resource or trigger an action</td><td style="text-align: left">Yes</td><td style="text-align: left">No</td><td style="text-align: left">No</td></tr>
+<tr><td style="text-align: left"><strong><code>PUT</code></strong></td><td style="text-align: left">Replace an entire resource at a known URL</td><td style="text-align: left">Yes</td><td style="text-align: left">No</td><td style="text-align: left">Yes</td></tr>
+<tr><td style="text-align: left"><strong><code>PATCH</code></strong></td><td style="text-align: left">Partially update specific fields of a resource</td><td style="text-align: left">Yes</td><td style="text-align: left">No</td><td style="text-align: left">Usually (depends on design)</td></tr>
+<tr><td style="text-align: left"><strong><code>DELETE</code></strong></td><td style="text-align: left">Remove a resource</td><td style="text-align: left">Optional</td><td style="text-align: left">No</td><td style="text-align: left">Yes</td></tr>
+<tr><td style="text-align: left"><strong><code>HEAD</code></strong></td><td style="text-align: left">Same as <code>GET</code>, but return <strong>headers only</strong> (no body)</td><td style="text-align: left">No</td><td style="text-align: left">Yes</td><td style="text-align: left">Yes</td></tr>
+<tr><td style="text-align: left"><strong><code>OPTIONS</code></strong></td><td style="text-align: left">Ask the server what methods/CORS rules are allowed</td><td style="text-align: left">No</td><td style="text-align: left">Yes</td><td style="text-align: left">Yes</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Safe</strong> means the request does not modify server state (read-only).</li>
+<li><strong>Idempotent</strong> means sending the exact same request multiple times produces the same final server state as sending it once (e.g., <code>DELETE /users/5</code> twice leaves user 5 deleted; <code>POST /orders</code> twice creates two orders).</li>
+</ul>
+<h3 id="34-status-codes-1xx5xx"><a class="header" href="#34-status-codes-1xx5xx">3.4 Status Codes (<code>1xx</code>–<code>5xx</code>)</a></h3>
+<p>The 3-digit <strong>status code</strong> in the response start line tells the client what happened at a glance:</p>
+<ul>
+<li><strong><code>1xx</code> (Informational):</strong> Request received, continuing process.
+<ul>
+<li><code>101 Switching Protocols</code> (used to upgrade HTTP to WebSocket).</li>
+</ul>
+</li>
+<li><strong><code>2xx</code> (Success):</strong> Everything worked.
+<ul>
+<li><code>200 OK</code> (standard success), <code>201 Created</code> (new resource created), <code>204 No Content</code> (success with empty body, common for <code>DELETE</code>).</li>
+</ul>
+</li>
+<li><strong><code>3xx</code> (Redirection):</strong> Look somewhere else.
+<ul>
+<li><code>301 Moved Permanently</code>, <code>302 Found</code> (temporary redirect), <code>304 Not Modified</code> (use your cached copy).</li>
+</ul>
+</li>
+<li><strong><code>4xx</code> (Client Error):</strong> <em>You</em> sent something wrong.
+<ul>
+<li><code>400 Bad Request</code> (malformed JSON/input), <code>401 Unauthorized</code> (missing/invalid login), <code>403 Forbidden</code> (logged in, but not allowed), <code>404 Not Found</code>, <code>405 Method Not Allowed</code>, <code>422 Unprocessable Content</code> (validation error), <code>429 Too Many Requests</code> (rate limited).</li>
+</ul>
+</li>
+<li><strong><code>5xx</code> (Server Error):</strong> <em>The server</em> broke while trying to fulfill a valid request.
+<ul>
+<li><code>500 Internal Server Error</code>, <code>502 Bad Gateway</code> (upstream server sent invalid reply), <code>503 Service Unavailable</code> (overloaded/maintenance), <code>504 Gateway Timeout</code>.</li>
+</ul>
+</li>
+</ul>
+<h3 id="35-headers"><a class="header" href="#35-headers">3.5 Headers</a></h3>
+<ul>
+<li><strong>Plain-English Idea:</strong> Sticky notes on the outside of an envelope describing who sent it, what format is inside, how big it is, and how long it can be cached.</li>
+<li><strong>Technical Definition:</strong> Case-insensitive <code>Name: Value</code> metadata lines. Key examples:
+<ul>
+<li><code>Host</code>: Target domain name (required in HTTP/1.1 so one IP can host many websites).</li>
+<li><code>Content-Type</code>: Format of the body (<code>application/json</code>, <code>text/html; charset=utf-8</code>).</li>
+<li><code>Content-Length</code>: Exact byte length of the body (so the receiver knows when the body ends on a TCP stream).</li>
+<li><code>Accept</code>: Formats the client prefers back (<code>application/json</code>).</li>
+<li><code>Authorization</code>: Credentials like <code>Bearer &lt;token&gt;</code>.</li>
+<li><code>Cache-Control</code>: Caching rules (<code>no-store</code>, <code>max-age=3600</code>).</li>
+</ul>
+</li>
+</ul>
+<h3 id="36-request-and-response-bodies"><a class="header" href="#36-request-and-response-bodies">3.6 Request and Response Bodies</a></h3>
+<ul>
+<li><strong>Plain-English Idea:</strong> The actual cargo inside the envelope—the JSON object, HTML page, uploaded image, or form fields.</li>
+<li><strong>How HTTP knows where a body ends:</strong> Since TCP is a continuous byte stream (Chapter 3), HTTP uses either:
+<ol>
+<li><code>Content-Length: &lt;bytes&gt;</code> — read exactly N bytes, OR</li>
+<li><code>Transfer-Encoding: chunked</code> — send the body in small length-prefixed chunks ending with a <code>0</code>-length chunk (great when the server streams data and doesn’t know total size up front).</li>
+</ol>
+</li>
+</ul>
+<h3 id="37-content-types"><a class="header" href="#37-content-types">3.7 Content Types</a></h3>
+<ul>
+<li><strong>Plain-English Idea:</strong> A label telling the receiver which parser to use so it doesn’t try to read a PNG image as JSON text.</li>
+<li><strong>Common MIME Types (<code>Content-Type</code> header):</strong>
+<ul>
+<li><code>application/json</code> — Structured API data.</li>
+<li><code>text/plain; charset=utf-8</code> — Plain text.</li>
+<li><code>text/html; charset=utf-8</code> — Web pages.</li>
+<li><code>application/x-www-form-urlencoded</code> — Classic HTML form (<code>name=Ada&amp;role=dev</code>).</li>
+<li><code>multipart/form-data</code> — File uploads + form fields.</li>
+<li><code>application/octet-stream</code> — Arbitrary binary bytes.</li>
+</ul>
+</li>
+</ul>
+<h3 id="38-json"><a class="header" href="#38-json">3.8 JSON</a></h3>
+<ul>
+<li><strong>Plain-English Idea:</strong> A lightweight, human-readable text format for nested key-value data and lists that almost every programming language understands natively.</li>
+<li><strong>Technical Definition (RFC 8259):</strong> <strong>JavaScript Object Notation</strong> (<code>application/json</code>). In Python, <code>json.loads()</code> parses a JSON string into <code>dict</code>/<code>list</code>/<code>str</code>/<code>int</code>/<code>float</code>/<code>bool</code>/<code>None</code>, and <code>json.dumps()</code> serializes Python objects back to JSON text.</li>
+<li><strong>Gotcha:</strong> JSON keys must be double-quoted strings, and JSON has no native <code>datetime</code>, <code>UUID</code>, or <code>bytes</code> types—you convert those to ISO-8601 strings or Base64.</li>
+</ul>
+<h3 id="39-cookies"><a class="header" href="#39-cookies">3.9 Cookies</a></h3>
+<ul>
+<li><strong>Plain-English Idea:</strong> A <strong>coat-check ticket</strong> or <strong>theme-park wristband</strong>. The server hands you a small piece of text (<code>Set-Cookie</code>) on your first visit, and your browser automatically brings that ticket back (<code>Cookie</code>) on every future visit to the same site.</li>
+<li><strong>Technical Definition (RFC 6265):</strong>
+<ul>
+<li>Server sends: <code>Set-Cookie: session_id=abc123; HttpOnly; Secure; SameSite=Lax; Path=/</code></li>
+<li>Client sends on subsequent requests: <code>Cookie: session_id=abc123</code></li>
+<li><strong>Security flags you must know:</strong>
+<ul>
+<li><code>HttpOnly</code>: JavaScript (<code>document.cookie</code>) cannot read it (protects against <strong>XSS</strong> — <em>Cross-Site Scripting</em>, where injected JS tries to steal tokens).</li>
+<li><code>Secure</code>: Browser only sends it over HTTPS.</li>
+<li><code>SameSite=Lax</code> / <code>Strict</code>: Controls whether the cookie is sent on cross-site requests (helps prevent <strong>CSRF</strong> — <em>Cross-Site Request Forgery</em>, where a malicious site tricks your browser into making unwanted requests).</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h3 id="310-sessions"><a class="header" href="#310-sessions">3.10 Sessions</a></h3>
+<ul>
+<li><strong>Plain-English Idea:</strong> The cookie is just the <em>ticket number</em> (<code>abc123</code>). The <strong>session</strong> is the actual <em>coat</em> hanging behind the counter—the server-side record (in Redis, PostgreSQL, or memory) storing <code>{"user_id": 42, "cart": [...]}</code> linked to that ID.</li>
+<li><strong>How it works:</strong> When a request arrives with <code>Cookie: session_id=abc123</code>, the server looks up <code>abc123</code> in its session store to remember who you are and what you were doing.</li>
+</ul>
+<h3 id="311-statelessness"><a class="header" href="#311-statelessness">3.11 Statelessness</a></h3>
+<ul>
+<li><strong>Plain-English Idea:</strong> Every HTTP request stands completely on its own—like walking up to a clerk who has zero memory of 10 seconds ago.</li>
+<li><strong>Why HTTP is stateless by design:</strong> If Server A handles your first request and Server B (behind a load balancer) handles your second request, Server B doesn’t need in-memory state from Server A—as long as your request carries its own identity (via a <code>Cookie</code> backed by a shared Redis/DB session, or a stateless <code>Authorization: Bearer &lt;JWT&gt;</code> token). Statelessness makes horizontal scaling simple.</li>
+</ul>
+<h3 id="312-persistent-connections-and-keep-alive"><a class="header" href="#312-persistent-connections-and-keep-alive">3.12 Persistent Connections and Keep-Alive</a></h3>
+<ul>
+<li><strong>Plain-English Idea:</strong> Instead of hanging up the phone after every single sentence and re-dialing (paying the 3-way TCP handshake + TLS handshake cost every time), you keep the line open for multiple requests.</li>
+<li><strong>Technical Definition:</strong> In HTTP/1.0, each request opened and closed a brand-new TCP connection. In <strong>HTTP/1.1</strong>, <strong>persistent connections (<code>Connection: keep-alive</code>) are the default</strong>: one TCP connection is reused for sequential requests and responses until either side sends <code>Connection: close</code> or an idle timeout expires.</li>
+</ul>
+<h3 id="313-http11-http2-and-http3"><a class="header" href="#313-http11-http2-and-http3">3.13 HTTP/1.1, HTTP/2, and HTTP/3</a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> As a backend developer, you write the same Python route handlers regardless of HTTP version (your reverse proxy like Nginx, Caddy, or Cloudflare usually handles HTTP/2 and HTTP/3 for you). Skim the protocol internals below to understand <em>why</em> newer versions are faster.</p>
+</blockquote>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Version</th><th style="text-align: left">Transport</th><th style="text-align: left">Format</th><th style="text-align: left">Key Innovation</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>HTTP/1.1</strong> (1997)</td><td style="text-align: left">TCP</td><td style="text-align: left">Plain text</td><td style="text-align: left">Persistent <code>keep-alive</code> connections, <code>Host</code> header, chunked transfer. Suffers from <strong>HTTP head-of-line (HOL) blocking</strong> (only 1 request/response at a time per TCP connection, so browsers open ~6 parallel TCP connections).</td></tr>
+<tr><td style="text-align: left"><strong>HTTP/2</strong> (2015)</td><td style="text-align: left">TCP (usually + TLS)</td><td style="text-align: left">Binary frames</td><td style="text-align: left"><strong>Multiplexing:</strong> Hundreds of parallel requests/responses share <strong>one TCP connection</strong> as interleaved binary streams, plus <strong>HPACK</strong> header compression. Still suffers from <em>TCP-level</em> HOL blocking if a single TCP packet is lost.</td></tr>
+<tr><td style="text-align: left"><strong>HTTP/3</strong> (2022)</td><td style="text-align: left"><strong>UDP (QUIC)</strong></td><td style="text-align: left">Binary frames</td><td style="text-align: left">Replaces TCP with <strong>QUIC</strong> (built over UDP with TLS 1.3 baked in). Independent streams mean a lost UDP packet only stalls <em>that</em> stream, not all streams, plus faster 0-RTT/1-RTT (<em>Round-Trip Time</em>, the time for a packet to travel to the server and back) connection setup.</td></tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<p><strong>Plain-English Analogy for Head-of-Line (HOL) Blocking:</strong> Think of a <strong>single grocery checkout lane</strong>—if the customer at the front needs a slow price check, every shopper behind them is stuck waiting, even if they only have one item. HTTP/2’s multiplexing opens multiple virtual lanes, and HTTP/3’s QUIC ensures a hiccup in one lane doesn’t freeze the others.</p>
+</blockquote>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph H1["HTTP/1.1 (1 Request at a time per TCP conn)"]
+        direction LR
+        R1["Req 1"] --&gt; Res1["Res 1"] --&gt; R2["Req 2 (waits!)"] --&gt; Res2["Res 2"]
+    end
+    subgraph H2["HTTP/2 (Multiplexed Streams on 1 TCP conn)"]
+        direction LR
+        C["Client"] &lt;--&gt; S1["Stream 1: Req/Res"]
+        C &lt;--&gt; S2["Stream 2: Req/Res"]
+        C &lt;--&gt; S3["Stream 3: Req/Res"]
+        S1 &lt;--&gt; TCP["Single TCP Connection"]
+        S2 &lt;--&gt; TCP
+        S3 &lt;--&gt; TCP
+        TCP &lt;--&gt; Srv["Server"]
+    end
+</code></pre>
+<h3 id="314-cors-cross-origin-resource-sharing"><a class="header" href="#314-cors-cross-origin-resource-sharing">3.14 CORS (Cross-Origin Resource Sharing)</a></h3>
+<ul>
+<li><strong>Plain-English Idea:</strong> A <strong>browser security guard</strong> (the Same-Origin Policy) stops random websites like <code>evil.com</code> from silently using your browser’s cookies to call <code>bank.com/api/transfer</code>. <strong>CORS</strong> is how <code>api.myapp.com</code> tells the browser: <em>“It’s okay, <code>https://app.myapp.com</code> is on my guest list.”</em></li>
+<li><strong>Important:</strong> <strong>CORS is enforced by web browsers, NOT by <code>curl</code> or Python scripts.</strong></li>
+<li><strong>How it works:</strong>
+<ol>
+<li>An <strong>origin</strong> is <code>(scheme, host, port)</code> — e.g. <code>https://app.example.com:443</code>.</li>
+<li>For simple <code>GET</code>/<code>POST</code> requests, the browser sends <code>Origin: https://app.example.com</code> and checks if the server replies with <code>Access-Control-Allow-Origin: https://app.example.com</code> (or <code>*</code>).</li>
+<li>For non-simple requests (like <code>PUT</code>, <code>DELETE</code>, or <code>Content-Type: application/json</code> with custom headers like <code>Authorization</code>), the browser first sends a <strong>preflight <code>OPTIONS</code> request</strong> asking permission before sending the real request.</li>
+</ol>
+</li>
+</ul>
+<h3 id="315-server-sent-events-sse"><a class="header" href="#315-server-sent-events-sse">3.15 Server-Sent Events (SSE)</a></h3>
+<ul>
+<li><strong>Plain-English Idea:</strong> A <strong>one-way live radio broadcast</strong> from server to client over plain HTTP. Great for AI token streaming (ChatGPT-style typing), live dashboards, or notifications.</li>
+<li><strong>Technical Definition:</strong> The server responds with <code>Content-Type: text/event-stream</code> and keeps the HTTP response open, pushing UTF-8 text blocks separated by <code>\n\n</code>:
+<pre><code class="language-text">event: message
+data: {"token": "Hello"}
+
+</code></pre>
+</li>
+<li><strong>Pros:</strong> Works over standard HTTP/1.1 &amp; HTTP/2, auto-reconnects in browsers (<code>EventSource</code> API), no extra protocol needed. <strong>Limitation:</strong> Server-to-client only.</li>
+</ul>
+<h3 id="316-the-websocket-upgrade"><a class="header" href="#316-the-websocket-upgrade">3.16 The WebSocket Upgrade</a></h3>
+<ul>
+<li><strong>Plain-English Idea:</strong> You walk into a building using the normal HTTP front door, ask the guard to switch to <strong>two-way walkie-talkies</strong>, and once the guard agrees (<code>101 Switching Protocols</code>), that exact same TCP connection becomes a <strong>full-duplex WebSocket</strong> where both client and server can push messages anytime.</li>
+<li><strong>Technical Definition (RFC 6455):</strong>
+<ol>
+<li>Client sends an HTTP <code>GET</code> request with <code>Upgrade: websocket</code>, <code>Connection: Upgrade</code>, and <code>Sec-WebSocket-Key</code>.</li>
+<li>Server replies <code>HTTP/1.1 101 Switching Protocols</code> with <code>Upgrade: websocket</code>, <code>Connection: Upgrade</code>, and <code>Sec-WebSocket-Accept</code>.</li>
+<li>HTTP framing ends; both sides now exchange lightweight binary/text <strong>WebSocket frames</strong> bidirectionally over the open TCP socket.</li>
+</ol>
+</li>
+</ul>
+<pre><code class="language-mermaid">sequenceDiagram
+    participant Client
+    participant Server
+
+    Note over Client,Server: SSE (One-Way Stream over HTTP)
+    Client-&gt;&gt;Server: "GET /events (Accept: text/event-stream)"
+    Server--&gt;&gt;Client: "200 OK (Content-Type: text/event-stream)"
+    Server--&gt;&gt;Client: "data: event 1"
+    Server--&gt;&gt;Client: "data: event 2"
+
+    Note over Client,Server: WebSocket (Upgrade to Full-Duplex)
+    Client-&gt;&gt;Server: "GET /ws (Upgrade: websocket, Connection: Upgrade)"
+    Server--&gt;&gt;Client: "101 Switching Protocols"
+    Client-&gt;&gt;Server: "WS Frame: hello"
+    Server-&gt;&gt;Client: "WS Frame: world"
+    Server-&gt;&gt;Client: "WS Frame: push update anytime!"
+</code></pre>
+<h3 id="317-python-http-clients-urllib-requests-httpx-aiohttp"><a class="header" href="#317-python-http-clients-urllib-requests-httpx-aiohttp">3.17 Python HTTP Clients: <code>urllib</code>, <code>requests</code>, <code>httpx</code>, <code>aiohttp</code></a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Library</th><th style="text-align: left">Built-in?</th><th style="text-align: left">Sync / Async</th><th style="text-align: left">HTTP/2?</th><th style="text-align: left">Best For</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong><code>urllib.request</code></strong></td><td style="text-align: left">Yes (Stdlib)</td><td style="text-align: left">Sync only</td><td style="text-align: left">No</td><td style="text-align: left">Zero-dependency scripts, tiny containers</td></tr>
+<tr><td style="text-align: left"><strong><code>requests</code></strong></td><td style="text-align: left">No (<code>pip install</code>)</td><td style="text-align: left">Sync only</td><td style="text-align: left">No</td><td style="text-align: left">Classic synchronous scripts, huge ecosystem</td></tr>
+<tr><td style="text-align: left"><strong><code>httpx</code></strong></td><td style="text-align: left">No (<code>pip install</code>)</td><td style="text-align: left"><strong>Both Sync &amp; Async</strong></td><td style="text-align: left">Yes (<code>http2=True</code>)</td><td style="text-align: left">Modern Python backends, FastAPI testing (<code>TestClient</code>), async services</td></tr>
+<tr><td style="text-align: left"><strong><code>aiohttp</code></strong></td><td style="text-align: left">No (<code>pip install</code>)</td><td style="text-align: left">Async only</td><td style="text-align: left">No</td><td style="text-align: left">High-throughput async clients &amp; built-in async web server/WebSockets</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>When you call <code>httpx.get("http://api.example.com/users?role=dev")</code>:</p>
+<ol>
+<li><strong>URL Parsing:</strong> <code>httpx</code> splits the URL into scheme (<code>http</code>), host (<code>api.example.com</code>), port (<code>80</code>), path (<code>/users</code>), and query (<code>role=dev</code>).</li>
+<li><strong>Connection Pool Lookup:</strong> Instead of opening a new TCP socket every time, <code>httpx.Client</code> / <code>requests.Session</code> checks its <strong>connection pool</strong> for an idle <code>keep-alive</code> TCP socket to <code>(api.example.com, 80)</code>.</li>
+<li><strong>DNS + TCP (if pool miss):</strong> Calls <code>socket.getaddrinfo()</code>, opens a TCP socket (3-way handshake), and stores it in the pool.</li>
+<li><strong>Serialize &amp; Send:</strong> Formats the HTTP start line + headers + body into bytes and calls <code>sock.sendall()</code>.</li>
+<li><strong>Parse Response:</strong> Reads until <code>\r\n\r\n</code> to parse the status line and headers, then reads the body according to <code>Content-Length</code> or <code>Transfer-Encoding: chunked</code> (or decompresses <code>Content-Encoding: gzip</code> automatically).</li>
+<li><strong>Return Socket to Pool:</strong> Unless <code>Connection: close</code> was received, the TCP socket stays open in the pool for the next request.</li>
+</ol>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-zero-dependency-http-with-urllibrequest-stdlib"><a class="header" href="#example-1-zero-dependency-http-with-urllibrequest-stdlib">Example 1: Zero-Dependency HTTP with <code>urllib.request</code> (Stdlib)</a></h3>
+<pre><code class="language-python">import json
+import urllib.error
+import urllib.request
+
+
+def fetch_json_stdlib(url: str) -&gt; dict:
+    req = urllib.request.Request(
+        url,
+        headers={"Accept": "application/json", "User-Agent": "PythonStudy/1.0"},
+        method="GET",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=5.0) as resp:
+            print("Status:", resp.status)
+            raw_bytes = resp.read()
+            return json.loads(raw_bytes.decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        # 4xx or 5xx responses raise HTTPError in urllib
+        print(f"HTTP error {exc.code}: {exc.reason}")
+        raise
+
+
+if __name__ == "__main__":
+    print(fetch_json_stdlib("https://httpbin.org/get"))
+</code></pre>
+<h3 id="example-2-synchronous-http-with-requests-session--keep-alive"><a class="header" href="#example-2-synchronous-http-with-requests-session--keep-alive">Example 2: Synchronous HTTP with <code>requests</code> (Session &amp; Keep-Alive)</a></h3>
+<p>Always use <code>requests.Session()</code> instead of bare <code>requests.get()</code> in loops so TCP connections are reused via <code>keep-alive</code>.</p>
+<pre><code class="language-python">import requests
+
+
+def post_order_requests(base_url: str, item: str, qty: int) -&gt; dict:
+    # Session reuses TCP connections (keep-alive) and shares default headers/cookies
+    with requests.Session() as session:
+        session.headers.update({"Accept": "application/json"})
+        response = session.post(
+            f"{base_url}/orders",
+            json={"item": item, "quantity": qty},  # Sets Content-Type: application/json
+            timeout=5.0,
+        )
+        response.raise_for_status()  # Raises HTTPError on 4xx/5xx
+        return response.json()
+
+
+if __name__ == "__main__":
+    print(post_order_requests("https://httpbin.org/anything", "book", 2))
+</code></pre>
+<h3 id="example-3-modern-sync--async-http-with-httpx-and-http2"><a class="header" href="#example-3-modern-sync--async-http-with-httpx-and-http2">Example 3: Modern Sync &amp; Async HTTP with <code>httpx</code> (and HTTP/2)</a></h3>
+<p><code>httpx</code> mirrors <code>requests</code>’s friendly API while adding <code>async</code>/<code>await</code>, strict default timeouts, and optional HTTP/2 support (<code>pip install httpx[http2]</code>).</p>
+<pre><code class="language-python">import asyncio
+import httpx
+
+
+async def fetch_many_async(urls: list[str]) -&gt; list[int]:
+    # AsyncClient pools keep-alive connections across concurrent tasks
+    async with httpx.AsyncClient(timeout=5.0, http2=True) as client:
+        tasks = [client.get(url) for url in urls]
+        responses = await asyncio.gather(*tasks)
+        for r in responses:
+            r.raise_for_status()
+        return [r.status_code for r in responses]
+
+
+if __name__ == "__main__":
+    print(asyncio.run(fetch_many_async(["https://httpbin.org/get"])))
+</code></pre>
+<h3 id="example-4-high-concurrency-async-http--websockets-with-aiohttp"><a class="header" href="#example-4-high-concurrency-async-http--websockets-with-aiohttp">Example 4: High-Concurrency Async HTTP &amp; WebSockets with <code>aiohttp</code></a></h3>
+<pre><code class="language-python">import aiohttp
+
+
+async def fetch_with_aiohttp(url: str) -&gt; str:
+    timeout = aiohttp.ClientTimeout(total=5.0)
+    async with aiohttp.ClientSession(timeout=timeout) as session:
+        async with session.get(url) as resp:
+            resp.raise_for_status()
+            return await resp.text()
+
+
+if __name__ == "__main__":
+    import asyncio
+
+    print(asyncio.run(fetch_with_aiohttp("https://httpbin.org/get")))
+</code></pre>
+<h3 id="example-5-parsing-a-raw-http11-request-by-hand-seeing-the-wire-format"><a class="header" href="#example-5-parsing-a-raw-http11-request-by-hand-seeing-the-wire-format">Example 5: Parsing a Raw HTTP/1.1 Request by Hand (Seeing the Wire Format)</a></h3>
+<p>This pure-stdlib snippet shows what an HTTP server actually sees on the TCP socket.</p>
+<pre><code class="language-python">def parse_http_request(raw: bytes) -&gt; tuple[str, str, dict[str, str], bytes]:
+    head, _, body = raw.partition(b"\r\n\r\n")
+    lines = head.decode("utf-8").split("\r\n")
+    method, path, _version = lines[0].split(" ", 2)
+
+    headers: dict[str, str] = {}
+    for line in lines[1:]:
+        name, value = line.split(":", 1)
+        headers[name.strip().lower()] = value.strip()
+
+    return method, path, headers, body
+
+
+sample = (
+    b"POST /items HTTP/1.1\r\n"
+    b"Host: localhost:8000\r\n"
+    b"Content-Type: application/json\r\n"
+    b"Content-Length: 12\r\n"
+    b"\r\n"
+    b'{"ok": true}'
+)
+print(parse_http_request(sample))
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Calling <code>requests.get()</code> inside a loop without a <code>Session()</code>:</strong>
+<ul>
+<li><em>Mistake:</em> Opening and closing a fresh TCP (+ TLS) handshake for every single API call, making your script 5–10x slower.</li>
+<li><em>Fix:</em> Reuse <code>requests.Session()</code> or <code>httpx.Client()</code> / <code>httpx.AsyncClient()</code>.</li>
+</ul>
+</li>
+<li><strong>Forgetting <code>timeout=</code> on <code>requests</code>:</strong>
+<ul>
+<li><em>Mistake:</em> <code>requests.get(url)</code> has <strong>no timeout by default</strong> (<code>timeout=None</code>), so a hung server freezes your worker forever. (<code>httpx</code> defaults to 5 seconds, which is much safer.)</li>
+<li><em>Fix:</em> Always pass <code>timeout=5.0</code> (or <code>(connect_timeout, read_timeout)</code>).</li>
+</ul>
+</li>
+<li><strong>Ignoring <code>response.status_code</code>:</strong>
+<ul>
+<li><em>Mistake:</em> Calling <code>data = resp.json()</code> on a <code>502 Bad Gateway</code> HTML error page and crashing with <code>JSONDecodeError</code>.</li>
+<li><em>Fix:</em> Call <code>resp.raise_for_status()</code> before parsing the body.</li>
+</ul>
+</li>
+<li><strong>Debugging CORS in <code>curl</code> or Python:</strong>
+<ul>
+<li><em>Mistake:</em> “My <code>curl</code> test works, why is React failing with a CORS error?”</li>
+<li><em>Fix:</em> Remember that only <strong>browsers</strong> enforce CORS. Check the browser DevTools Network tab for the preflight <code>OPTIONS</code> response and <code>Access-Control-Allow-*</code> headers.</li>
+</ul>
+</li>
+<li><strong>Using <code>GET</code> for state-changing actions:</strong>
+<ul>
+<li><em>Mistake:</em> Making <code>/delete-account?id=5</code> a <code>GET</code> endpoint. Link prefetchers, crawlers, or browser retries can accidentally trigger it!</li>
+<li><em>Fix:</em> Use <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, or <code>DELETE</code> for anything that mutates state.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>REST &amp; Microservice APIs:</strong> Services talk to each other over HTTP/1.1 or HTTP/2 with <code>application/json</code> bodies, <code>Authorization: Bearer ...</code> headers, and <code>httpx.AsyncClient</code> connection pools.</li>
+<li><strong>Browser Frontends (SPAs):</strong> React/Vue apps talk to backend APIs across origins (requiring <strong>CORS</strong> headers) and authenticate via <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code> <strong>cookies</strong> or bearer tokens.</li>
+<li><strong>AI Chatbots &amp; Live Dashboards:</strong> Stream responses token-by-token using <strong>Server-Sent Events (SSE)</strong> (<code>text/event-stream</code>), or use <strong>WebSockets</strong> for collaborative editors and multiplayer apps where both client and server send frequent updates.</li>
+<li><strong>Reverse Proxies (Nginx, Caddy, Envoy, Cloudflare):</strong> Terminate HTTP/2 and HTTP/3 from users at the edge and speak simple persistent HTTP/1.1 <code>keep-alive</code> to your Python backend (Uvicorn/Gunicorn).</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept</th><th style="text-align: left">Key Takeaway</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Methods</strong></td><td style="text-align: left"><code>GET</code> (read), <code>POST</code> (create), <code>PUT</code> (replace), <code>PATCH</code> (partial update), <code>DELETE</code> (remove), <code>HEAD</code> (headers only), <code>OPTIONS</code> (capabilities/CORS)</td></tr>
+<tr><td style="text-align: left"><strong>Status Codes</strong></td><td style="text-align: left"><code>1xx</code> Info, <code>2xx</code> Success (<code>200</code>, <code>201</code>, <code>204</code>), <code>3xx</code> Redirect (<code>301</code>, <code>304</code>), <code>4xx</code> Client Error (<code>400</code>, <code>401</code>, <code>403</code>, <code>404</code>, <code>422</code>, <code>429</code>), <code>5xx</code> Server Error (<code>500</code>, <code>502</code>, <code>503</code>)</td></tr>
+<tr><td style="text-align: left"><strong>Cookies &amp; Sessions</strong></td><td style="text-align: left"><code>Set-Cookie</code> / <code>Cookie</code> carries an ID; server stores session data in Redis/DB</td></tr>
+<tr><td style="text-align: left"><strong>Statelessness</strong></td><td style="text-align: left">Each request carries all context needed to authenticate/process it</td></tr>
+<tr><td style="text-align: left"><strong>Keep-Alive</strong></td><td style="text-align: left">Reuses TCP connections across multiple HTTP requests (default in HTTP/1.1)</td></tr>
+<tr><td style="text-align: left"><strong>HTTP/1.1 vs 2 vs 3</strong></td><td style="text-align: left">1.1 = text, 1 req/conn; 2 = binary multiplexed over TCP; 3 = QUIC over UDP</td></tr>
+<tr><td style="text-align: left"><strong>CORS</strong></td><td style="text-align: left">Browser-enforced cross-origin permission via <code>Origin</code> + <code>Access-Control-Allow-*</code></td></tr>
+<tr><td style="text-align: left"><strong>SSE vs WebSocket</strong></td><td style="text-align: left">SSE = 1-way server-&gt;client over HTTP; WebSocket = 2-way after <code>101</code> upgrade</td></tr>
+<tr><td style="text-align: left"><strong>Python Clients</strong></td><td style="text-align: left"><code>urllib</code> (stdlib), <code>requests</code> (sync), <code>httpx</code> (sync+async+HTTP/2), <code>aiohttp</code> (async)</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Method &amp; Idempotency Classification:</strong> Without looking at the table, classify <code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, and <code>DELETE</code> by whether each is <em>safe</em> and <em>idempotent</em>, and explain why <code>POST</code> is not idempotent.</li>
+<li><strong>Raw HTTP Inspector:</strong> Extend Example 5 (<code>parse_http_request</code>) to also build a valid raw HTTP/1.1 <code>200 OK</code> response <code>bytes</code> object with <code>Content-Type: application/json</code> and accurate <code>Content-Length</code>.</li>
+<li><strong>Concurrent <code>httpx</code> Fetcher:</strong> Write an <code>async</code> function using <code>httpx.AsyncClient</code> that fetches 5 URLs concurrently with <code>asyncio.gather</code>, uses a <code>3.0</code> second timeout, and handles <code>httpx.HTTPStatusError</code> cleanly without crashing the other requests.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Check yourself without looking back:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can you explain the 3 parts of an HTTP/1.1 request and response?</li>
+<li><input disabled="" type="checkbox"> Do you know the difference between <code>401 Unauthorized</code> and <code>403 Forbidden</code>, and between <code>PUT</code> and <code>PATCH</code>?</li>
+<li><input disabled="" type="checkbox"> Can you explain how <strong>cookies</strong>, <strong>sessions</strong>, and <strong>statelessness</strong> work together?</li>
+<li><input disabled="" type="checkbox"> Why does <strong>HTTP/2</strong> still suffer from TCP head-of-line blocking, and how does <strong>HTTP/3 (QUIC)</strong> solve it?</li>
+<li><input disabled="" type="checkbox"> When should you use <strong>SSE</strong> vs. <strong>WebSockets</strong>, and why do CORS errors only happen in browsers?</li>
+</ul>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch05-https-and-tls.html">Chapter 5: HTTPS and TLS →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-07-networking-web-fundamentals/ch03-tcp-and-udp.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-07-networking-web-fundamentals/ch05-https-and-tls.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-07-networking-web-fundamentals/ch03-tcp-and-udp.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-07-networking-web-fundamentals/ch05-https-and-tls.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

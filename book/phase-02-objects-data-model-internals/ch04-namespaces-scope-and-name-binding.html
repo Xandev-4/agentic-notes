@@ -1,0 +1,692 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 4: Namespaces, Scope and Name Binding - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-4-namespaces-scope-and-name-binding"><a class="header" href="#chapter-4-namespaces-scope-and-name-binding">Chapter 4: Namespaces, Scope and Name Binding</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch03-the-python-data-model.html">← Chapter 3: The Python Data Model</a> | <a href="./README.html">Phase 2 Home</a> | <a href="./ch05-python-memory-management.html">Chapter 5: Python Memory Management →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Imagine two different people named <strong>“Alex”</strong>—one is your coworker at the office, and the other is your cousin at home. When you’re at the office and say <em>“Ask Alex”</em>, everyone knows you mean your coworker. When you’re at a family dinner and say <em>“Ask Alex”</em>, everyone knows you mean your cousin. Same name, different <strong>context</strong>.</p>
+<p>In Python, that context is governed by <strong>namespaces</strong> and <strong>scope</strong>. Every time Python sees a name like <code>count</code>, <code>len</code>, or <code>User</code>, it has to answer one question: <em>“Which object does this name point to right here, right now?”</em></p>
+<p>Understanding namespaces, the <strong>LEGB</strong> lookup rule, compile-time scope analysis, late binding in closures, and modern Python 3.13/3.14 features like <strong>PEP 649 &amp; PEP 749</strong> deferred annotations will eliminate some of Python’s most notorious “gotchas” (<code>UnboundLocalError</code>, loop-lambda bugs, and circular type-hint imports).</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong>Variables as Name Bindings</strong> (<a href="../phase-01-programming-fundamentals/ch01-variables-names-and-assignment.html">Phase 1, Chapter 1</a>) — names are labels attached to objects, not boxes.</li>
+<li><strong>Functions &amp; Closures</strong> (<a href="../phase-01-programming-fundamentals/ch10-functions.html">Phase 1, Chapter 10</a>) — nested functions and <code>lambda</code>.</li>
+<li><strong>The Python Data Model &amp; Bound Methods</strong> (<a href="./ch03-the-python-data-model.html">Chapter 3</a>) — how functions act as descriptors to bind <code>self</code>.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-what-is-a-namespace"><a class="header" href="#31-what-is-a-namespace">3.1 What Is a Namespace?</a></h3>
+<p><strong>Everyday Analogy:</strong> A <strong>namespace</strong> is like a phone’s Contacts app—a lookup table mapping human-readable names (<code>"Mom"</code>, <code>"Alice"</code>) to actual destinations (phone numbers / objects in memory). You can have a <code>"Work"</code> folder and a <code>"Family"</code> folder, and <code>"Alex"</code> can appear in both without colliding.</p>
+<p><strong>Technical Definition:</strong> A <strong>namespace</strong> is a mapping from <strong>names (strings)</strong> to <strong>objects</strong>. In Python, most namespaces (such as module globals, class bodies, and instance attributes) are implemented as dictionaries (<code>dict</code>), while function local namespaces use a faster fixed-size array under the hood.</p>
+<hr>
+<h3 id="32-built-in-global-enclosing-and-local-namespaces"><a class="header" href="#32-built-in-global-enclosing-and-local-namespaces">3.2 Built-in, Global, Enclosing, and Local Namespaces</a></h3>
+<p><strong>Everyday Analogy:</strong> Think of <strong>nested rooms</strong> inside a house:</p>
+<ol>
+<li><strong>Local (Your Desk):</strong> Scratchpad notes inside the current function call. Created when the function starts, thrown away when it returns.</li>
+<li><strong>Enclosing (The Outer Office):</strong> Variables from any outer <code>def</code> function wrapping an inner <code>def</code> function.</li>
+<li><strong>Global (The Whole Building):</strong> Top-level names defined in the current <code>.py</code> module.</li>
+<li><strong>Built-in (City Utilities):</strong> Names Python always provides everywhere (<code>len</code>, <code>print</code>, <code>int</code>, <code>Exception</code>, <code>True</code>).</li>
+</ol>
+<p><strong>Technical Definition:</strong> Python organizes scopes into four concentric layers:</p>
+<ul>
+<li><strong>Local (<code>L</code>):</strong> Names assigned inside the current function (parameters and local variables).</li>
+<li><strong>Enclosing (<code>E</code>):</strong> Names in the local scopes of any enclosing functions (from innermost to outermost).</li>
+<li><strong>Global (<code>G</code>):</strong> Top-level names of the current module (<code>__main__</code> or imported module).</li>
+<li><strong>Built-in (<code>B</code>):</strong> The <code>builtins</code> module namespace, loaded automatically when Python starts.</li>
+</ul>
+<hr>
+<h3 id="33-the-legb-rule"><a class="header" href="#33-the-legb-rule">3.3 The LEGB Rule</a></h3>
+<p><strong>Everyday Analogy:</strong> Looking for a pair of scissors:</p>
+<ol>
+<li>Check your <strong>desk</strong> (<strong>L</strong>ocal).</li>
+<li>If not there, check the <strong>shared outer office</strong> (<strong>E</strong>nclosing).</li>
+<li>If not there, check the <strong>building supply closet</strong> (<strong>G</strong>lobal).</li>
+<li>If not there, check the <strong>city hardware store</strong> (<strong>B</strong>uilt-in).</li>
+<li>Still not found? Raise <code>NameError</code>!</li>
+</ol>
+<p><strong>Technical Definition:</strong> When Python <strong>reads</strong> (references) a bare name <code>x</code>, it searches scopes strictly in the order <strong>L → E → G → B</strong>, stopping at the <em>first</em> match. (If you define a variable named <code>list = [1, 2]</code> locally, it <em>shadows</em> the built-in <code>list</code> because <code>L</code> is checked before <code>B</code>!)</p>
+<pre><code class="language-python">x = "global"
+
+def outer():
+    x = "enclosing"
+    def inner():
+        x = "local"
+        print(x)       # Finds "local" in L
+        print(len(x))  # Finds len in B (after checking L, E, G)
+    inner()
+
+outer()  # local \n 5
+</code></pre>
+<hr>
+<h3 id="34-global-and-nonlocal"><a class="header" href="#34-global-and-nonlocal">3.4 <code>global</code> and <code>nonlocal</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Normally, writing <code>score = 10</code> inside a room creates a <strong>new sticky note on your own desk</strong> rather than erasing the whiteboard in the hallway. <code>global</code> and <code>nonlocal</code> are permission slips saying: <em>“Don’t make a local sticky note—when I assign to this name, overwrite the one in the Global/Enclosing room!”</em></p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong><code>global name</code>:</strong> Tells the compiler that <code>name</code> refers to the module-level global namespace, even when assigned inside a function.</li>
+<li><strong><code>nonlocal name</code>:</strong> Tells the compiler that <code>name</code> refers to the nearest <strong>enclosing function’s</strong> scope (cannot jump to module globals).</li>
+<li><strong>Crucial Distinction:</strong> You <strong>only</strong> need <code>global</code> or <code>nonlocal</code> to <strong>rebind</strong> (<code>=</code>, <code>+=</code>) a name! Reading a variable or mutating a mutable object in place (e.g., <code>items.append(1)</code>) works without <code>global</code>/<code>nonlocal</code>.</li>
+</ul>
+<pre><code class="language-python">total = 0
+
+def make_counter():
+    count = 0
+    def inc():
+        nonlocal count  # Rebinds `count` in make_counter
+        global total    # Rebinds `total` at module level
+        count += 1
+        total += 1
+        return count
+    return inc
+
+c = make_counter()
+print(c(), c(), total)  # 1 2 2
+</code></pre>
+<hr>
+<h3 id="35-names-are-bound-at-runtime-scopes-are-decided-at-compile-time"><a class="header" href="#35-names-are-bound-at-runtime-scopes-are-decided-at-compile-time">3.5 Names Are Bound at Runtime, Scopes Are Decided at Compile Time</a></h3>
+<p><strong>Everyday Analogy:</strong> Before a play begins, the stage manager reads the entire script and assigns every actor to a dressing room (<strong>compile time</strong>). Even if a line on page 10 isn’t spoken until the end of Act 2 (or is inside an <code>if False:</code> block that never runs!), the stage manager <em>already</em> decided which room that name belongs to before the curtain rises (<strong>runtime</strong>).</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong>Compile time:</strong> When Python compiles a function <code>def</code>, it scans the entire function body for <strong>binding statements</strong> (<code>=</code>, <code>+=</code>, <code>for x in ...</code>, <code>def</code>, <code>class</code>, <code>import</code>, <code>with ... as x</code>, <code>except ... as x</code>, <code>:=</code>). Any name bound anywhere in the function (and not declared <code>global</code>/<code>nonlocal</code>) is permanently marked as <strong>local</strong> in that function’s symbol table.</li>
+<li><strong>Runtime:</strong> Actually attaching the name to a value (<code>x = 42</code>) happens only when that line executes.</li>
+</ul>
+<pre><code class="language-python">x = "global"
+
+def demo():
+    if False:
+        x = "never runs"  # Compiler STILL sees `x = ...` and marks x as LOCAL!
+    # print(x)            # UnboundLocalError! Does NOT fall back to global!
+</code></pre>
+<hr>
+<h3 id="36-class-body-scope-and-its-quirks"><a class="header" href="#36-class-body-scope-and-its-quirks">3.6 Class Body Scope and Its Quirks</a></h3>
+<p><strong>Everyday Analogy:</strong> A <code>class</code> body is like a <strong>pop-up workshop</strong> used to build a blueprint. Once the class is built, the workshop is packed up—methods inside the class do <strong>not</strong> treat the class body as an enclosing room! Instead, methods look straight past the class body to the module or enclosing function around it.</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li>A <code>class</code> block executes in its own temporary namespace (which becomes <code>ClassName.__dict__</code>), <strong>not</strong> an enclosing (<code>E</code>) scope for methods or nested scopes inside it!</li>
+<li>Inside a method, you must access class attributes via <code>self.attr</code> or <code>ClassName.attr</code>, <em>not</em> as bare names.</li>
+<li>Even comprehensions inside a class body only see the class namespace for their <strong>outermost iterable</strong> (<code>[x for x in cls_var]</code>), not inside the comprehension expression itself!</li>
+</ul>
+<pre><code class="language-python">x = "module global"
+
+class Widget:
+    x = "class attribute"
+
+    def show(self):
+        return x  # Skips Widget's body! Finds "module global" in G!
+
+    # Quirk: Comprehension body also skips Widget's body in Python 3:
+    # vals = [x + i for i in range(3)]  # Uses module global `x`, NOT Widget.x!
+
+print(Widget().show())  # module global
+</code></pre>
+<hr>
+<h3 id="37-comprehension-scope"><a class="header" href="#37-comprehension-scope">3.7 Comprehension Scope</a></h3>
+<p><strong>Everyday Analogy:</strong> A list comprehension <code>[x * 2 for x in nums]</code> is like a <strong>self-contained mini-kitchen</strong>: the loop variable <code>x</code> stays inside the mini-kitchen and never spills out onto your main counter.</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li>In Python 3, list, set, and dict comprehensions and generator expressions have their <strong>own isolated scope</strong>—their loop variable (<code>x</code>) does <strong>not</strong> leak into the surrounding function or module.</li>
+<li><strong>Walrus operator (<code>:=</code>) exception:</strong> A name bound with <code>:=</code> inside a comprehension <em>does</em> bind in the enclosing scope (not the comprehension’s own scope).</li>
+</ul>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong>
+In Python 3.12+ (<strong>PEP 709</strong>), list, set, and dict comprehensions are <strong>inlined</strong> into the enclosing function’s bytecode instead of creating a hidden helper function object on every call—making comprehensions up to 2x faster while preserving the exact same isolated variable scope! Generator expressions still create a generator frame because they execute lazily.</p>
+</blockquote>
+<hr>
+<h3 id="38-locals-globals-and-vars"><a class="header" href="#38-locals-globals-and-vars">3.8 <code>locals()</code>, <code>globals()</code>, and <code>vars()</code></a></h3>
+<p><strong>Everyday Analogy:</strong></p>
+<ul>
+<li><strong><code>globals()</code></strong> is the <strong>live master ledger</strong> of the current module—editing it directly changes global variables.</li>
+<li><strong><code>locals()</code></strong> inside a function is a <strong>photocopy</strong> of your desk’s variables—useful for inspecting or debugging, not for mutating local variables.</li>
+<li><strong><code>vars(obj)</code></strong> opens <code>obj.__dict__</code> (or acts like <code>locals()</code> if called with no arguments).</li>
+</ul>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><code>globals()</code>: Always returns the live <code>dict</code> of the current module’s global namespace.</li>
+<li><code>locals()</code>:
+<ul>
+<li>At <strong>module</strong> (or class) level: <code>locals() is globals()</code> (returns the live namespace dict).</li>
+<li>Inside a <strong>function</strong>: In Python 3.13+ (<strong>PEP 667</strong>), <code>locals()</code> consistently returns an <strong>independent snapshot dictionary</strong> of the current local variables—modifying the returned dict does <em>not</em> reliably mutate fast locals (prior to 3.13, behavior was inconsistent and undefined).</li>
+</ul>
+</li>
+<li><code>vars()</code> with no args equals <code>locals()</code>; <code>vars(obj)</code> returns <code>obj.__dict__</code>.</li>
+</ul>
+<hr>
+<h3 id="39-fast-locals-and-why-local-lookups-are-quicker"><a class="header" href="#39-fast-locals-and-why-local-lookups-are-quicker">3.9 Fast Locals and Why Local Lookups Are Quicker</a></h3>
+<p><strong>Everyday Analogy:</strong> Finding a global variable is like searching a <strong>filing cabinet by name</strong> (hashing <code>"count"</code> and looking it up in a <code>dict</code>). Finding a local variable is like grabbing item <strong><code>#2</code> from a numbered tray</strong>—instantaneous!</p>
+<p><strong>Technical Definition:</strong> Because local variable names are fixed at compile time, CPython stores the tuple of variable <em>names</em> (<code>co_varnames</code>) on the code object (<code>PyCodeObject</code>), while the actual variable <em>values</em> live in a fixed-size C array (<code>localsplus</code>) on the execution frame (<code>_PyInterpreterFrame</code>). CPython accesses them by integer index using <strong><code>LOAD_FAST</code></strong> / <strong><code>STORE_FAST</code></strong> bytecode instructions (the compact low-level steps Python compiles your code into, covered in <a href="./ch06-python-execution-internals.html">Chapter 6</a>)—avoiding dictionary hashing altogether (<code>LOAD_GLOBAL</code> / <code>LOAD_NAME</code>). That’s why local variables (and caching a global/method into a local in hot loops) are noticeably faster!</p>
+<hr>
+<h3 id="310-unboundlocalerror"><a class="header" href="#310-unboundlocalerror">3.10 <code>UnboundLocalError</code></a></h3>
+<p><strong>Everyday Analogy:</strong> You tell the stage manager <em>“I own a variable called <code>count</code> in my room”</em> (by writing <code>count += 1</code>), then on line 1 you try to read <code>count</code> before you’ve put anything in it!</p>
+<p><strong>Technical Definition:</strong> <code>UnboundLocalError</code> (a subclass of <code>NameError</code>) occurs when:</p>
+<ol>
+<li>A name is marked <strong>local</strong> at compile time (because it is assigned anywhere in the function).</li>
+<li>At runtime, code tries to <strong>read</strong> that name <em>before</em> its local assignment has executed.</li>
+</ol>
+<pre><code class="language-python">count = 10
+
+def add_one():
+    # Compiler sees `count = count + 1`, so `count` is LOCAL.
+    # At runtime, reading `count` on the right-hand side fails!
+    count += 1  # UnboundLocalError: cannot access local variable 'count'
+</code></pre>
+<p><strong>Fix:</strong> Pass <code>count</code> as a parameter and return the new value, or use <code>nonlocal</code>/<code>global</code> if mutation of the outer binding is truly intended.</p>
+<hr>
+<h3 id="311-late-binding-in-closures-loops-and-lambdas"><a class="header" href="#311-late-binding-in-closures-loops-and-lambdas">3.11 Late Binding in Closures (Loops and Lambdas)</a></h3>
+<p><strong>Everyday Analogy:</strong> Imagine writing 5 sealed envelopes in a loop, each saying: <em>“Look at the whiteboard labeled <code>i</code> when you open this.”</em> After the loop finishes, the whiteboard says <code>4</code>. When you open <em>any</em> of the 5 envelopes later, they all read <code>4</code>!</p>
+<p><strong>Technical Definition:</strong> Python closures capture <strong>variables (cells, covered in <a href="./ch07-closures-decorators-and-function-objects.html">Chapter 7</a>)</strong>, <em>not</em> their values at creation time. The value of <code>i</code> is looked up <strong>when the inner function is called</strong> (late binding), not when it is defined.</p>
+<pre><code class="language-python"># BUGGY: All 4 lambdas share the SAME variable `i` (which ends at 3)
+funcs = [lambda: i for i in range(4)]
+print([f() for f in funcs])  # [3, 3, 3, 3]
+
+# FIX 1: Capture the current value via a default argument (evaluated at `def`/`lambda` time!)
+funcs_fixed = [lambda i=i: i for i in range(4)]
+print([f() for f in funcs_fixed])  # [0, 1, 2, 3]
+
+# FIX 2: Use functools.partial
+from functools import partial
+funcs_partial = [partial(lambda x: x, i) for i in range(4)]
+print([f() for f in funcs_partial])  # [0, 1, 2, 3]
+</code></pre>
+<hr>
+<h3 id="312-import-as-name-binding"><a class="header" href="#312-import-as-name-binding">3.12 <code>import</code> as Name Binding</a></h3>
+<p><strong>Everyday Analogy:</strong> Importing a module doesn’t copy-paste its code into your file—it simply <strong>adds a new contact</strong> to your current namespace pointing to that module object (or a specific object inside it).</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><code>import math</code> binds the name <code>math</code> in the current scope to the <code>math</code> module object.</li>
+<li><code>from math import sqrt as s</code> binds the name <code>s</code> in the current scope to <code>math.sqrt</code>.</li>
+<li>Because <code>import</code> is just name binding, <code>from mod import val</code> copies the <em>reference</em> at import time: if <code>mod.val</code> is later rebound inside <code>mod</code>, your local <code>val</code> still points to the old object!</li>
+</ul>
+<hr>
+<h3 id="313-module-namespaces-__name__-and-__main__"><a class="header" href="#313-module-namespaces-__name__-and-__main__">3.13 Module Namespaces, <code>__name__</code>, and <code>__main__</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Every <code>.py</code> file is its own <strong>island</strong> with its own global namespace (<code>__dict__</code>). When you run <code>python app.py</code> directly, Python gives that file the special VIP badge <code>"__main__"</code>. When another file imports it, its badge is just its module name (<code>"app"</code>).</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li>Every module has a built-in <code>__name__</code> attribute in its namespace.</li>
+<li>If executed directly (<code>python script.py</code> or <code>python -m pkg.script</code>), <code>__name__ == "__main__"</code>.</li>
+<li>If imported (<code>import script</code>), <code>__name__ == "script"</code> (or <code>"pkg.script"</code>).</li>
+<li>Always guard executable script logic with <code>if __name__ == "__main__":</code> so importing the module in tests or other files doesn’t trigger side effects.</li>
+</ul>
+<hr>
+<h3 id="314-explicit-self-and-how-bound-methods-carry-it"><a class="header" href="#314-explicit-self-and-how-bound-methods-carry-it">3.14 Explicit <code>self</code> and How Bound Methods Carry It</a></h3>
+<p><strong>Everyday Analogy:</strong> Unlike languages where <code>this</code> is a magical invisible keyword, Python puts <code>self</code> right in the function’s parameter list so there is no mystery about which scope <code>self</code> comes from—it’s just a normal <strong>local parameter</strong>!</p>
+<p><strong>Technical Definition:</strong> As we saw in Chapter 3, <code>obj.method(x)</code> triggers the function descriptor <code>method.__get__(obj, type(obj))</code>, returning a <strong>bound method</strong> that stores <code>__self__ = obj</code> and <code>__func__ = method</code>. When called, it prepends <code>self</code> as the first positional argument, so <code>self</code> lives in the method’s <strong>Local (<code>L</code>)</strong> namespace.</p>
+<hr>
+<h3 id="315-functoolspartial-and-method-binding"><a class="header" href="#315-functoolspartial-and-method-binding">3.15 <code>functools.partial</code> and Method Binding</a></h3>
+<p><strong>Everyday Analogy:</strong> <code>functools.partial</code> is like a <strong>preset button on a coffee machine</strong>—it pre-fills some arguments of a function and gives you a new callable.</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><code>partial(func, *args, **keywords)</code> freezes positional/keyword arguments into a new callable object.</li>
+<li><strong>Gotcha inside classes:</strong> <code>partial</code> does <strong>not</strong> implement <code>__get__</code> (it is <em>not</em> a descriptor!), so if you put <code>greet_loud = partial(greet, loud=True)</code> directly in a class body, <code>obj.greet_loud()</code> will <strong>not</strong> receive <code>self</code>! Use <strong><code>functools.partialmethod</code></strong> for class methods instead.</li>
+</ul>
+<pre><code class="language-python">from functools import partial, partialmethod
+
+def power(base: int, exp: int) -&gt; int:
+    return base ** exp
+
+square = partial(power, exp=2)
+print(square(5))  # 25
+
+class Greeter:
+    def greet(self, name: str, excited: bool = False) -&gt; str:
+        return f"Hello {name}{'!' if excited else '.'}"
+
+    greet_excited = partialmethod(greet, excited=True)  # Binds `self` properly!
+
+print(Greeter().greet_excited("Ada"))  # Hello Ada!
+</code></pre>
+<hr>
+<h3 id="316-del-semantics"><a class="header" href="#316-del-semantics">3.16 <code>del</code> Semantics</a></h3>
+<p><strong>Everyday Analogy:</strong> <code>del x</code> is <strong>erasing a label from your notebook</strong>, <em>not</em> smashing the object in the warehouse. The object is only destroyed if that was the very last label pointing to it!</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><code>del x</code> unbinds the name <code>x</code> from the current namespace (after <code>del x</code>, reading <code>x</code> raises <code>NameError</code> or <code>UnboundLocalError</code>).</li>
+<li><code>del obj.attr</code> calls <code>obj.__delattr__("attr")</code>.</li>
+<li><code>del seq[i]</code> calls <code>seq.__delitem__(i)</code>.</li>
+<li><code>del</code> also counts as a <strong>binding/local-scoping operation</strong> at compile time: putting <code>del x</code> inside a function marks <code>x</code> as local!</li>
+</ul>
+<hr>
+<h3 id="317-deferred-evaluation-of-annotations-pep-649-and-pep-749"><a class="header" href="#317-deferred-evaluation-of-annotations-pep-649-and-pep-749">3.17 Deferred Evaluation of Annotations (PEP 649 and PEP 749)</a></h3>
+<p><strong>Everyday Analogy:</strong> Imagine a recipe book that lists <code>"Garnish: SpecialSauce"</code> before explaining how to make <code>SpecialSauce</code> on page 50.</p>
+<ul>
+<li><strong>Old Python (eager):</strong> Tried to cook <code>SpecialSauce</code> on page 1 → crashed with <code>NameError</code>!</li>
+<li><strong><code>from __future__ import annotations</code> (PEP 563):</strong> Turned every annotation into a plain text string <code>"SpecialSauce"</code>—which avoided the crash, but broke tools (like Pydantic/FastAPI) that needed the actual Python type object at runtime.</li>
+<li><strong>Modern Python 3.14 (PEP 649 &amp; PEP 749):</strong> Writes a tiny <strong>lazy recipe card (<code>__annotate__</code>)</strong> that doesn’t run until someone actually asks for the annotations—when <code>SpecialSauce</code> is already defined!</li>
+</ul>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong>PEP 649 (Deferred Evaluation of Annotations, default in Python 3.14):</strong> Instead of evaluating type annotations eagerly when a <code>def</code>, <code>class</code>, or module executes, the compiler stores them in a compiler-generated <code>__annotate__(format)</code> function. Annotations are evaluated <strong>lazily</strong> the first time <code>obj.__annotations__</code> is accessed—solving forward-reference <code>NameError</code>s naturally while keeping real Python objects (not strings!).</li>
+<li><strong>PEP 749 (Implementing PEP 649):</strong> Introduces the standard-library <strong><code>annotationlib</code></strong> module with <code>annotationlib.get_annotations(obj, format=...)</code> to inspect deferred annotations safely.</li>
+</ul>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong>
+In Python 3.10–3.13, <code>from __future__ import annotations</code> (PEP 563) was widely used as a workaround, turning annotations into strings at compile time. Starting in Python 3.14, PEP 649 + PEP 749 is the official replacement: <code>from __future__ import annotations</code> is superseded by (and scheduled for eventual deprecation in favor of, though warnings are deferred in 3.14) deferred <code>__annotate__</code> functions, and <code>inspect.get_annotations()</code> / <code>typing.get_type_hints()</code> build directly on <code>annotationlib</code>.
+<code>annotationlib.get_annotations(obj, format=...)</code> supports three formats:</p>
+<ul>
+<li><code>Format.VALUE</code> (evaluates to real Python objects, default)</li>
+<li><code>Format.FORWARDREF</code> (returns <code>ForwardRef</code> placeholders for still-undefined names instead of crashing)</li>
+<li><code>Format.SOURCE</code> (returns source-code strings, useful for docs/linters)</li>
+</ul>
+</blockquote>
+<hr>
+<h2 id="4-visual-diagrams"><a class="header" href="#4-visual-diagrams">4. Visual Diagrams</a></h2>
+<h3 id="the-legb-scope-chain"><a class="header" href="#the-legb-scope-chain">The LEGB Scope Chain</a></h3>
+<pre><code class="language-mermaid">flowchart BT
+    B["4. Built-in (B)\nlen, print, int, Exception"]
+    G["3. Global (G)\nModule-level names and imports"]
+    E["2. Enclosing (E)\nOuter function scopes (closures)"]
+    L["1. Local (L)\nCurrent function params &amp; locals"]
+
+    L -- "Not found -&gt;" --&gt; E
+    E -- "Not found -&gt;" --&gt; G
+    G -- "Not found -&gt;" --&gt; B
+    B -- "Not found -&gt;" --&gt; Err["Raise NameError"]
+</code></pre>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-fixing-late-binding-in-a-menu-of-callbacks"><a class="header" href="#example-1-fixing-late-binding-in-a-menu-of-callbacks">Example 1: Fixing Late Binding in a Menu of Callbacks</a></h3>
+<pre><code class="language-python">from functools import partial
+
+def build_multipliers_buggy():
+    return [lambda x: x * i for i in range(1, 4)]
+
+def build_multipliers_fixed():
+    # Default argument `i=i` binds the current integer at each iteration
+    return [lambda x, i=i: x * i for i in range(1, 4)]
+
+print([fn(10) for fn in build_multipliers_buggy()])  # [30, 30, 30] (all use i=3!)
+print([fn(10) for fn in build_multipliers_fixed()])  # [10, 20, 30]
+</code></pre>
+<h3 id="example-2-inspecting-annotations-safely-with-annotationlib-python-314"><a class="header" href="#example-2-inspecting-annotations-safely-with-annotationlib-python-314">Example 2: Inspecting Annotations Safely with <code>annotationlib</code> (Python 3.14+)</a></h3>
+<pre><code class="language-python"># In Python 3.14+ (PEP 649 / PEP 749), forward references work without quotes!
+class Node:
+    def __init__(self, value: int, next_node: Node | None = None):
+        self.value = value
+        self.next_node = next_node
+
+# On Python 3.14+:
+# import annotationlib
+# print(annotationlib.get_annotations(Node.__init__, format=annotationlib.Format.VALUE))
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong><code>UnboundLocalError</code> when incrementing a global/enclosing variable:</strong>
+<ul>
+<li><em>Mistake:</em> Writing <code>x += 1</code> inside a function without <code>nonlocal</code>/<code>global</code>.</li>
+<li><em>Fix:</em> Pass <code>x</code> as an argument and <code>return x + 1</code>, or declare <code>nonlocal x</code> / <code>global x</code>.</li>
+</ul>
+</li>
+<li><strong>Expecting <code>locals()</code> inside a function to modify local variables:</strong>
+<ul>
+<li><em>Mistake:</em> <code>locals()["x"] = 99</code> inside a <code>def</code> and expecting <code>x</code> to become <code>99</code>.</li>
+<li><em>Fix:</em> Never mutate <code>locals()</code> to change variables; assign <code>x = 99</code> directly or use a <code>dict</code>.</li>
+</ul>
+</li>
+<li><strong>Late-binding closure bug in <code>for</code> loops:</strong>
+<ul>
+<li><em>Mistake:</em> Creating callbacks or <code>lambda</code>s inside a loop that reference the loop variable <code>i</code>.</li>
+<li><em>Fix:</em> Bind the loop value with <code>i=i</code> or <code>functools.partial</code>.</li>
+</ul>
+</li>
+<li><strong>Using <code>functools.partial</code> as a class method:</strong>
+<ul>
+<li><em>Mistake:</em> Putting <code>fast_save = partial(save, fast=True)</code> in a class body and getting <code>TypeError: missing 1 required positional argument: 'self'</code>.</li>
+<li><em>Fix:</em> Use <code>functools.partialmethod(save, fast=True)</code>.</li>
+</ul>
+</li>
+<li><strong>Shadowing built-ins with local names:</strong>
+<ul>
+<li><em>Mistake:</em> Naming a variable <code>list = [1, 2]</code> or <code>id = 5</code> and later getting <code>TypeError: 'list' object is not callable</code>.</li>
+<li><em>Fix:</em> Use descriptive names like <code>items</code> or <code>user_id</code>.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>FastAPI / Pydantic / Type-Driven Frameworks:</strong> Rely heavily on <code>annotationlib</code> / <code>get_type_hints()</code> (PEP 649/749) to resolve forward references and validate request schemas at runtime without forcing users to wrap every type in quotes.</li>
+<li><strong>Event Handlers &amp; UI/Async Callbacks:</strong> Avoiding late-binding closure bugs is essential when registering callbacks in loops (e.g., <code>asyncio</code> tasks, GUI buttons, or route handlers).</li>
+<li><strong>Performance Optimization:</strong> Hot inner loops in data processing often bind frequently called globals/methods to local names (<code>append = results.append</code>) to turn slow <code>LOAD_GLOBAL</code>/attribute lookups into <code>LOAD_FAST</code>.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept</th><th style="text-align: left">Rule / Tool</th><th style="text-align: left">Key Takeaway</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Lookup order</td><td style="text-align: left"><strong>L → E → G → B</strong></td><td style="text-align: left">Local, Enclosing, Global, Built-in</td></tr>
+<tr><td style="text-align: left">Scope decision</td><td style="text-align: left">Compile time</td><td style="text-align: left">Any assignment (<code>=</code>, <code>+=</code>, <code>del</code>) marks a name local</td></tr>
+<tr><td style="text-align: left">Rebinding outer</td><td style="text-align: left"><code>nonlocal</code> / <code>global</code></td><td style="text-align: left">Needed only to rebind (<code>=</code>), not to read or mutate</td></tr>
+<tr><td style="text-align: left">Class body scope</td><td style="text-align: left">Temporary namespace</td><td style="text-align: left"><strong>Not</strong> an enclosing (<code>E</code>) scope for methods</td></tr>
+<tr><td style="text-align: left">Comprehensions</td><td style="text-align: left">Isolated scope</td><td style="text-align: left">Loop vars don’t leak (inlined in 3.12+ via PEP 709)</td></tr>
+<tr><td style="text-align: left">Fast locals</td><td style="text-align: left"><code>LOAD_FAST</code></td><td style="text-align: left">Array index lookup—faster than dict-based globals</td></tr>
+<tr><td style="text-align: left">Late binding</td><td style="text-align: left"><code>lambda i=i: ...</code></td><td style="text-align: left">Closures capture variables, not values</td></tr>
+<tr><td style="text-align: left">Partial methods</td><td style="text-align: left"><code>partialmethod</code></td><td style="text-align: left">Use <code>partialmethod</code> in classes; <code>partial</code> lacks <code>__get__</code></td></tr>
+<tr><td style="text-align: left"><code>del x</code></td><td style="text-align: left">Unbinds name <code>x</code></td><td style="text-align: left">Removes label from namespace, not object directly</td></tr>
+<tr><td style="text-align: left">PEP 649 / 749</td><td style="text-align: left"><code>__annotate__</code> / <code>annotationlib</code></td><td style="text-align: left">Deferred annotation evaluation (default in Python 3.14)</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Predict the Output (LEGB &amp; Compile-Time Scoping):</strong>
+Without running it first, predict what happens when <code>test()</code> is called:
+<pre><code class="language-python">x = 10
+def test():
+    print(x)
+    x = 20
+</code></pre>
+Then run it and fix it using a parameter or <code>global</code>.</li>
+<li><strong>Fix the Loop-Lambda Trap:</strong>
+Create a list of 5 functions <code>adders</code> where <code>adders[k](10)</code> returns <code>10 + k</code> for <code>k</code> in <code>0..4</code>.</li>
+<li><strong>Class Body Scope Quiz:</strong>
+Write a class <code>Counter</code> with <code>step = 2</code> in the class body and a method <code>next_val(self, n)</code> that returns <code>n + step</code>—demonstrate why bare <code>step</code> fails (or hits a global) and fix it using <code>self.step</code> or <code>Counter.step</code>.</li>
+<li><strong>Using <code>partialmethod</code>:</strong>
+Create a <code>Logger</code> class with <code>log(self, level: str, message: str)</code> and add <code>info</code> and <code>error</code> shortcut methods using <code>functools.partialmethod</code>.</li>
+</ol>
+<details>
+<summary><strong>Click to reveal sample solutions</strong></summary>
+<pre><code class="language-python"># 1. UnboundLocalError because `x = 20` marks x as local at compile time.
+x = 10
+def test_fixed():
+    global x
+    print(x)
+    x = 20
+
+# 2. Loop-Lambda Fix
+adders = [lambda n, k=k: n + k for k in range(5)]
+assert [fn(10) for fn in adders] == [10, 11, 12, 13, 14]
+
+# 3. Class Body Scope
+class Counter:
+    step = 2
+    def next_val(self, n: int) -&gt; int:
+        return n + self.step  # Must qualify with self.step or Counter.step!
+
+assert Counter().next_val(5) == 7
+
+# 4. partialmethod
+from functools import partialmethod
+
+class Logger:
+    def log(self, level: str, message: str) -&gt; str:
+        return f"[{level}] {message}"
+
+    info = partialmethod(log, "INFO")
+    error = partialmethod(log, "ERROR")
+
+logger = Logger()
+assert logger.info("Started") == "[INFO] Started"
+assert logger.error("Crashed") == "[ERROR] Crashed"
+</code></pre>
+</details>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 5, verify you can answer “Yes” to every question below:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I trace any variable lookup using <strong>LEGB</strong> and explain when <code>global</code> vs <code>nonlocal</code> is required?</li>
+<li><input disabled="" type="checkbox"> Can I explain why scopes are decided at <strong>compile time</strong> while names are bound at <strong>runtime</strong>, and how that causes <code>UnboundLocalError</code>?</li>
+<li><input disabled="" type="checkbox"> Can I explain why class bodies are <strong>not</strong> enclosing scopes for methods, and why comprehensions have isolated scopes (including PEP 709)?</li>
+<li><input disabled="" type="checkbox"> Do I know why <strong>fast locals</strong> (<code>LOAD_FAST</code>) are faster than globals, what <code>locals()</code>, <code>globals()</code>, and <code>vars()</code> return (including PEP 667), and what <code>del</code> actually does?</li>
+<li><input disabled="" type="checkbox"> Can I spot and fix <strong>late binding</strong> in closures, use <code>partial</code> vs <code>partialmethod</code>, and explain <strong>PEP 649 &amp; PEP 749</strong> deferred annotations?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch05-python-memory-management.html">Chapter 5: Python Memory Management →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-02-objects-data-model-internals/ch03-the-python-data-model.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-02-objects-data-model-internals/ch05-python-memory-management.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-02-objects-data-model-internals/ch03-the-python-data-model.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-02-objects-data-model-internals/ch05-python-memory-management.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

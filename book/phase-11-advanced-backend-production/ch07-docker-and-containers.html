@@ -1,0 +1,693 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 7: Docker and Containers - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-7-docker-and-containers"><a class="header" href="#chapter-7-docker-and-containers">Chapter 7: Docker and Containers</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch06-distributed-systems-fundamentals.html">← Chapter 6: Distributed Systems Fundamentals</a> | <a href="./README.html">Phase 11 Home</a> | <a href="./ch08-deployment-and-infrastructure.html">Chapter 8: Deployment and Infrastructure →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>You have built a FastAPI app on your laptop with Python 3.13, Postgres 16, Redis 7, and a Celery worker. Everything passes locally. Then you deploy it to a Linux server running Python 3.10 with a missing C library, an older Redis, and a different timezone—and it crashes on startup.</p>
+<p><strong>Docker and containers</strong> solve the <em>“it works on my machine”</em> problem permanently by packaging your FastAPI code, Python interpreter, <code>uv</code>-locked dependencies, and OS libraries into a single, portable, reproducible unit that runs identically on your laptop, in CI/CD, and in production.</p>
+<p>In this chapter, you’ll learn how to containerize a <strong>FastAPI</strong> production stack the right way:</p>
+<ul>
+<li><strong>Why containers exist</strong> and <strong>Virtual Machines vs. Containers</strong>.</li>
+<li><strong>Images, containers, Dockerfiles</strong>, and <strong>layer caching</strong> (<code>uv.lock</code> + <code>pyproject.toml</code> before <code>src/</code>).</li>
+<li><strong>Named volumes</strong> for databases and <strong>Docker bridge networks</strong> (<code>redis:6379</code>, <code>postgres:5432</code>).</li>
+<li><strong>Docker Compose</strong> (<code>compose.yaml</code>) for FastAPI + Postgres + Redis + Celery + <strong>Health checks</strong>.</li>
+<li><strong>Multi-stage builds with <code>uv</code></strong> (<code>ghcr.io/astral-sh/uv</code> -&gt; <code>python:3.13-slim</code>).</li>
+<li><strong>Python image best practices</strong> (<code>slim</code> vs. Alpine <code>musl</code>, non-root user, <code>PYTHONUNBUFFERED=1</code>, PID 1 &amp; <code>SIGTERM</code>).</li>
+<li><strong>Environment configuration</strong> (<code>.dockerignore</code>, never <code>COPY .env</code>) and <strong>image security scanning</strong> (<code>trivy</code>, <code>docker scout</code>).</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are familiar with:</p>
+<ul>
+<li><strong>FastAPI + Uvicorn basics</strong> (<a href="../phase-10-backend-frameworks/ch01-fastapi-and-asgi-introduction.html">Phase 10, Chapter 1</a>).</li>
+<li><strong><code>uv</code> project &amp; lockfile workflow</strong> (<code>pyproject.toml</code>, <code>uv.lock</code>).</li>
+<li><strong>Postgres, Redis, and Celery</strong> (<a href="./ch03-background-jobs-with-celery-and-friends.html">Chapter 3: Background Jobs with Celery and Friends</a>).</li>
+</ul>
+<p>Make sure you have <strong>Docker Engine</strong> (or Docker Desktop / OrbStack) installed with the <code>docker compose</code> plugin:</p>
+<pre><code class="language-bash">docker --version
+docker compose version
+</code></pre>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-why-containers-exist"><a class="header" href="#31-why-containers-exist">3.1 Why Containers Exist</a></h3>
+<ul>
+<li><strong>Analogy:</strong> Moving a house plant without a pot means digging up its roots and hoping the new soil matches. Putting it in a <strong>pot</strong> means the plant brings its own soil everywhere it goes.</li>
+<li><strong>What it is:</strong> Software depends on exact Python versions, system C libraries (like <code>libpq</code> for Postgres), environment variables, and directory layouts. Containers bundle your FastAPI app together with its entire userspace environment so it behaves identically on macOS, Windows, GitHub Actions, and AWS Linux.</li>
+</ul>
+<h3 id="32-virtual-machines-vs-containers"><a class="header" href="#32-virtual-machines-vs-containers">3.2 Virtual Machines vs. Containers</a></h3>
+<ul>
+<li><strong>Analogy:</strong> A <strong>Virtual Machine (VM)</strong> is like renting an entire <strong>cargo ship</strong> just to carry your goods—it brings its own engine, crew, and hull (a full Guest OS). A <strong>Container</strong> is a standardized <strong>shipping container</strong>—dozens of containers share the same ship’s engine and hull (the <strong>Host Linux Kernel</strong>) while staying isolated from one another.</li>
+<li><strong>What it is:</strong>
+<ul>
+<li><strong>Virtual Machine:</strong> Runs a <strong>Hypervisor</strong> that emulates hardware and boots a complete Guest OS (kernel + drivers + userspace) for every app. Slow to boot (tens of seconds), heavy on RAM/disk (gigabytes).</li>
+<li><strong>Container:</strong> Runs directly on the <strong>Host OS Kernel</strong> using Linux kernel isolation features (<strong>namespaces</strong> for process/network/filesystem isolation, and <strong>cgroups</strong> for CPU/RAM limits). Starts in milliseconds and adds near-zero overhead.</li>
+</ul>
+</li>
+</ul>
+<h3 id="33-images-and-containers"><a class="header" href="#33-images-and-containers">3.3 Images and Containers</a></h3>
+<ul>
+<li><strong>Analogy:</strong> An <strong>Image</strong> is a <strong>cookie cutter</strong> (or a class definition in Python). A <strong>Container</strong> is a <strong>cookie</strong> (a running instance of that class). You can stamp out 10 identical containers from 1 image.</li>
+<li><strong>What it is:</strong>
+<ul>
+<li><strong>Docker Image:</strong> An immutable, read-only template built from stacked filesystem layers (e.g., <code>python:3.13-slim</code> + installed packages + your <code>src/</code>).</li>
+<li><strong>Docker Container:</strong> A running (or stopped) instance of an image with a thin, <strong>ephemeral writable layer</strong> on top. When you delete the container, anything written to that thin layer vanishes.</li>
+</ul>
+</li>
+</ul>
+<h3 id="34-dockerfiles"><a class="header" href="#34-dockerfiles">3.4 Dockerfiles</a></h3>
+<ul>
+<li><strong>Analogy:</strong> A <strong>Dockerfile</strong> is a <strong>recipe card</strong> that tells Docker, step by step, how to bake an image.</li>
+<li><strong>What it is:</strong> A plain text file named <code>Dockerfile</code> with instructions like <code>FROM</code> (base image), <code>WORKDIR</code> (working directory), <code>COPY</code> (copy files in), <code>RUN</code> (execute build commands), <code>ENV</code> (set environment variables), <code>USER</code> (switch to non-root), and <code>CMD</code> (default startup command).</li>
+</ul>
+<h3 id="35-layers-and-layer-caching-for-dependencies"><a class="header" href="#35-layers-and-layer-caching-for-dependencies">3.5 Layers and Layer Caching for Dependencies</a></h3>
+<ul>
+<li><strong>Analogy:</strong> Building an image is like <strong>stacking Lego bricks</strong>. If you change a brick near the <em>bottom</em> of the stack, you have to rebuild every brick above it. If you only change the <em>top</em> brick, the bottom bricks stay cached and untouched.</li>
+<li><strong>What it is:</strong> Every <code>COPY</code> and <code>RUN</code> instruction creates a cached layer. If you <code>COPY . .</code> <em>before</em> running <code>uv sync</code>, then editing a single line in <code>src/main.py</code> invalidates the cache and forces Docker to re-download and re-install all Python packages! Instead, <strong>copy <code>pyproject.toml</code> and <code>uv.lock</code> first</strong>, run <code>uv sync</code>, and <code>COPY src/ ./src</code> <em>last</em>.</li>
+</ul>
+<h3 id="36-volumes-why-databases-need-named-volumes"><a class="header" href="#36-volumes-why-databases-need-named-volumes">3.6 Volumes (Why Databases Need Named Volumes)</a></h3>
+<ul>
+<li><strong>Analogy:</strong> Container storage is like a <strong>hotel whiteboard</strong>—housekeeping wipes it clean when you check out (<code>docker rm</code>). A <strong>Named Volume</strong> is a <strong>bank safe-deposit box</strong> outside the hotel that persists even if the hotel is torn down and rebuilt.</li>
+<li><strong>What it is:</strong>
+<ul>
+<li><strong>Ephemeral container layer:</strong> Destroyed when the container is removed. Fine for stateless FastAPI app servers; <strong>catastrophic for Postgres or Redis</strong>.</li>
+<li><strong>Bind Mount (<code>./src:/app/src</code>):</strong> Maps a host folder directly into the container—great for local hot-reload development.</li>
+<li><strong>Named Volume (<code>pgdata:/var/lib/postgresql/data</code>):</strong> Managed by Docker on the host disk, survives <code>docker compose down</code>, and gives Postgres fast, reliable persistent storage.</li>
+</ul>
+</li>
+</ul>
+<h3 id="37-networks-docker-bridge-dns"><a class="header" href="#37-networks-docker-bridge-dns">3.7 Networks (Docker Bridge DNS)</a></h3>
+<ul>
+<li><strong>Analogy:</strong> Inside a container, <code>localhost</code> (<code>127.0.0.1</code>) means <em>“talk to myself”</em>—like dialing your own phone extension. Docker Compose puts all services on a shared <strong>private office switchboard</strong> (a bridge network) where you call teammates by their <strong>service name</strong>.</li>
+<li><strong>What it is:</strong> Docker runs an internal DNS server on custom bridge networks. If your <code>compose.yaml</code> defines services named <code>postgres</code> and <code>redis</code>, your FastAPI app connects to:
+<ul>
+<li><code>postgresql+asyncpg://app:secret@postgres:5432/appdb</code></li>
+<li><code>redis://redis:6379/0</code>
+Using <code>localhost</code> inside the FastAPI container will fail with <code>Connection refused</code> because Postgres is in a <em>different</em> container!</li>
+</ul>
+</li>
+</ul>
+<h3 id="38-docker-compose-composeyaml"><a class="header" href="#38-docker-compose-composeyaml">3.8 Docker Compose (<code>compose.yaml</code>)</a></h3>
+<ul>
+<li><strong>Analogy:</strong> Running <code>docker run</code> four times with long flags is like <strong>conducting four musicians individually</strong>. <code>compose.yaml</code> is the <strong>musical score</strong> that starts, wires, and stops the whole orchestra with one command (<code>docker compose up</code>).</li>
+<li><strong>What it is:</strong> A declarative YAML file defining multi-container applications (FastAPI API, Celery worker, Postgres, Redis), their networks, volumes, environment variables, and startup dependencies.</li>
+</ul>
+<h3 id="39-health-checks-healthcheck-and-service_healthy"><a class="header" href="#39-health-checks-healthcheck-and-service_healthy">3.9 Health Checks (<code>HEALTHCHECK</code> and <code>service_healthy</code>)</a></h3>
+<ul>
+<li><strong>Analogy:</strong> Waiting for Postgres to start with <code>depends_on</code> alone is like <strong>knocking on a restaurant door the second the lights turn on</strong>—the chef hasn’t even turned on the stove yet. A <strong>health check</strong> waits until the chef yells <em>“Kitchen is open!”</em></li>
+<li><strong>What it is:</strong> <code>depends_on</code> by default only waits for the container <em>process</em> to start, not for Postgres to finish initializing or accept TCP connections. Adding a <code>healthcheck</code> (<code>pg_isready</code>, <code>redis-cli ping</code>, or HTTP <code>/healthz</code>) plus <code>condition: service_healthy</code> ensures FastAPI and Celery only start once Postgres and Redis are truly ready.</li>
+</ul>
+<h3 id="310-multi-stage-builds-with-uv"><a class="header" href="#310-multi-stage-builds-with-uv">3.10 Multi-Stage Builds with <code>uv</code></a></h3>
+<ul>
+<li><strong>Analogy:</strong> When baking a cake, you use mixing bowls, measuring cups, and an oven—but you <strong>don’t serve the oven on the dinner plate</strong>.</li>
+<li><strong>What it is:</strong> A <strong>multi-stage Dockerfile</strong> uses a heavy <strong>builder stage</strong> (<code>ghcr.io/astral-sh/uv:python3.13-bookworm-slim</code> or <code>uv</code> binary + build tools) to resolve and compile Python dependencies into a <code>.venv</code>, then copies <em>only</em> <code>/app/.venv</code> and <code>src/</code> into a clean, tiny <strong><code>python:3.13-slim</code> runtime stage</strong>. You get faster builds, smaller images (often 150 MB instead of 1 GB+), and a smaller attack surface.</li>
+</ul>
+<h3 id="311-python-image-best-practices"><a class="header" href="#311-python-image-best-practices">3.11 Python Image Best Practices</a></h3>
+<ul>
+<li><strong><code>python:3.13-slim</code> vs. Alpine:</strong> Always prefer <code>-slim</code> (Debian) over <code>-alpine</code> for Python backends.</li>
+<li><strong>Non-root user:</strong> Containers run as <code>root</code> by default. Create a dedicated <code>appuser</code> and switch to <code>USER appuser</code> so an <strong>RCE</strong> (<em>Remote Code Execution</em>) bug in your app doesn’t grant root inside the container.</li>
+<li><strong><code>PYTHONUNBUFFERED=1</code>:</strong> Forces Python to flush <code>stdout</code>/<code>stderr</code> immediately instead of buffering in memory, so FastAPI logs appear in <code>docker logs</code> in real time—especially if the container crashes.</li>
+<li><strong>PID 1 &amp; <code>SIGTERM</code>:</strong> Always use JSON exec-form <code>CMD ["uvicorn", ...]</code> instead of shell-form <code>CMD uvicorn ...</code> so Uvicorn receives <code>SIGTERM</code> directly and drains in-flight requests cleanly.</li>
+</ul>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): Why Alpine Breaks Python Wheels &amp; How PID 1 Swallows <code>SIGTERM</code></strong></p>
+<p><strong>1. Alpine (<code>musl</code>) vs. Debian (<code>glibc</code>):</strong> Most pre-built Python binary wheels on PyPI (<code>manylinux</code>) are compiled against <strong>glibc</strong> (used by Debian/Ubuntu/<code>-slim</code>). Alpine Linux uses <strong>musl libc</strong>, which is incompatible with standard <code>manylinux</code> wheels (though <code>musllinux</code> wheels exist for some packages, many still lack them). When <code>uv</code> or <code>pip</code> can’t find a matching wheel on Alpine, it falls back to downloading source tarballs and compiling C/Rust extensions (<code>pydantic-core</code>, <code>cryptography</code>, <code>asyncpg</code>, <code>numpy</code>) from scratch—requiring <code>gcc</code>, <code>musl-dev</code>, and <code>cargo</code>, turning a 10-second build into a 10-minute build and often producing a <em>larger</em> image than <code>python:3.13-slim</code>.</p>
+<p><strong>2. PID 1 and <code>SIGTERM</code>:</strong> In Linux, <strong>PID 1</strong> (the first process in a container) has special signal-handling rules: the kernel ignores default <code>SIGTERM</code> handlers unless the process explicitly registers one. Worse, if you write shell-form <code>CMD uvicorn app.main:app</code>, Docker wraps it in <code>/bin/sh -c "uvicorn app.main:app"</code>. Here, <code>/bin/sh</code> is PID 1, and <code>/bin/sh</code> <strong>does not forward <code>SIGTERM</code></strong> to child processes. When you run <code>docker stop</code>, Docker waits 10 seconds, gives up, and sends <code>SIGKILL</code>—killing Uvicorn mid-request and dropping client connections. Using exec-form <code>CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]</code> makes <code>uvicorn</code> PID 1 directly so it handles <code>SIGTERM</code> and shuts down gracefully.</p>
+</blockquote>
+<h3 id="312-environment-configuration"><a class="header" href="#312-environment-configuration">3.12 Environment Configuration</a></h3>
+<ul>
+<li><strong>Analogy:</strong> Never <strong>print your house key onto the front door</strong> of every shipping container. Hand the key to the driver only when the container arrives at its destination.</li>
+<li><strong>What it is:</strong> Never <code>COPY .env</code> into your Docker image—anyone who pulls the image from a registry can extract <code>.env</code> from the image layers. Exclude <code>.env</code> in <code>.dockerignore</code>, and inject secrets at <strong>runtime</strong> via <code>env_file:</code> in <code>compose.yaml</code> (local dev) or <code>environment</code> / Secrets Manager in production.</li>
+</ul>
+<h3 id="313-container-security-and-image-scanning"><a class="header" href="#313-container-security-and-image-scanning">3.13 Container Security and Image Scanning</a></h3>
+<ul>
+<li><strong>What it is:</strong> Even slim base images contain OS packages (<code>openssl</code>, <code>glibc</code>, <code>zlib</code>) that occasionally have <strong>CVEs</strong> (<em>Common Vulnerabilities and Exposures</em>). Tools like <strong><code>trivy</code></strong> and <strong><code>docker scout</code></strong> scan your built image layers against vulnerability databases so you can catch critical CVEs in CI before deploying.</li>
+</ul>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<h3 id="multi-stage-uv-build--docker-compose-network"><a class="header" href="#multi-stage-uv-build--docker-compose-network">Multi-Stage <code>uv</code> Build &amp; Docker Compose Network</a></h3>
+<p>Below is how a multi-stage <code>uv</code> Dockerfile produces a lean runtime image, and how Compose wires that image into an isolated bridge network with persistent named volumes:</p>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph Builder["Stage 1: Builder (uv + python:3.13-slim)"]
+        B1["COPY pyproject.toml uv.lock"] --&gt; B2["RUN uv sync --locked --no-install-project"]
+        B2 --&gt; B3["COPY src/ + uv sync --locked"]
+    end
+
+    subgraph Runtime["Stage 2: Runtime (python:3.13-slim)"]
+        R1["COPY --from=builder /app/.venv"] --&gt; R2["COPY --from=builder /app/src"]
+        R2 --&gt; R3["USER appuser + CMD uvicorn"]
+    end
+
+    Builder --&gt;|"Clean .venv + src (no uv/gcc)"| Runtime
+</code></pre>
+<p>And at runtime under <code>docker compose up</code>, every service joins a shared bridge network with automatic DNS resolution:</p>
+<pre><code class="language-mermaid">flowchart TD
+    Client["Host Browser / curl (localhost:8000)"] --&gt;|"Port 8000:8000"| API["api (FastAPI + Uvicorn)"]
+
+    subgraph Net["Docker Bridge Network (app-net)"]
+        API --&gt;|"postgresql+asyncpg://postgres:5432/app"| PG["postgres (PostgreSQL 16)"]
+        API --&gt;|"redis://redis:6379/0"| RD["redis (Redis 7)"]
+        Worker["worker (Celery)"] --&gt;|"redis://redis:6379/0"| RD
+        Worker --&gt;|"postgresql+asyncpg://postgres:5432/app"| PG
+    end
+
+    PG --- VolPG[("Named Volume: pgdata")]
+    RD --- VolRD[("Named Volume: redisdata")]
+</code></pre>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="51-project-layout-and-fastapi-healthz-endpoint"><a class="header" href="#51-project-layout-and-fastapi-healthz-endpoint">5.1 Project Layout and FastAPI <code>/healthz</code> Endpoint</a></h3>
+<p>Assume a <code>src/</code> layout managed by <code>uv</code>:</p>
+<pre><code class="language-text">my-fastapi-app/
+├── pyproject.toml
+├── uv.lock
+├── .dockerignore
+├── .env              # Local only, NEVER copied into image
+├── Dockerfile
+├── compose.yaml
+└── src/
+    └── app/
+        ├── __init__.py
+        ├── main.py
+        └── worker.py
+</code></pre>
+<p>Let’s write <code>src/app/main.py</code> with a <code>/healthz</code> endpoint that Docker’s <code>HEALTHCHECK</code> and Compose can probe:</p>
+<pre><code class="language-python">import os
+from contextlib import asynccontextmanager
+from typing import Annotated
+
+import redis.asyncio as redis
+from fastapi import Depends, FastAPI, HTTPException, status
+
+
+REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379/0")
+DATABASE_URL = os.getenv("DATABASE_URL", "postgresql+asyncpg://app:secret@localhost:5432/appdb")
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    app.state.redis = redis.from_url(REDIS_URL, decode_responses=True)
+    yield
+    await app.state.redis.aclose()
+
+
+app = FastAPI(title="Containerized FastAPI", lifespan=lifespan)
+
+
+async def get_redis() -&gt; redis.Redis:
+    return app.state.redis
+
+
+@app.get("/healthz")
+async def healthz(r: Annotated[redis.Redis, Depends(get_redis)]) -&gt; dict[str, str]:
+    try:
+        await r.ping()
+    except Exception as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Redis unavailable",
+        ) from exc
+    return {"status": "ok"}
+
+
+@app.get("/")
+async def root() -&gt; dict[str, str]:
+    return {"message": "Hello from Dockerized FastAPI!"}
+</code></pre>
+<h3 id="52-dockerignore-critical-for-security--cache-speed"><a class="header" href="#52-dockerignore-critical-for-security--cache-speed">5.2 <code>.dockerignore</code> (Critical for Security &amp; Cache Speed)</a></h3>
+<p>Create <code>.dockerignore</code> in the project root so Docker never sends <code>.venv</code>, <code>.git</code>, or <code>.env</code> into the build context:</p>
+<pre><code class="language-text">.git
+.gitignore
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.env
+.env.*
+!.env.example
+</code></pre>
+<h3 id="53-production-multi-stage-dockerfile-with-uv"><a class="header" href="#53-production-multi-stage-dockerfile-with-uv">5.3 Production Multi-Stage <code>Dockerfile</code> with <code>uv</code></a></h3>
+<p>This <code>Dockerfile</code> uses <code>ghcr.io/astral-sh/uv</code> in the builder stage, caches dependencies before copying <code>src/</code>, compiles bytecode for faster startup, runs as a non-root user, includes a <code>HEALTHCHECK</code>, and uses exec-form <code>CMD</code>:</p>
+<pre><code class="language-dockerfile"># syntax=docker/dockerfile:1
+
+# --- Stage 1: Builder ---
+FROM ghcr.io/astral-sh/uv:python3.13-bookworm-slim AS builder
+
+ENV UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy
+
+WORKDIR /app
+
+# 1. Copy ONLY lockfile and project manifest first for layer caching
+COPY pyproject.toml uv.lock ./
+
+# 2. Install dependencies into /app/.venv (without the project itself yet)
+# --locked: fail if uv.lock is out of date; --no-install-project: deps only; --no-dev: omit dev tools
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv sync --locked --no-install-project --no-dev
+
+# 3. Now copy source code (changes here won't re-run step 2!)
+COPY src/ ./src/
+
+# 4. Install the project itself into /app/.venv (--no-editable: copy package into venv for runtime)
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv sync --locked --no-dev --no-editable
+
+
+# --- Stage 2: Runtime ---
+FROM python:3.13-slim-bookworm AS runtime
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PATH="/app/.venv/bin:$PATH"
+
+WORKDIR /app
+
+# Create a non-root user and group
+RUN groupadd --system --gid 1001 appgroup &amp;&amp; \
+    useradd --system --uid 1001 --gid appgroup --no-create-home appuser
+
+# Copy virtual environment and source code from builder
+COPY --from=builder --chown=appuser:appgroup /app/.venv /app/.venv
+COPY --from=builder --chown=appuser:appgroup /app/src /app/src
+
+USER appuser
+
+EXPOSE 8000
+
+# Container-level health check using Python's stdlib (no curl needed!)
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+    CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz')"]
+
+# Exec-form CMD so uvicorn is PID 1 and handles SIGTERM gracefully
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+</code></pre>
+<p>Notice two clever production touches here:</p>
+<ol>
+<li>Using <code>python -c "import urllib.request; ..."</code> in <code>HEALTHCHECK</code> avoids installing <code>curl</code> into the runtime image, keeping the image smaller and with fewer CVEs.</li>
+<li>Putting <code>/app/.venv/bin</code> on <code>PATH</code> means <code>CMD ["uvicorn", ...]</code> runs directly from the virtual environment without needing <code>uv</code> in the runtime stage.</li>
+</ol>
+<h3 id="54-composeyaml-fastapi--postgres--redis--celery-worker"><a class="header" href="#54-composeyaml-fastapi--postgres--redis--celery-worker">5.4 <code>compose.yaml</code> (FastAPI + Postgres + Redis + Celery Worker)</a></h3>
+<pre><code class="language-yaml">services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-secret}
+      POSTGRES_DB: ${POSTGRES_DB:-appdb}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-app} -d ${POSTGRES_DB:-appdb}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - app-net
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - app-net
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false  # Compose v2.24+: skip if .env hasn't been created yet
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-app}:${POSTGRES_PASSWORD:-secret}@postgres:5432/${POSTGRES_DB:-appdb}
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - app-net
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    command: ["celery", "-A", "app.worker:celery_app", "worker", "--loglevel=info"]
+    env_file:
+      - path: .env
+        required: false  # Compose v2.24+: skip if .env hasn't been created yet
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-app}:${POSTGRES_PASSWORD:-secret}@postgres:5432/${POSTGRES_DB:-appdb}
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - app-net
+
+volumes:
+  pgdata:
+  redisdata:
+
+networks:
+  app-net:
+    driver: bridge
+</code></pre>
+<h3 id="55-scanning-your-image-for-vulnerabilities-trivy--docker-scout"><a class="header" href="#55-scanning-your-image-for-vulnerabilities-trivy--docker-scout">5.5 Scanning Your Image for Vulnerabilities (<code>trivy</code> &amp; <code>docker scout</code>)</a></h3>
+<p>Build and scan your image before pushing it to a registry:</p>
+<pre><code class="language-bash"># Build the image
+docker build -t my-fastapi-app:0.1.0 .
+
+# Scan with Trivy (fails if HIGH or CRITICAL CVEs are found)
+trivy image --severity HIGH,CRITICAL my-fastapi-app:0.1.0
+
+# Or scan with Docker Scout (built into modern Docker CLI)
+docker scout cves my-fastapi-app:0.1.0
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Copying the whole repo before installing dependencies:</strong> Writing <code>COPY . .</code> then <code>RUN uv sync</code> breaks layer caching—every single Python file edit forces a full dependency reinstall. Always copy <code>pyproject.toml</code> and <code>uv.lock</code> first.</li>
+<li><strong>Using <code>localhost</code> to connect to Postgres/Redis inside Docker:</strong> Inside the <code>api</code> container, <code>localhost:5432</code> refers to the <code>api</code> container itself. Use the Compose service hostname: <code>postgres:5432</code> and <code>redis:6379</code>.</li>
+<li><strong>Forgetting a named volume for Postgres:</strong> Running Postgres without <code>pgdata:/var/lib/postgresql/data</code> wipes your entire database every time <code>docker compose down</code> runs.</li>
+<li><strong>Baking <code>.env</code> into the image:</strong> If <code>.env</code> isn’t in <code>.dockerignore</code> and you run <code>COPY . .</code>, your database passwords and API keys are permanently embedded in the image layers.</li>
+<li><strong>Using shell-form <code>CMD uvicorn ...</code>:</strong> Spawns <code>/bin/sh</code> as PID 1, swallowing <code>SIGTERM</code> and causing 10-second <code>SIGKILL</code> delays on every deployment. Always use exec-form <code>CMD ["uvicorn", ...]</code>.</li>
+<li><strong>Picking <code>python:3.13-alpine</code> by default:</strong> Triggers <code>musl</code> wheel mismatches and slow C/Rust builds. Use <code>python:3.13-slim-bookworm</code>.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>Identical Dev-to-Prod Parity:</strong> Engineers run <code>docker compose up --watch</code> locally (with Postgres, Redis, and Celery) and ship the exact same <code>Dockerfile</code> image to AWS ECS Fargate, Google Cloud Run, or Kubernetes.</li>
+<li><strong>Image Size Optimization:</strong> Switching from a single-stage <code>python:3.13</code> image (~1.05 GB) to a multi-stage <code>uv</code> + <code>python:3.13-slim-bookworm</code> image (~160–220 MB) cuts CI push/pull times and ECS container startup latency by 5x.</li>
+<li><strong>CI Security Gates:</strong> Production teams run <code>trivy image --exit-code 1 --severity CRITICAL</code> in GitHub Actions so vulnerable OS packages never reach production registries.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept / Command</th><th style="text-align: left">What It Does</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>docker build -t app:latest .</code></td><td style="text-align: left">Build an image from <code>Dockerfile</code> in current directory</td></tr>
+<tr><td style="text-align: left"><code>docker compose up -d --build</code></td><td style="text-align: left">Rebuild and start all Compose services in background</td></tr>
+<tr><td style="text-align: left"><code>docker compose logs -f api</code></td><td style="text-align: left">Stream live logs from the <code>api</code> service</td></tr>
+<tr><td style="text-align: left"><code>docker compose down</code></td><td style="text-align: left">Stop and remove containers/networks (keeps named volumes)</td></tr>
+<tr><td style="text-align: left"><code>docker compose down -v</code></td><td style="text-align: left">Stop and <strong>delete named volumes</strong> (wipes DB data!)</td></tr>
+<tr><td style="text-align: left"><code>docker exec -it &lt;id&gt; sh</code></td><td style="text-align: left">Open a shell inside a running container for debugging</td></tr>
+<tr><td style="text-align: left"><code>PYTHONUNBUFFERED=1</code></td><td style="text-align: left">Flush Python logs immediately to Docker <code>stdout</code></td></tr>
+<tr><td style="text-align: left"><code>CMD ["uvicorn", ...]</code></td><td style="text-align: left">Exec-form so Uvicorn is PID 1 and handles <code>SIGTERM</code></td></tr>
+<tr><td style="text-align: left"><code>condition: service_healthy</code></td><td style="text-align: left">Wait for <code>healthcheck</code> to pass before starting dependent service</td></tr>
+<tr><td style="text-align: left"><code>trivy image &lt;tag&gt;</code></td><td style="text-align: left">Scan image layers for OS and Python CVEs</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Layer Cache Test:</strong> Build the multi-stage <code>Dockerfile</code> from Section 5.3, then add a comment to <code>src/app/main.py</code> and run <code>docker build</code> again. Observe which layers say <code>CACHED</code> and confirm <code>uv sync --locked --no-install-project</code> is skipped.</li>
+<li><strong>Compose Networking &amp; Persistence:</strong> Run <code>docker compose up -d</code>, insert a row into Postgres, run <code>docker compose down</code>, then <code>docker compose up -d</code> again. Verify the row is still there because of the <code>pgdata</code> named volume.</li>
+<li><strong>Graceful Shutdown Check:</strong> Run <code>docker compose stop api</code> and watch the logs. Verify Uvicorn logs <code>Shutting down</code> immediately rather than hanging for 10 seconds.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on, make sure you can answer:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Why do containers start in milliseconds compared to virtual machines?</li>
+<li><input disabled="" type="checkbox"> Why must <code>pyproject.toml</code> and <code>uv.lock</code> be copied <em>before</em> <code>src/</code> in a <code>Dockerfile</code>?</li>
+<li><input disabled="" type="checkbox"> Why does <code>localhost:6379</code> fail inside a FastAPI container when Redis is in another container?</li>
+<li><input disabled="" type="checkbox"> What happens to Postgres data on <code>docker compose down</code> if you forget a named volume?</li>
+<li><input disabled="" type="checkbox"> Why do we use <code>python:3.13-slim</code> instead of Alpine, and exec-form <code>CMD</code> instead of shell-form?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch08-deployment-and-infrastructure.html">Chapter 8: Deployment and Infrastructure →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-11-advanced-backend-production/ch06-distributed-systems-fundamentals.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-11-advanced-backend-production/ch08-deployment-and-infrastructure.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-11-advanced-backend-production/ch06-distributed-systems-fundamentals.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-11-advanced-backend-production/ch08-deployment-and-infrastructure.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

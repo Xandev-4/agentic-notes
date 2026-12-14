@@ -1,0 +1,596 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 8: CPython Internals Deep Dive - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-8-cpython-internals-deep-dive"><a class="header" href="#chapter-8-cpython-internals-deep-dive">Chapter 8: CPython Internals Deep Dive</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch07-process-and-os-interaction.html">← Chapter 7: Process and OS Interaction</a> | <a href="./README.html">Phase 8 Home</a> | <a href="./ch09-performance-and-profiling-in-python.html">Chapter 9: Performance and Profiling in Python →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Up to now, we have treated Python as a black box that executes <code>.py</code> files. In this chapter, we lift the hood on <strong>CPython</strong> (the standard C implementation of Python) in <strong>Python 3.13 / 3.14</strong>.</p>
+<p>You do <strong>not</strong> need to memorize C structs to write great FastAPI backends! Instead, understanding how CPython compiles code, stores objects in memory, counts references, specializes bytecode, and runs the eval loop makes every performance characteristic — from <code>dict</code> memory usage and startup time to <code>sys.monitoring</code>, free-threading (PEP 703), and the copy-and-patch JIT (PEP 744) — click into place.</p>
+<p>Where sections dive into C structs or build flags, look for the <strong><code>Deep Dive (Optional / Skim for Now)</code></strong> callouts so you can skim them on a first pass and revisit when needed.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, you should be familiar with:</p>
+<ul>
+<li>Basic CPython runtime concepts (<code>sys</code>, <code>.so</code>/<code>.pyd</code>, GIL) from <a href="./ch01-python-runtime-architecture.html">Chapter 1: Python Runtime Architecture</a>.</li>
+<li>Python data structures (<code>dict</code>, <code>list</code>, <code>str</code>), decorators, and classes.</li>
+<li>Basic familiarity with <code>sys.monitoring</code> / <code>excepthook</code> from <a href="./ch05-signals-events-and-hooks.html">Chapter 5: Signals, Events and Hooks</a>.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-the-object-model-in-c-pyobject-and-pytypeobject"><a class="header" href="#31-the-object-model-in-c-pyobject-and-pytypeobject">3.1 The Object Model in C: <code>PyObject</code> and <code>PyTypeObject</code></a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> Every value in Python — an <code>int</code>, a <code>str</code>, a function, even a module — is a C struct on the heap starting with <code>PyObject</code>.</p>
+</blockquote>
+<p>Think of <strong><code>PyObject</code></strong> as a <strong>universal shipping box</strong> with two labels on the outside:</p>
+<ol>
+<li><strong><code>ob_refcnt</code></strong>: How many variables or containers currently point to this box.</li>
+<li><strong><code>ob_type</code></strong>: A pointer to the <strong><code>PyTypeObject</code></strong> blueprint (the “instruction manual” for that type — e.g., <code>PyLong_Type</code> for <code>int</code>, <code>PyUnicode_Type</code> for <code>str</code>).</li>
+</ol>
+<p><code>PyTypeObject</code> holds function pointers for everything the type can do: <code>tp_name</code> (<code>"int"</code>), <code>tp_dealloc</code> (how to free it), <code>tp_repr</code>, <code>tp_methods</code>, and number/sequence/mapping slot tables. Variable-sized objects like <code>list</code>, <code>bytes</code>, and <code>tuple</code> start with <code>PyVarObject</code>, which adds <code>ob_size</code> (the item count).</p>
+<h3 id="32-reference-counting-in-c-py_incref-and-py_decref"><a class="header" href="#32-reference-counting-in-c-py_incref-and-py_decref">3.2 Reference Counting in C (<code>Py_INCREF</code> and <code>Py_DECREF</code>)</a></h3>
+<p>Imagine a <strong>library book with a sticky note</strong> counting how many people currently have it checked out:</p>
+<ul>
+<li>When a new variable or <code>list</code> holds a reference to an object, CPython calls <strong><code>Py_INCREF(obj)</code></strong> (<code>ob_refcnt++</code>).</li>
+<li>When a variable goes out of scope or is deleted, CPython calls <strong><code>Py_DECREF(obj)</code></strong> (<code>ob_refcnt--</code>).</li>
+<li>The instant <code>ob_refcnt</code> hits <strong><code>0</code></strong>, CPython immediately calls <code>tp_dealloc</code> to free the object — deterministic cleanup!</li>
+</ul>
+<p>In <strong>Python 3.12+</strong>, singleton/common objects like <code>None</code>, <code>True</code>, <code>False</code>, and small integers (<code>-5..256</code>) are <strong>immortal</strong> (their refcount has a special high bit so <code>Py_INCREF</code>/<code>Py_DECREF</code> never mutates them, avoiding <strong>cache-line bouncing</strong> — CPU cores invalidating each other’s L1/L2 cache lines whenever a shared counter is modified).</p>
+<h3 id="33-the-compile-pipeline-in-detail"><a class="header" href="#33-the-compile-pipeline-in-detail">3.3 The Compile Pipeline in Detail</a></h3>
+<p>CPython does <strong>not</strong> interpret raw <code>.py</code> text line-by-line. Before a single instruction runs, CPython transforms your source code through a 6-stage pipeline:</p>
+<ol>
+<li><strong>Tokenizer / Lexer</strong>: Splits text into tokens (<code>DEF</code>, <code>NAME</code>, <code>OP</code>, <code>INDENT</code>, <code>NEWLINE</code>).</li>
+<li><strong>PEG Parser</strong> (<code>Parser/parser.c</code>): Validates grammar and builds a <strong>Concrete/Abstract Syntax Tree (AST)</strong> (accessible via <code>ast.parse()</code>).</li>
+<li><strong>Symbol Table (<code>symtable</code>)</strong>: Determines variable scopes (<code>local</code>, <code>global</code>, <code>free</code>/<code>cell</code> closures).</li>
+<li><strong>Control Flow Graph (CFG) &amp; Optimizer</strong>: Performs constant folding (e.g., <code>60 * 60</code> becomes <code>3600</code>) and jump optimization.</li>
+<li><strong>Bytecode Compiler</strong>: Emits compact stack-machine instructions into a <strong><code>PyCodeObject</code></strong> (<code>__code__</code>).</li>
+<li><strong><code>.pyc</code> Cache</strong>: Writes the <code>PyCodeObject</code> to <code>__pycache__/</code> so future runs skip steps 1–5.</li>
+</ol>
+<h3 id="34-bytecode-and-opcodes-dis-opcode"><a class="header" href="#34-bytecode-and-opcodes-dis-opcode">3.4 Bytecode and Opcodes (<code>dis</code>, <code>opcode</code>)</a></h3>
+<p>Think of <strong>bytecode</strong> as <strong>assembly language for a virtual stack machine</strong>. Instead of CPU registers (<code>rax</code>, <code>rbx</code>), CPython pushes and pops values on an <strong>operand stack</strong>.</p>
+<ul>
+<li>Use <strong><code>dis.dis(fn)</code></strong> to inspect any function’s bytecode (<code>LOAD_FAST</code>, <code>LOAD_CONST</code>, <code>BINARY_OP</code>, <code>CALL</code>, <code>RETURN_VALUE</code>).</li>
+<li>Use the <strong><code>opcode</code></strong> module (<code>opcode.opmap</code>) to see numeric opcode IDs (1 byte opcode + 1 byte <code>oparg</code> = 2-byte instructions in modern CPython).</li>
+<li>A <code>PyCodeObject</code> stores: <code>co_code</code> (raw bytecode bytes), <code>co_consts</code> (constants tuple), <code>co_names</code> (attribute/global names), and <code>co_varnames</code> (local variable names).</li>
+</ul>
+<h3 id="35-the-eval-loop-and-frames-_pyinterpreterframe-lazy-pyframeobject"><a class="header" href="#35-the-eval-loop-and-frames-_pyinterpreterframe-lazy-pyframeobject">3.5 The Eval Loop and Frames (<code>_PyInterpreterFrame</code>, Lazy <code>PyFrameObject</code>)</a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> <code>Python/ceval.c</code> contains the giant dispatch loop (<code>_PyEval_EvalFrameDefault</code>) that executes bytecode instructions one by one.</p>
+</blockquote>
+<p>Every function call needs a <strong>scratchpad</strong> for its local variables, operand stack, and current instruction pointer (<code>instr_ptr</code>).</p>
+<ul>
+<li>In <strong>Python 3.11+</strong>, CPython allocates lightweight <strong><code>_PyInterpreterFrame</code></strong> structs on a contiguous per-thread C stack — <strong>avoiding heap allocations on every function call</strong>.</li>
+<li>The full Python-visible <strong><code>PyFrameObject</code></strong> (<code>sys._getframe()</code>, <code>inspect.currentframe()</code>, exception tracebacks) is created <strong>lazily</strong> only if code actually asks for it!</li>
+<li><strong>Python 3.14</strong> also adds an optional <strong>tail-call interpreter</strong> (chaining opcode handlers via tail calls so the CPU branch predictor sees per-opcode call sites) on supported C compilers, improving branch prediction over a single giant <code>switch</code>/<strong>computed-goto</strong> (compiler jump-table dispatch) loop.</li>
+</ul>
+<h3 id="36-specialization-and-inline-caches-pep-659"><a class="header" href="#36-specialization-and-inline-caches-pep-659">3.6 Specialization and Inline Caches (PEP 659)</a></h3>
+<p>Python is dynamically typed (<code>a + b</code> could add two <code>int</code>s, two <code>str</code>s, or two custom objects). Looking up <code>__add__</code> every iteration of a loop used to be slow.</p>
+<p>With <strong>PEP 659 (Specializing Adaptive Interpreter)</strong>:</p>
+<ul>
+<li>After a bytecode instruction runs a few times (“warms up”), CPython <strong>rewrites it in place</strong> to a type-specialized version: e.g., <code>BINARY_OP</code> becomes <code>BINARY_OP_ADD_INT</code>, <code>LOAD_ATTR</code> becomes <code>LOAD_ATTR_INSTANCE_VALUE</code>.</li>
+<li>Extra <strong>inline cache (<code>CACHE</code>)</strong> entries sit right after the opcode in <code>co_code</code> storing <strong>version tags</strong> (per-type or dict mutation counters that invalidate the cache if a class or dict changes) and offsets.</li>
+<li>If the type ever changes (e.g., a <code>float</code> suddenly arrives), it <strong>deoptimizes</strong> cleanly back to the generic opcode — zero correctness risk!</li>
+<li>Inspect with <code>dis.dis(fn, adaptive=True, show_caches=True)</code>.</li>
+</ul>
+<h3 id="37-memory-allocators-pymalloc-and-mimalloc"><a class="header" href="#37-memory-allocators-pymalloc-and-mimalloc">3.7 Memory Allocators: <code>pymalloc</code> and <code>mimalloc</code></a></h3>
+<p>Calling the OS <code>malloc()</code>/<code>free()</code> for millions of tiny 32-byte Python objects would be too slow.</p>
+<ul>
+<li><strong><code>pymalloc</code></strong> (CPython’s small-object allocator for objects &lt;= 512 bytes): Requests <strong>Arenas</strong> (256 KB / 1 MiB) from the OS, divides them into <strong>Pools</strong> (4 KB / 16 KB, each serving one fixed size class), and hands out <strong>Blocks</strong> (8-byte or 16-byte aligned). Zero fragmentation for small objects.</li>
+<li><strong><code>mimalloc</code></strong> (introduced in <strong>Python 3.13</strong>): A modern, thread-safe allocator by Microsoft Research. It is <strong>required for free-threaded (<code>--disable-gil</code>) builds</strong> (where multiple threads allocate simultaneously without a global lock) and reduces lock contention and memory overhead.</li>
+</ul>
+<h3 id="38-dict-list-and-str-implementations"><a class="header" href="#38-dict-list-and-str-implementations">3.8 <code>dict</code>, <code>list</code>, and <code>str</code> Implementations</a></h3>
+<ul>
+<li><strong><code>dict</code> (Compact Dicts &amp; Key Sharing)</strong>: Since Python 3.6, dicts store a sparse integer index table (<code>dk_indices</code>) pointing into a dense array of <code>(hash, key, value)</code> entries (<code>dk_entries</code>). This cuts memory by ~20–25% and preserves insertion order. For class instances (<code>self.x</code>, <code>self.y</code>), <strong>Key Sharing (PEP 412)</strong> lets all instances of <code>User</code> share <strong>one</strong> <code>dk_keys</code> table while each instance only stores its own compact <code>dk_values</code> array!</li>
+<li><strong><code>list</code></strong>: A dynamic array of <strong><code>PyObject *</code> pointers</strong> (<code>ob_item</code>) with <strong>over-allocation</strong> (~12.5% extra slots on <code>append()</code>) so <code>append()</code> is <code>O(1)</code> amortized.</li>
+<li><strong><code>str</code> (PEP 393 Flexible String Representation)</strong>: Stores characters using the <strong>smallest fixed-width encoding</strong> that fits the string:
+<ul>
+<li><strong>1-byte</strong> (ASCII / Latin-1) — <code>"hello"</code> uses 1 byte per char!</li>
+<li><strong>2-byte</strong> (UCS-2) — <code>"café ☕"</code></li>
+<li><strong>4-byte</strong> (UCS-4) — <code>"🚀"</code></li>
+</ul>
+</li>
+</ul>
+<h3 id="39-garbage-collector-internals"><a class="header" href="#39-garbage-collector-internals">3.9 Garbage Collector Internals</a></h3>
+<p>Reference counting cannot free <strong>reference cycles</strong> (e.g., <code>a.child = b; b.parent = a</code> — both refcounts stay <code>&gt;= 1</code> even when unreachable).</p>
+<p>CPython’s <strong>cyclic Garbage Collector (<code>gc</code>)</strong> tracks only <strong>container objects</strong> (<code>Py_TPFLAGS_HAVE_GC</code>, like <code>list</code>, <code>dict</code>, <code>tuple</code>, instances — never <code>int</code> or <code>str</code>):</p>
+<ul>
+<li>Historically organized into <strong>3 generations (<code>0</code>, <code>1</code>, <code>2</code>)</strong> based on the generational hypothesis (“most objects die young”).</li>
+<li><strong>Python 3.13 / 3.14</strong> introduces <strong>incremental cyclic GC</strong> (moving from 3 generations toward young + incremental old collection) to eliminate long “stop-the-world” GC pauses in latency-sensitive servers.</li>
+</ul>
+<h3 id="310-import-machinery-internals"><a class="header" href="#310-import-machinery-internals">3.10 Import Machinery Internals</a></h3>
+<p>When you write <code>import httpx</code>:</p>
+<ol>
+<li>CPython checks <strong><code>sys.modules</code></strong> (a <code>dict</code> cache). If <code>"httpx"</code> is present, it returns immediately.</li>
+<li>Otherwise, it iterates through <strong><code>sys.meta_path</code></strong> finders (<code>BuiltinImporter</code>, <code>FrozenImporter</code>, <code>PathFinder</code>).</li>
+<li><code>PathFinder</code> scans <code>sys.path</code> and builds a <strong><code>ModuleSpec</code></strong> (<code>__spec__</code>).</li>
+<li>The <strong>Loader</strong> creates the module object, inserts it into <code>sys.modules</code> <em>before</em> executing its body (preventing infinite circular-import loops), and runs the bytecode (from <code>__pycache__/*.pyc</code> if the magic number and timestamp/hash match).</li>
+</ol>
+<h3 id="311-anatomy-of-a-c-extension"><a class="header" href="#311-anatomy-of-a-c-extension">3.11 Anatomy of a C Extension</a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> Libraries like <code>numpy</code>, <code>orjson</code>, and <code>uvloop</code> expose native C/Rust code to Python via the C API.</p>
+</blockquote>
+<p>Every CPython C extension follows a standard 4-part skeleton:</p>
+<ol>
+<li><code>#define PY_SSIZE_T_CLEAN</code> and <code>#include &lt;Python.h&gt;</code>.</li>
+<li>C functions taking <code>(PyObject *self, PyObject *args)</code> and returning <code>PyObject *</code> (using <code>PyArg_ParseTuple</code> and <code>PyLong_FromLong</code>).</li>
+<li>A <code>PyMethodDef</code> table mapping Python names to C function pointers, wrapped in a <code>PyModuleDef</code> struct.</li>
+<li>An entry point <code>PyMODINIT_FUNC PyInit_&lt;module_name&gt;(void)</code> returning <code>PyModule_Create(&amp;moduledef)</code>.</li>
+</ol>
+<h3 id="312-free-threading-design-pep-703"><a class="header" href="#312-free-threading-design-pep-703">3.12 Free-Threading Design (PEP 703)</a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> <strong>Python 3.13</strong> introduced experimental <strong>free-threaded builds (<code>python3.13t</code> / <code>--disable-gil</code>)</strong>, matured further in <strong>Python 3.14</strong>!</p>
+<p>Removing the GIL without crashing requires solving two hard problems:</p>
+<ol>
+<li><strong>Thread-safe refcounting</strong>: Naive atomic <code>Py_INCREF</code> on every read would destroy single-thread speed. <strong>Biased Reference Counting</strong> gives each object an “owning thread” that updates a local refcount non-atomically, while other threads use a shared atomic refcount.</li>
+<li><strong>Deferred Reference Counting</strong>: Globals, modules, and code objects skip refcount traffic during normal execution and are reclaimed safely during <strong>stop-the-world GC</strong> pauses.</li>
+<li><strong>Critical Sections</strong> (<code>Py_BEGIN_CRITICAL_SECTION</code>): Per-object locks protect <code>list</code>/<code>dict</code> mutations instead of one global lock. Check at runtime with <code>sys._is_gil_enabled()</code>.</li>
+</ol>
+</blockquote>
+<h3 id="313-the-copy-and-patch-jit-overview-pep-744"><a class="header" href="#313-the-copy-and-patch-jit-overview-pep-744">3.13 The Copy-and-Patch JIT Overview (PEP 744)</a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> <strong>Python 3.13</strong> introduced an experimental <strong>Copy-and-Patch JIT</strong> (<code>--enable-experimental-jit</code>, enabled at runtime with <code>PYTHON_JIT=1</code>). Think of it like assembling <strong>prefab wall panels</strong> instead of milling lumber on-site:</p>
+<ul>
+<li><strong>Tier 1</strong>: Standard bytecode runs and specializes via PEP 659.</li>
+<li><strong>Tier 2 Optimizer</strong>: Hot loops are translated into linear <strong>micro-operations (<code>uops</code>)</strong> and optimized (dead-code elimination, type-guard removal).</li>
+<li><strong>Copy-and-Patch</strong>: Instead of shipping a heavy LLVM compiler inside Python, CPython pre-compiles small C <strong>stencil templates</strong> (the prefab panels) for each <code>uop</code> at build time. At runtime, the JIT simply <strong>copies</strong> the machine-code bytes and <strong>patches</strong> in the exact memory addresses and constants!</li>
+</ul>
+</blockquote>
+<h3 id="314-subinterpreters-pep-684--pep-734"><a class="header" href="#314-subinterpreters-pep-684--pep-734">3.14 Subinterpreters (PEP 684 / PEP 734)</a></h3>
+<p>A <strong>subinterpreter</strong> is an isolated Python runtime inside the <em>same</em> OS process — each has its own <code>sys.modules</code>, globals, and builtins, while sharing the OS process memory.</p>
+<ul>
+<li><strong>PEP 684 (Python 3.12)</strong>: Gave each subinterpreter its <strong>own per-interpreter GIL</strong>, allowing true multi-core parallelism in one process without full free-threading!</li>
+<li><strong>PEP 734 (Python 3.14 <code>concurrent.interpreters</code> stdlib module; <code>_interpreters</code> in 3.13)</strong>: Provides a clean Python API to spawn subinterpreters and pass data safely via queues/channels or read-only <code>memoryview</code>s.</li>
+</ul>
+<h3 id="315-sysmonitoring-and-pep-669"><a class="header" href="#315-sysmonitoring-and-pep-669">3.15 <code>sys.monitoring</code> and PEP 669</a></h3>
+<p>As seen in <a href="./ch05-signals-events-and-hooks.html">Chapter 5</a>, older debuggers (<code>pdb</code>), profilers, and <code>coverage.py</code> used <code>sys.settrace()</code>, which called a Python callback on <strong>every single line</strong>, slowing code down by 10x–30x.</p>
+<p><strong>PEP 669 (<code>sys.monitoring</code>, Python 3.12+)</strong> replaces global tracing with <strong>zero-overhead event hooks</strong> injected directly into bytecode:</p>
+<ul>
+<li>Register a tool ID (<code>sys.monitoring.use_tool_id(0, "my_tracer")</code>).</li>
+<li>Enable only the exact events you care about (<code>LINE</code>, <code>CALL</code>, <code>PY_RETURN</code>, <code>RAISE</code>).</li>
+<li>Uninstrumented lines run at <strong>100% full speed</strong>!</li>
+</ul>
+<h3 id="316-reading-lib-and-tools-in-the-cpython-repository"><a class="header" href="#316-reading-lib-and-tools-in-the-cpython-repository">3.16 Reading <code>Lib/</code> and <code>Tools/</code> in the CPython Repository</a></h3>
+<p>If you clone <code>python/cpython</code> on GitHub, the layout is surprisingly clean:</p>
+<ul>
+<li><strong><code>Lib/</code></strong>: Pure-Python standard library (<code>argparse.py</code>, <code>asyncio/</code>, <code>importlib/</code>). Best place to learn idiomatic Python!</li>
+<li><strong><code>Objects/</code></strong>: C implementations of built-in types (<code>dictobject.c</code>, <code>listobject.c</code>, <code>unicodeobject.c</code>).</li>
+<li><strong><code>Python/</code></strong>: Core runtime, compiler, <code>ceval.c</code>, <code>gc.c</code>, <code>import.c</code>.</li>
+<li><strong><code>Modules/</code></strong>: C-accelerated stdlib modules (<code>_json.c</code>, <code>socketmodule.c</code>).</li>
+<li><strong><code>Include/</code></strong>: Public &amp; internal C headers (<code>Python.h</code>, <code>internal/</code>).</li>
+<li><strong><code>Tools/</code></strong>: Code generators (<code>Tools/cases_generator/</code> for <code>ceval.c</code>), JIT stencil builders (<code>Tools/jit/</code>), and benchmarks.</li>
+</ul>
+<h3 id="317-building-cpython-from-source-and-debug-builds"><a class="header" href="#317-building-cpython-from-source-and-debug-builds">3.17 Building CPython from Source and Debug Builds</a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> Building CPython takes ~2 minutes on a modern laptop and lets you inspect <code>--with-pydebug</code> assertions and <code>sys.gettotalrefcount()</code>.</p>
+</blockquote>
+<pre><code class="language-bash">git clone --depth 1 https://github.com/python/cpython.git
+cd cpython
+./configure --with-pydebug   # or --disable-gil, --enable-experimental-jit
+make -j"$(nproc)"
+./python --version
+</code></pre>
+<h3 id="318-startup-time-and--x-importtime"><a class="header" href="#318-startup-time-and--x-importtime">3.18 Startup Time and <code>-X importtime</code></a></h3>
+<p>FastAPI CLIs and serverless functions care deeply about <strong>cold-start latency</strong>. Run:</p>
+<pre><code class="language-bash">python -X importtime -c "import asyncio"
+</code></pre>
+<p>Python prints a tree of <strong>self time</strong> vs <strong>cumulative time</strong> (in microseconds) for every imported module. If a heavy library (<code>pandas</code>, <code>numpy</code>, <code>boto3</code>) takes 300 ms at startup, moving its <code>import</code> <strong>inside the specific function</strong> that needs it makes CLI <code>--help</code> instant!</p>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<h3 id="cpython-compile-to-eval-pipeline"><a class="header" href="#cpython-compile-to-eval-pipeline">CPython Compile-to-Eval Pipeline</a></h3>
+<pre><code class="language-mermaid">flowchart LR
+    SRC["Source (.py)"] --&gt; TOK["Tokenizer / Lexer"]
+    TOK --&gt; PEG["PEG Parser (AST)"]
+    PEG --&gt; SYM["Symbol Table &amp; CFG"]
+    SYM --&gt; BC["Bytecode Compiler (PyCodeObject)"]
+    BC --&gt; EVAL["_PyInterpreterFrame Eval Loop"]
+    EVAL &lt;--&gt;|"PEP 659 Warms Up"| IC["Inline Caches (Specialized Opcodes)"]
+</code></pre>
+<h3 id="compact-dict-key-sharing-pep-412"><a class="header" href="#compact-dict-key-sharing-pep-412">Compact Dict Key-Sharing (PEP 412)</a></h3>
+<pre><code class="language-mermaid">flowchart TD
+    U1["Instance u1 (__dict__)"] --&gt;|"dk_values: ['Alice', 30]"| KEYS
+    U2["Instance u2 (__dict__)"] --&gt;|"dk_values: ['Bob', 25]"| KEYS
+    KEYS["Shared PyDictKeysObject (User class)"]
+    KEYS --&gt; IND["dk_indices: sparse hash slots"]
+    KEYS --&gt; ENT["dk_entries: [('name', 0), ('age', 1)]"]
+</code></pre>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="51-inspecting-bytecode-and-pep-659-specialization"><a class="header" href="#51-inspecting-bytecode-and-pep-659-specialization">5.1 Inspecting Bytecode and PEP 659 Specialization</a></h3>
+<pre><code class="language-python">import dis
+import opcode
+
+
+def add_numbers(a: int, b: int) -&gt; int:
+    return a + b
+
+
+def inspect_bytecode() -&gt; None:
+    print("Code object constants:", add_numbers.__code__.co_consts)
+    print("Code object varnames:", add_numbers.__code__.co_varnames)
+    print("LOAD_FAST opcode ID:", opcode.opmap["LOAD_FAST"])
+
+    # Warm up the function so PEP 659 specializes BINARY_OP -&gt; BINARY_OP_ADD_INT
+    for i in range(100):
+        add_numbers(i, i + 1)
+
+    dis.dis(add_numbers, adaptive=True, show_caches=True)
+</code></pre>
+<h3 id="52-reference-counting-and-cyclic-gc-in-action"><a class="header" href="#52-reference-counting-and-cyclic-gc-in-action">5.2 Reference Counting and Cyclic GC in Action</a></h3>
+<pre><code class="language-python">import gc
+import sys
+
+
+def demo_refcount_and_gc() -&gt; None:
+    obj = ["hello", "world"]
+    # +1 for the argument passed into sys.getrefcount itself
+    print("Refcount inside call:", sys.getrefcount(obj))
+
+    # Create a reference cycle
+    a: dict[str, object] = {}
+    b: dict[str, object] = {"a": a}
+    a["b"] = b
+
+    del a, b
+    collected = gc.collect()
+    print("Cyclic objects collected:", collected)
+    print("GC thresholds:", gc.get_threshold())
+</code></pre>
+<h3 id="53-observing-compact-dict-key-sharing-and-string-internals"><a class="header" href="#53-observing-compact-dict-key-sharing-and-string-internals">5.3 Observing Compact Dict Key Sharing and String Internals</a></h3>
+<pre><code class="language-python">import sys
+
+
+class User:
+    def __init__(self, name: str, role: str) -&gt; None:
+        self.name = name
+        self.role = role
+
+
+def inspect_memory_layouts() -&gt; None:
+    u1 = User("Alice", "admin")
+    u2 = User("Bob", "viewer")
+    print("u1.__dict__ size (bytes):", sys.getsizeof(u1.__dict__))
+    print("u2.__dict__ size (bytes):", sys.getsizeof(u2.__dict__))
+
+    # Flexible string representation (PEP 393)
+    s_ascii = "a" * 100
+    s_emoji = "🚀" * 100
+    print("100 ASCII chars bytes:", sys.getsizeof(s_ascii))
+    print("100 emoji chars bytes:", sys.getsizeof(s_emoji))
+</code></pre>
+<h3 id="54-low-overhead-event-hooks-with-sysmonitoring-pep-669"><a class="header" href="#54-low-overhead-event-hooks-with-sysmonitoring-pep-669">5.4 Low-Overhead Event Hooks with <code>sys.monitoring</code> (PEP 669)</a></h3>
+<pre><code class="language-python">import sys
+
+
+def trace_calls_with_monitoring() -&gt; None:
+    tool_id = sys.monitoring.PROFILER_ID
+    sys.monitoring.use_tool_id(tool_id, "mini_call_counter")
+    call_count = 0
+
+    def on_py_start(code, instruction_offset):
+        nonlocal call_count
+        if code.co_name == "sample_work":
+            call_count += 1
+        return sys.monitoring.DISABLE  # Disable after first hit if desired
+
+    def sample_work(x: int) -&gt; int:
+        return x * 2
+
+    sys.monitoring.register_callback(tool_id, sys.monitoring.events.PY_START, on_py_start)
+    sys.monitoring.set_events(tool_id, sys.monitoring.events.PY_START)
+
+    sample_work(21)
+
+    sys.monitoring.set_events(tool_id, 0)
+    sys.monitoring.free_tool_id(tool_id)
+    print("Observed sample_work calls:", call_count)
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Assuming <code>sys.getrefcount(x)</code> equals <code>1</code> for a single variable</strong>: Calling <code>sys.getrefcount(x)</code> passes <code>x</code> as an argument, which temporarily bumps the count by <code>+1</code> (so a single-owner object reports <code>2</code>, and immortal objects like <code>None</code> report a huge number).</li>
+<li><strong>Expecting <code>del x</code> to free memory immediately in a reference cycle</strong>: <code>del x</code> only decrements the refcount. Cycles require the cyclic <code>gc</code> to run.</li>
+<li><strong>Importing heavy ML/cloud SDKs at module top-level in CLIs</strong>: Slows every <code>--help</code> invocation. Profile with <code>python -X importtime</code> and lazy-import inside commands.</li>
+<li><strong>Assuming Python strings always use 4 bytes per character</strong>: Thanks to PEP 393, ASCII strings use 1 byte per character, and only strings containing non-<strong>BMP</strong> (<em>Basic Multilingual Plane</em>, Unicode characters above <code>U+FFFF</code> like emojis) widen to 4 bytes.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>FastAPI / Pydantic</strong>: Pydantic’s <code>BaseModel</code> and dataclass-like classes benefit directly from <strong>compact dicts</strong> and <strong>PEP 412 key sharing</strong>, keeping memory tiny across millions of serialized request objects.</li>
+<li><strong>Debugging &amp; Profiling Tools</strong>: Modern profilers and <code>coverage.py</code> use <strong>PEP 669 (<code>sys.monitoring</code>)</strong> in Python 3.12+ to cut instrumentation overhead dramatically.</li>
+<li><strong>High-Throughput Microservices</strong>: Use <code>python -X importtime</code> to trim container cold-start times in AWS Lambda / Cloud Run, and test <strong>Python 3.13/3.14 free-threading (<code>python3.13t</code>)</strong> for CPU-bound workloads that previously required <code>multiprocessing</code>.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept</th><th style="text-align: left">Module / Flag / PEP</th><th style="text-align: left">Key Takeaway</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Object header</td><td style="text-align: left"><code>PyObject</code> / <code>PyTypeObject</code></td><td style="text-align: left">Every value has <code>ob_refcnt</code> + <code>ob_type</code> pointer</td></tr>
+<tr><td style="text-align: left">Disassemble bytecode</td><td style="text-align: left"><code>dis.dis(fn, adaptive=True, show_caches=True)</code></td><td style="text-align: left">Shows PEP 659 specialized opcodes &amp; inline caches</td></tr>
+<tr><td style="text-align: left">Eval frame</td><td style="text-align: left"><code>_PyInterpreterFrame</code></td><td style="text-align: left">Stack-allocated per call; <code>PyFrameObject</code> is lazy</td></tr>
+<tr><td style="text-align: left">Small-object allocator</td><td style="text-align: left"><code>pymalloc</code> / <code>mimalloc</code></td><td style="text-align: left"><code>mimalloc</code> enables lock-free/thread-safe 3.13+ builds</td></tr>
+<tr><td style="text-align: left">Dict memory layout</td><td style="text-align: left">Compact dict + PEP 412 key sharing</td><td style="text-align: left">Preserves order; instances share <code>dk_keys</code></td></tr>
+<tr><td style="text-align: left">String layout</td><td style="text-align: left">PEP 393</td><td style="text-align: left">1-byte (ASCII/Latin-1), 2-byte, or 4-byte per char</td></tr>
+<tr><td style="text-align: left">Free-threading</td><td style="text-align: left">PEP 703 (<code>--disable-gil</code>, <code>python3.13t</code>)</td><td style="text-align: left">Biased &amp; deferred refcounting + critical sections</td></tr>
+<tr><td style="text-align: left">JIT compiler</td><td style="text-align: left">PEP 744 (<code>PYTHON_JIT=1</code>)</td><td style="text-align: left">Tier 2 <code>uops</code> + copy-and-patch C stencils</td></tr>
+<tr><td style="text-align: left">Subinterpreters</td><td style="text-align: left">PEP 684 / PEP 734 (<code>concurrent.interpreters</code>)</td><td style="text-align: left">Isolated runtimes with per-interpreter GIL in 1 process</td></tr>
+<tr><td style="text-align: left">Low-overhead tracing</td><td style="text-align: left">PEP 669 (<code>sys.monitoring</code>)</td><td style="text-align: left">Event-driven hooks replacing slow <code>sys.settrace()</code></td></tr>
+<tr><td style="text-align: left">Startup profiling</td><td style="text-align: left"><code>python -X importtime</code></td><td style="text-align: left">Shows self/cumulative import microseconds</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Bytecode Specialization</strong>: Write a function <code>square(x)</code> and run <code>dis.dis(square, adaptive=True, show_caches=True)</code> before and after calling <code>square(5)</code> 100 times. Observe how <code>BINARY_OP</code> specializes.</li>
+<li><strong>Import Time Audit</strong>: Run <code>python -X importtime -c "import json, asyncio, pathlib"</code> in your terminal and identify the top 3 slowest cumulative imports.</li>
+<li><strong>Key-Sharing Experiment</strong>: Create 1,000 instances of a class with 4 attributes vs 1,000 plain <code>dict</code>s with the same 4 keys, and compare <code>sys.getsizeof(obj.__dict__)</code> vs <code>sys.getsizeof(plain_dict)</code>.</li>
+<li><strong>Refcount Observer</strong>: Use <code>sys.getrefcount()</code> on a freshly created list, append it to another list, check the refcount again, and then <code>pop()</code> it.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on, make sure you can answer:</p>
+<ul>
+<li>What two fields are at the start of every <code>PyObject</code> in C, and what does <code>Py_DECREF</code> do when <code>ob_refcnt</code> reaches <code>0</code>?</li>
+<li>What are the stages of CPython’s compile pipeline from <code>.py</code> source to <code>PyCodeObject</code>?</li>
+<li>How does PEP 659 (Specialization &amp; Inline Caches) speed up dynamic Python code without breaking type safety?</li>
+<li>Why did CPython 3.13 adopt <code>mimalloc</code>, biased/deferred reference counting (PEP 703), and the copy-and-patch JIT (PEP 744)?</li>
+<li>How does <code>sys.monitoring</code> (PEP 669) avoid the 10x–30x slowdown of <code>sys.settrace()</code>?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch09-performance-and-profiling-in-python.html">Chapter 9: Performance and Profiling in Python →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-08-runtime-stdlib-internals/ch07-process-and-os-interaction.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-08-runtime-stdlib-internals/ch09-performance-and-profiling-in-python.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-08-runtime-stdlib-internals/ch07-process-and-os-interaction.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-08-runtime-stdlib-internals/ch09-performance-and-profiling-in-python.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

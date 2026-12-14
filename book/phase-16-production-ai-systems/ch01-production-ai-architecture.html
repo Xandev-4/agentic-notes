@@ -1,0 +1,791 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 1: Production AI Architecture - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-1-production-ai-architecture"><a class="header" href="#chapter-1-production-ai-architecture">Chapter 1: Production AI Architecture</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./README.html">← Phase 16 Home</a> | <a href="./ch02-ai-workload-management.html">Chapter 2: AI Workload Management →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>In Phases 13–15, you built LLM integrations, RAG pipelines, and tool-using agents. In a prototype, all of that often lives inside a single FastAPI route handler: you validate the request, embed a query, call OpenAI directly, run a loop, and return JSON.</p>
+<p>In production, that prototype breaks quickly:</p>
+<ul>
+<li><strong>Provider lock-in &amp; outages:</strong> If OpenAI returns <code>429 Rate Limit</code> or <code>503 Service Unavailable</code>, your entire product goes down.</li>
+<li><strong>No cost control:</strong> One noisy customer can burn $5,000 of tokens over a weekend because every endpoint shares one raw API key.</li>
+<li><strong>Fat routers:</strong> Mixing SQL queries, vector search, prompt templates, and agent loops inside <code>@router.post("/chat")</code> makes testing and refactoring painful.</li>
+<li><strong>Data leaks across customers:</strong> Forgetting a single <code>WHERE tenant_id = ...</code> in a vector search or Redis cache leaks Customer A’s private PDFs to Customer B.</li>
+</ul>
+<p>This chapter shows how to structure a <strong>production AI backend</strong> with FastAPI: clean service layers, an <strong>LLM Gateway</strong> (both LiteLLM proxy and custom FastAPI gateway patterns), unified PostgreSQL + <code>pgvector</code> + Redis + S3 storage, and strict multi-tenant isolation from HTTP middleware down to S3 object prefixes.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, you should be comfortable with:</p>
+<ul>
+<li>FastAPI routers, Pydantic v2 schemas, middleware, and <code>Depends(...)</code> dependency injection.</li>
+<li>Async Python (<code>async def</code>, <code>await</code>, <code>httpx.AsyncClient</code>).</li>
+<li>Relational databases (PostgreSQL + SQLAlchemy) and vector search (<code>pgvector</code> basics from Phase 14).</li>
+<li>Redis basics and object storage concepts (S3/R2 buckets and presigned URLs—temporary, signed upload/download links).</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-ai-backend-architecture--clean-service-layers"><a class="header" href="#31-ai-backend-architecture--clean-service-layers">3.1 AI Backend Architecture &amp; Clean Service Layers</a></h3>
+<p>Think of a busy restaurant:</p>
+<ul>
+<li><strong>FastAPI Routers</strong> are the <strong>waiters</strong>: they take the order (validate HTTP/Pydantic), check your table number (<code>tenant_id</code>), hand the ticket to the kitchen, and bring back the plate. They never cook.</li>
+<li><strong>Application Service Layer</strong> is the <strong>expediter</strong>: it coordinates billing, user permissions, saving conversation history, and deciding whether a request needs RAG or an agent.</li>
+<li><strong>RAG Service Layer</strong> is the <strong>pantry &amp; prep station</strong>: it retrieves, filters, and reranks tenant-scoped document chunks.</li>
+<li><strong>Agent Service Layer</strong> is the <strong>head chef</strong>: it runs multi-step reasoning, tool calls, and safety checks.</li>
+<li><strong>Model Provider Abstraction / LLM Gateway</strong> is the <strong>utility &amp; supplier hub</strong>: it routes requests to OpenAI, Anthropic, Gemini, or local vLLM, tracks budgets, and swaps suppliers automatically if one goes down.</li>
+</ul>
+<h3 id="32-model-provider-abstraction--llm-gateway"><a class="header" href="#32-model-provider-abstraction--llm-gateway">3.2 Model Provider Abstraction &amp; LLM Gateway</a></h3>
+<p><strong>Analogy:</strong> A universal power adapter with surge protection—your appliances plug into one standard socket, even if the wall voltage or power supplier changes behind the scenes.</p>
+<p>Calling <code>openai.AsyncOpenAI()</code> directly in 15 places couples your app to one vendor’s SDK, error types, and rate limits.</p>
+<ul>
+<li><strong>Model Provider Abstraction</strong> puts a unified Python interface (<code>complete()</code>, <code>stream()</code>, <code>embed()</code>) in front of multiple providers.</li>
+<li><strong>LLM Gateway</strong> takes that one step further by centralizing <strong>authentication (virtual keys)</strong>, <strong>per-tenant budgets</strong>, <strong>rate limiting</strong>, <strong>routing</strong>, <strong>fallbacks</strong>, and <strong>telemetry</strong> in one place—either as a standalone proxy (like <strong>LiteLLM Proxy</strong>) or as an internal <strong>FastAPI Gateway</strong> service.</li>
+</ul>
+<h3 id="33-database-architecture-postgresql--pgvector"><a class="header" href="#33-database-architecture-postgresql--pgvector">3.3 Database Architecture (PostgreSQL + <code>pgvector</code>)</a></h3>
+<p><strong>Analogy:</strong> Keeping your customer ledger, filing cabinet index, and sticky-note checkpoints inside one bank vault instead of three separate buildings.</p>
+<p>Instead of running three separate databases for users, vectors, and agent checkpoints on day one, production AI teams often start with <strong>PostgreSQL + <code>pgvector</code></strong>:</p>
+<ul>
+<li><strong>OLTP (Online Transaction Processing — everyday app data) tables:</strong> <code>tenants</code>, <code>users</code>, <code>conversations</code>, <code>messages</code>, <code>ai_jobs</code>, <code>usage_ledger</code>.</li>
+<li><strong>Vector tables:</strong> <code>document_chunks</code> with <code>embedding vector(1536)</code> and HNSW/IVFFlat (fast approximate vector search) indexes.</li>
+<li><strong>Checkpoints:</strong> <code>agent_checkpoints</code> storing serialized step state in <code>JSONB</code>.
+Having all three in one ACID (all-or-nothing, reliable) database lets you join vector search results with permissions and update job state in a single transaction.</li>
+</ul>
+<h3 id="34-queue-architecture-redis--arqcelery"><a class="header" href="#34-queue-architecture-redis--arqcelery">3.4 Queue Architecture (Redis + Arq/Celery)</a></h3>
+<p><strong>Analogy:</strong> A restaurant kitchen ticket rail—waiters clip long orders onto the rail and walk away, while line cooks pick them up one by one without blocking the front door.</p>
+<p>Document ingestion (parsing 200-page PDFs, chunking, embedding) and multi-step agent runs take 30 seconds to 10 minutes. <strong>Redis + Arq</strong> (async-native, great with FastAPI) or <strong>Celery</strong> (mature, ecosystem-rich) moves heavy work off the HTTP request thread into background workers. Redis also powers rate-limit counters, response caches, and cooperative cancellation flags.</p>
+<h3 id="35-storage-architecture-s3--cloudflare-r2--presigned-urls"><a class="header" href="#35-storage-architecture-s3--cloudflare-r2--presigned-urls">3.5 Storage Architecture (S3 / Cloudflare R2 + Presigned URLs)</a></h3>
+<p><strong>Analogy:</strong> Instead of handing a 50-pound suitcase to a receptionist to carry to the warehouse, the receptionist hands you a one-time warehouse pass (<strong>presigned URL</strong>) so you drop it off directly.</p>
+<p>Never store 50 MB PDFs or audio files inside PostgreSQL <code>BYTEA</code> (raw binary blob) columns or stream them through FastAPI memory.</p>
+<ul>
+<li>Store raw uploads, parsed markdown, and generated artifacts in <strong>S3 or R2</strong>.</li>
+<li>Issue short-lived <strong>presigned URLs</strong> (temporary, signed upload/download links) so clients upload directly to S3/R2, then send FastAPI only the <code>object_key</code> to enqueue processing.</li>
+</ul>
+<h3 id="36-multi-tenant-systems-tenant_id-everywhere"><a class="header" href="#36-multi-tenant-systems-tenant_id-everywhere">3.6 Multi-Tenant Systems (<code>tenant_id</code> Everywhere)</a></h3>
+<p><strong>Analogy:</strong> Apartment mailboxes—every tenant lives in the same building, but every letter, package, and storage locker is labeled with an apartment number (<code>tenant_id</code>) so mail never crosses doors.</p>
+<p>In B2B AI SaaS, every piece of state must carry <code>tenant_id</code>:</p>
+<ul>
+<li><strong>PostgreSQL:</strong> <code>tenant_id</code> column + composite indexes <code>(tenant_id, ...)</code> + optional Row-Level Security (RLS — database-enforced per-tenant row filtering).</li>
+<li><strong>Vector Index (<code>pgvector</code>):</strong> Every similarity query filters <code>WHERE tenant_id = :tenant_id</code> (or uses partitioned/partial indexes).</li>
+<li><strong>Redis:</strong> Every key is prefixed: <code>t:{tenant_id}:budget:{month}</code>, <code>t:{tenant_id}:cache:{hash}</code>.</li>
+<li><strong>S3/R2:</strong> Every object key is prefixed: <code>tenants/{tenant_id}/documents/{doc_id}/raw.pdf</code>.</li>
+</ul>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<h3 id="41-full-production-ai-platform-architecture"><a class="header" href="#41-full-production-ai-platform-architecture">4.1 Full Production AI Platform Architecture</a></h3>
+<p>Here is how all components fit together in a production FastAPI AI platform:</p>
+<pre><code class="language-mermaid">flowchart TB
+    Client["Web / Mobile / API Client"] --&gt;|HTTPS + JWT / Virtual Key| Edge["API Edge &amp; Tenant Middleware"]
+    Client --&gt;|Direct Upload via Presigned URL| S3["S3 / R2 Object Storage"]
+
+    Edge --&gt; Router["FastAPI Routers (Thin HTTP Layer)"]
+    Router --&gt; AppSvc["Application Service Layer"]
+
+    AppSvc --&gt; RAGSvc["RAG Service Layer"]
+    AppSvc --&gt; AgentSvc["Agent Service Layer"]
+    AppSvc --&gt; Queue["Redis + Arq/Celery Queue"]
+
+    RAGSvc --&gt; Gateway["LLM Gateway (LiteLLM / FastAPI)"]
+    AgentSvc --&gt; Gateway
+    Worker["Background AI Workers"] --&gt; RAGSvc
+    Worker --&gt; AgentSvc
+    Queue --&gt; Worker
+
+    Gateway --&gt;|Primary| OpenAI["OpenAI API"]
+    Gateway --&gt;|Fallback| Anthropic["Anthropic API"]
+    Gateway --&gt;|Local / Private| vLLM["vLLM / Self-Hosted"]
+
+    AppSvc --&gt; PG["PostgreSQL + pgvector (OLTP + Vectors + Checkpoints)"]
+    RAGSvc --&gt; PG
+    AgentSvc --&gt; PG
+    Worker --&gt; S3
+    Gateway --&gt; Redis["Redis (Budgets, Rate Limits, Cache)"]
+</code></pre>
+<h3 id="42-custom-fastapi-llm-gateway-vs-litellm-proxy"><a class="header" href="#42-custom-fastapi-llm-gateway-vs-litellm-proxy">4.2 Custom FastAPI LLM Gateway vs. LiteLLM Proxy</a></h3>
+<p>When building an LLM Gateway, you have two main architectural choices:</p>
+<ol>
+<li>
+<p><strong>LiteLLM Proxy (Off-the-Shelf Sidecar/Service):</strong></p>
+<ul>
+<li>Exposes an OpenAI-compatible <code>/v1/chat/completions</code> endpoint.</li>
+<li>Supports 100+ providers, virtual keys (<code>sk-lt-...</code>), per-key budgets, fallbacks, and Spend Logs out of the box.</li>
+<li><strong>Best when:</strong> You want fast time-to-market, standard OpenAI schema, and built-in admin UI/virtual keys.</li>
+</ul>
+</li>
+<li>
+<p><strong>Custom FastAPI LLM Gateway (In-House Service or Module):</strong></p>
+<ul>
+<li>You own the routing, custom tenant billing rules (e.g., credit packs, tiered quotas), custom PII redaction hooks, and proprietary fallbacks.</li>
+<li><strong>Best when:</strong> You need tight integration with your own PostgreSQL <code>tenants</code> / <code>usage_ledger</code> tables, custom auth claims, or specialized routing logic.</li>
+</ul>
+</li>
+</ol>
+<pre><code class="language-mermaid">sequenceDiagram
+    participant App as "Agent / RAG Service"
+    participant MW as "Gateway Auth &amp; Budget Middleware"
+    participant GW as "LLMGateway Router"
+    participant Redis as "Redis Budget &amp; Rate Counter"
+    participant P1 as "Primary Provider (OpenAI)"
+    participant P2 as "Fallback Provider (Anthropic)"
+
+    App-&gt;&gt;MW: "POST /v1/complete (X-Virtual-Key, model_tier='smart')"
+    MW-&gt;&gt;Redis: "Check key validity &amp; remaining tenant budget"
+    Redis--&gt;&gt;MW: "OK ($42.10 remaining)"
+    MW-&gt;&gt;GW: "Forward request with tenant_id"
+    GW-&gt;&gt;P1: "Call primary model (gpt-4o)"
+    P1--&gt;&gt;GW: "429 RateLimitError"
+    GW-&gt;&gt;P2: "Automatic fallback (claude-3-5-sonnet)"
+    P2--&gt;&gt;GW: "200 OK + usage (1200 in, 350 out)"
+    GW-&gt;&gt;Redis: "INCRBYFLOAT tenant spend"
+    GW--&gt;&gt;App: "Normalized LLMResponse + cost_usd"
+</code></pre>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): PostgreSQL Row-Level Security (RLS) for Multi-Tenancy</strong>
+Application-level <code>WHERE tenant_id = :tid</code> works well, but one missed query can cause a data leak. With PostgreSQL RLS, you set <code>SET LOCAL app.current_tenant_id = '...'</code> at the start of each SQLAlchemy transaction, and a database policy (<code>USING (tenant_id = current_setting('app.current_tenant_id')::uuid)</code>) enforces isolation at the storage engine level—even if a developer forgets the <code>WHERE</code> clause.</p>
+</blockquote>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<p>Let’s build a clean, runnable multi-tenant FastAPI architecture demonstrating:</p>
+<ol>
+<li><strong>Virtual-key &amp; tenant-budget middleware/dependency</strong> (<code>TenantContext</code> + Redis-style in-memory store).</li>
+<li><strong>Model Provider Abstraction + <code>LLMGateway</code></strong> with automatic fallback and cost accounting.</li>
+<li><strong>Clean Service Layers</strong> (<code>RAGService</code>, <code>AgentService</code>, <code>ApplicationService</code>) wired into a <strong>thin FastAPI router</strong> via <code>Depends(...)</code>.</li>
+</ol>
+<pre><code class="language-python"># Defer evaluation of type hints (allows modern `X | Y` and forward references)
+from __future__ import annotations
+
+import asyncio
+import time
+import uuid
+from abc import ABC, abstractmethod
+from dataclasses import dataclass, field
+from typing import Any
+
+from fastapi import Depends, FastAPI, Header, HTTPException, status
+from pydantic import BaseModel, Field
+
+
+# =============================================================================
+# 1. Multi-Tenant Auth &amp; Budget Store (Redis / Postgres abstraction)
+# =============================================================================
+
+@dataclass
+class TenantRecord:
+    tenant_id: str
+    plan: str
+    monthly_budget_usd: float
+    spent_usd: float = 0.0
+    # default_factory creates a fresh set per instance (avoids shared mutable defaults)
+    allowed_models: set[str] = field(default_factory=lambda: {"gpt-4o-mini", "claude-3-5-haiku"})
+
+
+class TenantBudgetStore:
+    """Simulates Redis + PostgreSQL virtual-key lookup and atomic spend tracking."""
+
+    def __init__(self) -&gt; None:
+        self._virtual_keys: dict[str, str] = {
+            "vk_acme_123": "tenant_acme",
+            "vk_beta_456": "tenant_beta",
+        }
+        self._tenants: dict[str, TenantRecord] = {
+            "tenant_acme": TenantRecord(
+                tenant_id="tenant_acme",
+                plan="pro",
+                monthly_budget_usd=50.0,
+                spent_usd=12.40,
+                allowed_models={"gpt-4o-mini", "gpt-4o", "claude-3-5-haiku"},
+            ),
+            "tenant_beta": TenantRecord(
+                tenant_id="tenant_beta",
+                plan="free",
+                monthly_budget_usd=1.0,
+                spent_usd=0.99,  # Almost exhausted
+                allowed_models={"gpt-4o-mini"},
+            ),
+        }
+        # Async lock serializes concurrent spend updates in this single-process demo
+        self._lock = asyncio.Lock()
+
+    async def authenticate_and_check_budget(self, virtual_key: str) -&gt; TenantRecord:
+        # Note: In production Redis, checking &amp; reserving budget must be an atomic
+        # Lua script (or INCRBYFLOAT + check) so concurrent requests cannot overspend.
+        tenant_id = self._virtual_keys.get(virtual_key)
+        if not tenant_id:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Invalid virtual API key",
+            )
+        tenant = self._tenants[tenant_id]
+        if tenant.spent_usd &gt;= tenant.monthly_budget_usd:
+            raise HTTPException(
+                status_code=status.HTTP_402_PAYMENT_REQUIRED,
+                detail=f"Monthly AI budget exceeded for tenant '{tenant_id}'",
+            )
+        return tenant
+
+    async def record_spend(self, tenant_id: str, cost_usd: float) -&gt; float:
+        async with self._lock:
+            tenant = self._tenants[tenant_id]
+            tenant.spent_usd = round(tenant.spent_usd + cost_usd, 6)
+            return tenant.spent_usd
+
+
+# =============================================================================
+# 2. Model Provider Abstraction &amp; LLM Gateway (Routing + Fallbacks)
+# =============================================================================
+
+@dataclass
+class LLMResponse:
+    content: str
+    model: str
+    provider: str
+    input_tokens: int
+    output_tokens: int
+    cost_usd: float
+    latency_ms: float
+
+
+class BaseModelProvider(ABC):
+    name: str
+
+    @abstractmethod
+    async def generate(self, model: str, prompt: str) -&gt; tuple[str, int, int]:
+        """Return (text, input_tokens, output_tokens)."""
+
+
+class MockOpenAIProvider(BaseModelProvider):
+    name = "openai"
+
+    async def generate(self, model: str, prompt: str) -&gt; tuple[str, int, int]:
+        await asyncio.sleep(0.02)
+        if "simulate_outage" in prompt:
+            raise RuntimeError("OpenAI 503 Service Unavailable")
+        return f"[OpenAI:{model}] Answer to: {prompt[:40]}", 120, 45
+
+
+class MockAnthropicProvider(BaseModelProvider):
+    name = "anthropic"
+
+    async def generate(self, model: str, prompt: str) -&gt; tuple[str, int, int]:
+        await asyncio.sleep(0.02)
+        return f"[Anthropic:{model}] Fallback answer to: {prompt[:40]}", 130, 50
+
+
+# Cost per 1K tokens (simplified)
+MODEL_PRICING_PER_1K: dict[str, tuple[float, float]] = {
+    "gpt-4o-mini": (0.00015, 0.0006),
+    "gpt-4o": (0.0025, 0.01),
+    "claude-3-5-haiku": (0.0008, 0.004),
+}
+
+
+class LLMGateway:
+    """Centralized gateway: model routing, fallback chain, and tenant spend tracking."""
+
+    def __init__(self, budget_store: TenantBudgetStore) -&gt; None:
+        self._budget_store = budget_store
+        self._providers: dict[str, BaseModelProvider] = {
+            "openai": MockOpenAIProvider(),
+            "anthropic": MockAnthropicProvider(),
+        }
+        self._routes: dict[str, list[tuple[str, str]]] = {
+            "fast": [("openai", "gpt-4o-mini"), ("anthropic", "claude-3-5-haiku")],
+            "smart": [("openai", "gpt-4o"), ("anthropic", "claude-3-5-haiku")],
+        }
+
+    async def complete(
+        self,
+        tenant: TenantRecord,
+        tier: str,
+        prompt: str,
+    ) -&gt; LLMResponse:
+        candidates = self._routes.get(tier, self._routes["fast"])
+        last_error: Exception | None = None
+
+        for provider_name, model_name in candidates:
+            if model_name not in tenant.allowed_models:
+                continue
+
+            provider = self._providers[provider_name]
+            # High-resolution monotonic clock for accurate latency measurement
+            start = time.perf_counter()
+            try:
+                text, in_tok, out_tok = await provider.generate(model_name, prompt)
+                elapsed_ms = round((time.perf_counter() - start) * 1000, 2)
+                in_rate, out_rate = MODEL_PRICING_PER_1K[model_name]
+                cost = round((in_tok / 1000) * in_rate + (out_tok / 1000) * out_rate, 6)
+                await self._budget_store.record_spend(tenant.tenant_id, cost)
+                return LLMResponse(
+                    content=text,
+                    model=model_name,
+                    provider=provider_name,
+                    input_tokens=in_tok,
+                    output_tokens=out_tok,
+                    cost_usd=cost,
+                    latency_ms=elapsed_ms,
+                )
+            except Exception as exc:
+                last_error = exc
+                continue
+
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=f"All allowed providers failed or none permitted: {last_error}",
+        )
+
+
+# =============================================================================
+# 3. Clean Service Layers (RAG, Agent, Application)
+# =============================================================================
+
+class RAGService:
+    """Tenant-isolated retrieval service (wraps pgvector + S3 metadata)."""
+
+    async def retrieve_context(self, tenant_id: str, query: str) -&gt; list[str]:
+        # In production: SELECT content FROM document_chunks
+        # WHERE tenant_id = :tenant_id ORDER BY embedding &lt;=&gt; :q_vec LIMIT 3
+        s3_prefix = f"tenants/{tenant_id}/documents/"
+        return [
+            f"[{s3_prefix}policy.pdf] Tenant {tenant_id} SLA is 99.9%.",
+            f"[{s3_prefix}guide.pdf] Matched query: '{query[:30]}'.",
+        ]
+
+
+class AgentService:
+    """Orchestrates multi-step reasoning using LLMGateway."""
+
+    def __init__(self, gateway: LLMGateway) -&gt; None:
+        self._gateway = gateway
+
+    async def run(
+        self,
+        tenant: TenantRecord,
+        query: str,
+        context_chunks: list[str],
+        tier: str,
+    ) -&gt; dict[str, Any]:
+        joined_context = "\n".join(context_chunks)
+        prompt = f"Context:\n{joined_context}\n\nUser Question: {query}"
+        llm_res = await self._gateway.complete(tenant=tenant, tier=tier, prompt=prompt)
+        return {
+            "answer": llm_res.content,
+            "model_used": f"{llm_res.provider}/{llm_res.model}",
+            "cost_usd": llm_res.cost_usd,
+            "latency_ms": llm_res.latency_ms,
+        }
+
+
+class ApplicationService:
+    """Coordinates persistence, RAG, and Agent execution."""
+
+    def __init__(self, rag: RAGService, agent: AgentService) -&gt; None:
+        self._rag = rag
+        self._agent = agent
+
+    async def handle_chat(
+        self,
+        tenant: TenantRecord,
+        query: str,
+        use_rag: bool,
+        tier: str,
+    ) -&gt; dict[str, Any]:
+        request_id = str(uuid.uuid4())
+        chunks = (
+            await self._rag.retrieve_context(tenant.tenant_id, query)
+            if use_rag
+            else []
+        )
+        result = await self._agent.run(
+            tenant=tenant,
+            query=query,
+            context_chunks=chunks,
+            tier=tier,
+        )
+        return {
+            "request_id": request_id,
+            "tenant_id": tenant.tenant_id,
+            "sources_count": len(chunks),
+            **result,
+        }
+
+
+# =============================================================================
+# 4. Thin FastAPI Router &amp; Dependency Injection Wiring
+# =============================================================================
+
+app = FastAPI(title="Production AI Architecture Demo")
+
+# Demo-only module globals; in production, initialize &amp; close async clients/stores
+# inside FastAPI's `lifespan(app)` context manager and store them on `app.state`.
+_budget_store = TenantBudgetStore()
+_gateway = LLMGateway(budget_store=_budget_store)
+_rag_service = RAGService()
+_agent_service = AgentService(gateway=_gateway)
+_app_service = ApplicationService(rag=_rag_service, agent=_agent_service)
+
+
+async def get_current_tenant(
+    # Reads the `X-Virtual-Key` HTTP header (`...` marks it as required)
+    x_virtual_key: str = Header(..., description="Tenant virtual API key"),
+) -&gt; TenantRecord:
+    return await _budget_store.authenticate_and_check_budget(x_virtual_key)
+
+
+def get_app_service() -&gt; ApplicationService:
+    return _app_service
+
+
+class ChatRequest(BaseModel):
+    query: str = Field(..., min_length=1, max_length=2000)
+    use_rag: bool = True
+    # Regex pattern restricts `tier` strictly to "fast" or "smart"
+    tier: str = Field(default="fast", pattern="^(fast|smart)$")
+
+
+class ChatResponse(BaseModel):
+    request_id: str
+    tenant_id: str
+    sources_count: int
+    answer: str
+    model_used: str
+    cost_usd: float
+    latency_ms: float
+
+
+@app.post("/v1/chat", response_model=ChatResponse)
+async def chat_endpoint(
+    payload: ChatRequest,
+    tenant: TenantRecord = Depends(get_current_tenant),
+    service: ApplicationService = Depends(get_app_service),
+) -&gt; dict[str, Any]:
+    return await service.handle_chat(
+        tenant=tenant,
+        query=payload.query,
+        use_rag=payload.use_rag,
+        tier=payload.tier,
+    )
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Passing raw provider API keys to the frontend or storing them per-user:</strong>
+Never expose <code>OPENAI_API_KEY</code> to clients. Issue <strong>virtual keys</strong> (<code>vk_...</code>) that map to a <code>tenant_id</code> and budget in your gateway.</li>
+<li><strong>Putting <code>pgvector</code>, S3, and LLM calls directly in FastAPI route handlers:</strong>
+Fat routes cannot be reused by background Arq/Celery workers. Keep routers thin so both HTTP endpoints and background workers call the exact same <code>ApplicationService</code> / <code>RAGService</code> / <code>AgentService</code>.</li>
+<li><strong>Forgetting <code>tenant_id</code> in Redis cache keys or S3 paths:</strong>
+If your semantic/prompt cache key is <code>cache:{sha256(prompt)}</code> instead of <code>t:{tenant_id}:cache:{sha256(prompt)}</code>, Tenant B can receive Tenant A’s cached confidential answer.</li>
+<li><strong>Storing uploaded PDFs in PostgreSQL or local container disk:</strong>
+Container disks are ephemeral (wiped on every deploy), and large <code>BYTEA</code> blobs bloat database backups. Always use S3/R2 + presigned URLs.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage-in-fastapi-backends"><a class="header" href="#7-real-world-usage-in-fastapi-backends">7. Real-World Usage in FastAPI Backends</a></h2>
+<p>In a real production FastAPI repository, your folder layout mirrors these exact layers:</p>
+<pre><code class="language-text">app/
+├── api/v1/
+│   ├── chat.py          # Thin FastAPI routers
+│   └── documents.py     # Issues S3 presigned URLs + enqueues Arq jobs
+├── core/
+│   ├── auth.py          # Virtual key &amp; JWT tenant extraction
+│   └── config.py        # Pydantic Settings
+├── gateway/
+│   ├── llm_gateway.py   # Routing, fallbacks, LiteLLM or custom httpx client
+│   └── providers.py     # OpenAI / Anthropic / vLLM adapters
+├── services/
+│   ├── app_service.py   # Orchestration &amp; persistence
+│   ├── rag_service.py   # pgvector + reranking (always filtered by tenant_id)
+│   └── agent_service.py # Multi-step tool execution
+├── db/
+│   └── models.py        # SQLAlchemy + pgvector models (OLTP + vectors + checkpoints)
+└── workers/
+    └── tasks.py         # Arq / Celery workers reusing services/
+</code></pre>
+<p>Notice how <code>workers/tasks.py</code> and <code>api/v1/chat.py</code> share the exact same <code>services/</code> and <code>gateway/</code> modules—zero duplicated business logic.</p>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Layer</th><th style="text-align: left">Responsibility</th><th style="text-align: left">Production Technology</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>HTTP Edge</strong></td><td style="text-align: left">Validation, auth, <code>tenant_id</code> extraction</td><td style="text-align: left">FastAPI + Pydantic v2 + Middleware</td></tr>
+<tr><td style="text-align: left"><strong>Application Service</strong></td><td style="text-align: left">Billing, permissions, history, orchestration</td><td style="text-align: left">Pure Python async classes + DI</td></tr>
+<tr><td style="text-align: left"><strong>RAG Service</strong></td><td style="text-align: left">Tenant-scoped retrieval, hybrid search, rerank</td><td style="text-align: left"><code>pgvector</code> + SQLAlchemy</td></tr>
+<tr><td style="text-align: left"><strong>Agent Service</strong></td><td style="text-align: left">Planning, tool calls, state transitions</td><td style="text-align: left">Python async loop + Pydantic tools</td></tr>
+<tr><td style="text-align: left"><strong>LLM Gateway</strong></td><td style="text-align: left">Virtual keys, budgets, routing, fallbacks</td><td style="text-align: left">LiteLLM Proxy or FastAPI Gateway</td></tr>
+<tr><td style="text-align: left"><strong>OLTP + Vectors</strong></td><td style="text-align: left">Users, jobs, embeddings, checkpoints</td><td style="text-align: left">PostgreSQL + <code>pgvector</code></td></tr>
+<tr><td style="text-align: left"><strong>Queues &amp; Cache</strong></td><td style="text-align: left">Async jobs, rate limits, cancellation flags</td><td style="text-align: left">Redis + Arq (or Celery)</td></tr>
+<tr><td style="text-align: left"><strong>Object Storage</strong></td><td style="text-align: left">Raw PDFs, images, exports via presigned URLs</td><td style="text-align: left">AWS S3 or Cloudflare R2</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Add Per-Tenant Rate Limiting:</strong> Extend <code>TenantBudgetStore</code> with a sliding-window or fixed-minute counter (<code>requests_this_minute</code>) so a tenant exceeding 20 requests/minute receives <code>429 Too Many Requests</code> with a <code>Retry-After</code> header.</li>
+<li><strong>Add Presigned Upload Endpoint:</strong> Add a <code>POST /v1/documents/upload-url</code> FastAPI route that validates <code>tenant_id</code> and returns a deterministic tenant-scoped S3 key <code>tenants/{tenant_id}/documents/{doc_id}/{filename}</code>.</li>
+<li><strong>Wire LiteLLM Proxy Adapter:</strong> Replace <code>MockOpenAIProvider</code> with an <code>httpx.AsyncClient</code> adapter that calls a local LiteLLM proxy (<code>http://localhost:4000/v1/chat/completions</code>) and forwards <code>x-tenant-id</code> metadata.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving to Chapter 2, make sure you can answer:</p>
+<ul>
+<li>Why should FastAPI routers stay thin while business logic lives in <code>ApplicationService</code>, <code>RAGService</code>, and <code>AgentService</code>?</li>
+<li>What problems does an LLM Gateway solve that direct SDK calls (<code>openai.AsyncOpenAI</code>) cannot?</li>
+<li>How do you guarantee <code>tenant_id</code> isolation across PostgreSQL, <code>pgvector</code>, Redis, and S3?</li>
+<li>Why is PostgreSQL + <code>pgvector</code> often preferred over a separate vector-only database for multi-tenant SaaS?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./README.html">← Phase 16 Home</a> | <a href="./ch02-ai-workload-management.html">Chapter 2: AI Workload Management →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-16-production-ai-systems/index.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-16-production-ai-systems/ch02-ai-workload-management.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-16-production-ai-systems/index.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-16-production-ai-systems/ch02-ai-workload-management.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

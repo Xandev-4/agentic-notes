@@ -1,0 +1,699 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 4: Advanced SQL - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-4-advanced-sql"><a class="header" href="#chapter-4-advanced-sql">Chapter 4: Advanced SQL</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch03-joins.html">← Chapter 3: Joins</a> | <a href="./README.html">Phase 9 Home</a> | <a href="./ch05-database-design.html">Chapter 5: Database Design →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Basic SQL (<code>SELECT</code>, <code>WHERE</code>, <code>JOIN</code>, <code>GROUP BY</code>) lets you fetch and summarize rows. Real backend applications—dashboards, leaderboards, org charts, pagination, JSON APIs, and idempotent writes—need much more expressive tools.</p>
+<p>Instead of pulling 50,000 rows into Python and looping over them in memory, <strong>Advanced SQL</strong> lets PostgreSQL do the heavy lifting right where the data lives:</p>
+<ul>
+<li><strong>Subqueries &amp; CTEs (<code>WITH</code>)</strong> break complex questions into readable, step-by-step building blocks.</li>
+<li><strong>Recursive CTEs (<code>WITH RECURSIVE</code>)</strong> walk trees and graphs (org charts, nested categories, comment threads) in a single query.</li>
+<li><strong>Window Functions (<code>OVER</code>, <code>PARTITION BY</code>, <code>ROW_NUMBER</code>, <code>LAG</code>, <code>LEAD</code>)</strong> compute rankings, running totals, and row-to-row comparisons <em>without</em> collapsing your rows like <code>GROUP BY</code> does.</li>
+<li><strong><code>CASE</code></strong> brings conditional <code>if/elif/else</code> logic directly into <code>SELECT</code>, <code>ORDER BY</code>, and aggregates.</li>
+<li><strong>Views &amp; Materialized Views</strong> save reusable queries—either as live virtual windows or precomputed snapshots refreshed in the background.</li>
+<li><strong><code>JSONB</code></strong> lets PostgreSQL store and index flexible JSON documents alongside strict relational columns.</li>
+<li><strong>Production SQL Patterns</strong> (upserts with <code>ON CONFLICT</code>, keyset pagination, and top-N per group) solve everyday FastAPI backend problems cleanly and safely.</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, you should be comfortable with:</p>
+<ul>
+<li>Basic <code>SELECT</code>, <code>WHERE</code>, <code>ORDER BY</code>, <code>LIMIT</code>, <code>GROUP BY</code>, and <code>HAVING</code> (<a href="./ch02-sql-fundamentals.html">Chapter 2</a>).</li>
+<li><code>INNER JOIN</code>, <code>LEFT JOIN</code>, and self-joins (<a href="./ch03-joins.html">Chapter 3</a>).</li>
+<li>How <code>NULL</code> behaves in SQL (<code>IS NULL</code>, three-valued logic: <code>TRUE</code>, <code>FALSE</code>, <code>UNKNOWN</code>).</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-subqueries-scalar-in-exists-vs-in-with-nulls-correlated"><a class="header" href="#31-subqueries-scalar-in-exists-vs-in-with-nulls-correlated">3.1 Subqueries (Scalar, <code>IN</code>, <code>EXISTS</code> vs. <code>IN</code> with <code>NULL</code>s, Correlated)</a></h3>
+<p><strong>Analogy:</strong> A subquery is a <strong>question inside a question</strong>—like asking <em>“Give me all employees who earn more than (the average salary of the whole company)”</em>. You answer the inner question first, then use its answer for the outer question.</p>
+<ol>
+<li>
+<p><strong>Scalar Subquery:</strong> Returns <strong>exactly one row and one column</strong> (a single value). You can use it in <code>SELECT</code> or <code>WHERE</code>. If it returns more than one row, PostgreSQL raises an error.</p>
+<pre><code class="language-sql">SELECT name, salary
+FROM employees
+WHERE salary &gt; (SELECT AVG(salary) FROM employees);
+</code></pre>
+</li>
+<li>
+<p><strong><code>IN</code> Subquery:</strong> Checks whether a value matches <strong>any value in a list</strong> returned by the inner query.</p>
+<pre><code class="language-sql">SELECT name
+FROM users
+WHERE id IN (SELECT user_id FROM orders WHERE total_cents &gt; 10000);
+</code></pre>
+</li>
+<li>
+<p><strong><code>EXISTS</code> vs. <code>IN</code> (and the <code>NULL</code> Trap!):</strong></p>
+<ul>
+<li><code>EXISTS (SELECT 1 FROM ...)</code> returns <code>TRUE</code> as soon as the inner query finds <strong>at least one matching row</strong>, and stops scanning immediately (short-circuiting).</li>
+<li><strong>The <code>NOT IN</code> + <code>NULL</code> Trap:</strong> If the inner query of <code>NOT IN (...)</code> returns even <strong>one <code>NULL</code></strong>, the entire <code>NOT IN</code> expression evaluates to <code>UNKNOWN</code> (effectively <code>FALSE</code>), and you get <strong>zero rows back</strong>!</li>
+<li>Why? <code>x NOT IN (1, NULL)</code> means <code>x != 1 AND x != NULL</code>. Since <code>x != NULL</code> is <code>UNKNOWN</code>, the whole <code>AND</code> is <code>UNKNOWN</code>.</li>
+<li><strong><code>NOT EXISTS</code> has no <code>NULL</code> trap</strong> because it only checks whether a row exists, not whether values are unequal to <code>NULL</code>. Prefer <code>NOT EXISTS</code> over <code>NOT IN</code> when <code>NULL</code>s are possible.</li>
+</ul>
+</li>
+<li>
+<p><strong>Correlated Subquery:</strong> An inner query that <strong>references a column from the outer query</strong>, so conceptually it runs once per outer row:</p>
+<pre><code class="language-sql">SELECT e.name, e.department_id, e.salary
+FROM employees e
+WHERE e.salary &gt; (
+    SELECT AVG(e2.salary)
+    FROM employees e2
+    WHERE e2.department_id = e.department_id
+);
+</code></pre>
+</li>
+</ol>
+<hr>
+<h3 id="32-ctes-with"><a class="header" href="#32-ctes-with">3.2 CTEs (<code>WITH</code>)</a></h3>
+<p><strong>Analogy:</strong> A <strong>Common Table Expression (CTE)</strong> is like a <strong>scratchpad sticky note</strong> you write above your main query. Instead of nesting three ugly subqueries inside each other, you name each intermediate step at the top (<code>WITH step_one AS (...), step_two AS (...)</code>) and read the query top-to-bottom like Python code.</p>
+<pre><code class="language-sql">WITH high_value_orders AS (
+    SELECT user_id, SUM(total_cents) AS total_spent
+    FROM orders
+    WHERE status = 'paid'
+    GROUP BY user_id
+    HAVING SUM(total_cents) &gt;= 50000
+)
+SELECT u.email, h.total_spent
+FROM users u
+JOIN high_value_orders h ON h.user_id = u.id
+ORDER BY h.total_spent DESC;
+</code></pre>
+<ul>
+<li><strong>Readability:</strong> Makes multi-step analytics queries self-documenting.</li>
+<li><strong>PostgreSQL 12+ behavior:</strong> By default, PostgreSQL can inline a non-recursive CTE into the main query for optimization (unless you explicitly write <code>AS MATERIALIZED</code>).</li>
+</ul>
+<hr>
+<h3 id="33-recursive-ctes-with-recursive--cycle--depth-guards"><a class="header" href="#33-recursive-ctes-with-recursive--cycle--depth-guards">3.3 Recursive CTEs (<code>WITH RECURSIVE</code> + Cycle &amp; Depth Guards)</a></h3>
+<p><strong>Analogy:</strong> Imagine tracing a family tree or a company org chart. You start with the CEO (<strong>base case / anchor</strong>), then repeatedly ask <em>“Who reports directly to the people I just found?”</em> (<strong>recursive step</strong>) until nobody new is found.</p>
+<pre><code class="language-sql">WITH RECURSIVE org_tree AS (
+    -- 1. Anchor member: top-level manager (no manager_id)
+    SELECT id, name, manager_id, 1 AS depth, ARRAY[id] AS path
+    FROM employees
+    WHERE manager_id IS NULL
+
+    UNION ALL
+
+    -- 2. Recursive member: direct reports of previous level
+    SELECT e.id, e.name, e.manager_id, ot.depth + 1, ot.path || e.id
+    FROM employees e
+    JOIN org_tree ot ON e.manager_id = ot.id
+    WHERE ot.depth &lt; 10                  -- Depth guard
+      AND NOT (e.id = ANY(ot.path))      -- Cycle guard
+)
+SELECT id, name, depth, path
+FROM org_tree
+ORDER BY path;
+</code></pre>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong>
+<strong>Why Cycle &amp; Depth Guards Matter:</strong> If bad data ever creates a loop (Alice manages Bob, and Bob manages Alice), a <code>WITH RECURSIVE</code> query using <code>UNION ALL</code> will loop forever until it hits statement timeout or exhausts memory/temp disk!</p>
+<ul>
+<li><strong>Depth guard (<code>WHERE ot.depth &lt; 10</code>):</strong> Caps how many levels deep the tree can walk.</li>
+<li><strong>Cycle guard (<code>NOT (e.id = ANY(ot.path))</code>):</strong> Tracks visited node IDs in an array (or PostgreSQL 14+ <code>CYCLE id SET is_cycle USING path</code> syntax) and stops if a node was already visited.</li>
+<li><strong>Postgres array helpers:</strong> <code>ARRAY[id]</code> creates a 1-element array, <code>||</code> concatenates <code>e.id</code> onto <code>ot.path</code>, and <code>e.id = ANY(ot.path)</code> checks if <code>e.id</code> is already in <code>ot.path</code>.</li>
+</ul>
+</blockquote>
+<hr>
+<h3 id="34-window-functions-over-partition-by-order-by-ranking-laglead-running-totals"><a class="header" href="#34-window-functions-over-partition-by-order-by-ranking-laglead-running-totals">3.4 Window Functions (<code>OVER</code>, <code>PARTITION BY</code>, <code>ORDER BY</code>, Ranking, <code>LAG</code>/<code>LEAD</code>, Running Totals)</a></h3>
+<p><strong>Analogy:</strong> Think of <code>GROUP BY</code> as <strong>melting rows down into one summary row per group</strong> (you lose individual rows). A <strong>Window Function</strong> is like <strong>handing every student a ranked scoreboard</strong>: each student keeps their own row, <em>and</em> they can see their rank in their class, the class average, or the score of the person right ahead of them.</p>
+<pre><code class="language-mermaid">flowchart LR
+    T["Input Rows (dept, name, salary)"] --&gt; GB["GROUP BY dept"]
+    T --&gt; WF["Window: OVER (PARTITION BY dept ORDER BY salary DESC)"]
+    GB --&gt; GOut["1 Row per dept (individual names &amp; salaries collapsed)"]
+    WF --&gt; WOut["All Rows preserved + rank / running_total column added"]
+</code></pre>
+<p>Key clauses inside <code>OVER (...)</code>:</p>
+<ul>
+<li><code>PARTITION BY col</code>: Splits rows into independent groups (“windows”) without collapsing them. Omit it to treat the whole result set as one window.</li>
+<li><code>ORDER BY col</code>: Defines the ordering <em>within</em> each partition (required for ranking, <code>LAG</code>/<code>LEAD</code>, and running totals).</li>
+</ul>
+<p>Common window functions:</p>
+<ol>
+<li><strong>Ranking functions:</strong>
+<ul>
+<li><code>ROW_NUMBER()</code>: Unique sequential number (<code>1, 2, 3, 4</code>), even on ties.</li>
+<li><code>RANK()</code>: Same rank for ties, leaves gaps (<code>1, 2, 2, 4</code>).</li>
+<li><code>DENSE_RANK()</code>: Same rank for ties, <strong>no gaps</strong> (<code>1, 2, 2, 3</code>).</li>
+</ul>
+</li>
+<li><strong>Offset functions:</strong>
+<ul>
+<li><code>LAG(col, 1)</code>: Value from the <strong>previous</strong> row in the partition.</li>
+<li><code>LEAD(col, 1)</code>: Value from the <strong>next</strong> row in the partition.</li>
+</ul>
+</li>
+<li><strong>Running totals / window aggregates:</strong>
+<ul>
+<li><code>SUM(amount) OVER (PARTITION BY account_id ORDER BY created_at)</code>: Cumulative sum up to the current row.</li>
+</ul>
+</li>
+</ol>
+<blockquote>
+<p><strong>Important SQL Order of Execution:</strong> <code>WHERE</code> runs <strong>before</strong> window functions, so you cannot write <code>WHERE ROW_NUMBER() OVER (...) = 1</code>. Wrap the window function in a CTE first, then filter in the outer <code>WHERE</code>!</p>
+</blockquote>
+<hr>
+<h3 id="35-case-case-when--then--else--end"><a class="header" href="#35-case-case-when--then--else--end">3.5 <code>CASE</code> (<code>CASE WHEN ... THEN ... ELSE ... END</code>)</a></h3>
+<p><strong>Analogy:</strong> <code>CASE</code> is SQL’s <code>if / elif / else</code> expression. It evaluates conditions top-to-bottom and returns the first matching <code>THEN</code> value (or <code>ELSE</code>, or <code>NULL</code> if <code>ELSE</code> is omitted).</p>
+<pre><code class="language-sql">SELECT
+    id,
+    total_cents,
+    CASE
+        WHEN total_cents &gt;= 10000 THEN 'vip'
+        WHEN total_cents &gt;= 2500  THEN 'standard'
+        ELSE 'small'
+    END AS order_tier
+FROM orders;
+</code></pre>
+<p>You can also put <code>CASE</code> inside <code>SUM(...)</code> or <code>COUNT(...)</code> for <strong>conditional aggregation</strong> (pivoting counts in one pass):</p>
+<pre><code class="language-sql">SELECT
+    COUNT(*) FILTER (WHERE status = 'paid') AS paid_count,
+    SUM(CASE WHEN status = 'refunded' THEN 1 ELSE 0 END) AS refunded_count
+FROM orders;
+</code></pre>
+<p><em>(In PostgreSQL, <code>COUNT(*) FILTER (WHERE ...)</code> is even cleaner for counts, while <code>CASE</code> works across all SQL databases and inside <code>SUM</code>, <code>ORDER BY</code>, and <code>SELECT</code>.)</em></p>
+<hr>
+<h3 id="36-views-create-view"><a class="header" href="#36-views-create-view">3.6 Views (<code>CREATE VIEW</code>)</a></h3>
+<p><strong>Analogy:</strong> A <strong>View</strong> is a <strong>saved <code>SELECT</code> query with a name</strong>—like a bookmark or a glass window looking into the underlying tables. It stores <strong>zero data</strong> of its own. Every time you <code>SELECT * FROM active_users</code>, PostgreSQL runs the underlying query fresh.</p>
+<pre><code class="language-sql">CREATE OR REPLACE VIEW active_users AS
+SELECT id, email, created_at
+FROM users
+WHERE deleted_at IS NULL;
+</code></pre>
+<ul>
+<li><strong>Pros:</strong> Simplifies repeated joins/filters, hides sensitive columns (e.g., <code>password_hash</code>), always 100% up-to-date.</li>
+<li><strong>Cons:</strong> If the underlying query is slow, querying the view is still slow.</li>
+</ul>
+<hr>
+<h3 id="37-materialized-views-refresh-materialized-view-concurrently"><a class="header" href="#37-materialized-views-refresh-materialized-view-concurrently">3.7 Materialized Views (<code>REFRESH MATERIALIZED VIEW CONCURRENTLY</code>)</a></h3>
+<p><strong>Analogy:</strong> A <strong>Materialized View</strong> is a <strong>printed photograph</strong> of a query’s results. Unlike a regular View, PostgreSQL actually <strong>saves the resulting rows to disk</strong>, so reading from it is blazingly fast—at the cost of being slightly stale until you refresh it.</p>
+<pre><code class="language-sql">CREATE MATERIALIZED VIEW daily_revenue_mv AS
+SELECT DATE(created_at) AS day, SUM(total_cents) AS revenue_cents
+FROM orders
+WHERE status = 'paid'
+GROUP BY DATE(created_at);
+
+-- Required before you can refresh CONCURRENTLY:
+CREATE UNIQUE INDEX idx_daily_revenue_mv_day ON daily_revenue_mv (day);
+
+-- Refresh without blocking readers:
+REFRESH MATERIALIZED VIEW CONCURRENTLY daily_revenue_mv;
+</code></pre>
+<ul>
+<li>Without <code>CONCURRENTLY</code>, <code>REFRESH MATERIALIZED VIEW</code> takes an <code>ACCESS EXCLUSIVE</code> lock and blocks all <code>SELECT</code>s while rebuilding.</li>
+<li>With <code>CONCURRENTLY</code> (requires a <code>UNIQUE</code> index on the materialized view), readers keep querying the old snapshot while PostgreSQL computes the diff in the background.</li>
+</ul>
+<hr>
+<h3 id="38-jsonb-querying-in-postgresql-------gin-indexes"><a class="header" href="#38-jsonb-querying-in-postgresql-------gin-indexes">3.8 <code>JSONB</code> Querying in PostgreSQL (<code>-&gt;</code>, <code>-&gt;&gt;</code>, <code>@&gt;</code>, <code>?</code>, GIN Indexes)</a></h3>
+<p><strong>Analogy:</strong> Think of <code>JSONB</code> as a <strong>pre-parsed, binary-indexed JSON locker</strong> inside a PostgreSQL column. Unlike <code>JSON</code> (which stores raw text and re-parses it on every query), <code>JSONB</code> parses once on write, strips whitespace/duplicate keys, and supports <strong>GIN indexes</strong> (covered in depth in Chapter 7) for fast lookups.</p>
+<p>Essential <code>JSONB</code> operators (assume <code>metadata</code> is <code>{"plan": "pro", "tags": ["fastapi", "sql"], "limits": {"seats": 5}}</code>):</p>
+<ul>
+<li><code>-&gt;</code>: Extracts a JSON object/array/value <strong>as <code>JSONB</code></strong> (<code>metadata -&gt; 'limits'</code> → <code>{"seats": 5}</code>).</li>
+<li><code>-&gt;&gt;</code>: Extracts a JSON field <strong>as <code>TEXT</code></strong> (<code>metadata -&gt;&gt; 'plan'</code> → <code>'pro'</code>). Chain them: <code>metadata -&gt; 'limits' -&gt;&gt; 'seats'</code>.</li>
+<li><code>@&gt;</code>: <strong>Containment</strong> (“does the left JSONB contain the right JSONB?”): <code>metadata @&gt; '{"plan": "pro"}'</code>. <strong>Uses a GIN index!</strong></li>
+<li><code>?</code>: <strong>Key exists</strong>: <code>metadata ? 'plan'</code> (returns <code>TRUE</code> if top-level key <code>'plan'</code> exists).</li>
+</ul>
+<pre><code class="language-sql">CREATE INDEX idx_orgs_metadata_gin ON organizations USING GIN (metadata);
+
+SELECT id, name
+FROM organizations
+WHERE metadata @&gt; '{"plan": "pro"}'
+  AND metadata -&gt; 'tags' ? 'fastapi';
+</code></pre>
+<hr>
+<h3 id="39-common-sql-patterns"><a class="header" href="#39-common-sql-patterns">3.9 Common SQL Patterns</a></h3>
+<ol>
+<li>
+<p><strong>Upsert (<code>INSERT ... ON CONFLICT DO UPDATE</code>):</strong>
+Atomically insert a row, or update it if a unique constraint (<code>id</code>, <code>email</code>, etc.) already exists—no race-condition-prone <code>SELECT</code> then <code>INSERT</code>/<code>UPDATE</code> in Python!</p>
+<pre><code class="language-sql">INSERT INTO daily_metrics (metric_date, page_views)
+VALUES ('2026-12-11', 1)
+ON CONFLICT (metric_date)
+DO UPDATE SET page_views = daily_metrics.page_views + EXCLUDED.page_views;
+</code></pre>
+<p><em>(Here, <code>EXCLUDED</code> refers to the row you tried to insert.)</em></p>
+</li>
+<li>
+<p><strong>Keyset Pagination vs. <code>OFFSET</code> Pagination:</strong></p>
+<ul>
+<li><strong><code>OFFSET</code> (<code>LIMIT 20 OFFSET 10000</code>):</strong> PostgreSQL still has to scan and discard the first 10,000 rows! Page 500 is slow, and if a new row is inserted while the user scrolls, rows shift and duplicate.</li>
+<li><strong>Keyset (Cursor) Pagination:</strong> Remember the last seen <code>(created_at, id)</code> and ask for rows strictly after it:
+<pre><code class="language-sql">SELECT id, title, created_at
+FROM posts
+WHERE (created_at, id) &lt; ('2026-12-11 09:00:00+00', 420)
+ORDER BY created_at DESC, id DESC
+LIMIT 20;
+</code></pre>
+With an index on <code>(created_at DESC, id DESC)</code>, page 500 is just as fast as page 1! <em>(Here, <code>(created_at, id) &lt; ('...', 420)</code> is a lexicographical tuple comparison, meaning <code>created_at &lt; '...' OR (created_at = '...' AND id &lt; 420)</code>.)</em></li>
+</ul>
+</li>
+<li>
+<p><strong>Top-N Per Group (<code>ROW_NUMBER()</code>):</strong>
+“Give me the 3 most recent orders <em>for each user</em>”:</p>
+<pre><code class="language-sql">WITH ranked_orders AS (
+    SELECT
+        id, user_id, total_cents, created_at,
+        ROW_NUMBER() OVER (
+            PARTITION BY user_id
+            ORDER BY created_at DESC, id DESC
+        ) AS rn
+    FROM orders
+)
+SELECT id, user_id, total_cents, created_at
+FROM ranked_orders
+WHERE rn &lt;= 3;
+</code></pre>
+</li>
+</ol>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<ul>
+<li><strong>Subqueries &amp; CTEs:</strong> PostgreSQL’s planner builds a query tree. Simple <code>EXISTS</code> subqueries are often converted into <strong>semi-joins</strong> (stopping at the first match), while <code>NOT EXISTS</code> becomes an <strong>anti-join</strong>. Non-recursive CTEs are inlined unless <code>MATERIALIZED</code> is specified.</li>
+<li><strong>Recursive CTEs:</strong> PostgreSQL allocates a <strong>working table</strong> and an <strong>intermediate table</strong> in memory/temp space. Iteration 0 runs the anchor query into the working table; each subsequent iteration joins against the working table, appends new rows to the output and intermediate table, swaps them, and stops when the working table is empty.</li>
+<li><strong>Window Functions:</strong> Executed <em>after</em> <code>FROM</code>, <code>WHERE</code>, <code>GROUP BY</code>, and <code>HAVING</code>, and <em>before</em> <code>SELECT</code> aliases, <code>DISTINCT</code>, and final <code>ORDER BY</code>/<code>LIMIT</code>. PostgreSQL sorts (or uses an existing index) by <code>(partition_key, order_key)</code> and streams through each partition once.</li>
+<li><strong><code>JSONB</code> + GIN Indexes:</strong> A <strong>GIN (Generalized Inverted Index)</strong> (covered in depth in Chapter 7) decomposes a <code>JSONB</code> document into <code>(key, value)</code> pairs and maps each pair to a sorted list of matching <code>TIDs</code> (physical <code>(page, slot)</code> row pointers), making <code>@&gt;</code> containment checks <code>O(log N)</code> instead of full table scans.</li>
+</ul>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<p>The Python script below uses the built-in <code>sqlite3</code> module (SQLite 3.35+ supports CTEs, Recursive CTEs, Window Functions, <code>CASE</code>, Views, and <code>ON CONFLICT</code> upserts) so you can run and verify these patterns immediately on your machine.</p>
+<h3 id="51-running-ctes-recursive-org-charts-window-functions-upserts-and-keyset-pagination"><a class="header" href="#51-running-ctes-recursive-org-charts-window-functions-upserts-and-keyset-pagination">5.1 Running CTEs, Recursive Org Charts, Window Functions, Upserts, and Keyset Pagination</a></h3>
+<pre><code class="language-python">import sqlite3
+
+conn = sqlite3.connect(":memory:")
+conn.row_factory = sqlite3.Row
+cur = conn.cursor()
+
+cur.executescript(
+    """
+    CREATE TABLE employees (
+        id INTEGER PRIMARY KEY,
+        name TEXT NOT NULL,
+        department TEXT NOT NULL,
+        manager_id INTEGER REFERENCES employees(id),
+        salary INTEGER NOT NULL
+    );
+
+    INSERT INTO employees (id, name, department, manager_id, salary) VALUES
+        (1, 'Alice', 'Exec', NULL, 220000),
+        (2, 'Bob', 'Eng', 1, 170000),
+        (3, 'Carol', 'Eng', 2, 150000),
+        (4, 'Dave', 'Eng', 2, 150000),
+        (5, 'Eve', 'Sales', 1, 140000),
+        (6, 'Frank', 'Sales', 5, 110000);
+
+    CREATE TABLE daily_metrics (
+        metric_date TEXT PRIMARY KEY,
+        page_views INTEGER NOT NULL
+    );
+    """
+)
+
+# 1. Recursive CTE: org chart with depth guard
+org_rows = cur.execute(
+    """
+    WITH RECURSIVE org_tree AS (
+        -- SQLite lacks native ARRAY types, so we omit ARRAY cycle tracking here and rely on the depth guard.
+        SELECT id, name, manager_id, 1 AS depth
+        FROM employees
+        WHERE manager_id IS NULL
+        UNION ALL
+        SELECT e.id, e.name, e.manager_id, ot.depth + 1
+        FROM employees e
+        JOIN org_tree ot ON e.manager_id = ot.id
+        WHERE ot.depth &lt; 10
+    )
+    SELECT id, name, depth FROM org_tree ORDER BY depth, id;
+    """
+).fetchall()
+print("Org tree:", [dict(r) for r in org_rows])
+
+# 2. Window functions: ROW_NUMBER, RANK, DENSE_RANK, LAG, and Top-2 per dept
+win_rows = cur.execute(
+    """
+    WITH ranked AS (
+        SELECT
+            name,
+            department,
+            salary,
+            ROW_NUMBER() OVER (PARTITION BY department ORDER BY salary DESC, id) AS rn,
+            RANK()       OVER (PARTITION BY department ORDER BY salary DESC) AS rnk,
+            DENSE_RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS drnk,
+            LAG(salary)  OVER (PARTITION BY department ORDER BY salary DESC, id) AS prev_sal
+        FROM employees
+    )
+    SELECT * FROM ranked WHERE rn &lt;= 2;
+    """
+).fetchall()
+print("Top 2 per dept:", [dict(r) for r in win_rows])
+
+# 3. Upsert (ON CONFLICT DO UPDATE)
+for views in (10, 5):
+    cur.execute(
+        """
+        INSERT INTO daily_metrics (metric_date, page_views)
+        VALUES ('2026-12-11', ?)
+        ON CONFLICT (metric_date)
+        DO UPDATE SET page_views = daily_metrics.page_views + excluded.page_views;
+        """,
+        (views,),
+    )
+metric = cur.execute("SELECT * FROM daily_metrics").fetchone()
+print("Upserted metric:", dict(metric))
+
+# 4. Keyset pagination (page 1, then page 2 using last (salary, id))
+page1 = cur.execute(
+    "SELECT id, name, salary FROM employees ORDER BY salary DESC, id DESC LIMIT 3"
+).fetchall()
+last = page1[-1]
+page2 = cur.execute(
+    """
+    SELECT id, name, salary
+    FROM employees
+    WHERE (salary, id) &lt; (?, ?)
+    ORDER BY salary DESC, id DESC
+    LIMIT 3
+    """,
+    (last["salary"], last["id"]),
+).fetchall()
+print("Page 1:", [r["name"] for r in page1])
+print("Page 2:", [r["name"] for r in page2])
+
+conn.close()
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Using <code>NOT IN</code> on a nullable column:</strong>
+If <code>SELECT manager_id FROM employees</code> includes even one <code>NULL</code>, <code>WHERE id NOT IN (SELECT manager_id FROM employees)</code> returns <strong>0 rows</strong>. Always use <code>NOT EXISTS</code> or filter <code>WHERE manager_id IS NOT NULL</code>.</li>
+<li><strong>Filtering a Window Function in <code>WHERE</code>:</strong>
+Writing <code>SELECT ... WHERE ROW_NUMBER() OVER (...) = 1</code> raises a syntax/planner error (<code>window functions are not allowed in WHERE</code>). Put the window function in a CTE or subquery first.</li>
+<li><strong>Forgetting <code>CONCURRENTLY</code> (or the required <code>UNIQUE</code> index) on Materialized Views:</strong>
+Running <code>REFRESH MATERIALIZED VIEW</code> without <code>CONCURRENTLY</code> locks out all readers during the refresh.</li>
+<li><strong>Querying <code>JSONB</code> with <code>-&gt;&gt;</code> and wondering why the GIN index isn’t used:</strong>
+Default <code>JSONB</code> GIN indexes accelerate <code>@&gt;</code>, <code>?</code>, <code>?|</code>, and <code>?&amp;</code>. Equality on extracted text (<code>metadata -&gt;&gt; 'plan' = 'pro'</code>) needs either <code>@&gt; '{"plan": "pro"}'</code> or a dedicated B-tree expression index on <code>((metadata -&gt;&gt; 'plan'))</code>.</li>
+<li><strong>Omitting a tie-breaker column in Keyset Pagination:</strong>
+<code>WHERE created_at &lt; $1 ORDER BY created_at DESC</code> skips rows if two rows share the exact same <code>created_at</code> timestamp. Always use a unique tie-breaker: <code>(created_at, id) &lt; ($1, $2)</code>.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>SaaS Analytics Dashboards:</strong> Materialized views refreshed every 5 minutes via a background worker (<code>REFRESH MATERIALIZED VIEW CONCURRENTLY</code>) keep dashboard endpoints under 10 ms.</li>
+<li><strong>Idempotent Webhooks &amp; Counters:</strong> <code>INSERT ... ON CONFLICT DO UPDATE</code> (or <code>DO NOTHING</code>) makes webhook handlers and usage counters safe against duplicate deliveries.</li>
+<li><strong>Infinite Scroll Feeds:</strong> FastAPI endpoints return <code>items</code> + <code>next_cursor</code> (encoded <code>(created_at, id)</code>) using keyset pagination instead of <code>OFFSET</code>.</li>
+<li><strong>Multi-Tenant Custom Fields:</strong> <code>JSONB</code> + GIN index lets SaaS apps store per-customer <code>settings</code> or <code>attributes</code> without running <code>ALTER TABLE</code> for every customer request.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Feature</th><th style="text-align: left">Syntax / Operator</th><th style="text-align: left">Key Takeaway</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Safe Exclusion</strong></td><td style="text-align: left"><code>WHERE NOT EXISTS (SELECT 1 ...)</code></td><td style="text-align: left">Avoids the <code>NOT IN</code> + <code>NULL</code> empty-result trap</td></tr>
+<tr><td style="text-align: left"><strong>CTE</strong></td><td style="text-align: left"><code>WITH name AS (...) SELECT ...</code></td><td style="text-align: left">Readable step-by-step query building blocks</td></tr>
+<tr><td style="text-align: left"><strong>Recursive CTE</strong></td><td style="text-align: left"><code>WITH RECURSIVE t AS (anchor UNION ALL step)</code></td><td style="text-align: left">Always include depth &amp; cycle guards</td></tr>
+<tr><td style="text-align: left"><strong>Window Function</strong></td><td style="text-align: left"><code>fn() OVER (PARTITION BY x ORDER BY y)</code></td><td style="text-align: left">Computes ranks/totals without collapsing rows</td></tr>
+<tr><td style="text-align: left"><strong>Ranking</strong></td><td style="text-align: left"><code>ROW_NUMBER()</code>, <code>RANK()</code>, <code>DENSE_RANK()</code></td><td style="text-align: left"><code>1,2,3,4</code> vs <code>1,2,2,4</code> vs <code>1,2,2,3</code></td></tr>
+<tr><td style="text-align: left"><strong>View vs MatView</strong></td><td style="text-align: left"><code>CREATE [MATERIALIZED] VIEW</code></td><td style="text-align: left">Live query vs cached snapshot (<code>CONCURRENTLY</code> needs unique index)</td></tr>
+<tr><td style="text-align: left"><strong>JSONB</strong></td><td style="text-align: left"><code>-&gt;</code> (JSONB), <code>-&gt;&gt;</code> (TEXT), <code>@&gt;</code> (contains), <code>?</code> (has key)</td><td style="text-align: left">Add <code>USING GIN (col)</code> for fast <code>@&gt;</code> and <code>?</code></td></tr>
+<tr><td style="text-align: left"><strong>Upsert</strong></td><td style="text-align: left"><code>INSERT ... ON CONFLICT (k) DO UPDATE SET ...</code></td><td style="text-align: left">Atomic insert-or-update using <code>EXCLUDED</code></td></tr>
+<tr><td style="text-align: left"><strong>Keyset Pagination</strong></td><td style="text-align: left"><code>WHERE (ts, id) &lt; ($1, $2) ORDER BY ts DESC, id DESC</code></td><td style="text-align: left">Constant-time paging, no <code>OFFSET</code> drift</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Top-N Per Category:</strong> Given a <code>products(id, category, price)</code> table, write a query using a CTE and <code>DENSE_RANK()</code> to return the top 3 most expensive products in each category (including ties).</li>
+<li><strong>Month-over-Month Growth:</strong> Given <code>monthly_sales(month_date, revenue)</code>, use <code>LAG(revenue) OVER (ORDER BY month_date)</code> to compute each month’s revenue, previous month’s revenue, and percentage change.</li>
+<li><strong>Safe Recursive Category Tree:</strong> Write a <code>WITH RECURSIVE</code> query that prints a category tree from root to leaf with an indentation path (<code>'Electronics &gt; Laptops &gt; Ultrabooks'</code>) and a max depth of 5.</li>
+<li><strong>JSONB Filter:</strong> Write a PostgreSQL <code>SELECT</code> query to find all <code>events</code> where <code>payload @&gt; '{"source": "stripe"}'</code> and <code>payload -&gt; 'tags' ? 'billing'</code>.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 5, make sure you can answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I explain why <code>NOT EXISTS</code> is safer than <code>NOT IN</code> when <code>NULL</code>s might exist?</li>
+<li><input disabled="" type="checkbox"> Can I write a <code>WITH RECURSIVE</code> query with both a depth limit and a cycle guard?</li>
+<li><input disabled="" type="checkbox"> Do I know the difference between <code>GROUP BY</code> and <code>OVER (PARTITION BY ...)</code>?</li>
+<li><input disabled="" type="checkbox"> Can I explain <code>ROW_NUMBER()</code> vs. <code>RANK()</code> vs. <code>DENSE_RANK()</code>, and use <code>LAG()</code>/<code>LEAD()</code>?</li>
+<li><input disabled="" type="checkbox"> Do I know when to use a regular <code>VIEW</code> vs. a <code>MATERIALIZED VIEW</code> (and what <code>CONCURRENTLY</code> requires)?</li>
+<li><input disabled="" type="checkbox"> Can I query <code>JSONB</code> with <code>-&gt;</code>, <code>-&gt;&gt;</code>, <code>@&gt;</code>, and <code>?</code>, and index it with <code>GIN</code>?</li>
+<li><input disabled="" type="checkbox"> Can I write an <code>ON CONFLICT</code> upsert, a keyset pagination query, and a top-N per group query?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch05-database-design.html">Chapter 5: Database Design →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-09-sql-database-engineering/ch03-joins.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-09-sql-database-engineering/ch05-database-design.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-09-sql-database-engineering/ch03-joins.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-09-sql-database-engineering/ch05-database-design.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

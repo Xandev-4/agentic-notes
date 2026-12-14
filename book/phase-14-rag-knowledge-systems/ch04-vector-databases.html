@@ -1,0 +1,656 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 4: Vector Databases - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-4-vector-databases"><a class="header" href="#chapter-4-vector-databases">Chapter 4: Vector Databases</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch03-document-ingestion.html">← Chapter 3: Document Ingestion</a> | <a href="./README.html">Phase 14 Home</a> | <a href="./ch05-retrieval-engineering.html">Chapter 5: Retrieval Engineering →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>In Chapter 2, you learned how to turn text chunks into high-dimensional <strong>embedding vectors</strong> (lists of 384 to 3,072 floating-point numbers). In Chapter 3, you learned how to split messy PDFs, HTML pages, and Markdown files into clean, metadata-rich chunks.</p>
+<p>Now you face a practical systems problem: <strong>where do you store millions of these vectors, and how do you search them in 10 milliseconds instead of 10 seconds?</strong></p>
+<p>If you store 1 million 1536-dimensional vectors in a plain Python list or an unindexed SQL table and compare a user’s query vector against every single row, your FastAPI endpoint will stall. That is where <strong>vector databases</strong> and <strong>vector indexes</strong> come in.</p>
+<p>In this chapter, you will learn how vector storage and similarity search work under the hood, why <strong>Approximate Nearest Neighbor (ANN)</strong> indexes like <strong>HNSW</strong> and <strong>IVF</strong> trade a tiny sliver of recall for massive speedups, why naive <strong>post-filtering</strong> silently breaks <code>top_k</code> results, and how to build a production-grade vector search layer in <strong>PostgreSQL (<code>pgvector</code>) + SQLAlchemy 2.0 + FastAPI</strong>—alongside when to reach for dedicated engines like <strong>Qdrant</strong>, <strong>FAISS</strong>, <strong>Chroma</strong>, <strong>MongoDB Atlas Vector Search</strong>, or managed cloud stores (<strong>Pinecone</strong>, <strong>Weaviate</strong>, <strong>Milvus</strong>).</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, you should be comfortable with:</p>
+<ul>
+<li><strong>Chapter 2 &amp; Chapter 3:</strong> Dense embeddings, cosine similarity, and chunked documents with metadata.</li>
+<li><strong>SQLAlchemy 2.0 Async:</strong> <code>AsyncSession</code>, <code>Mapped</code>, <code>mapped_column</code>, and <code>select()</code> queries.</li>
+<li><strong>FastAPI:</strong> Dependency injection (<code>Depends</code>) and Pydantic response models.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="1-vector-storage"><a class="header" href="#1-vector-storage">1. Vector Storage</a></h3>
+<p>A <strong>vector store</strong> persists two things together for every chunk:</p>
+<ol>
+<li>The <strong>embedding vector</strong> (e.g., <code>float32[1536]</code>, ~6 KB per chunk).</li>
+<li>The <strong>payload</strong> (chunk text + structured metadata like <code>tenant_id</code>, <code>doc_id</code>, <code>source_type</code>, <code>created_at</code>).</li>
+</ol>
+<p><strong>Everyday Analogy:</strong> Think of a library where every book is stamped with GPS coordinates representing its topic. Storing the book’s text <em>and</em> its topic coordinates on the same index card lets you find relevant books by location and then immediately read their title and author.</p>
+<h3 id="2-similarity-search--exact-search-k-nearest-neighbors--k-nn--flat-scan"><a class="header" href="#2-similarity-search--exact-search-k-nearest-neighbors--k-nn--flat-scan">2. Similarity Search &amp; Exact Search (<code>k</code>-Nearest Neighbors / <code>k</code>-NN / Flat Scan)</a></h3>
+<p><strong>Similarity search</strong> takes a query vector <code>q</code> and finds the <code>k</code> stored vectors closest to <code>q</code> (using cosine distance, inner product, or L2/Euclidean distance).</p>
+<p><strong>Exact search</strong> (also called <strong>flat scan</strong> or <strong>brute-force <code>k</code>-NN</strong>, <em>finding the exact <code>k</code> nearest neighbors</em>) compares <code>q</code> against <em>every single vector</em> in the database.</p>
+<ul>
+<li><strong>Guarantee:</strong> 100% recall—it always finds the true mathematical top-<code>k</code>.</li>
+<li><strong>Problem:</strong> Latency grows linearly (<code>O(N * D)</code>, <em>time grows proportionally to number of vectors <code>N</code> times dimensions <code>D</code></em>). Fine for 5,000 chunks; painfully slow for 5,000,000 chunks.</li>
+</ul>
+<p><strong>Everyday Analogy:</strong> Finding the closest coffee shop by measuring the exact straight-line distance from your house to <em>every single coffee shop in the country</em> before picking the top 5.</p>
+<h3 id="3-approximate-nearest-neighbor-ann-search"><a class="header" href="#3-approximate-nearest-neighbor-ann-search">3. Approximate Nearest Neighbor (ANN) Search</a></h3>
+<p><strong>ANN</strong> algorithms build a smart data structure (a <strong>vector index</strong>) ahead of time so that at query time, the engine inspects only a tiny fraction of vectors—often &lt;1%—and still finds 95%–99% of the true top-<code>k</code> results.</p>
+<p><strong>The Core Trade-off:</strong> <strong>Recall vs. Latency (and RAM).</strong></p>
+<ul>
+<li><strong>Recall@k:</strong> What percentage of the true exact top-<code>k</code> did the index actually return?</li>
+<li><strong>Latency:</strong> How many milliseconds did the search take?</li>
+</ul>
+<h3 id="4-hnsw-hierarchical-navigable-small-world"><a class="header" href="#4-hnsw-hierarchical-navigable-small-world">4. HNSW (Hierarchical Navigable Small World)</a></h3>
+<p><strong>HNSW</strong> is the most popular vector index in production (<code>pgvector</code>, Qdrant, Weaviate, Milvus, FAISS). It builds a multi-layer proximity graph, similar to a <strong>skip list</strong> (<em>a layered linked list with express lanes that skip over intermediate items</em>) combined with a road network:</p>
+<ul>
+<li><strong>Top layers:</strong> Sparse “express highways” with long-range connections between distant vectors.</li>
+<li><strong>Bottom layer (Layer 0):</strong> Dense “local streets” containing every vector and its closest neighbors.</li>
+</ul>
+<p><strong>Everyday Analogy:</strong> Flying from New York to a specific café in Tokyo. You don’t walk street-by-street across the globe. You take an international flight (top layer) to Tokyo, a subway train (middle layer) to Shibuya, and walk two blocks (bottom layer) to the café.</p>
+<h3 id="5-ivf-inverted-file-index"><a class="header" href="#5-ivf-inverted-file-index">5. IVF (Inverted File Index)</a></h3>
+<p><strong>IVF</strong> partitions the vector space into <code>lists</code> clusters (<strong>Voronoi cells</strong>, <em>regions around each cluster center</em>) using <strong><code>k</code>-means clustering</strong> (<em>grouping vectors into <code>k</code> nearest-center buckets</em>) during index build:</p>
+<ul>
+<li>At query time, it finds the <code>probes</code> nearest cluster centroids to your query vector, and scans <em>only</em> the vectors inside those cells.</li>
+</ul>
+<p><strong>Everyday Analogy:</strong> Grouping all books in a warehouse into 100 labeled aisles (<code>lists = 100</code>). When someone asks for a Python book, you don’t check all 100 aisles—you walk straight to the 3 most relevant aisles (<code>probes = 3</code>) and scan only those shelves.</p>
+<h3 id="6-metadata-filtering-pre--vs-post--vs-iterative"><a class="header" href="#6-metadata-filtering-pre--vs-post--vs-iterative">6. Metadata Filtering (Pre- vs. Post- vs. Iterative)</a></h3>
+<ul>
+<li><strong>Everyday Analogy:</strong> Imagine asking a bookstore clerk for the top 5 mystery novels <em>published by Acme Press</em>. <strong>Post-filtering</strong> is grabbing the top 5 bestsellers in the whole store and throwing away 4 that aren’t from Acme (leaving you with 1 book). <strong>Iterative filtering</strong> is checking only Acme shelves as you browse until you have 5 full recommendations.</li>
+</ul>
+<p>In real FastAPI apps, you rarely search <em>all</em> vectors—you filter by <code>tenant_id</code>, <code>department</code>, or <code>status == "published"</code>.</p>
+<ul>
+<li><strong>Post-filtering:</strong> Run ANN top-<code>k</code> first, <em>then</em> apply <code>WHERE tenant_id = 'acme'</code>. <strong>Danger:</strong> If you ask for <code>top_k = 10</code> and only 1 of those 10 belongs to <code>'acme'</code>, you return 1 result instead of 10!</li>
+<li><strong>Pre-filtering:</strong> Filter by <code>tenant_id = 'acme'</code> first, then search. Great if you have a small subset, <em>unless</em> the index wasn’t built to traverse only filtered nodes (which can break graph connectivity in HNSW).</li>
+<li><strong>Iterative / In-index filtering:</strong> Modern engines (<code>pgvector 0.8+</code> iterative scan, Qdrant’s filterable HNSW) evaluate metadata filters <em>while</em> traversing the index, dynamically expanding the search until <code>k</code> valid matches are found.</li>
+</ul>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<h3 id="exact-scan-vs-hnsw-multi-layer-graph"><a class="header" href="#exact-scan-vs-hnsw-multi-layer-graph">Exact Scan vs. HNSW Multi-Layer Graph</a></h3>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph Exact["Exact Flat Scan (O(N))"]
+        Q1["Query Vector q"] --&gt; C1["Compare to All N Vectors"]
+        C1 --&gt; S1["Sort N Distances"]
+        S1 --&gt; R1["Exact Top-k (100% Recall, High Latency)"]
+    end
+
+    subgraph HNSW["HNSW Multi-Layer Graph (O(log N))"]
+        Q2["Query Vector q"] --&gt; L2["Layer 2: Coarse Express Jumps"]
+        L2 --&gt; L1["Layer 1: Regional Neighborhood"]
+        L1 --&gt; L0["Layer 0: Fine Local Search (ef_search)"]
+        L0 --&gt; R2["Approximate Top-k (98% Recall, Low Latency)"]
+    end
+</code></pre>
+<h3 id="tuning-hnsw-and-ivf-parameters"><a class="header" href="#tuning-hnsw-and-ivf-parameters">Tuning HNSW and IVF Parameters</a></h3>
+<p>When creating or querying an index, three HNSW parameters control memory, build time, and accuracy:</p>
+<ul>
+<li><strong><code>m</code></strong> (default <code>16</code> in <code>pgvector</code> / Qdrant): Maximum number of bidirectional links per node in each layer. Higher <code>m</code> improves recall on high-dimensional data at the cost of RAM and build time.</li>
+<li><strong><code>ef_construction</code></strong> (default <code>64</code> in <code>pgvector</code>, <code>100–200</code> in Qdrant): Size of the dynamic candidate list during index construction. Higher <code>ef_construction</code> builds a cleaner graph (better recall) without hurting query speed, though indexing takes longer.</li>
+<li><strong><code>ef_search</code></strong> (default <code>40</code> in <code>pgvector</code>): Size of the candidate list explored <em>at query time</em>. Higher <code>ef_search</code> = higher recall and slightly higher latency. You can tune <code>ef_search</code> per-query!</li>
+</ul>
+<p>For <strong>IVF</strong> (<code>ivfflat</code> in <code>pgvector</code> or <code>IndexIVFFlat</code> in FAISS):</p>
+<ul>
+<li><strong><code>lists</code></strong>: Number of Voronoi clusters (<code>sqrt(N)</code> is a common starting point for <code>N &lt;= 1M</code>).</li>
+<li><strong><code>probes</code></strong>: Number of clusters scanned at query time (<code>probes = 1</code> is fastest; <code>probes = 10</code> gives much higher recall).</li>
+</ul>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong>
+<strong>Why <code>float32</code> Memory Math Matters for HNSW:</strong>
+HNSW keeps the graph structure (and ideally the vectors) in RAM for fast random traversal.</p>
+<ul>
+<li>1,000,000 vectors × 1536 dimensions × 4 bytes (<code>float32</code>) ≈ <strong>6.14 GB</strong> just for raw vectors.</li>
+<li>Add HNSW graph edges (<code>m = 16</code> links × 2 × 4 bytes ≈ 128 bytes/node across layers) + PostgreSQL row overhead → ~<strong>8–10 GB RAM</strong>.</li>
+<li>To shrink RAM 4×–32×, engines use <strong>Scalar Quantization (<code>int8</code> / <code>halfvec</code> <code>float16</code>)</strong> or <strong>Product Quantization (PQ)</strong> / <strong>Binary Quantization</strong> (<code>bit</code> vectors in <code>pgvector</code>), often followed by rescoring the top candidates with full-precision vectors.</li>
+</ul>
+</blockquote>
+<h3 id="why-post-filtering-breaks-top_k"><a class="header" href="#why-post-filtering-breaks-top_k">Why Post-Filtering Breaks <code>top_k</code></a></h3>
+<pre><code class="language-mermaid">flowchart TD
+    subgraph PostFilter["Post-Filtering (Broken Top-k)"]
+        PF_Q["Query + Filter: tenant = 'acme'"] --&gt; PF_ANN["HNSW Returns Global Top-5"]
+        PF_ANN --&gt; PF_RES["Matches: [other, other, acme, other, other]"]
+        PF_RES --&gt; PF_DROP["Apply Filter After Search"]
+        PF_DROP --&gt; PF_OUT["Result: Only 1 Chunk Returned! (Expected 5)"]
+    end
+
+    subgraph Iterative["In-Index / Iterative Filtering (Correct Top-k)"]
+        IF_Q["Query + Filter: tenant = 'acme'"] --&gt; IF_SCAN["Traverse Index Checking Filter at Each Hop"]
+        IF_SCAN --&gt; IF_EXP["Keep Expanding Until 5 'acme' Chunks Found"]
+        IF_EXP --&gt; IF_OUT["Result: Full 5 'acme' Chunks Returned"]
+    end
+</code></pre>
+<p>Notice the failure mode: if <code>'acme'</code> owns only 5% of your database and a user asks for <code>top_k = 5</code>, naive post-filtering fetches 5 global neighbors and throws away ~95% of them—returning 0 or 1 result!</p>
+<p>In <code>pgvector</code> (v0.8.0+), enabling iterative index scans lets PostgreSQL automatically continue scanning the HNSW/IVF graph until <code>LIMIT k</code> filtered rows are satisfied:</p>
+<pre><code class="language-sql">SET LOCAL hnsw.iterative_scan = strict_order;
+</code></pre>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-postgresql-pgvector--sqlalchemy-20-async-model--pre-filtered-query"><a class="header" href="#example-1-postgresql-pgvector--sqlalchemy-20-async-model--pre-filtered-query">Example 1: PostgreSQL <code>pgvector</code> + SQLAlchemy 2.0 Async Model &amp; Pre-Filtered Query</a></h3>
+<p>This example defines a <code>DocumentChunk</code> table using <code>pgvector-python</code> (<code>pgvector.sqlalchemy.Vector</code>), creates an HNSW index using cosine distance (<code>vector_cosine_ops</code>), and runs an async similarity query with a <code>tenant_id</code> filter and <code>hnsw.iterative_scan</code>.</p>
+<p>Install dependencies:</p>
+<pre><code class="language-bash">pip install sqlalchemy[asyncio] asyncpg pgvector fastapi uvicorn
+</code></pre>
+<pre><code class="language-python">import uuid
+from datetime import datetime
+from typing import Any
+
+from pgvector.sqlalchemy import Vector
+from sqlalchemy import DateTime, Index, String, Text, func, select, text
+from sqlalchemy.dialects.postgresql import JSONB, UUID
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+class DocumentChunk(Base):
+    __tablename__ = "document_chunks"
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, default=uuid.uuid4
+    )
+    tenant_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    doc_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    content: Mapped[str] = mapped_column(Text, nullable=False)
+    # Named metadata_ in Python to avoid clashing with SQLAlchemy's Base.metadata attribute
+    metadata_: Mapped[dict[str, Any]] = mapped_column(
+        "metadata", JSONB, nullable=False, default=dict
+    )
+    # 1536 dimensions (e.g., OpenAI text-embedding-3-small)
+    embedding: Mapped[list[float]] = mapped_column(Vector(1536), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+
+    __table_args__ = (
+        Index(
+            "ix_document_chunks_embedding_hnsw",
+            embedding,
+            postgresql_using="hnsw",
+            postgresql_with={"m": 16, "ef_construction": 64},
+            postgresql_ops={"embedding": "vector_cosine_ops"},
+        ),
+    )
+
+
+async def search_chunks_pgvector(
+    session: AsyncSession,
+    tenant_id: str,
+    query_embedding: list[float],
+    top_k: int = 5,
+    ef_search: int = 64,
+) -&gt; list[tuple[DocumentChunk, float]]:
+    """Run a tenant-isolated cosine similarity search using pgvector HNSW."""
+    # SET LOCAL applies these settings only for the current database transaction
+    await session.execute(text(f"SET LOCAL hnsw.ef_search = {int(ef_search)}"))
+    await session.execute(text("SET LOCAL hnsw.iterative_scan = strict_order"))
+
+    distance_expr = DocumentChunk.embedding.cosine_distance(query_embedding)
+    similarity_expr = (1.0 - distance_expr).label("similarity")
+
+    stmt = (
+        select(DocumentChunk, similarity_expr)
+        .where(DocumentChunk.tenant_id == tenant_id)
+        .order_by(distance_expr)
+        .limit(top_k)
+    )
+
+    result = await session.execute(stmt)
+    return [(row[0], float(row[1])) for row in result.all()]
+
+
+async def init_db(database_url: str) -&gt; async_sessionmaker[AsyncSession]:
+    """Create the pgvector extension and tables on startup."""
+    engine = create_async_engine(database_url, echo=False)
+    async with engine.begin() as conn:
+        await conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
+        await conn.run_sync(Base.metadata.create_all)
+    return async_sessionmaker(engine, expire_on_commit=False)
+</code></pre>
+<blockquote>
+<p><strong>Note on <code>cosine_distance</code>:</strong> In <code>pgvector</code>, <code>cosine_distance</code> returns <code>1 - cosine_similarity</code> (range <code>0.0</code> for identical vectors to <code>2.0</code> for opposite vectors). Sorting <code>ORDER BY distance_expr</code> ascending puts the most similar chunks first, and <code>1.0 - distance_expr</code> converts it back to familiar cosine similarity (<code>-1.0</code> to <code>1.0</code>).</p>
+</blockquote>
+<hr>
+<h3 id="example-2-comparing-qdrant-filterable-hnsw-and-faiss-in-memory-index"><a class="header" href="#example-2-comparing-qdrant-filterable-hnsw-and-faiss-in-memory-index">Example 2: Comparing Qdrant (Filterable HNSW) and FAISS (In-Memory Index)</a></h3>
+<p>When you don’t use PostgreSQL—or when you need a dedicated vector engine or local in-memory benchmark—here is how <strong>Qdrant</strong> and <strong>FAISS</strong> look side-by-side.</p>
+<pre><code class="language-python">from typing import Any
+
+
+def search_with_qdrant(
+    query_vector: list[float],
+    tenant_id: str,
+    top_k: int = 5,
+) -&gt; list[dict[str, Any]]:
+    """Example Qdrant query using filterable HNSW payload filtering."""
+    from qdrant_client import QdrantClient
+    from qdrant_client.models import FieldCondition, Filter, MatchValue
+
+    client = QdrantClient(url="http://localhost:6333")
+    response = client.query_points(
+        collection_name="document_chunks",
+        query=query_vector,
+        query_filter=Filter(
+            must=[
+                FieldCondition(
+                    key="tenant_id",
+                    match=MatchValue(value=tenant_id),
+                )
+            ]
+        ),
+        limit=top_k,
+        with_payload=True,
+    )
+    return [
+        {"id": point.id, "score": point.score, "payload": point.payload}
+        for point in response.points
+    ]
+
+
+def demo_faiss_hnsw_vs_flat(dim: int = 128, num_vectors: int = 2000) -&gt; dict[str, Any]:
+    """Build and query both exact (IndexFlatIP) and ANN (IndexHNSWFlat) in FAISS."""
+    import faiss
+    import numpy as np
+
+    rng = np.random.default_rng(42)
+    vectors = rng.random((num_vectors, dim), dtype="float32")
+    faiss.normalize_L2(vectors)  # Normalize so inner product == cosine similarity
+
+    query = rng.random((1, dim), dtype="float32")
+    faiss.normalize_L2(query)
+
+    # 1. Exact brute-force Inner Product index (with normalized vectors, IP == cosine similarity)
+    flat_index = faiss.IndexFlatIP(dim)
+    flat_index.add(vectors)
+    flat_scores, flat_ids = flat_index.search(query, k=5)
+
+    # 2. HNSW approximate index (m=16)
+    hnsw_index = faiss.IndexHNSWFlat(dim, 16, faiss.METRIC_INNER_PRODUCT)
+    hnsw_index.hnsw.efConstruction = 64
+    hnsw_index.hnsw.efSearch = 32
+    hnsw_index.add(vectors)
+    hnsw_scores, hnsw_ids = hnsw_index.search(query, k=5)
+
+    exact_set = set(flat_ids[0].tolist())
+    ann_set = set(hnsw_ids[0].tolist())
+    recall_at_5 = len(exact_set &amp; ann_set) / 5.0
+
+    return {
+        "exact_ids": flat_ids[0].tolist(),
+        "hnsw_ids": hnsw_ids[0].tolist(),
+        "recall_at_5": recall_at_5,
+        "top_exact_score": float(flat_scores[0][0]),
+        "top_hnsw_score": float(hnsw_scores[0][0]),
+    }
+</code></pre>
+<hr>
+<h3 id="vector-database-ecosystem--decision-matrix"><a class="header" href="#vector-database-ecosystem--decision-matrix">Vector Database Ecosystem &amp; Decision Matrix</a></h3>
+<p>Before writing your production architecture, understand where each major tool fits:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Engine</th><th style="text-align: left">Architecture</th><th style="text-align: left">Best For</th><th style="text-align: left">Metadata Filtering</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>PostgreSQL + <code>pgvector</code></strong></td><td style="text-align: left">Postgres extension (HNSW, IVFFlat, <code>halfvec</code>, <code>bit</code>)</td><td style="text-align: left">FastAPI + Postgres teams (&lt; 10M–50M vectors) wanting ACID (<em>Atomic, Consistent, Isolated, Durable</em>) transactions, joins, and zero new infra</td><td style="text-align: left">SQL <code>WHERE</code> + <code>hnsw.iterative_scan</code></td></tr>
+<tr><td style="text-align: left"><strong>Qdrant</strong></td><td style="text-align: left">Dedicated Rust vector DB (HNSW + payload indexes)</td><td style="text-align: left">High-QPS (<em>Queries Per Second</em>), heavy metadata filtering, multi-tenancy, sparse+dense hybrid search</td><td style="text-align: left">Filterable HNSW (payload-indexed)</td></tr>
+<tr><td style="text-align: left"><strong>MongoDB Atlas Vector Search</strong></td><td style="text-align: left">Managed Lucene (<em>Java full-text search engine library</em>)/HNSW sidecar on MongoDB collections</td><td style="text-align: left">Teams already storing documents in MongoDB Atlas</td><td style="text-align: left">Pre-filter via Atlas Search indexes</td></tr>
+<tr><td style="text-align: left"><strong>Chroma</strong></td><td style="text-align: left">Lightweight embedded/client-server Python DB</td><td style="text-align: left">Local prototyping, notebooks, small single-node apps</td><td style="text-align: left"><code>where</code> dict filter</td></tr>
+<tr><td style="text-align: left"><strong>FAISS</strong></td><td style="text-align: left">C++/Python library (not a database—no persistence/ACL [<em>Access Control Lists</em>]/WAL [<em>Write-Ahead Log for crash recovery</em>])</td><td style="text-align: left">Offline benchmarks, custom ML pipelines, static read-only indexes</td><td style="text-align: left">None built-in (manual ID mapping)</td></tr>
+<tr><td style="text-align: left"><strong>Pinecone</strong></td><td style="text-align: left">Fully managed serverless cloud vector DB</td><td style="text-align: left">Zero-ops scaling to billions of vectors</td><td style="text-align: left">Built-in metadata pre-filtering</td></tr>
+<tr><td style="text-align: left"><strong>Weaviate / Milvus</strong></td><td style="text-align: left">Distributed dedicated vector DBs</td><td style="text-align: left">Massive scale (100M–1B+ vectors), enterprise clusters</td><td style="text-align: left">Built-in inverted/bitmask filtering</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Rule of Thumb for FastAPI Teams:</strong></p>
+<ul>
+<li><strong>Start with PostgreSQL + <code>pgvector</code></strong> if you already run Postgres. You get ACID writes (insert chunk + metadata + vector in one transaction), relational joins (e.g., joining <code>users</code> or <code>acl_permissions</code>), and one database to back up.</li>
+<li><strong>Move to a dedicated vector DB (like Qdrant, Milvus, or Pinecone)</strong> when your vector dataset exceeds ~20M–50M vectors, your Postgres RAM budget is saturated by HNSW indexes, or you need sub-10ms p99 (<em>99th-percentile slowest</em>) latency at very high QPS.</li>
+</ul>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Forgetting <code>CREATE EXTENSION IF NOT EXISTS vector</code>:</strong>
+Running Alembic migrations or <code>Base.metadata.create_all()</code> on a fresh Postgres database will fail with <code>type "vector" does not exist</code> unless the extension is enabled first.</li>
+<li><strong>Using <code>vector_l2_ops</code> when your embeddings are normalized for cosine similarity:</strong>
+If you index with <code>vector_l2_ops</code> (<code>&lt;-&gt;</code>) but query with <code>cosine_distance</code> (<code>&lt;=&gt;</code>), PostgreSQL <strong>cannot use the HNSW index</strong> and silently falls back to a slow sequential scan! Always match the index operator class (<code>vector_cosine_ops</code>) to the query distance function (<code>cosine_distance</code>).</li>
+<li><strong>Treating FAISS or Chroma in-memory mode as a production database:</strong>
+FAISS has no crash recovery, no concurrent write locking, and no built-in metadata filtering. Use it as a search <em>library</em>, not a transactional store.</li>
+<li><strong>Relying on post-filtering for tenant isolation:</strong>
+Never run <code>top_k = 10</code> globally and filter <code>tenant_id</code> in Python afterward. You will return fewer than <code>k</code> results—and risk leaking data if you forget a check.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage-in-fastapi-backends"><a class="header" href="#7-real-world-usage-in-fastapi-backends">7. Real-World Usage in FastAPI Backends</a></h2>
+<p>Here is a clean FastAPI router wiring <code>AsyncSession</code> and <code>search_chunks_pgvector</code> together with Pydantic request/response schemas:</p>
+<pre><code class="language-python">from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel, Field
+from sqlalchemy.ext.asyncio import AsyncSession
+
+router = APIRouter(prefix="/vectors", tags=["vectors"])
+
+
+class VectorSearchRequest(BaseModel):
+    tenant_id: str = Field(..., min_length=1, max_length=64)
+    query_embedding: list[float] = Field(..., min_length=1536, max_length=1536)
+    top_k: int = Field(default=5, ge=1, le=50)
+
+
+class VectorSearchHit(BaseModel):
+    chunk_id: str
+    doc_id: str
+    content: str
+    similarity: float
+
+
+async def get_db_session() -&gt; AsyncSession:
+    """Placeholder dependency — replace with your app's async_sessionmaker."""
+    raise NotImplementedError("Wire your async_sessionmaker dependency here.")
+
+
+@router.post("/search", response_model=list[VectorSearchHit])
+async def search_vectors(
+    payload: VectorSearchRequest,
+    session: AsyncSession = Depends(get_db_session),
+) -&gt; list[VectorSearchHit]:
+    if sum(x * x for x in payload.query_embedding) == 0:
+        raise HTTPException(status_code=400, detail="Query embedding cannot be a zero vector.")
+
+    hits = await search_chunks_pgvector(
+        session=session,
+        tenant_id=payload.tenant_id,
+        query_embedding=payload.query_embedding,
+        top_k=payload.top_k,
+    )
+    return [
+        VectorSearchHit(
+            chunk_id=str(chunk.id),
+            doc_id=chunk.doc_id,
+            content=chunk.content,
+            similarity=round(score, 4),
+        )
+        for chunk, score in hits
+    ]
+</code></pre>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<ul>
+<li><strong>Exact <code>k</code>-NN (<code>IndexFlatIP</code> / no index):</strong> 100% recall, <code>O(N)</code> latency. Fine under ~10k–20k vectors.</li>
+<li><strong>HNSW (<code>m=16, ef_construction=64, ef_search=40–100</code>):</strong> Best general-purpose ANN index. Fast queries, high recall, higher RAM usage.</li>
+<li><strong>IVF (<code>lists=sqrt(N), probes=1–20</code>):</strong> Lower RAM than HNSW, faster index build, slightly lower recall/speed unless tuned.</li>
+<li><strong><code>pgvector</code> operators:</strong>
+<ul>
+<li><code>&lt;=&gt;</code> (<code>cosine_distance</code>) ↔ <code>vector_cosine_ops</code></li>
+<li><code>&lt;-&gt;</code> (<code>l2_distance</code>) ↔ <code>vector_l2_ops</code></li>
+<li><code>&lt;#&gt;</code> (<code>max_inner_product</code>) ↔ <code>vector_ip_ops</code></li>
+</ul>
+</li>
+<li><strong>Selective metadata filters:</strong> Use <code>SET LOCAL hnsw.iterative_scan = strict_order</code> in <code>pgvector 0.8+</code> or Qdrant’s filterable HNSW to avoid truncated <code>top_k</code> results.</li>
+</ul>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>HNSW Recall vs. <code>ef_search</code> Experiment:</strong> Modify <code>demo_faiss_hnsw_vs_flat</code> to test <code>efSearch</code> values of <code>8</code>, <code>16</code>, <code>32</code>, and <code>128</code> on 10,000 random vectors. Measure both <code>recall_at_5</code> and query latency (<code>time.perf_counter()</code>).</li>
+<li><strong>Mismatched Index Trap:</strong> In a local PostgreSQL + <code>pgvector</code> container, create an HNSW index with <code>vector_cosine_ops</code>, insert 1,000 rows, and run <code>EXPLAIN ANALYZE</code> on a query using <code>cosine_distance()</code> vs. <code>l2_distance()</code>. Observe which one triggers <code>Index Scan using ...</code> vs. <code>Seq Scan</code>.</li>
+<li><strong>Post-Filter Failure Reproduction:</strong> Write a small script that returns top-5 global results and filters for a tag present in only 10% of documents. Verify how often you receive fewer than 5 results, then switch to pre-filtering / iterative scanning.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving to Chapter 5, make sure you can answer:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Why does exact flat scan fail to scale, and what do ANN indexes trade off to achieve millisecond latency?</li>
+<li><input disabled="" type="checkbox"> How do <code>m</code>, <code>ef_construction</code>, and <code>ef_search</code> affect an HNSW index?</li>
+<li><input disabled="" type="checkbox"> How does IVF partition vector space, and what do <code>lists</code> and <code>probes</code> control?</li>
+<li><input disabled="" type="checkbox"> Why does naive post-filtering break <code>top_k</code> guarantees, and how do <code>pgvector</code> iterative scans / Qdrant filterable HNSW solve it?</li>
+<li><input disabled="" type="checkbox"> When should a FastAPI team choose PostgreSQL <code>pgvector</code> vs. a dedicated vector database like Qdrant or Pinecone?</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-14-rag-knowledge-systems/ch03-document-ingestion.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-14-rag-knowledge-systems/ch05-retrieval-engineering.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-14-rag-knowledge-systems/ch03-document-ingestion.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-14-rag-knowledge-systems/ch05-retrieval-engineering.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

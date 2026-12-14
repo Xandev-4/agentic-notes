@@ -1,0 +1,665 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Phase 0, Chapter 6: Packages, Virtual Environments, and Package Managers - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="phase-0-chapter-6-packages-virtual-environments-and-package-managers"><a class="header" href="#phase-0-chapter-6-packages-virtual-environments-and-package-managers">Phase 0, Chapter 6: Packages, Virtual Environments, and Package Managers</a></h1>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Imagine building a house from scratch: you would not chop down trees to make your own nails, smelt iron for pipes, or invent glass from sand. Instead, you buy pre-made doors, plumbing fixtures, and electrical outlets made by specialists.</p>
+<p>In Python, those pre-made building blocks are called <strong>modules</strong> and <strong>packages</strong>. Python comes with a great built-in toolkit (“batteries included”), but its real superpower is the <strong>Python Package Index (PyPI)</strong>—hundreds of thousands of free, community-built tools for web servers, databases, AI, testing, and more.</p>
+<p>However, installing tools globally on one computer quickly creates chaos when Project A needs version 1.0 of a tool and Project B needs version 2.0. That is why <strong>virtual environments</strong> and <strong>modern package managers</strong> exist. This chapter teaches you how Python organizes, installs, isolates, and secures third-party code.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, you should have:</p>
+<ul>
+<li>Completed Chapters 1–5 of Phase 0.</li>
+<li>Comfort opening a terminal, navigating directories (<code>cd</code>, <code>ls</code>, <code>pwd</code>), and running <code>python3</code> scripts.</li>
+<li>Python 3.10+ installed on your machine.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-what-is-a-module-a-package-a-library"><a class="header" href="#31-what-is-a-module-a-package-a-library">3.1 What Is a Module? A Package? A Library?</a></h3>
+<p><strong>Everyday Analogy:</strong></p>
+<ul>
+<li>A <strong>module</strong> is a <strong>single recipe card</strong> (one <code>.py</code> file).</li>
+<li>A <strong>package</strong> is a <strong>recipe binder</strong> (a folder containing multiple recipe cards and subfolders).</li>
+<li>A <strong>library</strong> is a <strong>whole cookbook</strong> (a general term for reusable code you import to solve a problem, whether it is one module or many packages).</li>
+</ul>
+<p><strong>Technical Definitions (from official Python documentation):</strong></p>
+<ul>
+<li><strong>Module</strong>: A single file containing Python definitions and statements (e.g., <code>math.py</code> or <code>utils.py</code>). You use it with <code>import utils</code>.</li>
+<li><strong>Package</strong>: A directory of Python modules (often containing an <code>__init__.py</code> file, or a <strong>namespace package</strong> without one—a folder that groups sub-packages across directories) that structures Python’s module namespace using dotted names like <code>email.mime.text</code>.</li>
+<li><strong>Library</strong>: An informal, umbrella term for a collection of related modules and packages (for example, the “Python Standard Library” or the “Requests library”).</li>
+</ul>
+<hr>
+<h3 id="32-distribution-package-vs-import-package"><a class="header" href="#32-distribution-package-vs-import-package">3.2 Distribution Package vs Import Package</a></h3>
+<p>This is one of the most confusing distinctions in Python, and understanding it saves hours of debugging:</p>
+<p><strong>Everyday Analogy:</strong>
+You buy a box at the store labeled <strong>“Build-a-Bear Deluxe Kit”</strong> (that is the <strong>distribution package</strong>—what you ship, buy, and install). When you open the box, the instructions tell you to play with the <strong><code>bear</code></strong> toy inside (that is the <strong>import package</strong>—the name you actually use in your code).</p>
+<p><strong>Technical Definition (Python Packaging User Guide):</strong></p>
+<ul>
+<li><strong>Distribution Package</strong>: The versioned archive file (like a <code>.whl</code> pre-built wheel or <code>.tar.gz</code> compressed source archive—explained in Section 3.13) that you download and install from PyPI using <code>pip install &lt;distribution-name&gt;</code>.</li>
+<li><strong>Import Package</strong>: The Python module/folder name you actually write after <code>import &lt;import-name&gt;</code> in your <code>.py</code> file.</li>
+</ul>
+<p>Often they have the same name (<code>requests</code> -&gt; <code>import requests</code>), <strong>but not always!</strong></p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left"><code>pip install ...</code> (Distribution Name)</th><th style="text-align: left"><code>import ...</code> (Import Name)</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>Pillow</code></td><td style="text-align: left"><code>import PIL</code></td></tr>
+<tr><td style="text-align: left"><code>beautifulsoup4</code></td><td style="text-align: left"><code>import bs4</code></td></tr>
+<tr><td style="text-align: left"><code>scikit-learn</code></td><td style="text-align: left"><code>import sklearn</code></td></tr>
+<tr><td style="text-align: left"><code>python-dotenv</code></td><td style="text-align: left"><code>import dotenv</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h3 id="33-what-is-pypi-index-and-registry"><a class="header" href="#33-what-is-pypi-index-and-registry">3.3 What Is PyPI (Index and Registry)?</a></h3>
+<p><strong>Everyday Analogy:</strong>
+PyPI is the <strong>App Store</strong> (or Google Play Store) for Python code. Instead of searching random websites and downloading sketchy zip files, developers publish their packages to one central catalog, and your package manager downloads them automatically.</p>
+<p><strong>Technical Definition:</strong>
+<strong>PyPI (Python Package Index)</strong>, hosted at <a href="https://pypi.org">pypi.org</a>, is the official third-party software <strong>index and registry</strong> for the Python programming language. When you run <code>pip install fastapi</code>, <code>pip</code> queries PyPI’s index, finds the latest compatible version of <code>fastapi</code> (and everything <code>fastapi</code> depends on), and downloads the package files.</p>
+<hr>
+<h3 id="34-pip-basics-install-uninstall-list-show-freeze"><a class="header" href="#34-pip-basics-install-uninstall-list-show-freeze">3.4 <code>pip</code> Basics: <code>install</code>, <code>uninstall</code>, <code>list</code>, <code>show</code>, <code>freeze</code></a></h3>
+<p><code>pip</code> is Python’s standard <strong>package installer</strong> (included with Python). Its core commands are:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Command</th><th style="text-align: left">What It Does</th><th style="text-align: left">Example</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>install</code></td><td style="text-align: left">Downloads and installs a package (and its dependencies)</td><td style="text-align: left"><code>python -m pip install requests</code></td></tr>
+<tr><td style="text-align: left"><code>uninstall</code></td><td style="text-align: left">Removes an installed package</td><td style="text-align: left"><code>python -m pip uninstall requests</code></td></tr>
+<tr><td style="text-align: left"><code>list</code></td><td style="text-align: left">Shows all installed packages in a human-readable table</td><td style="text-align: left"><code>python -m pip list</code></td></tr>
+<tr><td style="text-align: left"><code>show</code></td><td style="text-align: left">Displays metadata (version, location, dependencies) for one package</td><td style="text-align: left"><code>python -m pip show requests</code></td></tr>
+<tr><td style="text-align: left"><code>freeze</code></td><td style="text-align: left">Outputs installed packages in <code>name==version</code> format for <code>requirements.txt</code></td><td style="text-align: left"><code>python -m pip freeze &gt; requirements.txt</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h3 id="35-why-virtual-environments-exist-dependency-isolation"><a class="header" href="#35-why-virtual-environments-exist-dependency-isolation">3.5 Why Virtual Environments Exist (Dependency Isolation)</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Imagine you are a chef working on two meals at the same time in one tiny kitchen: Meal A requires <em>only</em> sweet chili sauce, while Meal B requires <em>only</em> extra-hot chili sauce—and both sauces come in identical unmarked bottles labeled “Chili Sauce.” If you keep them in the same pantry, one overwrites the other and ruins one of the meals. The solution? Give each meal its own <strong>separate mini-kitchen</strong>.</p>
+<p><strong>Technical Definition:</strong>
+By default, Python installs packages into a single global folder. If Project A needs <code>django==4.2</code> and Project B needs <code>django==5.1</code>, installing one overwrites the other, breaking one project.</p>
+<p>A <strong>virtual environment</strong> is an isolated, self-contained directory that holds its own Python interpreter link and its own private <code>site-packages</code> folder for installed libraries. Every Python project gets its own virtual environment so projects never collide.</p>
+<pre><code class="language-mermaid">flowchart TB
+    subgraph Sys["System Python (Global)"]
+        S1["python3"]
+        S2["Global site-packages"]
+    end
+    subgraph ProjA["Project A (.venv)"]
+        A1["python3 link"]
+        A2["site-packages: FastAPI v1"]
+    end
+    subgraph ProjB["Project B (.venv)"]
+        B1["python3 link"]
+        B2["site-packages: FastAPI v2"]
+    end
+</code></pre>
+<hr>
+<h3 id="36-venv-activation-and-site-packages"><a class="header" href="#36-venv-activation-and-site-packages">3.6 <code>venv</code>, Activation, and <code>site-packages</code></a></h3>
+<p>Python includes a built-in module called <strong><code>venv</code></strong> to create virtual environments:</p>
+<ol>
+<li><strong>Create</strong> a virtual environment inside your project folder (conventionally named <code>.venv</code>):
+<pre><code class="language-bash">python3 -m venv .venv
+</code></pre>
+</li>
+<li><strong>Activate</strong> it so your shell’s <code>PATH</code> points to <code>.venv</code>’s Python first:
+<ul>
+<li><strong>Linux / macOS (<code>bash</code>/<code>zsh</code>)</strong>: <code>source .venv/bin/activate</code></li>
+<li><strong>Windows (PowerShell)</strong>: <code>.venv\Scripts\Activate.ps1</code></li>
+<li><strong>Windows (<code>cmd.exe</code>)</strong>: <code>.venv\Scripts\activate.bat</code>
+Once activated, your prompt usually shows <code>(.venv)</code> at the start.</li>
+</ul>
+</li>
+<li><strong><code>site-packages</code></strong>: Inside <code>.venv/lib/python3.x/site-packages/</code> (or <code>.venv\Lib\site-packages\</code> on Windows) is the actual folder where <code>pip</code> puts third-party packages. Because each <code>.venv</code> has its own <code>site-packages</code>, nothing leaks between projects.</li>
+<li><strong>Deactivate</strong> when you are done:
+<pre><code class="language-bash">deactivate
+</code></pre>
+</li>
+</ol>
+<blockquote class="blockquote-tag blockquote-tag-note">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
+<p><strong>Git in 60 Seconds:</strong> <strong>Git</strong> is a version-control tool that saves snapshots of your code history (often synced to GitHub). A <strong><code>.gitignore</code></strong> file is a plain text list of files and folders that Git should skip and never save or upload.</p>
+</blockquote>
+<blockquote class="blockquote-tag blockquote-tag-tip">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>Tip</p>
+<p>Never commit <code>.venv/</code> to Git! Add <code>.venv/</code> to your <code>.gitignore</code> file. You share <code>pyproject.toml</code> or <code>requirements.txt</code> instead so teammates can recreate the environment on their own machines.</p>
+</blockquote>
+<hr>
+<h3 id="37-python--m-pip-vs-bare-pip"><a class="header" href="#37-python--m-pip-vs-bare-pip">3.7 <code>python -m pip</code> vs Bare <code>pip</code></a></h3>
+<p><strong>Everyday Analogy:</strong>
+Imagine shouting “Hey, delivery driver!” in an apartment building with three delivery drivers—you might accidentally hand your package to the wrong one. Saying “Hey, <em>Apartment 4B’s</em> delivery driver!” guarantees the right person gets it.</p>
+<p><strong>Technical Definition:</strong>
+If you have multiple Python installations (system Python, Homebrew Python, a <code>.venv</code>), running bare <code>pip install ...</code> uses whichever <code>pip</code> executable comes first in your <code>PATH</code>—which might belong to a <em>different</em> Python than the one you are running!</p>
+<p>Running <strong><code>python -m pip install ...</code></strong> (or <code>python3 -m pip ...</code>) tells that <strong>exact</strong> <code>python</code> interpreter to run its own <code>pip</code> module. This guarantees packages land in the exact environment you intend.</p>
+<hr>
+<h3 id="38-requirementstxt-and-constraints-files"><a class="header" href="#38-requirementstxt-and-constraints-files">3.8 <code>requirements.txt</code> and Constraints Files</a></h3>
+<ul>
+<li><strong><code>requirements.txt</code></strong>: A plain text file listing the packages a project needs, one per line. Teammates (or servers) install everything in one command:
+<pre><code class="language-bash">python -m pip install -r requirements.txt
+</code></pre>
+Example <code>requirements.txt</code>:
+<pre><code class="language-text">fastapi==0.115.0
+uvicorn&gt;=0.30.0
+</code></pre>
+</li>
+<li><strong>Constraints file (<code>constraints.txt</code>)</strong>: Looks similar to <code>requirements.txt</code>, <em>but</em> it does <strong>not</strong> install packages by itself. Instead, it acts as a rulebook (“if <code>urllib3</code> gets installed as a dependency of something else, it <em>must</em> stay below version <code>2.0</code>”):
+<pre><code class="language-bash">python -m pip install -r requirements.txt -c constraints.txt
+</code></pre>
+</li>
+</ul>
+<hr>
+<h3 id="39-pyprojecttoml-pep-518-and-pep-621"><a class="header" href="#39-pyprojecttoml-pep-518-and-pep-621">3.9 <code>pyproject.toml</code> (PEP 518 and PEP 621)</a></h3>
+<p>Before <code>pyproject.toml</code>, Python projects were cluttered with <code>setup.py</code>, <code>setup.cfg</code>, <code>MANIFEST.in</code>, and <code>requirements.txt</code>. Today, <strong><code>pyproject.toml</code></strong> is the single, standardized configuration file for Python projects:</p>
+<ul>
+<li><strong>PEP 518</strong> introduced <code>pyproject.toml</code> with a <code>[build-system]</code> table so tools know <em>how</em> to build the project (e.g., using <code>setuptools</code>, <code>hatchling</code>, or <code>flit_core</code>).</li>
+<li><strong>PEP 621</strong> standardized the <code>[project]</code> table for project metadata (name, version, Python version requirement, and dependencies):</li>
+</ul>
+<pre><code class="language-toml">[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "my-backend-api"
+version = "0.1.0"
+description = "A simple backend API"
+requires-python = "&gt;=3.11"
+dependencies = [
+    "fastapi&gt;=0.115.0",
+    "httpx&gt;=0.27.0",
+]
+</code></pre>
+<hr>
+<h3 id="310-modern-tools-uv-poetry-pdm-hatch-pipenv-and-conda-awareness"><a class="header" href="#310-modern-tools-uv-poetry-pdm-hatch-pipenv-and-conda-awareness">3.10 Modern Tools: <code>uv</code>, Poetry, PDM, Hatch (<code>pipenv</code> and <code>conda</code> awareness)</a></h3>
+<p>While <code>venv</code> + <code>pip</code> works everywhere, modern Python projects often use all-in-one project managers that handle virtual environments, dependency resolution, lock files, and building automatically:</p>
+<ul>
+<li><strong><code>uv</code></strong> (by Astral): Written in Rust, <code>uv</code> is dramatically faster (10–100x) than <code>pip</code>. It replaces <code>pip</code>, <code>venv</code>, <code>pipx</code>, and Python version management in one tool (<code>uv venv</code>, <code>uv pip install</code>, <code>uv add fastapi</code>, <code>uv run script.py</code>, <code>uv sync</code>). Rapidly becoming the modern industry favorite. <em>(If you skipped installing <code>uv</code> in Chapter 3: run <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code> on macOS/Linux/WSL, or <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code> on Windows PowerShell.)</em></li>
+<li><strong>Poetry</strong>: Popular all-in-one manager using <code>pyproject.toml</code> and <code>poetry.lock</code> for dependency resolution, virtualenvs, and publishing.</li>
+<li><strong>PDM</strong>: Modern manager supporting PEP 621 <code>pyproject.toml</code> and <code>pdm.lock</code>.</li>
+<li><strong>Hatch</strong>: Official PyPA-recommended project manager and build backend (<code>hatchling</code>), great for managing environments, scripts, and packaging.</li>
+<li><strong>Awareness of older/specialized tools</strong>:
+<ul>
+<li><strong><code>pipenv</code></strong>: An older tool combining <code>pip</code> and <code>venv</code> with <code>Pipfile</code>/<code>Pipfile.lock</code>; still seen in legacy projects, largely superseded by <code>uv</code>/Poetry.</li>
+<li><strong><code>conda</code></strong>: A language-agnostic package and environment manager popular in <strong>data science and machine learning</strong> because it can install non-Python system libraries (like CUDA or C/Fortran math libraries) alongside Python packages.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="311-lock-files-hashes-and-reproducibility"><a class="header" href="#311-lock-files-hashes-and-reproducibility">3.11 Lock Files, Hashes, and Reproducibility</a></h3>
+<p><strong>Everyday Analogy:</strong>
+A recipe that says “add some flour and any brand of chocolate chips” gives slightly different cookies every time. A <strong>lock file</strong> is a laboratory-grade formula: <em>“exactly 142.0g of Brand X flour, batch #991, verified by barcode.”</em></p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li>In <code>pyproject.toml</code>, you usually write flexible ranges like <code>fastapi&gt;=0.115.0</code>. If you install today and your server installs next month, a newer version (<code>0.118.0</code>) might break something.</li>
+<li>A <strong>lock file</strong> (like <code>uv.lock</code>, <code>poetry.lock</code>, or Python’s standardized <strong>PEP 751</strong> <code>pylock.toml</code>) records the <strong>exact resolved version</strong> of every direct <em>and</em> transitive (sub-) dependency, plus <strong>cryptographic hashes</strong> (SHA-256—a tamper-proof digital fingerprint of the exact files downloaded).</li>
+<li>This guarantees <strong>reproducibility</strong>: every developer and every production server installs the exact same bytes.</li>
+</ul>
+<hr>
+<h3 id="312-version-specifiers-pep-440---"><a class="header" href="#312-version-specifiers-pep-440---">3.12 Version Specifiers (PEP 440: <code>==</code>, <code>&gt;=</code>, <code>~=</code>)</a></h3>
+<p><strong>PEP 440</strong> defines how Python version numbers and version constraints are written (often following <strong>Semantic Versioning</strong>: <code>MAJOR.MINOR.PATCH</code>, e.g., <code>2.31.0</code>, where <code>MAJOR</code> = breaking changes, <code>MINOR</code> = new backwards-compatible features, and <code>PATCH</code> = bug fixes):</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Specifier</th><th style="text-align: left">Meaning</th><th style="text-align: left">Example</th><th style="text-align: left">Matches</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong><code>==</code></strong></td><td style="text-align: left">Exact match</td><td style="text-align: left"><code>requests==2.31.0</code></td><td style="text-align: left">Only <code>2.31.0</code></td></tr>
+<tr><td style="text-align: left"><strong><code>&gt;=</code></strong></td><td style="text-align: left">Greater than or equal to</td><td style="text-align: left"><code>requests&gt;=2.31.0</code></td><td style="text-align: left"><code>2.31.0</code>, <code>2.32.0</code>, <code>3.0.0</code>, etc.</td></tr>
+<tr><td style="text-align: left"><strong><code>&lt;</code> / <code>&lt;=</code></strong></td><td style="text-align: left">Less than / or equal to</td><td style="text-align: left"><code>requests&gt;=2.31.0,&lt;3.0.0</code></td><td style="text-align: left">Any <code>2.x</code> from <code>2.31.0</code> up, but not <code>3.0.0</code></td></tr>
+<tr><td style="text-align: left"><strong><code>~=</code></strong></td><td style="text-align: left"><strong>Compatible release</strong> (allows patch/last-segment updates, blocks breaking bumps)</td><td style="text-align: left"><code>requests~=2.31.0</code></td><td style="text-align: left"><code>&gt;=2.31.0, ==2.31.*</code> (e.g., <code>2.31.1</code>, NOT <code>2.32.0</code>)</td></tr>
+<tr><td style="text-align: left"></td><td style="text-align: left"></td><td style="text-align: left"><code>requests~=2.31</code></td><td style="text-align: left"><code>&gt;=2.31, ==2.*</code> (e.g., <code>2.32.0</code>, NOT <code>3.0.0</code>)</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h3 id="313-wheels-vs-source-distributions-and-build-backends"><a class="header" href="#313-wheels-vs-source-distributions-and-build-backends">3.13 Wheels vs Source Distributions and Build Backends</a></h3>
+<p>When you upload or download a package on PyPI, it comes in one of two formats:</p>
+<ol>
+<li><strong>Wheel (<code>.whl</code>) — Built Distribution</strong>:
+<ul>
+<li><strong>Analogy</strong>: Pre-cooked, ready-to-eat frozen meal.</li>
+<li><strong>Technical</strong>: A pre-built ZIP archive containing ready-to-import Python files and any pre-compiled C/Rust extensions. <code>pip</code> just unzips it into <code>site-packages</code>—fast and requires no compiler.</li>
+</ul>
+</li>
+<li><strong>Source Distribution (<code>sdist</code>, <code>.tar.gz</code>)</strong>:
+<ul>
+<li><strong>Analogy</strong>: Raw ingredients + a recipe.</li>
+<li><strong>Technical</strong>: Raw source code that must be built (and possibly compiled with a C/C++ compiler) on your machine before installation.</li>
+</ul>
+</li>
+<li><strong>Build Backend</strong>:
+<ul>
+<li>The tool declared in <code>[build-system]</code> of <code>pyproject.toml</code> (e.g., <code>setuptools</code>, <code>hatchling</code>, <code>flit_core</code>, <code>poetry-core</code>) that actually turns your source code into an <code>sdist</code> or <code>.whl</code>.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 id="314-pipx-and-uvx-for-isolated-command-line-tools"><a class="header" href="#314-pipx-and-uvx-for-isolated-command-line-tools">3.14 <code>pipx</code> and <code>uvx</code> for Isolated Command-Line Tools</a></h3>
+<p>Some Python packages are <strong>command-line applications</strong> you want available everywhere—like <code>ruff</code> (linter), <code>black</code> (formatter), or <code>httpie</code> (HTTP client)—not libraries imported inside a single project.</p>
+<ul>
+<li>Installing them globally clutters your system Python; installing them in every <code>.venv</code> is repetitive.</li>
+<li><strong><code>pipx</code></strong> and <strong><code>uvx</code></strong> (part of <code>uv</code>) solve this by installing each CLI tool into its <strong>own hidden, isolated virtual environment</strong> and exposing just the command to your terminal:
+<pre><code class="language-bash"># Install ruff globally in isolation with pipx
+pipx install ruff
+
+# Or run a CLI tool temporarily/instantly with uvx without polluting your project
+uvx ruff check .
+</code></pre>
+</li>
+</ul>
+<hr>
+<h3 id="315-dependency-conflicts-and-resolvers"><a class="header" href="#315-dependency-conflicts-and-resolvers">3.15 Dependency Conflicts and Resolvers</a></h3>
+<p><strong>Everyday Analogy:</strong>
+You invite two friends to dinner: Alice <em>refuses</em> to eat unless the pizza has mushrooms (<code>mushroom&gt;=1</code>), and Bob <em>is allergic</em> to mushrooms (<code>mushroom==0</code>). No pizza can satisfy both rules!</p>
+<p><strong>Technical Definition:</strong>
+Suppose Package A requires <code>pydantic&gt;=2.0</code>, and Package B requires <code>pydantic&lt;2.0</code>. The part of <code>pip</code> or <code>uv</code> that reads all version constraints and tries to find a combination that satisfies everyone is called the <strong>dependency resolver</strong>.</p>
+<p>When no version satisfies all rules simultaneously, the resolver fails with a <strong>dependency conflict</strong> (e.g., <code>ResolutionImpossible</code>). Fixes include upgrading Package B, finding an alternative library, or isolating the tools into separate virtual environments.</p>
+<hr>
+<h3 id="316-optional-dependencies-extras-and-dependency-groups-pep-735"><a class="header" href="#316-optional-dependencies-extras-and-dependency-groups-pep-735">3.16 Optional Dependencies, Extras, and Dependency Groups (PEP 735)</a></h3>
+<p>Not every user needs every feature, and production servers do not need testing tools like <code>pytest</code>. Python supports separating them:</p>
+<ol>
+<li><strong>Optional Dependencies / Extras</strong> (<code>[project.optional-dependencies]</code> in <code>pyproject.toml</code>):
+Published with the package so users can opt into extra features using square brackets:
+<pre><code class="language-toml">[project.optional-dependencies]
+postgres = ["psycopg[binary]&gt;=3.1"]
+</code></pre>
+Installed with: <code>python -m pip install "my-package[postgres]"</code></li>
+<li><strong>Dependency Groups (PEP 735)</strong> (<code>[dependency-groups]</code> in <code>pyproject.toml</code>):
+Standardized groups for <strong>development-only</strong> dependencies (tests, linters, docs) that are <em>not</em> part of the published package’s runtime requirements:
+<pre><code class="language-toml">[dependency-groups]
+dev = [
+    "pytest&gt;=8.0",
+    "ruff&gt;=0.6",
+]
+</code></pre>
+Supported by <code>uv</code> (<code>uv sync</code>), <code>pip</code> (<code>pip install --group dev</code>, which requires <strong><code>pip &gt;= 25.1</code></strong>—if you have an older <code>pip</code>, upgrade first with <code>python -m pip install --upgrade pip</code>), and PDM.</li>
+</ol>
+<hr>
+<h3 id="317-supply-chain-security-basics-pip-audit-hash-checking-typosquatting"><a class="header" href="#317-supply-chain-security-basics-pip-audit-hash-checking-typosquatting">3.17 Supply-Chain Security Basics (<code>pip-audit</code>, Hash Checking, Typosquatting)</a></h3>
+<p>Installing third-party code from the internet means trusting other people’s code to run on your machine. Three essential habits protect you:</p>
+<ol>
+<li><strong>Typosquatting</strong>: Attackers upload malicious packages with names one letter off from popular ones (e.g., <code>reqeusts</code> instead of <code>requests</code>, or <code>python-dateutils</code> instead of <code>python-dateutil</code>). Always double-check spelling against official docs!</li>
+<li><strong><code>pip-audit</code></strong>: A tool that scans your environment or <code>requirements.txt</code> against known vulnerability databases (like PyPA’s Advisory Database) and warns you if a package has a known security flaw:
+<pre><code class="language-bash">uvx pip-audit
+# or: pip install pip-audit &amp;&amp; pip-audit
+</code></pre>
+</li>
+<li><strong>Hash Checking</strong>: <code>pip install --require-hashes -r requirements.txt</code> (or using a lock file like <code>uv.lock</code>) verifies the SHA-256 hash of every downloaded package so even if a file were tampered with in transit or on a mirror, installation aborts immediately.</li>
+</ol>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>When you activate <code>.venv</code> and run <code>python -m pip install httpx</code>, here is what happens:</p>
+<ol>
+<li><strong>Activation updates <code>PATH</code></strong>: <code>source .venv/bin/activate</code> (or <code>.venv\Scripts\Activate.ps1</code> on Windows PowerShell) prepends <code>/path/to/project/.venv/bin</code> (or <code>.venv\Scripts\</code>) to your shell’s <code>$PATH</code> and sets <code>$VIRTUAL_ENV</code>.</li>
+<li><strong>Python locates <code>site-packages</code></strong>: When <code>.venv/bin/python</code> starts, it checks for a <code>pyvenv.cfg</code> file one directory up. Seeing it, Python sets <code>sys.prefix</code> to <code>.venv</code> and points <code>sys.path</code> to <code>.venv/lib/python3.x/site-packages/</code> instead of the global system folder.</li>
+<li><strong>Resolution &amp; Download</strong>: <code>pip</code> queries PyPI’s Simple API (<code>https://pypi.org/simple/httpx/</code>), resolves <code>httpx</code>’s dependencies (<code>anyio</code>, <code>certifi</code>, <code>httpcore</code>, <code>idna</code>, <code>sniffio</code>), and prefers <code>.whl</code> files matching your OS and Python version.</li>
+<li><strong>Unpacking</strong>: <code>pip</code> extracts the <code>.whl</code> files into <code>.venv/lib/python3.x/site-packages/</code> and writes any CLI entry-point scripts into <code>.venv/bin/</code>.</li>
+</ol>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-standard-venv--pip-workflow"><a class="header" href="#example-1-standard-venv--pip-workflow">Example 1: Standard <code>venv</code> + <code>pip</code> Workflow</a></h3>
+<pre><code class="language-bash"># 1. Create and enter a project folder
+mkdir -p ~/pkg-demo &amp;&amp; cd ~/pkg-demo
+
+# 2. Create a virtual environment
+python3 -m venv .venv
+
+# 3. Activate it (Linux/macOS; on Windows PowerShell use .venv\Scripts\Activate.ps1)
+source .venv/bin/activate
+
+# 4. Verify which python and pip are active
+which python
+python -m pip --version
+
+# 5. Install a package and inspect it
+python -m pip install httpx
+python -m pip show httpx
+python -m pip list
+
+# 6. Export exact versions to requirements.txt
+python -m pip freeze &gt; requirements.txt
+cat requirements.txt
+
+# 7. Deactivate when finished
+deactivate
+</code></pre>
+<h3 id="example-2-modern-uv-workflow-fast-alternative"><a class="header" href="#example-2-modern-uv-workflow-fast-alternative">Example 2: Modern <code>uv</code> Workflow (Fast Alternative)</a></h3>
+<pre><code class="language-bash"># Initialize a new project with pyproject.toml
+uv init my-api &amp;&amp; cd my-api
+
+# Add a runtime dependency and a PEP 735 dev dependency
+uv add httpx
+uv add --group dev pytest
+
+# Inspect generated pyproject.toml and uv.lock
+ls -la
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Forgetting to activate <code>.venv</code> before running <code>pip install</code></strong>:
+<ul>
+<li>Packages get installed globally instead of in your project. Always check for <code>(.venv)</code> in your prompt or run <code>which python</code>.</li>
+</ul>
+</li>
+<li><strong>Committing <code>.venv/</code> to Git</strong>:
+<ul>
+<li><code>.venv/</code> contains thousands of files and OS-specific binaries. Always add <code>.venv/</code> to <code>.gitignore</code>.</li>
+</ul>
+</li>
+<li><strong>Assuming <code>pip install &lt;name&gt;</code> equals <code>import &lt;name&gt;</code></strong>:
+<ul>
+<li>Remember distribution name (<code>beautifulsoup4</code>, <code>Pillow</code>) vs import name (<code>bs4</code>, <code>PIL</code>).</li>
+</ul>
+</li>
+<li><strong>Using bare <code>pip</code> instead of <code>python -m pip</code></strong>:
+<ul>
+<li>Bare <code>pip</code> can silently install into a different Python version than the one you run.</li>
+</ul>
+</li>
+<li><strong>Pinning nothing in production</strong>:
+<ul>
+<li>Deploying without a lock file or pinned versions means a surprise library update tomorrow can break your live server.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>Team Onboarding</strong>: A new backend engineer clones a repository, runs <code>uv sync</code> (or creates a <code>.venv</code> and runs <code>python -m pip install -r requirements.txt</code>), and has the exact same environment in seconds.</li>
+<li><strong>Docker &amp; Cloud Deployments</strong>: Production containers build from <code>pyproject.toml</code> + <code>uv.lock</code> (or <code>requirements.txt</code> with <code>--require-hashes</code>) so production matches staging byte-for-byte.</li>
+<li><strong>Automated Security Checks</strong>: CI pipelines run <code>pip-audit</code> on every pull request to block deployments containing vulnerable dependencies.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept / Task</th><th style="text-align: left">Command / File</th><th style="text-align: left">Notes</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Create venv</strong></td><td style="text-align: left"><code>python3 -m venv .venv</code></td><td style="text-align: left">Creates isolated <code>.venv/</code> folder</td></tr>
+<tr><td style="text-align: left"><strong>Activate (Unix)</strong></td><td style="text-align: left"><code>source .venv/bin/activate</code></td><td style="text-align: left">Prepends <code>.venv/bin</code> to <code>PATH</code></td></tr>
+<tr><td style="text-align: left"><strong>Activate (Win PS)</strong></td><td style="text-align: left"><code>.venv\Scripts\Activate.ps1</code></td><td style="text-align: left">PowerShell activation</td></tr>
+<tr><td style="text-align: left"><strong>Install safely</strong></td><td style="text-align: left"><code>python -m pip install &lt;pkg&gt;</code></td><td style="text-align: left">Uses active Python’s <code>pip</code></td></tr>
+<tr><td style="text-align: left"><strong>List / Inspect</strong></td><td style="text-align: left"><code>python -m pip list</code> / <code>show &lt;pkg&gt;</code></td><td style="text-align: left">View installed packages &amp; metadata</td></tr>
+<tr><td style="text-align: left"><strong>Export / Install reqs</strong></td><td style="text-align: left"><code>pip freeze &gt; requirements.txt</code> / <code>pip install -r requirements.txt</code></td><td style="text-align: left">Save / restore packages</td></tr>
+<tr><td style="text-align: left"><strong>Project config</strong></td><td style="text-align: left"><code>pyproject.toml</code></td><td style="text-align: left">PEP 518 (build) &amp; PEP 621 (metadata)</td></tr>
+<tr><td style="text-align: left"><strong>Dev deps (PEP 735)</strong></td><td style="text-align: left"><code>[dependency-groups]</code> in <code>pyproject.toml</code></td><td style="text-align: left">Non-runtime tools (<code>pytest</code>, <code>ruff</code>)</td></tr>
+<tr><td style="text-align: left"><strong>Isolated CLI tools</strong></td><td style="text-align: left"><code>pipx install &lt;tool&gt;</code> / <code>uvx &lt;tool&gt;</code></td><td style="text-align: left">Run CLIs without polluting projects</td></tr>
+<tr><td style="text-align: left"><strong>Version specifiers</strong></td><td style="text-align: left"><code>==1.2.3</code>, <code>&gt;=1.2</code>, <code>~=1.2.0</code></td><td style="text-align: left">Exact, minimum, compatible (PEP 440)</td></tr>
+<tr><td style="text-align: left"><strong>Security audit</strong></td><td style="text-align: left"><code>uvx pip-audit</code> (or <code>pip-audit</code>)</td><td style="text-align: left">Check for known <strong>CVEs</strong> (known security bugs)</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Isolation Test</strong>: Create two folders (<code>proj-a</code> and <code>proj-b</code>), each with its own <code>.venv</code>. Install <code>requests==2.31.0</code> in <code>proj-a</code> and <code>requests==2.32.3</code> in <code>proj-b</code>. Run <code>python -m pip show requests</code> in each to prove they do not interfere.</li>
+<li><strong>Distribution vs Import</strong>: In a <code>.venv</code>, run <code>python -m pip install python-dotenv</code>, then write a 2-line Python script that imports <code>dotenv</code> (<code>import dotenv; print(dotenv.__file__)</code>) to see the <code>site-packages</code> path.</li>
+<li><strong>Create a <code>pyproject.toml</code></strong>: Write a minimal <code>pyproject.toml</code> with <code>[build-system]</code> (PEP 518), <code>[project]</code> (PEP 621) depending on <code>httpx&gt;=0.27.0</code>, and <code>[dependency-groups]</code> (PEP 735) with <code>pytest&gt;=8.0</code>.</li>
+<li><strong>Security Scan</strong>: Inside one of your practice <code>.venv</code> environments, run <code>pip-audit</code> (or <code>uvx pip-audit</code>) and observe its output.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving to the next phase, verify you can answer “yes” to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> I can explain the difference between a <strong>module</strong>, a <strong>package</strong>, a <strong>library</strong>, and <strong>distribution package vs import package</strong>.</li>
+<li><input disabled="" type="checkbox"> I know what <strong>PyPI</strong> is and how to use <code>pip install</code>, <code>uninstall</code>, <code>list</code>, <code>show</code>, and <code>freeze</code>.</li>
+<li><input disabled="" type="checkbox"> I can create, activate, and deactivate a <strong>virtual environment</strong> (<code>venv</code>), and explain what <code>site-packages</code> is.</li>
+<li><input disabled="" type="checkbox"> I know why <code>python -m pip</code> is safer than bare <code>pip</code>.</li>
+<li><input disabled="" type="checkbox"> I understand <code>requirements.txt</code>, constraints files, <code>pyproject.toml</code> (PEP 518 &amp; 621), and PEP 735 dependency groups.</li>
+<li><input disabled="" type="checkbox"> I can read PEP 440 version specifiers (<code>==</code>, <code>&gt;=</code>, <code>~=</code>) and explain <strong>wheels vs sdists</strong>, <strong>lock files</strong>, <strong>resolvers</strong>, and <strong>pipx/uvx</strong>.</li>
+<li><input disabled="" type="checkbox"> I know basic supply-chain protections: avoiding <strong>typosquatting</strong>, checking <strong>hashes</strong>, and running <strong><code>pip-audit</code></strong>.</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-00-environment-foundations/ch05-terminal-fundamentals.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-00-environment-foundations/ch07-modern-python-project-setup.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-00-environment-foundations/ch05-terminal-fundamentals.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-00-environment-foundations/ch07-modern-python-project-setup.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

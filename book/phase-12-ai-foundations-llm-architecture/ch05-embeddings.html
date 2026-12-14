@@ -1,0 +1,483 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 5: Embeddings - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-5-embeddings"><a class="header" href="#chapter-5-embeddings">Chapter 5: Embeddings</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch04-nlp-foundations-and-tokenization.html">← Chapter 4: NLP Foundations and Tokenization</a> | <a href="./README.html">Phase 12 Home</a> | <a href="./ch06-attention-mechanism.html">Chapter 6: Attention Mechanism →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>In Chapter 4, we converted text into integer Token IDs—like <code>"cat" → 2368</code> and <code>"dog" → 5679</code>. There is a big problem with raw Token IDs: <strong>integers are arbitrary labels</strong>. Just because <code>2368</code> is smaller than <code>5679</code> doesn’t mean a cat is “less than” a dog, and <code>"kitten"</code> might be ID <code>39104</code>—nowhere near <code>2368</code>!</p>
+<p>To reason about <strong>meaning</strong>, neural networks convert each Token ID (or an entire sentence) into an <strong>embedding</strong>: a list of floating-point numbers (a vector) that places similar concepts close together in space. Embeddings are the backbone of <strong>semantic search</strong>, <strong>RAG (Retrieval-Augmented Generation)</strong>, <strong>recommendations</strong>, and the very first layer of every Transformer LLM.</p>
+<p>In this chapter, you will learn what embeddings are, how <code>nn.Embedding</code> works as a lookup table, what vector dimensions (<code>384</code>, <code>768</code>, <code>1536</code>, <code>3072</code>) and <strong>Matryoshka truncation</strong> mean, why <strong>cosine similarity</strong> and <strong>dot product</strong> converge when vectors are L2-normalized, how <strong>dense</strong> embeddings differ from <strong>sparse</strong> TF-IDF/BM25, how <strong>contextual embeddings</strong> disambiguate <code>"bank"</code>, and how to build a fast vectorized search engine in NumPy.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<ul>
+<li><a href="./ch03-numpy-neural-networks-and-math-for-llms.html">Chapter 3: NumPy, Neural Networks and Math for LLMs</a> — dot products, NumPy arrays, matrix multiplication (<code>@</code>), and PyTorch <code>nn.Module</code>.</li>
+<li><a href="./ch04-nlp-foundations-and-tokenization.html">Chapter 4: NLP Foundations and Tokenization</a> — Token IDs and vocabularies.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-what-are-embeddings--why-numerical-representations-are-needed"><a class="header" href="#31-what-are-embeddings--why-numerical-representations-are-needed">3.1 What Are Embeddings &amp; Why Numerical Representations Are Needed</a></h3>
+<ul>
+<li><strong>Everyday analogy:</strong> Imagine organizing a giant library on a 2D map. You place books about <em>cooking</em> in the north-east corner, <em>baking</em> right next to <em>cooking</em>, and <em>quantum physics</em> far away in the south-west. Now, if someone asks for a topic near <code>(x=8.2, y=7.9)</code>, you don’t need exact keyword matches—you just look at nearby coordinates!</li>
+<li><strong>Technical definition:</strong> An <strong>embedding</strong> is a fixed-length list of floating-point numbers (a vector in $\mathbb{R}^d$) that encodes the semantic meaning of a token, sentence, or document as coordinates in a continuous multi-dimensional space. Neural networks need these continuous vectors because you can compute distances, angles, and gradients on floats—none of which work on arbitrary integer IDs.</li>
+</ul>
+<h3 id="32-token-embeddings-nnembedding-lookup-table"><a class="header" href="#32-token-embeddings-nnembedding-lookup-table">3.2 Token Embeddings (<code>nn.Embedding</code> Lookup Table)</a></h3>
+<ul>
+<li><strong>Everyday analogy:</strong> Think of <code>nn.Embedding</code> as a spreadsheet with <code>V</code> rows (one row per token in the vocabulary) and <code>d</code> columns (the embedding dimension). When Token ID <code>42</code> arrives, the model doesn’t do any math—it simply grabs <strong>row 42</strong>.</li>
+<li><strong>Technical definition:</strong> Inside an LLM, the first layer is <code>torch.nn.Embedding(num_embeddings=V, embedding_dim=d)</code>. It stores a learnable weight matrix $W$ of shape <code>(V, d)</code>. Given a batch of token IDs of shape <code>(B, T)</code>, it returns a tensor of shape <code>(B, T, d)</code>. During training, backpropagation nudges the numbers in each row so related tokens end up with similar vectors.</li>
+</ul>
+<h3 id="33-vector-dimensions--matryoshka-truncation"><a class="header" href="#33-vector-dimensions--matryoshka-truncation">3.3 Vector Dimensions &amp; Matryoshka Truncation</a></h3>
+<ul>
+<li>Common embedding dimensions you will see in practice:
+<ul>
+<li><strong>384</strong> (e.g., <code>all-MiniLM-L6-v2</code> — fast, lightweight, great for CPU/local search)</li>
+<li><strong>768</strong> (e.g., BERT / <code>nomic-embed-text</code> / <code>bge-base</code>)</li>
+<li><strong>1536</strong> (e.g., OpenAI <code>text-embedding-3-small</code>)</li>
+<li><strong>3072</strong> (e.g., OpenAI <code>text-embedding-3-large</code>)</li>
+</ul>
+</li>
+<li><strong>Trade-off:</strong> Higher dimensions capture finer nuances, but cost more RAM/disk in your vector database and slightly more CPU time during search.</li>
+<li><strong>Matryoshka Representation Learning (MRL) awareness:</strong> Modern models (like OpenAI <code>text-embedding-3-*</code> and <code>nomic-embed-text-v1.5</code>) are trained like Russian nesting dolls: the <strong>most important semantic information is packed into the earliest dimensions</strong>. That means you can slice a 1536-dim vector down to the first <code>512</code> or <code>256</code> numbers (<code>vec[:512]</code>), re-normalize it, and keep ~95%+ of the search accuracy at 1/3rd the storage cost!</li>
+</ul>
+<h3 id="34-semantic-similarity-cosine-similarity-and-dot-product"><a class="header" href="#34-semantic-similarity-cosine-similarity-and-dot-product">3.4 Semantic Similarity, Cosine Similarity, and Dot Product</a></h3>
+<ul>
+<li><strong>Semantic similarity:</strong> Measuring how close two pieces of text are in <em>meaning</em> rather than exact spelling (<code>"car"</code> and <code>"automobile"</code> are semantically close; <code>"car"</code> and <code>"banana"</code> are not).</li>
+<li><strong>Cosine similarity (angle between arrows):</strong>
+<ul>
+<li><strong>Everyday analogy:</strong> Imagine two people pointing from the center of a room. If they point in the exact same direction, the angle between their arms is $0^\circ$ (similarity = <code>1.0</code>). If they point $90^\circ$ apart, they are unrelated (similarity = <code>0.0</code>). If they point in opposite directions ($180^\circ$), similarity = <code>-1.0</code>.</li>
+<li><strong>Formula:</strong>
+$$\text{cosine_similarity}(A, B) = \frac{A \cdot B}{|A| , |B|}$$</li>
+</ul>
+</li>
+<li><strong>Dot product ($A \cdot B = \sum_i A_i B_i$):</strong> Multiplies matching coordinates and sums them. Unlike cosine similarity, a raw dot product is affected by <strong>vector length (magnitude)</strong>—a longer arrow gets a bigger score even if the angle isn’t closer.</li>
+</ul>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): Why L2 Normalization Makes Dot Product == Cosine Similarity</strong></p>
+<p><strong>L2 normalization</strong> divides a vector by its Euclidean length $|v|_2 = \sqrt{\sum_i v_i^2}$ so its new length is exactly <code>1.0</code> (a <strong>unit vector</strong>).</p>
+<p>Look at the cosine similarity formula when $|A| = 1$ and $|B| = 1$:
+$$\text{cosine_similarity}(A, B) = \frac{A \cdot B}{1 \times 1} = A \cdot B$$</p>
+<p><strong>Why engineers love this:</strong> Computing <code>embeddings @ query_vec</code> (a pure matrix-vector dot product) is <strong>much faster</strong> than dividing by norms for every single document at query time. Normalize all document vectors once when indexing, normalize the query vector once, and dot product gives you exact cosine similarity!</p>
+</blockquote>
+<h3 id="35-dense-representations-vs-sparse-tf-idf--bm25"><a class="header" href="#35-dense-representations-vs-sparse-tf-idf--bm25">3.5 Dense Representations vs. Sparse (TF-IDF / BM25)</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Feature</th><th style="text-align: left">Sparse Vectors (TF-IDF / BM25)</th><th style="text-align: left">Dense Embeddings (Neural)</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Dimensions</strong></td><td style="text-align: left">Huge (<code>30,000–1,000,000+</code>, one per vocab word)</td><td style="text-align: left">Compact (<code>384–3072</code>)</td></tr>
+<tr><td style="text-align: left"><strong>Values</strong></td><td style="text-align: left">Mostly <code>0.0</code> (only words present are non-zero)</td><td style="text-align: left">Almost all non-zero floats</td></tr>
+<tr><td style="text-align: left"><strong>Strength</strong></td><td style="text-align: left">Exact keyword, SKU, error-code, and name matching</td><td style="text-align: left">Synonyms, paraphrasing, cross-lingual meaning</td></tr>
+<tr><td style="text-align: left"><strong>Example</strong></td><td style="text-align: left"><code>"reset password"</code> misses <code>"forgot login"</code></td><td style="text-align: left"><code>"reset password"</code> matches <code>"forgot login"</code></td></tr>
+</tbody>
+</table>
+</div>
+<p><em>Production tip:</em> Real-world RAG systems often combine <strong>both</strong> (Hybrid Search: BM25 + Dense Embeddings).</p>
+<h3 id="36-contextual-embeddings-river-bank-vs-bank-account"><a class="header" href="#36-contextual-embeddings-river-bank-vs-bank-account">3.6 Contextual Embeddings (<code>"river bank"</code> vs. <code>"bank account"</code>)</a></h3>
+<ul>
+<li><strong>Static embeddings</strong> (like old Word2Vec or a raw <code>nn.Embedding</code> table before attention) give <code>"bank"</code> one single averaged vector—blending mud and money together.</li>
+<li><strong>Contextual embeddings</strong> (produced by Transformer models) pass the whole sentence through attention layers first. The model looks at surrounding words and produces a <strong>different vector</strong> for <code>"bank"</code> in <em>“I sat by the river bank”</em> (near <code>"water"</code>, <code>"mud"</code>) than in <em>“I opened a bank account”</em> (near <code>"money"</code>, <code>"finance"</code>).</li>
+</ul>
+<h3 id="37-generating-embeddings-in-python-batching--vectorized-search"><a class="header" href="#37-generating-embeddings-in-python-batching--vectorized-search">3.7 Generating Embeddings in Python, Batching &amp; Vectorized Search</a></h3>
+<ul>
+<li><strong>Hosted APIs</strong> (e.g., OpenAI <code>client.embeddings.create(model="text-embedding-3-small", input=texts)</code>): Zero GPU needed, pay per token, supports <code>dimensions=</code> for Matryoshka truncation.</li>
+<li><strong>Local Open-Weight Models</strong> (<code>sentence-transformers</code>): Free to run locally/on your own server, great privacy, easy <code>normalize_embeddings=True</code> flag.</li>
+<li><strong>Batching:</strong> Never embed 1,000 documents with 1,000 separate network calls or <code>model.encode()</code> calls! Send batches (e.g., <code>batch_size=32</code> or <code>64</code>) so GPUs and HTTP connections stay saturated.</li>
+<li><strong>Vectorized Similarity Search:</strong> Store document embeddings in a 2D NumPy array <code>E</code> of shape <code>(N, d)</code> (L2-normalized). Given a normalized query <code>q</code> of shape <code>(d,)</code>, <code>scores = E @ q</code> computes all $N$ cosine similarities in one C-speed BLAS call, and <code>np.argsort(scores)[::-1][:k]</code> returns the top-<code>k</code> indices!</li>
+</ul>
+<hr>
+<h2 id="4-visual--mental-model"><a class="header" href="#4-visual--mental-model">4. Visual / Mental Model</a></h2>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph Space["2D Semantic Space (Normalized Unit Circle)"]
+        Q["Query: 'puppy' (unit vec)"]
+        D1["Doc 1: 'golden retriever' (small angle -&gt; high cosine)"]
+        D2["Doc 2: 'feline pet' (medium angle -&gt; medium cosine)"]
+        D3["Doc 3: 'SQL index' (90 deg -&gt; ~0 cosine)"]
+    end
+    T["Raw Texts"] --&gt; M["Embedding Model + L2 Norm"]
+    M --&gt; V["Matrix E shape (N, d)"]
+    V --&gt; S["Dot Product: scores = E @ q"]
+    S --&gt; K["Top-k Results"]
+</code></pre>
+<hr>
+<h2 id="5-complete-code-examples"><a class="header" href="#5-complete-code-examples">5. Complete Code Examples</a></h2>
+<h3 id="example-1-token-embedding-lookup-table-nnembedding-in-pytorch"><a class="header" href="#example-1-token-embedding-lookup-table-nnembedding-in-pytorch">Example 1: Token Embedding Lookup Table (<code>nn.Embedding</code>) in PyTorch</a></h3>
+<pre><code class="language-python">import torch
+import torch.nn as nn
+
+vocab_size = 1000
+embed_dim = 8
+
+# Learnable lookup table of shape (1000, 8)
+token_emb = nn.Embedding(num_embeddings=vocab_size, embedding_dim=embed_dim)
+
+# Batch of 2 sequences, each with 3 token IDs
+token_ids = torch.tensor([[12, 45, 99], [7, 45, 200]])
+vectors = token_emb(token_ids)
+
+print("Input shape: ", token_ids.shape)  # (2, 3)
+print("Output shape:", vectors.shape)    # (2, 3, 8)
+</code></pre>
+<h3 id="example-2-l2-normalization--vectorized-top-k-search-with-numpy"><a class="header" href="#example-2-l2-normalization--vectorized-top-k-search-with-numpy">Example 2: L2 Normalization &amp; Vectorized Top-k Search with NumPy</a></h3>
+<pre><code class="language-python">import numpy as np
+
+
+def l2_normalize(x: np.ndarray) -&gt; np.ndarray:
+    """Normalize rows of a 2D array (or a 1D vector) to unit L2 length."""
+    norms = np.linalg.norm(x, axis=-1, keepdims=True)
+    return x / np.maximum(norms, 1e-12)  # prevent divide-by-zero for zero vectors
+
+
+# Simulate 5 document embeddings (e.g., 4-dim toy vectors)
+rng = np.random.default_rng(42)
+docs = [
+    "FastAPI async database pooling",
+    "PostgreSQL B-tree indexing guide",
+    "Sourdough bread baking recipe",
+    "PyTorch GPU tensor broadcasting",
+    "Python asyncio event loop tutorial",
+]
+doc_embeddings = l2_normalize(rng.normal(size=(len(docs), 4)).astype(np.float32))
+
+# Make doc 0 and doc 4 intentionally close to our query for demonstration
+query_vec = l2_normalize(doc_embeddings[0] * 0.8 + doc_embeddings[4] * 0.2)
+
+# Single matrix-vector multiply computes cosine similarity for all docs!
+scores = doc_embeddings @ query_vec
+top_k_indices = np.argsort(scores)[::-1][:3]
+
+for rank, idx in enumerate(top_k_indices, start=1):
+    print(f"#{rank}: score={scores[idx]:.4f} | {docs[idx]}")
+</code></pre>
+<h3 id="example-3-batch-embedding-with-sentence-transformers-and-openai-api-pattern"><a class="header" href="#example-3-batch-embedding-with-sentence-transformers-and-openai-api-pattern">Example 3: Batch Embedding with <code>sentence-transformers</code> (and OpenAI API Pattern)</a></h3>
+<pre><code class="language-python"># Local embedding with batching + L2 normalization:
+# pip install sentence-transformers
+from sentence_transformers import SentenceTransformer
+import numpy as np
+
+model = SentenceTransformer("all-MiniLM-L6-v2")  # 384-dim embeddings
+
+corpus = [
+    "How do I reset my password?",
+    "Steps to recover a forgotten login",
+    "Best way to roast coffee beans",
+]
+
+# Batch encode and L2-normalize in one call
+doc_vecs = model.encode(corpus, batch_size=32, normalize_embeddings=True)
+query_vec = model.encode(["I forgot my account password"], normalize_embeddings=True)[0]
+
+scores = doc_vecs @ query_vec
+for idx in np.argsort(scores)[::-1]:
+    print(f"{scores[idx]:.4f} -&gt; {corpus[idx]}")
+</code></pre>
+<p><em>(Hosted API equivalent with OpenAI SDK:)</em></p>
+<pre><code class="language-python">from openai import OpenAI
+
+client = OpenAI()
+resp = client.embeddings.create(
+    model="text-embedding-3-small",
+    input=["How do I reset my password?", "Best way to roast coffee beans"],
+    dimensions=512,  # Matryoshka truncation from 1536 -&gt; 512!
+)
+vectors = [item.embedding for item in resp.data]
+print("Returned vectors:", len(vectors), "dim:", len(vectors[0]))
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Comparing vectors from two different models:</strong> A <code>text-embedding-3-small</code> vector and an <code>all-MiniLM-L6-v2</code> vector live in completely different coordinate systems. Even if both were 384-dim, their dot product is meaningless—always re-index if you switch embedding models.</li>
+<li><strong>Using dot product on unnormalized vectors as if it were cosine similarity:</strong> If one document vector has length <code>5.0</code> and another has length <code>0.5</code>, dot product will unfairly favor the longer vector unless both are L2-normalized.</li>
+<li><strong>Forgetting to embed the query with the same preprocessing/model:</strong> Some models (like <code>bge</code> or <code>nomic</code>) expect a prefix such as <code>"search_query: "</code> on queries and <code>"search_document: "</code> on documents.</li>
+<li><strong>Embedding one string at a time in a <code>for</code> loop:</strong> Calling an API or GPU model 500 times sequentially takes 20× longer than batching 50–100 texts per call.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>Semantic Search &amp; RAG (Phase 14):</strong> Embed document chunks once at ingestion time, store them in <code>pgvector</code> / Qdrant / FAISS (<em>vector databases and similarity-search indexes</em>), and embed incoming user questions at query time to retrieve the top-<code>k</code> relevant chunks.</li>
+<li><strong>Semantic Caching:</strong> Before calling an expensive LLM, embed the user’s prompt and check if a similar question (<code>cosine &gt; 0.95</code>) was already answered in Redis/vector cache.</li>
+<li><strong>Matryoshka Two-Stage Retrieval:</strong> Search billions of 256-dim truncated vectors in RAM first to get the top 100 candidates, then re-score just those 100 using full 1536-dim or 3072-dim vectors.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<ul>
+<li><strong>Embedding:</strong> Meaning represented as a dense float vector in $\mathbb{R}^d$.</li>
+<li><strong><code>nn.Embedding(V, d)</code>:</strong> Learnable <code>(V, d)</code> lookup table mapping Token IDs → vectors.</li>
+<li><strong>Common dims:</strong> <code>384</code>, <code>768</code>, <code>1536</code>, <code>3072</code> (Matryoshka models allow safe prefix slicing <code>vec[:512]</code>).</li>
+<li><strong>Cosine Similarity:</strong> $\frac{A \cdot B}{|A||B|}$ (ranges <code>-1</code> to <code>+1</code>, measures angle).</li>
+<li><strong>L2 Normalization:</strong> Scale vector to length <code>1.0</code> → <strong>Dot product == Cosine similarity</strong>.</li>
+<li><strong>Dense vs. Sparse:</strong> Dense captures synonyms (<code>384–3072</code> dims); Sparse (BM25) captures exact keywords (<code>30k+</code> dims).</li>
+<li><strong>Contextual Embeddings:</strong> <code>"bank"</code> gets different vectors in <em>“river bank”</em> vs. <em>“bank account”</em>.</li>
+<li><strong>NumPy Top-k:</strong> <code>scores = E @ q; np.argsort(scores)[::-1][:k]</code>.</li>
+</ul>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Cosine vs. Dot Product Proof in Code:</strong> Create two 3D vectors <code>a = np.array([1.0, 2.0, 3.0])</code> and <code>b = a * 10.0</code>. Compute their dot product before and after L2 normalization, and verify that after normalization <code>a_norm @ b_norm == 1.0</code>.</li>
+<li><strong>Matryoshka Precision Test:</strong> Using <code>sentence-transformers</code> (or random normalized vectors), slice embeddings to <code>[:128]</code> vs. full <code>[:384]</code>, re-normalize, and measure whether the top-3 search results stay in the same order.</li>
+<li><strong>Mini Semantic Search CLI:</strong> Write a 25-line Python script that embeds 10 short FAQ sentences, accepts a user query via <code>input()</code>, and prints the top 3 matches with their cosine similarity scores.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<ul>
+<li><input disabled="" type="checkbox"> Why can’t we feed raw integer Token IDs directly into linear layers without an <code>nn.Embedding</code> lookup table?</li>
+<li><input disabled="" type="checkbox"> What is the geometric difference between <strong>cosine similarity</strong> and <strong>dot product</strong>, and when are they identical?</li>
+<li><input disabled="" type="checkbox"> What does <strong>Matryoshka Representation Learning (MRL)</strong> let you do to a 1536-dim vector, and why does it save money?</li>
+<li><input disabled="" type="checkbox"> How do <strong>dense</strong> embeddings complement <strong>sparse</strong> BM25/TF-IDF in production search?</li>
+<li><input disabled="" type="checkbox"> Why does <code>"bank"</code> have a different embedding in <em>“river bank”</em> than in <em>“bank account”</em> inside a Transformer?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch06-attention-mechanism.html">Chapter 6: Attention Mechanism →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-12-ai-foundations-llm-architecture/ch04-nlp-foundations-and-tokenization.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-12-ai-foundations-llm-architecture/ch06-attention-mechanism.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-12-ai-foundations-llm-architecture/ch04-nlp-foundations-and-tokenization.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-12-ai-foundations-llm-architecture/ch06-attention-mechanism.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

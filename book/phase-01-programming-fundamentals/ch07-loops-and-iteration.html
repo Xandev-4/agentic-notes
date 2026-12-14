@@ -1,0 +1,713 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 7: Loops and Iteration - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-7-loops-and-iteration"><a class="header" href="#chapter-7-loops-and-iteration">Chapter 7: Loops and Iteration</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch06-control-flow.html">← Chapter 6: Control Flow</a> | <a href="./README.html">Phase 1 Overview</a> | <a href="./ch08-lists-and-tuples.html">Chapter 8: Lists and Tuples →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Imagine you work at a bakery and need to put frosting on 500 cupcakes. You wouldn’t write down 500 separate instructions (“frost cupcake 1, frost cupcake 2, frost cupcake 3…”). Instead, you’d write one instruction: <strong>“For every cupcake on the tray, add frosting.”</strong></p>
+<p>In programming, <strong>loops</strong> let you repeat a block of code automatically—either a specific number of times, for every item in a collection, or until a condition changes. <strong>Iteration</strong> is the general act of stepping through items one by one.</p>
+<p>Without loops, programs could only do a fixed number of steps written by hand. With loops, a 5-line Python script can process 10 items or 10 million lines in a log file with the exact same effort.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before diving into this chapter, you should be comfortable with:</p>
+<ul>
+<li><strong>Variables and assignment</strong> (<a href="./ch01-variables-names-and-assignment.html">Chapter 1</a>) — how names point to values.</li>
+<li><strong>Booleans and truthiness</strong> (<a href="./ch02-built-in-scalar-types-and-values.html">Chapter 2</a>) — <code>True</code>, <code>False</code>, and what counts as “empty” or “non-empty”.</li>
+<li><strong>Comparison and logical operators</strong> (<a href="./ch04-operators.html">Chapter 4</a>) — <code>==</code>, <code>&lt;</code>, <code>&gt;</code>, <code>in</code>, <code>and</code>, <code>or</code>, <code>not</code>.</li>
+<li><strong>Strings</strong> (<a href="./ch05-strings-and-text.html">Chapter 5</a>) — indexing and basic text handling.</li>
+<li><strong>Indentation and <code>if</code>/<code>else</code></strong> (<a href="./ch06-control-flow.html">Chapter 6</a>) — how Python groups code blocks with 4-space indentation.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-for-loops-and-range"><a class="header" href="#31-for-loops-and-range">3.1 <code>for</code> Loops and <code>range()</code></a></h3>
+<p><strong>Everyday Analogy:</strong> A <code>for</code> loop is like a mail carrier walking down a street and delivering one letter to each house in order. You don’t have to count the houses beforehand; you just visit each one until the street ends.</p>
+<p><strong>Technical Definition:</strong> In Python, a <code>for</code> loop iterates over the items of any <strong>iterable</strong> (a sequence like a list or string, or any object that produces items one at a time) in the order they appear.</p>
+<pre><code class="language-python">fruits = ["apple", "banana", "cherry"]
+for fruit in fruits:
+    print(fruit)
+</code></pre>
+<p>When you just want to repeat something a specific number of times, you use <strong><code>range()</code></strong>. <code>range()</code> generates a sequence of integers on demand without storing them all in memory at once:</p>
+<ul>
+<li><code>range(stop)</code> → <code>0, 1, 2, ..., stop - 1</code> (stops <em>before</em> <code>stop</code>)</li>
+<li><code>range(start, stop)</code> → <code>start, start + 1, ..., stop - 1</code></li>
+<li><code>range(start, stop, step)</code> → counts by <code>step</code> (can be negative to count down)</li>
+</ul>
+<pre><code class="language-python">for i in range(3):          # 0, 1, 2
+    print("Attempt", i)
+
+for n in range(10, 0, -2):  # 10, 8, 6, 4, 2
+    print(n)
+</code></pre>
+<blockquote>
+<p><strong>Tip:</strong> If you don’t actually need the loop number inside the body, Python convention is to name the variable <code>_</code>: <code>for _ in range(5): print("Hello")</code>.</p>
+</blockquote>
+<hr>
+<h3 id="32-while-loops"><a class="header" href="#32-while-loops">3.2 <code>while</code> Loops</a></h3>
+<p><strong>Everyday Analogy:</strong> A <code>while</code> loop is like waiting at a bus stop: <em>“While the bus hasn’t arrived yet, keep waiting.”</em> You don’t know ahead of time if you’ll wait 2 minutes or 20 minutes—you just keep checking the condition.</p>
+<p><strong>Technical Definition:</strong> A <code>while</code> loop repeatedly executes its body <strong>as long as</strong> its condition evaluates to <code>True</code> (truthy). Python checks the condition <em>before</em> each iteration.</p>
+<pre><code class="language-python">countdown = 3
+while countdown &gt; 0:
+    print(countdown)
+    countdown -= 1  # Crucial: change something so the loop eventually stops!
+print("Liftoff!")
+</code></pre>
+<p><strong>When to use <code>for</code> vs <code>while</code>:</strong></p>
+<ul>
+<li>Use <strong><code>for</code></strong> when you have a collection of items or know how many times to repeat.</li>
+<li>Use <strong><code>while</code></strong> when you are waiting for a condition to become <code>False</code> (like user input, a game loop, or a network retry).</li>
+</ul>
+<hr>
+<h3 id="33-break-continue-and-the-else-clause-on-loops"><a class="header" href="#33-break-continue-and-the-else-clause-on-loops">3.3 <code>break</code>, <code>continue</code>, and the <code>else</code> Clause on Loops</a></h3>
+<p><strong>Everyday Analogy:</strong></p>
+<ul>
+<li><strong><code>break</code></strong>: You’re searching a stack of books for your passport. The moment you find it, you <strong>stop searching immediately</strong> and walk away.</li>
+<li><strong><code>continue</code></strong>: You’re grading a stack of exams, and one paper is blank. You <strong>skip that one</strong> and immediately move to the next paper.</li>
+<li><strong><code>else</code> on a loop</strong>: You searched the whole stack of books and <strong>never triggered <code>break</code></strong> (you didn’t find the passport), so now you check the kitchen drawer instead.</li>
+</ul>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><code>break</code> terminates the innermost enclosing <code>for</code> or <code>while</code> loop immediately.</li>
+<li><code>continue</code> skips the rest of the current iteration and jumps to the next iteration of the loop.</li>
+<li>An optional <code>else:</code> block after a <code>for</code> or <code>while</code> loop executes <strong>only if the loop finished normally without hitting a <code>break</code></strong>. (Think of it as <code>nobreak:</code>—that’s what it actually means!)</li>
+</ul>
+<pre><code class="language-python">numbers = [2, 4, 7, 8]
+
+for n in numbers:
+    if n % 2 != 0:
+        print(f"Found odd number: {n}")
+        break
+else:
+    # Runs ONLY if 'break' was NEVER executed
+    print("All numbers were even.")
+</code></pre>
+<p>If <code>numbers</code> is <code>[2, 4, 6]</code>, the <code>else</code> block runs and prints <code>"All numbers were even."</code>. If <code>numbers</code> is <code>[2, 4, 7, 8]</code>, <code>break</code> runs on <code>7</code>, and the <code>else</code> block is skipped.</p>
+<hr>
+<h3 id="34-enumerate-zip-with-stricttrue-reversed-sorted"><a class="header" href="#34-enumerate-zip-with-stricttrue-reversed-sorted">3.4 <code>enumerate</code>, <code>zip</code> (with <code>strict=True</code>), <code>reversed</code>, <code>sorted</code></a></h3>
+<p>Python gives you four built-in helpers that make loops dramatically cleaner:</p>
+<ol>
+<li>
+<p><strong><code>enumerate(iterable, start=0)</code></strong> — Gives you both the <strong>index</strong> and the <strong>item</strong> at the same time (like numbering each line of a shopping list).</p>
+<pre><code class="language-python">tasks = ["email", "code", "lunch"]
+for idx, task in enumerate(tasks, start=1):
+    print(f"{idx}. {task}")
+</code></pre>
+</li>
+<li>
+<p><strong><code>zip(*iterables, strict=False)</code></strong> — Pairs items from two or more iterables side by side, like the teeth of a zipper.</p>
+<ul>
+<li>By default, <code>zip</code> stops as soon as the <strong>shortest</strong> iterable runs out.</li>
+<li>Pass <strong><code>strict=True</code></strong> (added in Python 3.10) to raise a <code>ValueError</code> if the iterables don’t have the exact same length—catching silent data-truncation bugs!</li>
+</ul>
+<pre><code class="language-python">names = ["Alice", "Bob"]
+scores = [95, 88]
+for name, score in zip(names, scores, strict=True):
+    print(f"{name}: {score}")
+</code></pre>
+</li>
+<li>
+<p><strong><code>reversed(seq)</code></strong> — Yields items from a sequence in reverse order <strong>without copying or modifying</strong> the original sequence.</p>
+<pre><code class="language-python">for letter in reversed("abc"):
+    print(letter)  # c, b, a
+</code></pre>
+</li>
+<li>
+<p><strong><code>sorted(iterable, *, key=None, reverse=False)</code></strong> — Returns a <strong>new sorted list</strong> from any iterable, leaving the original untouched.</p>
+<pre><code class="language-python">for score in sorted([42, 10, 99], reverse=True):
+    print(score)  # 99, 42, 10
+</code></pre>
+</li>
+</ol>
+<hr>
+<h3 id="35-iterating-strings-lists-dicts-sets-and-files"><a class="header" href="#35-iterating-strings-lists-dicts-sets-and-files">3.5 Iterating Strings, Lists, Dicts, Sets, and Files</a></h3>
+<p>Almost everything container-like in Python can be looped over directly with <code>for</code>:</p>
+<ul>
+<li><strong>Strings (<code>str</code>)</strong>: Iterates character by character.
+<pre><code class="language-python">for ch in "Hi!":
+    print(ch)  # 'H', 'i', '!'
+</code></pre>
+</li>
+<li><strong>Lists (<code>list</code>) &amp; Tuples (<code>tuple</code>)</strong>: Iterates element by element in order.</li>
+<li><strong>Dictionaries (<code>dict</code>)</strong>:
+<ul>
+<li><code>for k in d:</code> iterates over <strong>keys</strong> (in insertion order since Python 3.7).</li>
+<li><code>for v in d.values():</code> iterates over <strong>values</strong>.</li>
+<li><code>for k, v in d.items():</code> iterates over <strong>(key, value) pairs</strong>—this is the most common pattern.</li>
+</ul>
+</li>
+<li><strong>Sets (<code>set</code>)</strong>: Iterates over unique elements, but <strong>order is arbitrary</strong> (do not rely on set iteration order).</li>
+<li><strong>Files</strong>: Iterating a file object reads it <strong>line by line</strong> lazily—meaning even a 10 GB log file uses almost no RAM!
+<pre><code class="language-python">with open("notes.txt", encoding="utf-8") as f:
+    for line_num, line in enumerate(f, start=1):
+        print(line_num, line.rstrip())
+</code></pre>
+<em>(Here <code>with open(...) as f:</code> safely opens the file and automatically closes it when the block finishes—covered in Ch 13.)</em></li>
+</ul>
+<hr>
+<h3 id="36-modifying-a-collection-while-iterating-pitfalls"><a class="header" href="#36-modifying-a-collection-while-iterating-pitfalls">3.6 Modifying a Collection While Iterating (Pitfalls)</a></h3>
+<p><strong>Everyday Analogy:</strong> Imagine trying to count the rungs on a ladder while someone is sawing rungs off beneath your feet. You’ll skip rungs or fall.</p>
+<p><strong>Technical Definition:</strong> Adding or removing items from a <code>list</code>, <code>dict</code>, or <code>set</code> <strong>while</strong> a <code>for</code> loop is iterating over that exact same object causes bugs:</p>
+<ul>
+<li>On a <strong><code>list</code></strong>, removing an item shifts all later items left by one index, so the loop <strong>silently skips</strong> the next item!</li>
+<li>On a <strong><code>dict</code></strong> or <strong><code>set</code></strong>, changing the size during iteration raises a <strong><code>RuntimeError: dictionary changed size during iteration</code></strong> (or <code>Set changed size during iteration</code>).</li>
+</ul>
+<pre><code class="language-python"># BAD: Skips 3 because removing 2 shifts 3 into index 1!
+nums = [1, 2, 3, 4]
+for n in nums:
+    if n % 2 == 0:
+        nums.remove(n)
+</code></pre>
+<p><strong>Safe solutions:</strong></p>
+<ol>
+<li><strong>Build a new collection</strong> (often with a comprehension):
+<pre><code class="language-python">nums = [n for n in nums if n % 2 != 0]
+</code></pre>
+</li>
+<li><strong>Iterate over a shallow copy</strong> (<code>nums[:]</code> or <code>list(d.keys())</code>):
+<pre><code class="language-python">for k in list(my_dict):
+    if my_dict[k] == 0:
+        del my_dict[k]
+</code></pre>
+</li>
+</ol>
+<hr>
+<h3 id="37-infinite-loops-and-while-true"><a class="header" href="#37-infinite-loops-and-while-true">3.7 Infinite Loops and <code>while True</code></a></h3>
+<p><strong>Everyday Analogy:</strong> A traffic light runs forever—green, yellow, red, green, yellow, red—until someone turns off the power.</p>
+<p><strong>Technical Definition:</strong> An <strong>infinite loop</strong> is a loop whose condition never becomes <code>False</code>.</p>
+<ul>
+<li><strong>Accidental infinite loops</strong> happen when you forget to update the loop variable in a <code>while</code> loop (press <code>Ctrl+C</code> in the terminal to stop a runaway script).</li>
+<li><strong>Intentional infinite loops</strong> use <code>while True:</code> paired with a <code>break</code> condition inside the loop. This pattern is standard for interactive menus, servers, and “read until valid input” prompts (because Python has no <code>do-while</code> loop):</li>
+</ul>
+<pre><code class="language-python">while True:
+    age_text = input("Enter your age (or 'q' to quit): ")
+    if age_text == "q":
+        break
+    if age_text.isdigit():
+        print(f"You are {age_text}.")
+        break
+    print("Please enter a valid number.")
+</code></pre>
+<hr>
+<h3 id="38-nested-loops-and-itertoolsproduct"><a class="header" href="#38-nested-loops-and-itertoolsproduct">3.8 Nested Loops and <code>itertools.product</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Reading a calendar: for each month (outer loop), you step through every day of that month (inner loop).</p>
+<p><strong>Technical Definition:</strong> A <strong>nested loop</strong> is a loop inside another loop. For every single iteration of the outer loop, the inner loop runs completely from start to finish.</p>
+<pre><code class="language-python">for row in range(2):
+    for col in range(3):
+        print(f"({row}, {col})")
+</code></pre>
+<p>When you have deeply nested loops just to get every combination of items from multiple collections, <strong><code>itertools.product()</code></strong> flattens them into a single clean loop:</p>
+<pre><code class="language-python">from itertools import product
+
+sizes = ["S", "M", "L"]
+colors = ["red", "blue"]
+
+for size, color in product(sizes, colors):
+    print(f"{size}-{color}")
+</code></pre>
+<hr>
+<h3 id="39-comprehensions-introduction-list-dict-set"><a class="header" href="#39-comprehensions-introduction-list-dict-set">3.9 Comprehensions Introduction (List, Dict, Set)</a></h3>
+<p><strong>Everyday Analogy:</strong> Instead of taking an empty box, walking down an aisle, picking up each item, checking it, and placing it in the box one by one, a comprehension is like writing a compact recipe on the box: <em>“Give me the square of every even number from 0 to 9.”</em></p>
+<p><strong>Technical Definition:</strong> <strong>Comprehensions</strong> are concise, readable expressions that build a new <code>list</code>, <code>dict</code>, or <code>set</code> by transforming and/or filtering items from an iterable in a single expression.</p>
+<ul>
+<li><strong>List comprehension (<code>[...]</code>)</strong>:
+<pre><code class="language-python">squares = [x * x for x in range(6)]                 # [0, 1, 4, 9, 16, 25]
+evens = [x for x in range(10) if x % 2 == 0]        # [0, 2, 4, 6, 8]
+</code></pre>
+</li>
+<li><strong>Dictionary comprehension (<code>{k: v ...}</code>)</strong>:
+<pre><code class="language-python">word_lengths = {w: len(w) for w in ["cat", "elephant"]}
+# {'cat': 3, 'elephant': 8}
+</code></pre>
+</li>
+<li><strong>Set comprehension (<code>{...}</code>)</strong>:
+<pre><code class="language-python">first_letters = {w[0].lower() for w in ["Apple", "apricot", "Banana"]}
+# {'a', 'b'}
+</code></pre>
+</li>
+</ul>
+<blockquote>
+<p><strong>Readability rule:</strong> If a comprehension needs more than 2 <code>for</code> clauses or complex nested <code>if/else</code> logic, write a regular <code>for</code> loop instead. Clarity beats cleverness.</p>
+</blockquote>
+<hr>
+<h3 id="310-generator-expressions-introduction"><a class="header" href="#310-generator-expressions-introduction">3.10 Generator Expressions Introduction</a></h3>
+<p><strong>Everyday Analogy:</strong> A list comprehension is like baking all 10,000 cookies at once and stacking them on your kitchen counter. A <strong>generator expression</strong> is like a cookie dispenser that bakes <strong>one cookie at a time</strong> only when you ask for the next one.</p>
+<p><strong>Technical Definition:</strong> A <strong>generator expression</strong> looks like a list comprehension wrapped in parentheses <code>(...)</code> instead of square brackets <code>[...]</code>. It creates a <strong>generator object</strong> that computes values <strong>lazily</strong> (one item at a time on demand), using almost zero memory regardless of how many items it produces.</p>
+<pre><code class="language-python"># List comprehension: builds a list of 1,000,000 numbers in memory
+total_list = sum([x * x for x in range(1_000_000)])
+
+# Generator expression: computes one number at a time, tiny memory footprint
+total_gen = sum(x * x for x in range(1_000_000))
+</code></pre>
+<p>Notice that when a generator expression is the sole argument to a function like <code>sum(...)</code>, <code>any(...)</code>, <code>all(...)</code>, or <code>max(...)</code>, you don’t even need extra parentheses.</p>
+<blockquote>
+<p><strong>Important:</strong> A generator is <strong>exhausted</strong> after one pass. Once you loop through it once, it’s empty.</p>
+</blockquote>
+<hr>
+<h3 id="311-loop-complexity-and-big-o"><a class="header" href="#311-loop-complexity-and-big-o">3.11 Loop Complexity and Big-O</a></h3>
+<p><strong>Everyday Analogy:</strong></p>
+<ul>
+<li><strong>$O(1)$ (Constant):</strong> Grabbing the first book off a shelf—takes the same time whether there are 10 books or 10,000.</li>
+<li><strong>$O(n)$ (Linear):</strong> Reading every page of a book—if the book is 10× longer, it takes 10× longer.</li>
+<li><strong>$O(n^2)$ (Quadratic):</strong> Introducing every person at a party to every other person—with 10 people that’s ~100 handshakes; with 1,000 people it’s ~1,000,000!</li>
+</ul>
+<p><strong>Technical Definition:</strong> <strong>Big-O notation</strong> describes how the number of operations grows as the input size $n$ grows:</p>
+<ul>
+<li>A single <code>for</code> loop over $n$ items is <strong>$O(n)$</strong>.</li>
+<li>A nested loop where both outer and inner loops run $n$ times is <strong>$O(n^2)$</strong>.</li>
+<li>Halving the problem each step (like binary search in a <code>while</code> loop) is <strong>$O(\log n)$</strong>—like guessing a number 1–100 by cutting the range in half each guess; even 1,000,000 items takes only ~20 steps!</li>
+</ul>
+<p>Recognizing $O(n^2)$ loops is a superpower: for example, checking <code>if item in some_list:</code> inside a <code>for</code> loop over $n$ items is $O(n^2)$ because searching a list is $O(n)$. Converting <code>some_list</code> to a <code>set</code> first makes each lookup $O(1)$, turning the whole loop into $O(n)$!</p>
+<hr>
+<h3 id="312-the-iterator-protocol-preview"><a class="header" href="#312-the-iterator-protocol-preview">3.12 The Iterator Protocol Preview</a></h3>
+<blockquote>
+<p><strong>Deep Dive / Power Tools (Skim for Now):</strong> <code>__iter__</code> and <code>__next__</code> are the under-the-hood machinery that powers <code>for</code> loops. Skim this to get the big picture—you’ll use <code>for</code> directly most of the time.</p>
+</blockquote>
+<p>How does <code>for x in thing:</code> actually work on lists, strings, files, <em>and</em> generators?</p>
+<p>Python uses a universal contract called the <strong>Iterator Protocol</strong>:</p>
+<ol>
+<li><strong>Iterable:</strong> An object that can return an iterator when you pass it to <code>iter(obj)</code> (implements <code>__iter__</code>). Examples: <code>list</code>, <code>str</code>, <code>dict</code>, <code>range</code>, <code>file</code>.</li>
+<li><strong>Iterator:</strong> An object that remembers its current position and produces the next value when you pass it to <code>next(it)</code> (implements <code>__next__</code> and <code>__iter__</code>). When there are no more items, <code>next()</code> raises <code>StopIteration</code>.</li>
+</ol>
+<pre><code class="language-python">nums = [10, 20]
+it = iter(nums)       # Get an iterator
+print(next(it))       # 10
+print(next(it))       # 20
+# next(it) now would raise StopIteration
+</code></pre>
+<p>A <code>for</code> loop simply calls <code>iter()</code> once, then repeatedly calls <code>next()</code> until <code>StopIteration</code> is caught behind the scenes!</p>
+<hr>
+<h3 id="313-loop-variable-scope-leakage"><a class="header" href="#313-loop-variable-scope-leakage">3.13 Loop Variable Scope Leakage</a></h3>
+<p><strong>Everyday Analogy:</strong> After you finish reading a book and close it, the bookmark is still sitting on the last page you read.</p>
+<p><strong>Technical Definition:</strong> In Python, <code>for</code> loops <strong>do not create their own scope</strong>. The loop variable remains alive in the enclosing function or module scope after the loop finishes, holding the last value assigned to it (or remaining unbound if the loop ran zero times!).</p>
+<pre><code class="language-python">for i in range(3):
+    pass
+print(i)  # Prints 2! 'i' leaked out of the loop.
+</code></pre>
+<p>If the iterable was empty (<code>for i in []:</code>), <code>i</code> is never assigned, so referencing <code>i</code> afterward raises <code>NameError</code>.</p>
+<blockquote>
+<p><strong>Good news:</strong> In Python 3, <strong>comprehensions</strong> (<code>[x for x in range(3)]</code>) <em>do</em> have their own scope, so <code>x</code> does <strong>not</strong> leak outside the comprehension!</p>
+</blockquote>
+<hr>
+<h3 id="314-itertools-overview-chain-islice-groupby-batched-pairwise"><a class="header" href="#314-itertools-overview-chain-islice-groupby-batched-pairwise">3.14 <code>itertools</code> Overview (<code>chain</code>, <code>islice</code>, <code>groupby</code>, <code>batched</code>, <code>pairwise</code>)</a></h3>
+<blockquote>
+<p><strong>Deep Dive / Power Tools (Skim for Now):</strong> <code>itertools</code> is Python’s Swiss Army knife for advanced iteration (<code>chain</code>, <code>islice</code>, <code>groupby</code>, <code>batched</code>, <code>pairwise</code>). Skim these now and keep them in your back pocket for later.</p>
+</blockquote>
+<p>The standard library’s <code>itertools</code> module provides fast, memory-efficient building blocks for iteration:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Function</th><th style="text-align: left">Added in</th><th style="text-align: left">What it does</th><th style="text-align: left">Example</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>chain(*iterables)</code></td><td style="text-align: left">Built-in stdlib</td><td style="text-align: left">Glues multiple iterables together end-to-end without copying</td><td style="text-align: left"><code>list(chain([1, 2], [3, 4]))</code> → <code>[1, 2, 3, 4]</code></td></tr>
+<tr><td style="text-align: left"><code>islice(it, start, stop, step)</code></td><td style="text-align: left">Built-in stdlib</td><td style="text-align: left">Slices any iterator (even infinite ones or files) lazily</td><td style="text-align: left"><code>list(islice(f, 5))</code> → first 5 lines</td></tr>
+<tr><td style="text-align: left"><code>groupby(it, key=None)</code></td><td style="text-align: left">Built-in stdlib</td><td style="text-align: left">Groups <strong>consecutive</strong> items sharing the same key (<strong>sort first</strong> if needed!)</td><td style="text-align: left"><code>[(k, list(g)) for k, g in groupby("AAABB")]</code> → <code>[('A', ['A','A','A']), ('B', ['B','B'])]</code></td></tr>
+<tr><td style="text-align: left"><code>pairwise(it)</code></td><td style="text-align: left">Python 3.10+</td><td style="text-align: left">Yields overlapping consecutive pairs <code>(a, b), (b, c), ...</code></td><td style="text-align: left"><code>list(pairwise([10, 20, 30]))</code> → <code>[(10, 20), (20, 30)]</code></td></tr>
+<tr><td style="text-align: left"><code>batched(it, n, *, strict=False)</code></td><td style="text-align: left">Python 3.12+ (<code>strict</code> in 3.13+)</td><td style="text-align: left">Splits an iterable into tuples of up to <code>n</code> items; <code>strict=True</code> raises <code>ValueError</code> if final batch is short</td><td style="text-align: left"><code>list(batched("ABCDE", 2))</code> → <code>[('A','B'), ('C','D'), ('E',)]</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>When Python runs:</p>
+<pre><code class="language-python">for item in collection:
+    do_something(item)
+</code></pre>
+<p>CPython compiles it into bytecode that does the exact equivalent of:</p>
+<pre><code class="language-python">_iterator = iter(collection)
+while True:
+    try:
+        item = next(_iterator)
+    except StopIteration:
+        break
+    do_something(item)
+</code></pre>
+<p><em>(In <code>try/except</code>, Python “tries” <code>next(_iterator)</code> and catches the <code>StopIteration</code> signal to <code>break</code> cleanly out of the loop—covered in Ch 12.)</em>
+Because <code>for</code> only relies on <code>iter()</code> and <code>next()</code>, <strong>any</strong> object—whether it’s a 5-element list in RAM, a 50 GB file on disk, or an infinite stream of sensor readings—works with the exact same <code>for</code> syntax.</p>
+<p>Also, remember that <code>range(1_000_000_000)</code> does <strong>not</strong> allocate a billion integers! A <code>range</code> object only stores three integers in memory: <code>start</code>, <code>stop</code>, and <code>step</code>, computing each number on the fly when asked.</p>
+<pre><code class="language-mermaid">flowchart LR
+    Start(["for item in collection"]) --&gt; Iter["it = iter(collection)"]
+    Iter --&gt; Next["Call next(it)"]
+    Next -- "Yields item" --&gt; Body["Run loop body with item"]
+    Body --&gt; Next
+    Next -- "Raises StopIteration" --&gt; Done(["Exit loop cleanly"])
+</code></pre>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-finding-the-first-matching-item-with-for--else"><a class="header" href="#example-1-finding-the-first-matching-item-with-for--else">Example 1: Finding the First Matching Item with <code>for ... else</code></a></h3>
+<pre><code class="language-python">users = [
+    {"name": "Ada", "active": False},
+    {"name": "Grace", "active": True},
+    {"name": "Alan", "active": True},
+]
+
+for user in users:
+    if user["active"]:
+        print(f"First active user: {user['name']}")
+        break
+else:
+    print("No active users found.")
+</code></pre>
+<p><strong>Step-by-step:</strong></p>
+<ol>
+<li>Checks Ada (<code>active</code> is <code>False</code>) → moves on.</li>
+<li>Checks Grace (<code>active</code> is <code>True</code>) → prints <code>First active user: Grace</code> and hits <code>break</code>.</li>
+<li>Because <code>break</code> ran, the <code>else</code> block is skipped.</li>
+</ol>
+<h3 id="example-2-processing-data-in-chunks-with-itertoolsbatched-python-312"><a class="header" href="#example-2-processing-data-in-chunks-with-itertoolsbatched-python-312">Example 2: Processing Data in Chunks with <code>itertools.batched</code> (Python 3.12+)</a></h3>
+<pre><code class="language-python">from itertools import batched
+
+record_ids = [101, 102, 103, 104, 105]
+
+for batch_num, chunk in enumerate(batched(record_ids, 2), start=1):
+    print(f"Sending batch {batch_num}: {chunk}")
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">Sending batch 1: (101, 102)
+Sending batch 2: (103, 104)
+Sending batch 3: (105,)
+</code></pre>
+<p>If you must ensure every batch is full (e.g., <code>len == 2</code>) in Python 3.13+, pass <code>batched(record_ids, 2, strict=True)</code>—it will raise <code>ValueError</code> on the leftover <code>(105,)</code>.</p>
+<h3 id="example-3-computing-differences-between-consecutive-readings-with-pairwise"><a class="header" href="#example-3-computing-differences-between-consecutive-readings-with-pairwise">Example 3: Computing Differences Between Consecutive Readings with <code>pairwise</code></a></h3>
+<pre><code class="language-python">from itertools import pairwise
+
+temps = [20, 22, 21, 25]
+changes = [curr - prev for prev, curr in pairwise(temps)]
+print(changes)  # [2, -1, 4]
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Off-by-one errors with <code>range()</code>:</strong>
+<ul>
+<li><code>range(1, 5)</code> produces <code>1, 2, 3, 4</code> — it <strong>excludes</strong> <code>5</code>. To include <code>5</code>, use <code>range(1, 6)</code>.</li>
+</ul>
+</li>
+<li><strong>Forgetting to update the condition in a <code>while</code> loop:</strong>
+<ul>
+<li>Writing <code>while x &gt; 0: print(x)</code> without <code>x -= 1</code> creates an infinite loop.</li>
+</ul>
+</li>
+<li><strong>Modifying a list while looping over it:</strong>
+<ul>
+<li>Using <code>items.remove(x)</code> inside <code>for x in items:</code> skips elements. Always build a new list or iterate over a copy (<code>items[:]</code>).</li>
+</ul>
+</li>
+<li><strong>Assuming <code>zip()</code> checks lengths by default:</strong>
+<ul>
+<li><code>zip([1, 2, 3], ["a", "b"])</code> silently drops <code>3</code>. Use <code>zip(..., strict=True)</code> when mismatched lengths are a bug.</li>
+</ul>
+</li>
+<li><strong>Forgetting to sort before <code>itertools.groupby()</code>:</strong>
+<ul>
+<li><code>groupby("ABA")</code> produces <strong>three</strong> groups (<code>A</code>, <code>B</code>, <code>A</code>), not two, because <code>groupby</code> only merges <em>adjacent</em> matching keys.</li>
+</ul>
+</li>
+<li><strong>Re-iterating an exhausted generator:</strong>
+<ul>
+<li>Calling <code>sum(gen)</code> and then <code>max(gen)</code> on the same generator expression returns an error on the second call because <code>gen</code> is already empty.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>Backend APIs &amp; Databases:</strong> Sending database inserts or API requests in fixed-size chunks using <code>itertools.batched(rows, 500)</code>.</li>
+<li><strong>Log &amp; File Processing:</strong> Streaming multi-gigabyte server logs line-by-line with <code>for line in file:</code> and taking the first 20 matches with <code>itertools.islice</code>.</li>
+<li><strong>Data Cleaning:</strong> Filtering invalid records using list/dict comprehensions (<code>{k: v.strip() for k, v in raw.items() if v}</code>).</li>
+<li><strong>Retry Loops:</strong> Using <code>for attempt in range(1, max_retries + 1):</code> with <code>break</code> on success and <code>else:</code> to raise an error if all retries fail.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Tool / Keyword</th><th style="text-align: left">Purpose</th><th style="text-align: left">Key Detail</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>for x in it:</code></td><td style="text-align: left">Loop over any iterable</td><td style="text-align: left">Uses <code>iter()</code> and <code>next()</code></td></tr>
+<tr><td style="text-align: left"><code>range(start, stop, step)</code></td><td style="text-align: left">Lazy integer sequence</td><td style="text-align: left"><code>stop</code> is excluded</td></tr>
+<tr><td style="text-align: left"><code>while cond:</code></td><td style="text-align: left">Loop while condition is truthy</td><td style="text-align: left">Must eventually become <code>False</code> or <code>break</code></td></tr>
+<tr><td style="text-align: left"><code>break</code> / <code>continue</code></td><td style="text-align: left">Exit loop / skip to next turn</td><td style="text-align: left">Only affects innermost loop</td></tr>
+<tr><td style="text-align: left"><code>else:</code> on loop</td><td style="text-align: left">Runs if loop finished without <code>break</code></td><td style="text-align: left">Think of it as <code>nobreak:</code></td></tr>
+<tr><td style="text-align: left"><code>enumerate(it, start=0)</code></td><td style="text-align: left">Yields <code>(index, item)</code></td><td style="text-align: left">Cleaner than <code>range(len(seq))</code></td></tr>
+<tr><td style="text-align: left"><code>zip(a, b, strict=True)</code></td><td style="text-align: left">Pairs items from <code>a</code> and <code>b</code></td><td style="text-align: left"><code>strict=True</code> (3.10+) catches length mismatch</td></tr>
+<tr><td style="text-align: left"><code>[expr for x in it if c]</code></td><td style="text-align: left">List comprehension</td><td style="text-align: left">Builds a new list; no variable leakage</td></tr>
+<tr><td style="text-align: left"><code>(expr for x in it if c)</code></td><td style="text-align: left">Generator expression</td><td style="text-align: left">Lazy, $O(1)$ memory, single-use</td></tr>
+<tr><td style="text-align: left"><code>itertools.chain</code></td><td style="text-align: left">Concatenate iterables lazily</td><td style="text-align: left">No intermediate list copy</td></tr>
+<tr><td style="text-align: left"><code>itertools.batched(it, n)</code></td><td style="text-align: left">Fixed-size tuples (3.12+)</td><td style="text-align: left"><code>strict=True</code> added in 3.13</td></tr>
+<tr><td style="text-align: left"><code>itertools.pairwise(it)</code></td><td style="text-align: left">Sliding window of 2 (3.10+)</td><td style="text-align: left">Great for diffs/transitions</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>FizzBuzz (Classic Loop Practice):</strong> Print numbers from <code>1</code> to <code>30</code>. For multiples of 3 print <code>"Fizz"</code>, for multiples of 5 print <code>"Buzz"</code>, and for multiples of both print <code>"FizzBuzz"</code>.</li>
+<li><strong>Safe Input Loop:</strong> Write a <code>while True</code> loop that keeps asking the user for a positive integer until they enter one, then prints its square and exits.</li>
+<li><strong>Paired Gradebook:</strong> Given <code>students = ["Mia", "Leo", "Zoe"]</code> and <code>grades = [88, 92, 79]</code>, use <code>zip(..., strict=True)</code> and <code>enumerate(..., start=1)</code> to print <code>1. Mia: 88</code>, etc.</li>
+<li><strong>Filter &amp; Transform:</strong> Given <code>words = ["  apple ", "", "BANANA", "  "]</code>, write a single list comprehension that strips whitespace, converts to lowercase, and excludes empty strings.</li>
+<li><strong>Batching:</strong> Given <code>items = list(range(1, 12))</code>, use <code>itertools.batched</code> to print them in groups of 4.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving to Chapter 8, make sure you can answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> I know when to choose a <code>for</code> loop vs a <code>while</code> loop.</li>
+<li><input disabled="" type="checkbox"> I can explain what <code>else:</code> on a <code>for</code> or <code>while</code> loop does (and when it runs vs skips).</li>
+<li><input disabled="" type="checkbox"> I use <code>enumerate()</code> and <code>zip(..., strict=True)</code> instead of manual <code>range(len(...))</code> indexing.</li>
+<li><input disabled="" type="checkbox"> I know why removing items from a list while iterating over it causes skipped elements, and how to avoid it.</li>
+<li><input disabled="" type="checkbox"> I understand the memory difference between a list comprehension <code>[...]</code> and a generator expression <code>(...)</code>.</li>
+<li><input disabled="" type="checkbox"> I can spot an accidental $O(n^2)$ nested loop and know how <code>itertools.product</code>, <code>chain</code>, <code>batched</code>, and <code>pairwise</code> simplify iteration.</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-01-programming-fundamentals/ch06-control-flow.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-01-programming-fundamentals/ch08-lists-and-tuples.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-01-programming-fundamentals/ch06-control-flow.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-01-programming-fundamentals/ch08-lists-and-tuples.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

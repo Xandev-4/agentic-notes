@@ -1,0 +1,811 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 11: Redis Fundamentals (with FastAPI) - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-11-redis-fundamentals-with-fastapi"><a class="header" href="#chapter-11-redis-fundamentals-with-fastapi">Chapter 11: Redis Fundamentals (with FastAPI)</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch10-mongodb.html">← Chapter 10: MongoDB (with FastAPI)</a> | <a href="./README.html">Phase 9 Home</a> | <a href="./capstone-project.html">Phase 9 Capstone Project →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>PostgreSQL and MongoDB are built to keep your data safe on disk for years. Even with great indexes and connection pools, a disk-backed database query typically takes a few milliseconds (and complex joins or aggregations can take tens or hundreds of milliseconds). When thousands of users hit <code>GET /products/42</code> or <code>GET /leaderboard</code> every second, hitting your primary database for the exact same answer wastes CPU, connections, and time.</p>
+<p><strong>Redis</strong> (and its Linux Foundation open-source fork, <strong>Valkey</strong>) is an <strong>in-memory data structure store</strong> that responds in <strong>sub-millisecond</strong> time (often 0.1–0.5 ms over a local network). Think of it as the ultra-fast working memory sitting right in front of PostgreSQL.</p>
+<p>In this chapter, you will learn:</p>
+<ul>
+<li><strong>Redis Architecture:</strong> in-memory storage, single-threaded command event loop + I/O threads, and why it is sub-millisecond.</li>
+<li><strong>Key-Value Model &amp; Naming Conventions:</strong> structuring keys cleanly like <code>user:42:profile</code>.</li>
+<li><strong>Core Data Structures:</strong> Strings, Hashes, Lists, Sets, Sorted Sets (leaderboards &amp; sliding-window rate limiting), and Streams.</li>
+<li><strong>TTL, Expiration &amp; Eviction:</strong> <code>EX</code>, <code>PX</code>, <code>TTL</code>, lazy vs. active expiration, and eviction policies like <code>allkeys-lru</code>.</li>
+<li><strong>Persistence:</strong> RDB snapshots and AOF (Append-Only File) durability trade-offs.</li>
+<li><strong>Caching &amp; Invalidation:</strong> Cache-aside, write-through, cache stampede (dogpile) protection, and TTL + explicit <code>DEL</code>.</li>
+<li><strong>Pub/Sub vs. Streams:</strong> Fire-and-forget messaging vs. persistent consumer-group logs.</li>
+<li><strong>Transactions &amp; Lua Scripting:</strong> <code>MULTI</code>/<code>EXEC</code>/<code>WATCH</code> and atomic check-and-delete scripts.</li>
+<li><strong>Distributed Locking:</strong> <code>SET lock_key token NX PX 10000</code>, Lua safe unlock, and Redlock awareness.</li>
+<li><strong>Python &amp; <code>redis-py</code>:</strong> Sync <code>redis.Redis</code>, async <code>redis.asyncio.Redis</code>, connection pools, and <code>hiredis</code>.</li>
+<li><strong>Valkey Awareness:</strong> Why the ecosystem forked and how it stays wire-compatible with <code>redis-py</code>.</li>
+<li><strong>Using Redis with FastAPI:</strong> <code>lifespan</code> connection pool setup, <code>Annotated[Redis, Depends(get_redis)]</code>, cache-aside endpoints with explicit invalidation, and a sorted-set sliding-window rate limiter.</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, you should understand:</p>
+<ul>
+<li>Why disk I/O and database connections are precious (<a href="./ch06-postgresql-internals.html">Chapter 6</a> and <a href="./ch09-python-and-postgresql.html">Chapter 9</a>).</li>
+<li>Basic HTTP/REST endpoints in <strong>FastAPI</strong> (<code>async def</code>, <code>Depends</code>, <code>lifespan</code>, <code>HTTPException</code>).</li>
+<li>Python <code>async</code>/<code>await</code>, <code>json</code>, and <code>uuid</code>.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-redis-architecture--why-its-sub-millisecond"><a class="header" href="#31-redis-architecture--why-its-sub-millisecond">3.1 Redis Architecture &amp; Why It’s Sub-Millisecond</a></h3>
+<p><strong>Analogy:</strong> Imagine you are cooking in a restaurant kitchen. <strong>PostgreSQL</strong> is the <strong>organized warehouse down the hall</strong>: it has every ingredient safely cataloged on heavy shelves, guaranteed not to be lost even if the power goes out—but walking there and back takes time. <strong>Redis</strong> is a <strong>sticky-note whiteboard right on the kitchen counter</strong>: you can read or jot down an answer in a fraction of a second without leaving your station.</p>
+<p>Why is Redis so fast?</p>
+<ol>
+<li><strong>Everything lives in RAM:</strong> Accessing RAM takes nanoseconds, whereas reading from an SSD takes tens to hundreds of microseconds (plus query planning, MVCC visibility checks, and disk flushes in Postgres).</li>
+<li><strong>Single-threaded command execution:</strong> Redis processes commands one at a time in a single event loop (using <code>epoll</code>/<code>kqueue</code>, the OS event-notification APIs on Linux/macOS). Because there are no locks or mutexes between threads fighting over shared memory, there is zero lock contention and zero context-switching overhead for data structures.</li>
+<li><strong>Threaded I/O (Redis 6+):</strong> While the command execution itself stays single-threaded, Redis can offload <strong>reading from and writing to network sockets</strong> onto background <strong>I/O threads</strong>, so network parsing doesn’t bottleneck the main loop.</li>
+</ol>
+<blockquote>
+<p><strong>Important Rule:</strong> Because one thread executes all commands sequentially, <strong>never run <code>O(N)</code> blocking commands</strong> like <code>KEYS *</code> or huge <code>SMEMBERS</code> on a million-item set in production—while Redis is busy scanning a million keys, <em>every other client waits</em>. Use <code>SCAN</code> instead of <code>KEYS</code>.</p>
+</blockquote>
+<hr>
+<h3 id="32-key-value-model--key-naming-conventions"><a class="header" href="#32-key-value-model--key-naming-conventions">3.2 Key-Value Model &amp; Key Naming Conventions</a></h3>
+<p>At its core, Redis is a giant dictionary mapping <strong>binary-safe string keys</strong> to <strong>structured values</strong> (not just plain strings, but hashes, lists, sets, sorted sets, and streams).</p>
+<p>Because Redis has no “tables” (only flat keyspaces), teams use <strong>colon-separated namespaces</strong> so keys stay readable and collision-free:</p>
+<pre><code class="language-text">&lt;app&gt;:&lt;entity&gt;:&lt;id&gt;:&lt;attribute&gt;
+
+Examples:
+user:42:profile          -&gt; Hash or JSON string of user 42
+user:42:session          -&gt; String (session token)
+project:7:tasks          -&gt; String (cached JSON list of tasks)
+rate_limit:ip:203.0.113.5 -&gt; Sorted set of request timestamps
+lock:invoice:9001        -&gt; String (distributed lock token)
+</code></pre>
+<hr>
+<h3 id="33-valkey-awareness-open-source-fork"><a class="header" href="#33-valkey-awareness-open-source-fork">3.3 Valkey Awareness (Open-Source Fork)</a></h3>
+<p>In 2024, Redis changed its license from BSD-3-Clause to a dual source-available license (RSALv2/SSPLv1). In response, major cloud providers and contributors under the <strong>Linux Foundation</strong> created <strong>Valkey</strong>—a truly open-source (BSD-3-Clause) drop-in fork of Redis 7.2.</p>
+<ul>
+<li><strong>Wire-compatible:</strong> Valkey speaks the exact same RESP (Redis Serialization Protocol). Your <code>redis-py</code> code, FastAPI dependencies, and Redis commands (<code>SET</code>, <code>HSET</code>, <code>ZADD</code>, <code>XADD</code>) work identically against both Redis and Valkey.</li>
+<li><strong>Docker:</strong> You can run <code>valkey/valkey:8-alpine</code> or <code>redis:7-alpine</code> interchangeably in local dev and CI.</li>
+</ul>
+<hr>
+<h3 id="34-strings"><a class="header" href="#34-strings">3.4 Strings</a></h3>
+<p>A Redis <strong>String</strong> holds any binary-safe value up to <strong>512 MB</strong> (text, JSON, serialized bytes, or integers).</p>
+<ul>
+<li><code>SET key value</code> / <code>GET key</code>: Store and retrieve a value.</li>
+<li><code>INCR key</code> / <code>DECR key</code>: Atomically increment or decrement an integer stored as a string (great for page views or counters—no race conditions!).</li>
+<li><code>SET key value EX 60 NX</code>: Store <code>value</code> with a 60-second TTL <strong>only if the key does not already exist</strong> (<code>NX</code> = Not eXists). This single atomic command is the foundation of distributed locks and idempotency keys.</li>
+</ul>
+<pre><code class="language-text">SET user:42:name "Alice" EX 300
+GET user:42:name                 -&gt; "Alice"
+INCR stats:homepage:views        -&gt; 1
+INCR stats:homepage:views        -&gt; 2
+SET lock:job:1 "abc-123" NX PX 10000  -&gt; OK (or nil if already locked)
+</code></pre>
+<hr>
+<h3 id="35-hashes"><a class="header" href="#35-hashes">3.5 Hashes</a></h3>
+<p><strong>Analogy:</strong> A Redis <strong>Hash</strong> is like a <strong>Python <code>dict</code> stored under a single key</strong>. Instead of serializing an entire JSON blob just to update one field, you can read or increment a single field inside the hash.</p>
+<ul>
+<li><code>HSET key field value [field value ...]</code>: Set one or more fields.</li>
+<li><code>HGET key field</code>: Read one field.</li>
+<li><code>HGETALL key</code>: Read all fields and values.</li>
+<li><code>HINCRBY key field increment</code>: Atomically increment an integer field inside the hash.</li>
+</ul>
+<pre><code class="language-text">HSET user:42:profile name "Alice" role "admin" logins 5
+HGET user:42:profile name        -&gt; "Alice"
+HINCRBY user:42:profile logins 1 -&gt; 6
+HGETALL user:42:profile          -&gt; {"name": "Alice", "role": "admin", "logins": "6"}
+</code></pre>
+<hr>
+<h3 id="36-lists"><a class="header" href="#36-lists">3.6 Lists</a></h3>
+<p>A Redis <strong>List</strong> is a <strong>doubly linked list of strings</strong> ordered by insertion. Pushing and popping from either end is <code>O(1)</code>—making Lists ideal for <strong>simple FIFO queues</strong> and <strong>recent-activity feeds</strong>.</p>
+<ul>
+<li><code>LPUSH key value</code> / <code>RPUSH key value</code>: Add to the left (head) or right (tail).</li>
+<li><code>LPOP key</code> / <code>RPOP key</code>: Remove and return from the left or right.</li>
+<li><code>BLPOP key timeout</code> / <code>BRPOP key timeout</code>: <strong>Blocking pop</strong>—waits up to <code>timeout</code> seconds until an item arrives (workers use this so they don’t spin in a busy loop).</li>
+<li><code>LRANGE key start stop</code>: Read a slice (e.g., <code>LRANGE logs 0 9</code> for the first 10 items; <code>0 -1</code> for all items).</li>
+</ul>
+<pre><code class="language-text">LPUSH queue:emails "welcome:42"
+LPUSH queue:emails "receipt:99"
+RPOP queue:emails                -&gt; "welcome:42"  (FIFO!)
+BLPOP queue:emails 5             -&gt; ("queue:emails", "receipt:99")
+</code></pre>
+<hr>
+<h3 id="37-sets"><a class="header" href="#37-sets">3.7 Sets</a></h3>
+<p>A Redis <strong>Set</strong> is an <strong>unordered collection of unique strings</strong>. Adding, removing, and checking membership are <code>O(1)</code>.</p>
+<ul>
+<li><code>SADD key member ...</code>: Add unique members (duplicates are ignored).</li>
+<li><code>SMEMBERS key</code>: Return all members (careful on huge sets—use <code>SSCAN</code> instead).</li>
+<li><code>SISMEMBER key member</code>: Check if a member exists (<code>1</code> or <code>0</code>).</li>
+<li><code>SINTER key1 key2</code>: Compute the <strong>intersection</strong> of two sets (e.g., mutual friends, shared tags).</li>
+</ul>
+<pre><code class="language-text">SADD user:1:tags "python" "fastapi" "redis"
+SADD user:2:tags "python" "postgres" "redis"
+SISMEMBER user:1:tags "fastapi"  -&gt; 1
+SINTER user:1:tags user:2:tags   -&gt; {"python", "redis"}
+</code></pre>
+<hr>
+<h3 id="38-sorted-sets-zset"><a class="header" href="#38-sorted-sets-zset">3.8 Sorted Sets (<code>ZSET</code>)</a></h3>
+<p>A Redis <strong>Sorted Set</strong> is like a Set where every unique member has a floating-point <strong>score</strong>, and Redis keeps the members automatically sorted by score (<code>O(log N)</code> insert/lookup).</p>
+<p>Two killer real-world uses:</p>
+<ol>
+<li><strong>Real-time Leaderboards:</strong> Member = <code>user:42</code>, Score = <code>1500</code> points.</li>
+<li><strong>Sliding-Window Rate Limiting:</strong> Member = unique request ID, Score = Unix timestamp in milliseconds!</li>
+</ol>
+<p>Key commands:</p>
+<ul>
+<li><code>ZADD key score member</code>: Add or update a member’s score.</li>
+<li><code>ZRANGE key start stop [WITHSCORES]</code>: Lowest-to-highest slice.</li>
+<li><code>ZREVRANGE key start stop [WITHSCORES]</code>: Highest-to-lowest slice (top 10 leaderboard!).</li>
+<li><code>ZREM key member</code> / <code>ZREMRANGEBYSCORE key min max</code>: Remove specific members or all members in a score range (like timestamps older than 60 seconds).</li>
+<li><code>ZCOUNT key min max</code> / <code>ZCARD key</code>: Count members in a score range or total members.</li>
+</ul>
+<pre><code class="language-text">ZADD leaderboard 1200 "alice" 1550 "bob" 980 "charlie"
+ZREVRANGE leaderboard 0 1 WITHSCORES  -&gt; [("bob", 1550), ("alice", 1200)]
+ZCOUNT leaderboard 1000 2000          -&gt; 2
+</code></pre>
+<hr>
+<h3 id="39-streams"><a class="header" href="#39-streams">3.9 Streams</a></h3>
+<p><strong>Analogy:</strong> If a Redis List is a conveyor belt where once a worker grabs a box it’s gone forever, a Redis <strong>Stream</strong> is an <strong>append-only logbook</strong> (similar to Apache Kafka) where messages stay recorded, get unique timestamp-based IDs (<code>1700000000000-0</code>), and multiple independent <strong>consumer groups</strong> can read and acknowledge them reliably.</p>
+<ul>
+<li><code>XADD mystream * field1 val1 field2 val2</code>: Append an event (<code>*</code> auto-generates the ID).</li>
+<li><code>XREAD COUNT 10 STREAMS mystream 0</code>: Read entries starting from ID <code>0</code> (or <code>$</code> for only new entries).</li>
+<li><code>XREADGROUP GROUP workers worker-1 COUNT 5 STREAMS mystream &gt;</code>: Read new, unallocated messages as part of a consumer group (<code>&gt;</code> means “only new, undelivered messages never sent to another consumer”).</li>
+<li><code>XACK mystream workers &lt;entry-id&gt;</code>: Mark an entry as successfully processed so it isn’t redelivered.</li>
+</ul>
+<hr>
+<h3 id="310-ttl-expiration-and-eviction-policies"><a class="header" href="#310-ttl-expiration-and-eviction-policies">3.10 TTL, Expiration, and Eviction Policies</a></h3>
+<p>Because RAM is expensive and finite, you rarely want data sitting in Redis forever without bounds.</p>
+<ul>
+<li><strong><code>EX seconds</code> / <code>PX milliseconds</code></strong>: Set expiration when writing (<code>SET k v EX 60</code>), or later with <code>EXPIRE k 60</code>.</li>
+<li><strong><code>TTL key</code> / <code>PTTL key</code></strong>: Check remaining lifetime (<code>-1</code> = no expiration, <code>-2</code> = key doesn’t exist).</li>
+<li><strong>How Redis expires keys (Lazy + Active):</strong>
+<ol>
+<li><strong>Lazy expiration:</strong> When a client tries to <code>GET</code> a key, Redis checks if it is past its TTL; if so, it deletes it immediately and returns <code>nil</code>.</li>
+<li><strong>Active expiration:</strong> A background timer periodically samples random keys with TTLs and deletes expired ones so dead keys that nobody reads anymore don’t waste RAM.</li>
+</ol>
+</li>
+<li><strong>Eviction Policies (<code>maxmemory-policy</code>):</strong> What happens when RAM fills up to <code>maxmemory</code>?
+<ul>
+<li><code>noeviction</code> (default): Rejects new writes with an error (safe for queues/locks, bad for pure caches).</li>
+<li><code>allkeys-lru</code>: Evicts the <strong>Least Recently Used</strong> keys across all keys (the standard choice for a dedicated cache!).</li>
+<li><code>volatile-lru</code>: Evicts LRU keys <em>only</em> among keys that have a TTL set.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="311-persistence-rdb-vs-aof"><a class="header" href="#311-persistence-rdb-vs-aof">3.11 Persistence: RDB vs. AOF</a></h3>
+<p>Since Redis lives in RAM, a server reboot would wipe everything unless persistence is enabled:</p>
+<ul>
+<li><strong>RDB (Redis Database Snapshot):</strong> Periodically forks a child process and dumps a compact point-in-time binary snapshot (<code>dump.rdb</code>) to disk (e.g., every 5 minutes if 100 keys changed). Fast restarts, minimal runtime overhead, <strong>but</strong> you can lose minutes of recent writes on a crash.</li>
+<li><strong>AOF (Append-Only File):</strong> Appends every write command (<code>SET</code>, <code>HSET</code>, <code>ZADD</code>) to a log file (<code>appendonly.aof</code>), similar to PostgreSQL’s WAL. With <code>appendfsync everysec</code>, at most ~1 second of data is lost on a crash.</li>
+</ul>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): RDB + AOF Hybrid Persistence</strong>
+In production, Redis 7+ enables <strong>both</strong> RDB and AOF (<code>aof-use-rdb-preamble yes</code>). When the AOF grows too large, Redis rewrites it by writing a compact RDB snapshot at the start of the file followed by only the newest AOF commands. For a <strong>pure cache</strong>, you can disable persistence (<code>save ""</code> and <code>appendonly no</code>) for maximum speed—if Redis restarts, FastAPI simply warms the cache from PostgreSQL again.</p>
+</blockquote>
+<hr>
+<h3 id="312-caching-patterns--cache-invalidation"><a class="header" href="#312-caching-patterns--cache-invalidation">3.12 Caching Patterns &amp; Cache Invalidation</a></h3>
+<h4 id="1-cache-aside-lazy-loading--most-common"><a class="header" href="#1-cache-aside-lazy-loading--most-common">1. Cache-Aside (Lazy Loading) — Most Common</a></h4>
+<p>The application talks to Redis first, and only falls back to PostgreSQL on a <strong>cache miss</strong>:</p>
+<ul>
+<li><strong>Read:</strong> Check Redis (<code>GET project:7</code>).
+<ul>
+<li><strong>Hit:</strong> Return cached JSON immediately.</li>
+<li><strong>Miss:</strong> Query PostgreSQL, store result in Redis with a TTL (<code>SET project:7 &lt;json&gt; EX 300</code>), and return it.</li>
+</ul>
+</li>
+<li><strong>Write:</strong> Update PostgreSQL first, then <strong>explicitly invalidate</strong> Redis (<code>DEL project:7</code>) so the next read fetches fresh data.</li>
+</ul>
+<h4 id="2-write-through"><a class="header" href="#2-write-through">2. Write-Through</a></h4>
+<p>The application writes to <strong>both</strong> the cache and the database on every write. Reads are always warm, <strong>but</strong> you pay write latency and store data in RAM that might never be read.</p>
+<h4 id="3-cache-invalidation-ttl--explicit-del"><a class="header" href="#3-cache-invalidation-ttl--explicit-del">3. Cache Invalidation (TTL + Explicit <code>DEL</code>)</a></h4>
+<blockquote>
+<p><em>“There are only two hard things in Computer Science: cache invalidation and naming things.”</em> — Phil Karlton</p>
+</blockquote>
+<p>Never rely <em>only</em> on <code>DEL</code> (what if the app crashes right after committing to Postgres and before calling <code>DEL</code>?), and never rely <em>only</em> on a long TTL (users hate seeing stale edits for 10 minutes). <strong>Combine both:</strong></p>
+<ul>
+<li>Set a reasonable <strong>TTL</strong> (e.g., 60–300 seconds) as a safety net.</li>
+<li>Call <strong>explicit <code>DEL</code></strong> right after a successful Postgres write/update/delete.</li>
+</ul>
+<h4 id="4-cache-stampede-dogpile-protection"><a class="header" href="#4-cache-stampede-dogpile-protection">4. Cache Stampede (Dogpile) Protection</a></h4>
+<p>Suppose <code>GET /trending</code> takes 800 ms in Postgres, and its Redis key expires at 12:00:00. If 500 users request <code>/trending</code> at 12:00:00.01, <strong>all 500 requests</strong> see a cache miss and slam PostgreSQL simultaneously!
+How to prevent a stampede:</p>
+<ul>
+<li><strong>Per-key lock / single-flight:</strong> Only the first request acquires <code>SET lock:trending 1 NX EX 5</code>, queries Postgres, populates the cache, and releases the lock; other requests wait briefly (50 ms) and retry Redis.</li>
+<li><strong>Jittered TTL:</strong> Add random seconds to the TTL (<code>300 + random.randint(0, 60)</code>) so keys don’t expire all at once.</li>
+</ul>
+<hr>
+<h3 id="313-pubsub-vs-redis-streams"><a class="header" href="#313-pubsub-vs-redis-streams">3.13 Pub/Sub vs. Redis Streams</a></h3>
+<ul>
+<li><strong>Pub/Sub (<code>PUBLISH</code> / <code>SUBSCRIBE</code>):</strong> <strong>Fire-and-forget radio broadcast.</strong> If a subscriber is disconnected for 2 seconds when a message is published, <strong>that message is gone forever</strong>. Great for ephemeral live UI notifications (e.g., pushing WebSocket updates to connected FastAPI workers), terrible for background job queues.</li>
+<li><strong>Streams (<code>XADD</code> / <code>XREADGROUP</code> / <code>XACK</code>):</strong> <strong>Persistent inbox.</strong> Messages are stored in Redis until consumed and acknowledged. If a worker crashes, another worker in the consumer group can claim and retry the unacknowledged message.</li>
+</ul>
+<hr>
+<h3 id="314-transactions-multiexecwatch-and-lua-scripting"><a class="header" href="#314-transactions-multiexecwatch-and-lua-scripting">3.14 Transactions (<code>MULTI</code>/<code>EXEC</code>/<code>WATCH</code>) and Lua Scripting</a></h3>
+<ul>
+<li><strong><code>MULTI</code> / <code>EXEC</code>:</strong> Queues multiple commands and executes them <strong>sequentially as one atomic block</strong> (no other client’s commands can interleave in the middle). Note: Unlike Postgres, Redis <code>MULTI</code>/<code>EXEC</code> does <strong>not</strong> roll back earlier commands if a later command fails a runtime type error.</li>
+<li><strong><code>WATCH key</code>:</strong> Optimistic locking—tells Redis to abort <code>EXEC</code> (returning <code>nil</code>) if <code>key</code> was modified by another client before <code>EXEC</code> ran.</li>
+<li><strong>Lua Scripting (<code>EVAL</code> / <code>EVALSHA</code>):</strong> Runs a small Lua script <strong>directly inside Redis’s single thread</strong>. The entire script—reading a value, checking an <code>if</code> condition, and deleting or updating it—executes <strong>100% atomically</strong> in a single network round-trip!</li>
+</ul>
+<hr>
+<h3 id="315-distributed-locking"><a class="header" href="#315-distributed-locking">3.15 Distributed Locking</a></h3>
+<p>When two FastAPI workers or cron pods might run the same critical job (e.g., charging an invoice), you need a <strong>distributed lock</strong>:</p>
+<ol>
+<li><strong>Acquire:</strong> <code>SET lock:invoice:9001 &lt;random_uuid_token&gt; NX PX 10000</code>
+<ul>
+<li><code>NX</code>: Only succeeds if nobody else holds the lock.</li>
+<li><code>PX 10000</code>: Auto-expires after 10 seconds so a crashed worker never deadlocks the system forever.</li>
+<li><code>&lt;random_uuid_token&gt;</code>: Proves <strong>who</strong> owns the lock!</li>
+</ul>
+</li>
+<li><strong>Release safely (never plain <code>DEL</code>!):</strong> What if Worker A paused for 11 seconds (garbage collection or slow I/O), its lock expired, and Worker B acquired the lock? If Worker A blindly runs <code>DEL lock:invoice:9001</code>, it deletes <strong>Worker B’s</strong> lock!</li>
+</ol>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): Atomic Check-and-Delete with Lua</strong>
+To release a lock safely, you must check that the stored token matches <em>your</em> token and delete it in one atomic step—using a Lua script:</p>
+<pre><code class="language-lua">if redis.call("GET", KEYS[1]) == ARGV[1] then
+    return redis.call("DEL", KEYS[1])
+else
+    return 0
+end
+</code></pre>
+<p>Because Redis executes Lua scripts atomically, no other client can sneak in between <code>GET</code> and <code>DEL</code>.</p>
+</blockquote>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): Redlock Awareness</strong>
+A single Redis instance is a single point of failure for locks. <strong>Redlock</strong> is an algorithm proposed for acquiring locks across $N$ independent Redis masters (e.g., 5 nodes, requiring quorum $\ge 3$). In practice, Redlock is controversial for strict correctness (e.g., clock drift / GC pauses without fencing tokens). For most backends, a single primary + replica with fencing tokens (monotonic IDs checked by Postgres) is simpler and safer.</p>
+</blockquote>
+<hr>
+<h3 id="316-redis-py-connection-pools-and-hiredis"><a class="header" href="#316-redis-py-connection-pools-and-hiredis">3.16 <code>redis-py</code>, Connection Pools, and <code>hiredis</code></a></h3>
+<p>In Python, <strong><code>redis-py</code></strong> (<code>pip install "redis[hiredis]"</code>) is the official client for both Redis and Valkey:</p>
+<ul>
+<li><strong>Sync:</strong> <code>from redis import Redis</code> (for scripts, Celery tasks, or sync apps).</li>
+<li><strong>Async:</strong> <code>from redis.asyncio import Redis, ConnectionPool</code> (essential for <strong>FastAPI</strong> <code>async def</code> endpoints so you never block the event loop!).</li>
+<li><strong>Connection Pools:</strong> Opening a new TCP socket per HTTP request adds latency and exhausts file descriptors. Always create <strong>one shared <code>ConnectionPool</code></strong> at startup and reuse it across requests.</li>
+<li><strong><code>hiredis</code>:</strong> A C-extension parser for the Redis protocol. Installing <code>redis[hiredis]</code> makes <code>redis-py</code> automatically use <code>hiredis</code> under the hood—giving up to 5–10x faster response parsing for large lists/hashes/pipelines.</li>
+</ul>
+<hr>
+<h2 id="4-how-it-works-under-the-hood-fastapi--redis"><a class="header" href="#4-how-it-works-under-the-hood-fastapi--redis">4. How It Works Under the Hood: FastAPI + Redis</a></h2>
+<p>Here is how <strong>Cache-Aside Read/Write/Invalidate</strong> and <strong>FastAPI + <code>redis.asyncio</code> + PostgreSQL</strong> work together on every request:</p>
+<pre><code class="language-mermaid">flowchart LR
+    Client["Client (Browser / API)"] --&gt; FastAPI["FastAPI Endpoint"]
+    FastAPI --&gt;|"1. GET project:7"| Redis[("Redis / Valkey (RAM)")]
+    Redis --&gt;|"2a. Cache Hit (JSON)"| FastAPI
+    FastAPI --&gt;|"2b. Cache Miss (nil)"| PG[("PostgreSQL (Disk)")]
+    PG --&gt;|"3. Row Data"| FastAPI
+    FastAPI --&gt;|"4. SET project:7 EX 300"| Redis
+</code></pre>
+<p>And when a <strong>write</strong> (<code>PATCH</code> / <code>POST</code> / <code>DELETE</code>) happens, you update the source of truth first and invalidate the cache:</p>
+<pre><code class="language-mermaid">sequenceDiagram
+    participant C as "Client"
+    participant F as "FastAPI"
+    participant P as "PostgreSQL"
+    participant R as "Redis (redis.asyncio)"
+
+    C-&gt;&gt;F: "PATCH /projects/7 (new name)"
+    F-&gt;&gt;P: "UPDATE projects SET name = ... WHERE id = 7"
+    P--&gt;&gt;F: "COMMIT OK"
+    F-&gt;&gt;R: "DEL project:7"
+    R--&gt;&gt;F: "1 (deleted)"
+    F--&gt;&gt;C: "200 OK (updated project)"
+</code></pre>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="51-sync-vs-async-redis-py--core-data-structures"><a class="header" href="#51-sync-vs-async-redis-py--core-data-structures">5.1 Sync vs. Async <code>redis-py</code> &amp; Core Data Structures</a></h3>
+<p>Install <code>redis</code> with the fast <code>hiredis</code> C parser:</p>
+<pre><code class="language-bash">pip install "redis[hiredis]" fastapi uvicorn
+</code></pre>
+<p>Here is a runnable async script demonstrating Strings, Hashes, Lists, Sets, Sorted Sets, Streams, and Pipelines:</p>
+<pre><code class="language-python">import asyncio
+from redis.asyncio import Redis
+
+
+async def main() -&gt; None:
+    # decode_responses=True returns str instead of bytes
+    r = Redis.from_url("redis://localhost:6379/0", decode_responses=True)
+
+    # 1. Strings + Atomic Counters + NX/EX
+    await r.set("user:42:name", "Alice", ex=300)
+    views = await r.incr("stats:homepage:views")
+    acquired = await r.set("lock:daily_report", "worker-1", nx=True, px=10000)
+    print("Name:", await r.get("user:42:name"), "Views:", views, "Lock:", acquired)
+
+    # 2. Hashes
+    await r.hset("user:42:profile", mapping={"role": "admin", "logins": 1})
+    new_logins = await r.hincrby("user:42:profile", "logins", 1)
+    print("Profile:", await r.hgetall("user:42:profile"), "Logins:", new_logins)
+
+    # 3. Lists (FIFO queue)
+    await r.lpush("queue:jobs", "send_email:42", "resize_img:99")
+    job = await r.rpop("queue:jobs")
+    print("Popped job:", job)
+
+    # 4. Sets
+    await r.sadd("user:1:tags", "python", "fastapi", "redis")
+    await r.sadd("user:2:tags", "python", "postgres", "redis")
+    shared = await r.sinter("user:1:tags", "user:2:tags")
+    print("Shared tags:", shared)
+
+    # 5. Sorted Sets (Leaderboard)
+    await r.zadd("leaderboard", {"alice": 1200, "bob": 1550, "charlie": 980})
+    top_two = await r.zrevrange("leaderboard", 0, 1, withscores=True)
+    print("Top 2:", top_two)
+
+    # 6. Streams
+    msg_id = await r.xadd("events:orders", {"order_id": "1001", "status": "paid"})
+    entries = await r.xread({"events:orders": "0"}, count=5)
+    print("Stream ID:", msg_id, "Entries:", entries)
+
+    await r.aclose()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+</code></pre>
+<blockquote>
+<p><strong>Tip (Sync <code>redis.Redis</code>):</strong> For synchronous scripts or CLI tools, swap <code>from redis.asyncio import Redis</code> for <code>from redis import Redis</code>, drop <code>await</code>, and call <code>r.close()</code> at the end.</p>
+</blockquote>
+<hr>
+<h3 id="52-distributed-lock-with-safe-lua-unlock"><a class="header" href="#52-distributed-lock-with-safe-lua-unlock">5.2 Distributed Lock with Safe Lua Unlock</a></h3>
+<p>Never unlock with a bare <code>r.delete(lock_key)</code>. Always pass a unique <code>token</code> and release with an atomic Lua script:</p>
+<pre><code class="language-python">import uuid
+from redis.asyncio import Redis
+
+UNLOCK_LUA = """
+if redis.call("GET", KEYS[1]) == ARGV[1] then
+    return redis.call("DEL", KEYS[1])
+else
+    return 0
+end
+"""
+
+
+async def run_with_lock(r: Redis, resource_key: str) -&gt; bool:
+    token = str(uuid.uuid4())
+    acquired = await r.set(resource_key, token, nx=True, px=10000)
+    if not acquired:
+        return False
+
+    try:
+        # Critical section (e.g., charge invoice or rebuild cache)
+        return True
+    finally:
+        # Atomic check-and-delete: 1 = number of KEYS, followed by KEYS[1] and ARGV[1].
+        # In high-throughput production, pre-register with `unlock = r.register_script(UNLOCK_LUA)`
+        # so Redis caches the script and uses EVALSHA instead of resending the Lua string.
+        await r.eval(UNLOCK_LUA, 1, resource_key, token)
+</code></pre>
+<hr>
+<h3 id="53-dedicated-section-using-redis-with-fastapi"><a class="header" href="#53-dedicated-section-using-redis-with-fastapi">5.3 Dedicated Section: Using Redis with FastAPI</a></h3>
+<blockquote>
+<p><strong>FastAPI Preview:</strong> You’ll master FastAPI in Phase 10; for now, focus on how <code>lifespan</code> creates one shared <code>ConnectionPool</code> + <code>Redis</code> client on startup and <code>Depends(get_redis)</code> injects it into each route.</p>
+</blockquote>
+<p>In production FastAPI apps, you:</p>
+<ol>
+<li>Create a <strong><code>redis.asyncio.ConnectionPool</code></strong> and <strong><code>Redis</code></strong> client once inside FastAPI’s <strong><code>lifespan</code></strong> context manager (and close it cleanly on shutdown).</li>
+<li>Inject the client into route handlers via <strong><code>Annotated[Redis, Depends(get_redis)]</code></strong>.</li>
+<li>Implement <strong>cache-aside</strong> reads with <strong>explicit invalidation</strong> on writes.</li>
+<li>Use a <strong>Redis Sorted Set (<code>ZSET</code>)</strong> inside a dependency to enforce a <strong>sliding-window rate limiter</strong> (using a Redis <code>pipeline</code> so all 4 commands happen in one network round-trip!).</li>
+</ol>
+<pre><code class="language-python">from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+import json
+import time
+from typing import Annotated
+import uuid
+
+from fastapi import Depends, FastAPI, HTTPException, Request, status
+from pydantic import BaseModel
+from redis.asyncio import ConnectionPool, Redis
+
+
+# --- 1. Lifespan: Create and close the Redis ConnectionPool ---
+@asynccontextmanager
+async def lifespan(app: FastAPI) -&gt; AsyncIterator[None]:
+    pool = ConnectionPool.from_url(
+        "redis://localhost:6379/0",
+        max_connections=20,
+        decode_responses=True,
+    )
+    app.state.redis = Redis(connection_pool=pool)
+    try:
+        await app.state.redis.ping()
+        yield
+    finally:
+        await app.state.redis.aclose()
+        await pool.disconnect()
+
+
+app = FastAPI(title="FastAPI + Redis Demo", lifespan=lifespan)
+
+
+# --- 2. Dependency: Inject Redis into endpoints ---
+def get_redis(request: Request) -&gt; Redis:
+    return request.app.state.redis
+
+
+RedisDep = Annotated[Redis, Depends(get_redis)]
+
+
+# --- Fake PostgreSQL store for demonstration ---
+FAKE_POSTGRES_PROJECTS: dict[int, dict[str, str | int]] = {
+    7: {"id": 7, "name": "TaskFlow Backend", "owner": "alice"},
+}
+
+
+class ProjectUpdate(BaseModel):
+    name: str
+
+
+# --- 3. Sliding-Window Rate Limiter using Sorted Sets ---
+async def rate_limit_user(
+    request: Request,
+    r: RedisDep,
+    limit: int = 10,
+    window_seconds: int = 60,
+) -&gt; None:
+    client_ip = request.client.host if request.client else "unknown"
+    key = f"rate_limit:ip:{client_ip}"
+    now_ms = int(time.time() * 1000)
+    window_start_ms = now_ms - (window_seconds * 1000)
+    member = f"{now_ms}:{uuid.uuid4()}"
+
+    async with r.pipeline(transaction=True) as pipe:
+        pipe.zremrangebyscore(key, 0, window_start_ms)
+        # zadd runs before checking request_count &gt; limit, so blocked 429s also count against the window (intentional strict abuse protection)
+        pipe.zadd(key, {member: now_ms})
+        pipe.zcard(key)
+        pipe.expire(key, window_seconds)
+        _, _, request_count, _ = await pipe.execute()
+
+    if request_count &gt; limit:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail=f"Rate limit exceeded ({limit} requests per {window_seconds}s)",
+        )
+
+
+# --- 4. Cache-Aside Read Endpoint ---
+@app.get("/projects/{project_id}", dependencies=[Depends(rate_limit_user)])
+async def get_project(project_id: int, r: RedisDep) -&gt; dict[str, str | int]:
+    cache_key = f"project:{project_id}"
+
+    # Step 1: Try Redis first
+    cached = await r.get(cache_key)
+    if cached is not None:
+        return json.loads(cached)
+
+    # Step 2: Cache miss -&gt; query PostgreSQL
+    project = FAKE_POSTGRES_PROJECTS.get(project_id)
+    if project is None:
+        raise HTTPException(status_code=404, detail="Project not found")
+
+    # Step 3: Populate Redis with a 300s TTL safety net
+    await r.set(cache_key, json.dumps(project), ex=300)
+    return project
+
+
+# --- 5. Write Endpoint with Explicit Cache Invalidation ---
+@app.patch("/projects/{project_id}")
+async def update_project(
+    project_id: int,
+    payload: ProjectUpdate,
+    r: RedisDep,
+) -&gt; dict[str, str | int]:
+    project = FAKE_POSTGRES_PROJECTS.get(project_id)
+    if project is None:
+        raise HTTPException(status_code=404, detail="Project not found")
+
+    # Step 1: Update source of truth (PostgreSQL)
+    project["name"] = payload.name
+
+    # Step 2: Explicitly invalidate the stale cache entry
+    await r.delete(f"project:{project_id}")
+    return project
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Running <code>KEYS *</code> in production:</strong> <code>KEYS *</code> scans the entire keyspace in one blocking <code>O(N)</code> command, freezing Redis for all other FastAPI requests. Always use <code>SCAN</code> (<code>r.scan_iter("project:*")</code>).</li>
+<li><strong>Creating a new <code>Redis()</code> client inside every FastAPI route:</strong> Opening and closing TCP connections per request destroys Redis’s sub-millisecond advantage. Always use a shared <code>ConnectionPool</code> created in <code>lifespan</code>.</li>
+<li><strong>Forgetting <code>EX</code> (TTL) on cache keys:</strong> Without a TTL, old keys accumulate forever until Redis hits <code>maxmemory</code> and either evicts important data or rejects writes.</li>
+<li><strong>Using <code>DEL</code> alone to release a distributed lock:</strong> If your worker pauses past the lock’s TTL, <code>DEL</code> can delete <em>another</em> worker’s lock. Always use a unique token + Lua check-and-delete.</li>
+<li><strong>Using Pub/Sub when you need durability:</strong> Pub/Sub drops messages if a consumer is offline. Use <strong>Redis Streams</strong> (<code>XADD</code> / <code>XREADGROUP</code> / <code>XACK</code>) for reliable background job processing.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>API Response &amp; Session Caching:</strong> Cache expensive <code>GET</code> queries (product catalogs, user profiles, permissions) with <code>SET ... EX</code> + explicit <code>DEL</code> on <code>PATCH</code>/<code>DELETE</code>.</li>
+<li><strong>Rate Limiting &amp; Abuse Prevention:</strong> Sliding-window rate limiters with <code>ZSET</code>s (<code>ZREMRANGEBYSCORE</code> + <code>ZADD</code> + <code>ZCARD</code>) protect login, OTP, and AI endpoints.</li>
+<li><strong>Leaderboards &amp; Counters:</strong> Gaming/social leaderboards with <code>ZADD</code>/<code>ZREVRANGE</code>, and real-time analytics counters with <code>INCR</code>/<code>HINCRBY</code>.</li>
+<li><strong>Background Queues &amp; Event Streams:</strong> Celery/ARQ task brokers (Lists) and microservice event pipelines (Streams with consumer groups).</li>
+<li><strong>Distributed Locks &amp; Idempotency:</strong> Preventing double-charging or duplicate cron runs with <code>SET ... NX PX</code> + Lua unlock.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Structure / Feature</th><th style="text-align: left">Key Commands</th><th style="text-align: left">Typical Use Case</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>String</strong></td><td style="text-align: left"><code>SET</code>, <code>GET</code>, <code>INCR</code>, <code>DECR</code>, <code>SET ... EX NX</code></td><td style="text-align: left">Caching JSON, counters, simple locks</td></tr>
+<tr><td style="text-align: left"><strong>Hash</strong></td><td style="text-align: left"><code>HSET</code>, <code>HGET</code>, <code>HGETALL</code>, <code>HINCRBY</code></td><td style="text-align: left">User profiles, per-field updates</td></tr>
+<tr><td style="text-align: left"><strong>List</strong></td><td style="text-align: left"><code>LPUSH</code>, <code>RPOP</code>, <code>BLPOP</code>, <code>LRANGE</code></td><td style="text-align: left">FIFO queues, recent activity feeds</td></tr>
+<tr><td style="text-align: left"><strong>Set</strong></td><td style="text-align: left"><code>SADD</code>, <code>SMEMBERS</code>, <code>SISMEMBER</code>, <code>SINTER</code></td><td style="text-align: left">Unique tags, mutual friends</td></tr>
+<tr><td style="text-align: left"><strong>Sorted Set (<code>ZSET</code>)</strong></td><td style="text-align: left"><code>ZADD</code>, <code>ZRANGE</code>, <code>ZREVRANGE</code>, <code>ZREM</code>, <code>ZCOUNT</code></td><td style="text-align: left">Leaderboards, sliding-window rate limits</td></tr>
+<tr><td style="text-align: left"><strong>Stream</strong></td><td style="text-align: left"><code>XADD</code>, <code>XREAD</code>, <code>XREADGROUP</code>, <code>XACK</code></td><td style="text-align: left">Persistent event logs, consumer groups</td></tr>
+<tr><td style="text-align: left"><strong>TTL &amp; Eviction</strong></td><td style="text-align: left"><code>EX</code>, <code>PX</code>, <code>TTL</code>, <code>allkeys-lru</code></td><td style="text-align: left">Bounding memory, auto-expiring caches</td></tr>
+<tr><td style="text-align: left"><strong>Persistence</strong></td><td style="text-align: left">RDB (snapshots), AOF (append-only log)</td><td style="text-align: left">Crash recovery &amp; durability</td></tr>
+<tr><td style="text-align: left"><strong>Atomicity</strong></td><td style="text-align: left"><code>MULTI</code>/<code>EXEC</code>/<code>WATCH</code>, <code>EVAL</code> (Lua)</td><td style="text-align: left">Optimistic locking, safe lock release</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Key Naming &amp; TTL:</strong> Design Redis keys for an e-commerce app’s shopping cart (Hash), flash-sale inventory counter (String), and recently viewed items (List, capped at 10 items with <code>LTRIM</code>).</li>
+<li><strong>Sliding-Window Rate Limiter:</strong> Modify <code>rate_limit_user</code> in Section 5.3 to key by authenticated <code>user_id</code> instead of IP address, and return a <code>Retry-After</code> header when <code>429</code> is raised.</li>
+<li><strong>Cache Stampede Protection:</strong> Wrap <code>get_project</code> with a short <code>SET lock:project:{id} &lt;token&gt; NX PX 3000</code> guard so only one request queries PostgreSQL on a cold cache miss.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to the Phase 9 Capstone Project, make sure you can answer:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Why can a single-threaded Redis command loop still handle 100,000+ operations per second in sub-millisecond time?</li>
+<li><input disabled="" type="checkbox"> When should you choose a <strong>Sorted Set</strong> over a <strong>Set</strong>, and <strong>Streams</strong> over <strong>Pub/Sub</strong>?</li>
+<li><input disabled="" type="checkbox"> Why do production caches combine <strong>both</strong> a TTL (<code>EX</code>) and explicit <code>DEL</code> on write?</li>
+<li><input disabled="" type="checkbox"> Why is <code>DEL lock_key</code> unsafe for releasing a distributed lock, and how does Lua fix it?</li>
+<li><input disabled="" type="checkbox"> How do you wire <code>redis.asyncio.ConnectionPool</code> into FastAPI <code>lifespan</code> and <code>Depends</code> without leaking connections?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./capstone-project.html">Phase 9 Capstone Project →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-09-sql-database-engineering/ch10-mongodb.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-09-sql-database-engineering/capstone-project.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-09-sql-database-engineering/ch10-mongodb.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-09-sql-database-engineering/capstone-project.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

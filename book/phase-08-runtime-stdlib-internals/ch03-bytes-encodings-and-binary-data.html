@@ -1,0 +1,659 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 3: Bytes, Encodings and Binary Data - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-3-bytes-encodings-and-binary-data"><a class="header" href="#chapter-3-bytes-encodings-and-binary-data">Chapter 3: Bytes, Encodings and Binary Data</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch02-file-system-and-paths.html">← Chapter 2: File System and Paths</a> | <a href="./README.html">Phase 8 Home</a> | <a href="./ch04-streams-io-and-streaming-pipelines.html">Chapter 4: Streams, I/O and Streaming Pipelines →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Every file on your disk, every packet crossing the network, and every image, audio clip, or JSON payload is ultimately just a sequence of numbers from <code>0</code> to <code>255</code> — <strong>bytes</strong>. Python gives you high-level <code>str</code> objects for human-readable text, <code>int</code> objects for math, and <code>dict</code> objects for structured data, so it is easy to forget that computers only speak in bytes.</p>
+<p>When you build real backend systems (like <strong>FastAPI</strong> services, binary protocol parsers, file upload handlers, or compressed cache pipelines), you constantly cross the border between human text (<code>str</code>) and raw machine bytes (<code>bytes</code>). Getting that boundary wrong causes <code>UnicodeDecodeError</code> crashes, silent data corruption, huge memory spikes from accidental copies, or security vulnerabilities when parsing untrusted uploads.</p>
+<p>In this chapter, you will learn how Python 3.13 and 3.14 represent binary data, how text encodings turn characters into bytes and back, how to pack and unpack binary protocols without copying memory, how Python’s <code>io</code> buffering layers work, and how to compress data using both classic modules (<code>zlib</code>, <code>gzip</code>, <code>bz2</code>, <code>lzma</code>) and Python 3.14’s new built-in <strong>Zstandard</strong> support (<code>compression.zstd</code>, PEP 784).</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before diving into this chapter, make sure you are comfortable with:</p>
+<ul>
+<li>Basic Python types (<code>str</code>, <code>int</code>, <code>list</code>, slicing like <code>data[1:4]</code>).</li>
+<li>Context managers (<code>with open(...) as f:</code>).</li>
+<li>Basic file reading and writing from <a href="./ch02-file-system-and-paths.html">Chapter 2: File System and Paths</a>.</li>
+<li>Hexadecimal notation (<code>0xFF</code> = <code>255</code>) at a basic level.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-bytes-bytearray-and-memoryview"><a class="header" href="#31-bytes-bytearray-and-memoryview">3.1 <code>bytes</code>, <code>bytearray</code>, and <code>memoryview</code></a></h3>
+<p>Think of binary data in Python like handling a printed photograph:</p>
+<ul>
+<li><strong><code>bytes</code></strong> is a <strong>laminated photograph</strong> — you can look at it and copy it, but you cannot draw on it or change a single pixel. It is <strong>immutable</strong> (unchangeable), hashable (usable as a <code>dict</code> key), and represents a fixed sequence of integers from <code>0</code> to <code>255</code>.</li>
+<li><strong><code>bytearray</code></strong> is a <strong>whiteboard</strong> — you can erase, overwrite, append, or modify bytes in place without creating a whole new object. It is <strong>mutable</strong>, so it cannot be a <code>dict</code> key.</li>
+<li><strong><code>memoryview</code></strong> is a <strong>magnifying glass / window frame</strong> held over an existing <code>bytes</code>, <code>bytearray</code>, or binary buffer. Moving the window or zooming into a slice does <strong>not</strong> photocopy the underlying data — it lets you inspect (and if backed by <code>bytearray</code>, modify) the exact same memory with <strong>zero copying</strong>.</li>
+</ul>
+<pre><code class="language-python">raw = b"Hello"              # immutable bytes (each item is an int 0..255)
+buf = bytearray(b"Hello")   # mutable bytearray
+buf[0] = 74                 # 74 is ASCII 'J' -&gt; bytearray(b"Jello")
+
+view = memoryview(buf)      # zero-copy window onto buf
+sub_view = view[1:4]        # still zero-copy: views b"ell"
+print(bytes(sub_view))      # b'ell'
+</code></pre>
+<h3 id="32-encodings-utf-8-ascii-latin-1-and-errors-handlers"><a class="header" href="#32-encodings-utf-8-ascii-latin-1-and-errors-handlers">3.2 Encodings: UTF-8, ASCII, Latin-1, and <code>errors=</code> Handlers</a></h3>
+<p>A computer cannot store the letter <code>"A"</code> or the emoji <code>"🚀"</code> directly — it can only store numbers. An <strong>encoding</strong> is the agreed-upon codebook (dictionary) that maps characters (<code>str</code>) to bytes (<code>bytes</code>) and back:</p>
+<ul>
+<li><strong>ASCII</strong>: The original 1960s codebook. Uses 7 bits (values <code>0</code>–<code>127</code>) for English letters, digits, and basic punctuation. Any character outside <code>0</code>–<code>127</code> fails in ASCII.</li>
+<li><strong>Latin-1 (<code>iso-8859-1</code>)</strong>: Uses all 8 bits (<code>0</code>–<code>255</code>) in a single byte per character. Every byte <code>0x00</code>–<code>0xFF</code> maps 1-to-1 to Unicode <strong>code points</strong> (Unicode’s unique integer ID for a character, written <code>U+XXXX</code>) <code>U+0000</code>–<code>U+00FF</code>. It never raises <code>UnicodeDecodeError</code> when decoding arbitrary bytes, which makes it handy for legacy protocols — <strong>but</strong> it cannot represent characters above <code>255</code> (like <code>"€"</code> or <code>"🚀"</code>).</li>
+<li><strong>UTF-8</strong>: The universal web and Python default. Variable-length: ASCII characters take <strong>1 byte</strong>, European accented characters take <strong>2 bytes</strong>, most other scripts take <strong>3 bytes</strong>, and emojis take <strong>4 bytes</strong>. Every valid Unicode character can be encoded in UTF-8.</li>
+</ul>
+<p>When encoding (<code>str.encode</code>) or decoding (<code>bytes.decode</code>) hits an invalid byte or unencodable character, the <code>errors=</code> parameter controls what happens:</p>
+<ul>
+<li><code>errors="strict"</code> (default): Raises <code>UnicodeDecodeError</code> or <code>UnicodeEncodeError</code>.</li>
+<li><code>errors="ignore"</code>: Drops the problematic byte/character silently (dangerous for security/data integrity, use rarely).</li>
+<li><code>errors="replace"</code>: Substitutes the Unicode replacement character `` (<code>U+FFFD</code>) on decode, or <code>?</code> on encode.</li>
+<li><code>errors="backslashreplace"</code>: Replaces bad bytes with <code>\xNN</code> escape sequences (great for logging raw untrusted input safely!).</li>
+<li><code>errors="surrogateescape"</code>: Preserves undecodable bytes as special surrogate characters so they can round-trip back to the exact original bytes later (used internally by Python for OS filenames).</li>
+</ul>
+<pre><code class="language-python">text = "Café 🚀"
+utf8_bytes = text.encode("utf-8")
+print(utf8_bytes)  # b'Caf\xc3\xa9 \xf0\x9f\x9a\x80'
+
+bad_bytes = b"hello \xff world"
+print(bad_bytes.decode("utf-8", errors="replace"))           # 'hello  world'
+print(bad_bytes.decode("utf-8", errors="backslashreplace"))  # 'hello \\xff world'
+</code></pre>
+<h3 id="33-struct-and-binary-protocols"><a class="header" href="#33-struct-and-binary-protocols">3.3 <code>struct</code> and Binary Protocols</a></h3>
+<p>Text formats like JSON are easy to read, but sending <code>{"x": 42, "y": 100}</code> as text takes 19 bytes. Binary protocols (like TCP headers, PNG files, or game packets) pack numbers directly into fixed-size byte slots.</p>
+<p>The <code>struct</code> module is a <strong>cookie cutter</strong> for raw bytes: you give it a format string describing the layout (for example, <code>&gt;HH</code> for two big-endian 2-byte unsigned integers), and it packs Python values into <code>bytes</code> or unpacks <code>bytes</code> back into Python tuples.</p>
+<p>Common format characters:</p>
+<ul>
+<li><code>B</code> / <code>b</code>: unsigned / signed 1-byte integer (<code>0..255</code> / <code>-128..127</code>)</li>
+<li><code>H</code> / <code>h</code>: unsigned / signed 2-byte integer</li>
+<li><code>I</code> / <code>i</code>: unsigned / signed 4-byte integer</li>
+<li><code>Q</code> / <code>q</code>: unsigned / signed 8-byte integer</li>
+<li><code>f</code> / <code>d</code>: 4-byte float / 8-byte double</li>
+<li><code>s</code>: fixed-length byte string (e.g., <code>4s</code> for 4 bytes)</li>
+</ul>
+<pre><code class="language-python">import struct
+
+# Pack: network byte order (&gt;), 1-byte version (B), 2-byte length (H), 4-byte magic (4s)
+packet = struct.pack("&gt;BH4s", 1, 256, b"DATA")
+print(packet)  # b'\x01\x01\x00DATA'
+
+version, length, tag = struct.unpack("&gt;BH4s", packet)
+print(version, length, tag)  # 1 256 b'DATA'
+</code></pre>
+<h3 id="34-endianness"><a class="header" href="#34-endianness">3.4 Endianness</a></h3>
+<p>Suppose you want to write the 2-byte number <code>0x1234</code> (<code>4660</code> in decimal) into memory. Which byte goes first? It is just like writing dates as <code>YYYY-MM-DD</code> (largest unit first) vs. <code>DD-MM-YYYY</code> (smallest unit first):</p>
+<ul>
+<li><strong>Big-endian (<code>&gt;</code>)</strong>: Most significant byte first (<code>0x12</code>, then <code>0x34</code>). Like reading English numbers left-to-right (“one thousand two hundred…”). Network protocols (TCP/IP, HTTP/2) use big-endian, so <code>struct</code> also offers <code>!</code> as an alias for <code>&gt;</code> (“network byte order”).</li>
+<li><strong>Little-endian (<code>&lt;</code>)</strong>: Least significant byte first (<code>0x34</code>, then <code>0x12</code>). Almost all modern CPUs (x86-64, ARM64) store numbers in little-endian internally.</li>
+<li><strong>Native (<code>@</code> or <code>=</code>)</strong>: Matches your current CPU’s byte order (<code>@</code> also adds C struct alignment padding; <code>=</code> uses standard sizes with no padding).</li>
+</ul>
+<p>Always specify <code>&lt;</code> or <code>&gt;</code> explicitly when reading/writing files or network packets so your code behaves identically on every CPU!</p>
+<h3 id="35-intto_bytes-and-intfrom_bytes"><a class="header" href="#35-intto_bytes-and-intfrom_bytes">3.5 <code>int.to_bytes</code> and <code>int.from_bytes</code></a></h3>
+<p>When you only need to convert a single integer (even a huge 128-bit or 256-bit cryptographic integer that <code>struct</code> cannot handle), <code>int</code> has built-in methods:</p>
+<pre><code class="language-python">num = 0x1234
+raw = num.to_bytes(2, byteorder="big")   # b'\x124' (0x34 is ASCII '4')
+restored = int.from_bytes(raw, byteorder="big")
+print(raw.hex(), restored)  # 1234 4660
+
+# Signed integers work too:
+neg = (-5).to_bytes(2, byteorder="big", signed=True)
+print(int.from_bytes(neg, byteorder="big", signed=True))  # -5
+</code></pre>
+<p>In Python 3.11+, <code>byteorder</code> defaults to <code>"big"</code> and <code>length</code> defaults to <code>1</code> in <code>to_bytes()</code>, though passing both explicitly makes your intent unmistakable.</p>
+<h3 id="36-iobytesio-and-the-buffering-layers-rawiobase-bufferediobase-textiowrapper"><a class="header" href="#36-iobytesio-and-the-buffering-layers-rawiobase-bufferediobase-textiowrapper">3.6 <code>io.BytesIO</code> and the Buffering Layers (<code>RawIOBase</code>, <code>BufferedIOBase</code>, <code>TextIOWrapper</code>)</a></h3>
+<p>Think of Python’s <code>io</code> stack like a <strong>three-story restaurant kitchen</strong>:</p>
+<ol>
+<li><strong>Raw I/O (<code>RawIOBase</code>, e.g., <code>io.FileIO</code>)</strong>: The loading dock. Every <code>.read(1)</code> or <code>.write(b"x")</code> talks directly to the operating system kernel via a system call. Making a system call for 1 byte at a time is painfully slow.</li>
+<li><strong>Buffered I/O (<code>BufferedIOBase</code>, e.g., <code>BufferedReader</code>, <code>BufferedWriter</code>, <code>BufferedRandom</code>)</strong>: The prep counter. It reads/writes large chunks (typically <strong>8 KiB</strong>, <code>io.DEFAULT_BUFFER_SIZE</code>) from the OS in one trip, and hands you small slices from memory.</li>
+<li><strong>Text I/O (<code>TextIOWrapper</code>)</strong>: The translator at the pass. It sits on top of a <code>BufferedIOBase</code> stream, decodes bytes into <code>str</code> using an encoding (like UTF-8), and normalizes newlines (<code>\r\n</code> ↔ <code>\n</code>).</li>
+</ol>
+<p>And <strong><code>io.BytesIO</code></strong> is a <strong>fake file in RAM</strong>! It implements <code>BufferedIOBase</code> using an in-memory <code>bytearray</code>-like buffer instead of a disk file. This is super useful when an API expects a file-like object (with <code>.read()</code>, <code>.write()</code>, <code>.seek()</code>), such as building a ZIP archive in memory before returning it from a FastAPI endpoint.</p>
+<pre><code class="language-mermaid">flowchart TB
+    App["Your Python Code (str or bytes)"]
+    Text["TextIOWrapper (Encoding + Newline Translation)"]
+    Buf["BufferedIOBase (8 KiB In-Memory Buffer)"]
+    Raw["RawIOBase / FileIO (OS Syscalls: read/write)"]
+    OS["OS Kernel / Disk / Pipe"]
+
+    App --&gt;|"open(..., 'r')"| Text
+    Text --&gt;|"Bytes"| Buf
+    App --&gt;|"open(..., 'rb')"| Buf
+    Buf --&gt;|"Large Chunks"| Raw
+    Raw --&gt;|"Syscalls"| OS
+</code></pre>
+<h3 id="37-base64-and-binascii"><a class="header" href="#37-base64-and-binascii">3.7 <code>base64</code> and <code>binascii</code></a></h3>
+<p>Some channels (JSON payloads, email bodies, URLs, environment variables) only allow safe ASCII text characters — raw binary bytes like <code>0x00</code> or <code>0xFF</code> would break them.</p>
+<ul>
+<li><strong><code>base64</code></strong>: Encodes arbitrary binary bytes into 64 safe ASCII characters (<code>A-Z</code>, <code>a-z</code>, <code>0-9</code>, <code>+</code>, <code>/</code>, plus <code>=</code> padding). Note that Base64 increases data size by about <strong>33%</strong> (every 3 bytes become 4 ASCII characters). Use <code>base64.urlsafe_b64encode()</code> when putting tokens in URLs (replaces <code>+</code> and <code>/</code> with <code>-</code> and <code>_</code>).</li>
+<li><strong><code>binascii</code></strong>: Low-level fast C conversions between binary and ASCII representations, such as <code>binascii.hexlify()</code> (or the simpler <code>bytes.hex()</code> / <code>bytes.fromhex()</code>) and <code>binascii.crc32()</code>.</li>
+</ul>
+<pre><code class="language-python">import base64
+
+secret = b"\x00\xff\x10\x20"
+b64 = base64.b64encode(secret)
+print(b64)                           # b'AP8QIA=='
+print(base64.b64decode(b64))         # b'\x00\xff\x10 '  (0x20 is ASCII space ' ')
+print(secret.hex())                  # '00ff1020'
+print(bytes.fromhex("00ff1020"))     # b'\x00\xff\x10 '  (0x20 is ASCII space ' ')
+</code></pre>
+<h3 id="38-compression-zlib-gzip-bz2-lzma-and-zstandard-compressionzstd-in-python-314"><a class="header" href="#38-compression-zlib-gzip-bz2-lzma-and-zstandard-compressionzstd-in-python-314">3.8 Compression: <code>zlib</code>, <code>gzip</code>, <code>bz2</code>, <code>lzma</code>, and Zstandard (<code>compression.zstd</code> in Python 3.14)</a></h3>
+<p>Compression shrinks repetitive byte patterns so files take less disk space and less network bandwidth. Python’s standard library provides several algorithms with different speed-vs-size trade-offs:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Module</th><th style="text-align: left">Algorithm</th><th style="text-align: left">Speed</th><th style="text-align: left">Compression Ratio</th><th style="text-align: left">Common Use Case</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>zlib</code></td><td style="text-align: left">DEFLATE (raw/zlib header)</td><td style="text-align: left">Fast</td><td style="text-align: left">Good</td><td style="text-align: left">HTTP payloads, PNG chunks, custom protocols</td></tr>
+<tr><td style="text-align: left"><code>gzip</code></td><td style="text-align: left">DEFLATE + <code>.gz</code> file header</td><td style="text-align: left">Fast</td><td style="text-align: left">Good</td><td style="text-align: left"><code>.gz</code> log files, HTTP <code>Content-Encoding: gzip</code></td></tr>
+<tr><td style="text-align: left"><code>bz2</code></td><td style="text-align: left">Burrows-Wheeler</td><td style="text-align: left">Slower</td><td style="text-align: left">Better than gzip</td><td style="text-align: left"><code>.bz2</code> archives</td></tr>
+<tr><td style="text-align: left"><code>lzma</code></td><td style="text-align: left">LZMA2 (<code>.xz</code>)</td><td style="text-align: left">Slowest (esp. compress)</td><td style="text-align: left">Best of classic four</td><td style="text-align: left">Software distribution archives (<code>.tar.xz</code>)</td></tr>
+<tr><td style="text-align: left"><code>compression.zstd</code> <em>(Python 3.14, PEP 784)</em></td><td style="text-align: left"><strong>Zstandard (Zstd)</strong></td><td style="text-align: left"><strong>Very fast</strong> (faster than zlib)</td><td style="text-align: left"><strong>Better than gzip</strong> (approaching lzma)</td><td style="text-align: left">Modern APIs, databases, backups, HTTP <code>zstd</code></td></tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<p><strong>Python 3.14 Note (PEP 784):</strong> Historically, developers had to install third-party packages like <code>zstandard</code> or <code>pyzstd</code> from PyPI. Starting in <strong>Python 3.14</strong>, Zstandard is built straight into the standard library under the new <code>compression</code> namespace (<code>import compression.zstd</code> or <code>from compression import zstd</code>), alongside re-exports <code>compression.zlib</code>, <code>compression.gzip</code>, <code>compression.bz2</code>, and <code>compression.lzma</code>.</p>
+</blockquote>
+<pre><code class="language-python">import gzip
+import zlib
+
+payload = b"fastapi-log-entry " * 100
+compressed = zlib.compress(payload)
+print(f"Original: {len(payload)} bytes -&gt; zlib: {len(compressed)} bytes")
+assert zlib.decompress(compressed) == payload
+
+gz_data = gzip.compress(payload)
+assert gzip.decompress(gz_data) == payload
+</code></pre>
+<p>And in <strong>Python 3.14+</strong> (PEP 784):</p>
+<pre><code class="language-python"># Python 3.14+ only:
+# from compression import zstd
+# compressed = zstd.compress(payload, level=3)
+# original = zstd.decompress(compressed)
+</code></pre>
+<h3 id="39-zero-copy-slicing-with-memoryview"><a class="header" href="#39-zero-copy-slicing-with-memoryview">3.9 Zero-Copy Slicing with <code>memoryview</code></a></h3>
+<p>When you slice a <code>bytes</code> or <code>bytearray</code> object like <code>chunk = data[1000:100000]</code>, Python <strong>allocates new memory and copies 99,000 bytes</strong>. If you do this inside a loop over a 500 MB file or high-throughput network stream, your CPU and memory allocator spend most of their time copying bytes!</p>
+<p><code>memoryview</code> solves this with <strong>zero-copy slicing</strong>:</p>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph Memory["Underlying Buffer (bytearray / bytes)"]
+        B0["0..999 (Header)"]
+        B1["1000..4999 (Payload)"]
+        B2["5000..9999 (Footer)"]
+    end
+
+    MV["memoryview(buf)"] --&gt;|"Points directly to"| Memory
+    Slice["mv[1000:5000] (Zero-Copy View)"] --&gt;|"Points directly to"| B1
+</code></pre>
+<p>Because <code>mv[1000:5000]</code> simply creates a tiny metadata wrapper pointing to offset <code>1000</code> in the existing buffer, slicing takes <strong>nanoseconds</strong> and <strong>0 extra payload bytes</strong>, regardless of whether the slice is 10 bytes or 100 megabytes.</p>
+<h3 id="310-the-buffer-protocol"><a class="header" href="#310-the-buffer-protocol">3.10 The Buffer Protocol</a></h3>
+<p>Why does <code>memoryview</code> work not only on <code>bytes</code> and <code>bytearray</code>, but also on <code>array.array</code>, <code>mmap.mmap</code>, <code>io.BytesIO.getbuffer()</code>, NumPy arrays, and Pillow images?</p>
+<p>Because all of those types implement CPython’s <strong>Buffer Protocol</strong> — a C-level contract (<code>PyBufferProcs</code>) that lets an object expose its raw contiguous memory pointer, length, and item format directly to other objects without converting to Python <code>bytes</code> first.</p>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): The Buffer Protocol &amp; <code>ctypes</code> Structures</strong></p>
+<p>At the C level, an object supporting the buffer protocol fills out a <code>Py_buffer</code> struct containing <code>buf</code> (the raw <code>void *</code> pointer—an untyped C memory address), <code>len</code> (total bytes), <code>readonly</code> (whether mutation is allowed), and <code>format</code> (a <code>struct</code>-style format code like <code>"B"</code> or <code>"d"</code>). When you call <code>mv.cast("i")</code> on a <code>memoryview</code>, you are reinterpreting the exact same raw memory pointer as C 32-bit integers without copying a single byte.</p>
+<p>Similarly, Python’s <strong><code>ctypes</code></strong> module lets you define C-compatible structs (<code>class Header(ctypes.Structure): _fields_ = [...]</code>) that map directly onto raw bytes in memory (e.g., via <code>Header.from_buffer(bytearray_or_mmap)</code>). You will rarely write <code>ctypes</code> in everyday FastAPI code, because <code>struct</code> and <code>memoryview</code> are safer and more Pythonic, <strong>but</strong> knowing <code>ctypes.Structure</code> exists is invaluable when interfacing with <code>.so</code>/<code>.dll</code> C libraries or inspecting OS kernel structs. Always remember: <code>ctypes</code> does not protect you from C memory layout <strong>alignment padding</strong> (unused gap bytes inserted by the C compiler so fields line up on 4- or 8-byte CPU boundaries; <code>_pack_ = 1</code> disables padding) or out-of-bounds pointers.</p>
+</blockquote>
+<h3 id="311-parsing-binary-file-formats"><a class="header" href="#311-parsing-binary-file-formats">3.11 Parsing Binary File Formats</a></h3>
+<p>Real binary files (like PNG images, ZIP headers, or custom telemetry logs) almost always follow a <strong>Magic Bytes + Header + Length-Prefixed Records</strong> pattern:</p>
+<ol>
+<li><strong>Magic bytes</strong>: A fixed signature at byte <code>0</code> (e.g., PNG starts with <code>b"\x89PNG\r\n\x1a\n"</code>) to verify the file type immediately.</li>
+<li><strong>Fixed header</strong>: Metadata like format version, flags, and record count, unpacked with <code>struct</code>.</li>
+<li><strong>Records / Chunks</strong>: Often <code>[length][type][payload][crc32]</code> so a parser can jump over unknown chunks or verify integrity (where <strong>CRC32</strong> is a fast 4-byte checksum for detecting accidental corruption, not cryptographic security).</li>
+</ol>
+<h3 id="312-security-untrusted-binary-input"><a class="header" href="#312-security-untrusted-binary-input">3.12 Security: Untrusted Binary Input</a></h3>
+<p>Never trust sizes, offsets, or counts read from an untrusted binary file or network packet:</p>
+<ul>
+<li><strong>Decompression bombs (“zip bombs”)</strong>: A 42 KB <code>.gz</code> or <code>.zlib</code> file can decompress into 10+ GB of zeros and crash your server with Out-Of-Memory (OOM). Always decompress in bounded chunks (<code>decompressobj().decompress(chunk, max_length=...)</code>) and track total output bytes.</li>
+<li><strong>Length-field OOM / integer overflow</strong>: If an untrusted header claims <code>payload_length = 4_000_000_000</code>, never blindly call <code>stream.read(payload_length)</code>. Enforce a strict maximum allowed size first.</li>
+<li><strong>Truncated / malformed <code>struct</code> data</strong>: Always check <code>len(data) &gt;= struct.calcsize(fmt)</code> or catch <code>struct.error</code> and return a clean <code>400 Bad Request</code> rather than crashing.</li>
+<li><strong>Never use <code>pickle</code></strong> on untrusted bytes: <code>pickle.loads()</code> executes arbitrary Python code during deserialization.</li>
+</ul>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<ol>
+<li>
+<p><strong><code>bytes</code> vs <code>bytearray</code> in CPython</strong>:</p>
+<ul>
+<li><code>bytes</code> (<code>PyBytesObject</code>) allocates a single contiguous C memory block storing the Python object header, length, cached hash, and the raw bytes inline (<code>ob_sval[]</code>). Because it is immutable, CPython can safely cache its hash and intern empty/1-byte <code>bytes</code> objects.</li>
+<li><code>bytearray</code> (<code>PyByteArrayObject</code>) stores a pointer to a separate resizable heap buffer (<code>ob_bytes</code>), allowing <code>O(1)</code> amortized <code>.append()</code> and in-place slice assignment.</li>
+<li>While a <code>memoryview</code> is exported on a <code>bytearray</code>, CPython <strong>locks</strong> resizing of that <code>bytearray</code> (<code>BufferError: Existing exports of data: object cannot be re-sized</code>) until you call <code>mv.release()</code> or the <code>memoryview</code> is garbage-collected. That prevents <strong>dangling pointers</strong> (pointers left referencing freed or reallocated memory)!</li>
+</ul>
+</li>
+<li>
+<p><strong>UTF-8 in Python 3 <code>str</code></strong>:</p>
+<ul>
+<li>Python 3’s <code>str</code> (<code>PyUnicodeObject</code>, PEP 393) does <strong>not</strong> store UTF-8 internally — it stores fixed-width 1-byte (Latin-1), 2-byte (UCS-2), or 4-byte (UCS-4) code points depending on the largest character in the string, so <code>s[i]</code> indexing is always <code>O(1)</code>. Calling <code>.encode("utf-8")</code> converts that internal array to a UTF-8 <code>bytes</code> object.</li>
+</ul>
+</li>
+<li>
+<p><strong>Zero-copy <code>io.BytesIO.getbuffer()</code></strong>:</p>
+<ul>
+<li><code>buf.getvalue()</code> returns a <strong>new <code>bytes</code> copy</strong> of the <code>BytesIO</code> contents.</li>
+<li><code>buf.getbuffer()</code> returns a <strong><code>memoryview</code></strong> directly onto the internal buffer with <strong>zero copy</strong> (remember to release it before writing more data that might resize the buffer).</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-zero-copy-binary-protocol-parser-with-struct-and-memoryview"><a class="header" href="#example-1-zero-copy-binary-protocol-parser-with-struct-and-memoryview">Example 1: Zero-Copy Binary Protocol Parser with <code>struct</code> and <code>memoryview</code></a></h3>
+<p>Let’s build and parse a custom binary message format:</p>
+<ul>
+<li>Magic: <code>b"PY"</code> (2 bytes)</li>
+<li>Version: <code>uint8</code> (<code>B</code>, 1 byte)</li>
+<li>Payload length: <code>uint32</code> big-endian (<code>&gt;I</code>, 4 bytes)</li>
+<li>Payload: UTF-8 bytes</li>
+<li>Checksum: <code>uint32</code> CRC32 big-endian (<code>&gt;I</code>, 4 bytes)</li>
+</ul>
+<pre><code class="language-python">import struct
+import zlib
+
+HEADER_FMT = "&gt;2sBI"
+HEADER_SIZE = struct.calcsize(HEADER_FMT)
+CRC_FMT = "&gt;I"
+CRC_SIZE = struct.calcsize(CRC_FMT)
+MAX_PAYLOAD_BYTES = 1_048_576  # 1 MiB safety cap
+
+
+def encode_frame(version: int, payload: bytes) -&gt; bytes:
+    """Pack a binary frame with magic bytes, length prefix, and CRC32."""
+    header = struct.pack(HEADER_FMT, b"PY", version, len(payload))
+    crc = zlib.crc32(header + payload) &amp; 0xFFFFFFFF
+    return header + payload + struct.pack(CRC_FMT, crc)
+
+
+def decode_frame(raw: bytes | bytearray | memoryview) -&gt; tuple[int, memoryview]:
+    """Validate and parse a binary frame using zero-copy memoryview slicing."""
+    view = memoryview(raw)
+    if len(view) &lt; HEADER_SIZE + CRC_SIZE:
+        raise ValueError("Frame too short")
+
+    magic, version, payload_len = struct.unpack_from(HEADER_FMT, view, 0)
+    if magic != b"PY":
+        raise ValueError(f"Invalid magic bytes: {magic!r}")
+    if payload_len &gt; MAX_PAYLOAD_BYTES:
+        raise ValueError(f"Payload too large: {payload_len} bytes")
+
+    expected_total = HEADER_SIZE + payload_len + CRC_SIZE
+    if len(view) != expected_total:
+        raise ValueError(f"Expected {expected_total} bytes, got {len(view)}")
+
+    payload_view = view[HEADER_SIZE : HEADER_SIZE + payload_len]
+    (expected_crc,) = struct.unpack_from(CRC_FMT, view, HEADER_SIZE + payload_len)
+    actual_crc = zlib.crc32(view[: HEADER_SIZE + payload_len]) &amp; 0xFFFFFFFF
+    if actual_crc != expected_crc:
+        raise ValueError("CRC32 mismatch: data corrupted")
+
+    return version, payload_view
+
+
+frame = encode_frame(1, b'{"event": "login"}')
+ver, payload_mv = decode_frame(frame)
+print("Version:", ver)
+print("Payload:", bytes(payload_mv).decode("utf-8"))
+</code></pre>
+<p>Notice <code>struct.unpack_from(HEADER_FMT, view, 0)</code> and <code>zlib.crc32(view[...])</code> — both accept <code>memoryview</code> directly without copying a single byte of the payload!</p>
+<h3 id="example-2-safe-bounded-decompression-preventing-zip-bombs"><a class="header" href="#example-2-safe-bounded-decompression-preventing-zip-bombs">Example 2: Safe Bounded Decompression (Preventing Zip Bombs)</a></h3>
+<p>Never call <code>zlib.decompress(untrusted)</code> without a limit. Use <code>zlib.decompressobj()</code> with <code>max_length</code>:</p>
+<pre><code class="language-python">import zlib
+
+
+def safe_zlib_decompress(compressed: bytes, max_output_bytes: int = 1_048_576) -&gt; bytes:
+    """Decompress zlib data while enforcing a strict maximum output size."""
+    decompressor = zlib.decompressobj()
+    output = decompressor.decompress(compressed, max_length=max_output_bytes)
+    if decompressor.unconsumed_tail:
+        raise ValueError(f"Decompressed output exceeds {max_output_bytes} bytes")
+    output += decompressor.flush()
+    if len(output) &gt; max_output_bytes:
+        raise ValueError(f"Decompressed output exceeds {max_output_bytes} bytes")
+    return output
+
+
+bomb_like = zlib.compress(b"A" * 5_000_000)
+try:
+    safe_zlib_decompress(bomb_like, max_output_bytes=100_000)
+except ValueError as exc:
+    print("Blocked decompression bomb:", exc)
+</code></pre>
+<h3 id="example-3-exploring-io-buffering-layers-and-bytesio"><a class="header" href="#example-3-exploring-io-buffering-layers-and-bytesio">Example 3: Exploring <code>io</code> Buffering Layers and <code>BytesIO</code></a></h3>
+<pre><code class="language-python">import io
+
+# In-memory binary stream
+mem_stream = io.BytesIO()
+mem_stream.write(b"Line 1\nLine 2\n")
+mem_stream.seek(0)
+
+# Wrap binary stream in TextIOWrapper to read decoded text
+text_stream = io.TextIOWrapper(mem_stream, encoding="utf-8", newline="\n")
+for line in text_stream:
+    print("Read line:", repr(line))
+
+# Detach TextIOWrapper so closing it doesn't close mem_stream
+raw_back = text_stream.detach()
+print("Still open?", not raw_back.closed)
+raw_back.close()
+</code></pre>
+<h3 id="example-4-ctypesstructure-awareness-optional--skim-for-now"><a class="header" href="#example-4-ctypesstructure-awareness-optional--skim-for-now">Example 4: <code>ctypes.Structure</code> Awareness (Optional / Skim for Now)</a></h3>
+<pre><code class="language-python">import ctypes
+
+
+class PacketHeader(ctypes.BigEndianStructure):
+    _pack_ = 1
+    _fields_ = [
+        ("magic", ctypes.c_char * 2),
+        ("version", ctypes.c_uint8),
+        ("length", ctypes.c_uint32),
+    ]
+
+
+raw = bytearray(b"PY\x02\x00\x00\x00\x10")
+hdr = PacketHeader.from_buffer(raw)
+print(hdr.magic, hdr.version, hdr.length)  # b'PY' 2 16
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Mixing <code>str</code> and <code>bytes</code></strong>: Writing <code>b"hello" + " world"</code> raises <code>TypeError</code>. Always decode <code>bytes</code> to <code>str</code> at the input boundary and encode <code>str</code> to <code>bytes</code> at the output boundary.</li>
+<li><strong>Assuming <code>len(text) == len(text.encode("utf-8"))</code></strong>: <code>"🚀"</code> has <code>len("🚀") == 1</code>, but <code>len("🚀".encode("utf-8")) == 4</code>. Never slice UTF-8 <code>bytes</code> at an arbitrary byte index and expect valid UTF-8 — you might split a multi-byte character in half.</li>
+<li><strong>Forgetting endianness in <code>struct</code></strong>: Using <code>struct.pack("I", 42)</code> without <code>&lt;</code> or <code>&gt;</code> uses your machine’s native endianness and C padding. Always write <code>&gt;I</code> or <code>&lt;I</code> for protocols and files.</li>
+<li><strong>Resizing a <code>bytearray</code> while a <code>memoryview</code> is active</strong>: Calling <code>buf.append(1)</code> while <code>mv = memoryview(buf)</code> is still alive raises <code>BufferError</code>. Call <code>mv.release()</code> (or use <code>with memoryview(buf) as mv:</code>) first.</li>
+<li><strong>Using <code>errors="ignore"</code> blindly</strong>: Silently dropping bad bytes can corrupt identifiers or hide encoding bugs. Prefer <code>errors="strict"</code> for validation or <code>errors="backslashreplace"</code> for logging.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>FastAPI / Starlette / Uvicorn</strong>: HTTP bodies arrive over TCP sockets as raw <code>bytes</code>. Uvicorn parses HTTP headers (ASCII/Latin-1), passes body chunks as <code>bytes</code> to Starlette’s <code>Request.stream()</code>, and encodes JSON responses via <code>orjson.dumps()</code> (which returns <code>bytes</code> directly, skipping an extra encode step!).</li>
+<li><strong>Compression Middleware</strong>: <code>GZipMiddleware</code> in Starlette/FastAPI compresses responses using <code>gzip</code> / <code>zlib</code>, and modern reverse proxies (Nginx, Caddy, Cloudflare) increasingly negotiate <strong>Zstandard (<code>zstd</code>)</strong> — which Python 3.14 now supports natively via <code>compression.zstd</code>.</li>
+<li><strong>Signed Tokens &amp; Webhooks</strong>: JWTs and webhook signatures use <code>base64.urlsafe_b64encode</code> and <code>hmac</code> over raw UTF-8 <code>bytes</code>.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Task</th><th style="text-align: left">Tool / Idiom</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Text ↔ Bytes</td><td style="text-align: left"><code>s.encode("utf-8")</code> / <code>b.decode("utf-8", errors="replace")</code></td></tr>
+<tr><td style="text-align: left">Immutable vs Mutable bytes</td><td style="text-align: left"><code>bytes</code> (immutable) vs <code>bytearray</code> (mutable)</td></tr>
+<tr><td style="text-align: left">Zero-copy slice</td><td style="text-align: left"><code>mv = memoryview(buf); sub = mv[10:20]</code></td></tr>
+<tr><td style="text-align: left">Binary struct pack/unpack</td><td style="text-align: left"><code>struct.pack("&gt;BH", 1, 500)</code> / <code>struct.unpack_from("&gt;BH", mv, 0)</code></td></tr>
+<tr><td style="text-align: left">Single int ↔ bytes</td><td style="text-align: left"><code>n.to_bytes(4, "big")</code> / <code>int.from_bytes(b, "big")</code></td></tr>
+<tr><td style="text-align: left">In-memory binary file</td><td style="text-align: left"><code>io.BytesIO()</code></td></tr>
+<tr><td style="text-align: left">Hex &amp; Base64</td><td style="text-align: left"><code>b.hex()</code> / <code>bytes.fromhex(s)</code> / <code>base64.urlsafe_b64encode(b)</code></td></tr>
+<tr><td style="text-align: left">Compression</td><td style="text-align: left"><code>zlib</code>, <code>gzip</code>, <code>bz2</code>, <code>lzma</code>, Python 3.14 <code>compression.zstd</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>PNG Signature Checker</strong>: Write a function <code>is_png(path: Path) -&gt; bool</code> that opens a file in <code>"rb"</code> mode, reads only the first 8 bytes, and checks whether they match <code>b"\x89PNG\r\n\x1a\n"</code>.</li>
+<li><strong>Endianness Converter</strong>: Take a 4-byte little-endian unsigned integer <code>b"\x01\x02\x03\x04"</code>, unpack it with <code>struct.unpack("&lt;I", ...)</code>, and repack it as big-endian <code>"&gt;I"</code>. Verify the hex output is <code>"04030201"</code>.</li>
+<li><strong>Zero-Copy Frame Scanner</strong>: Modify <code>decode_frame()</code> from Example 1 to accept a <code>bytearray</code> containing 3 concatenated frames in a single buffer, and parse all 3 frames using <code>memoryview</code> offsets without slicing/copying <code>bytes</code>.</li>
+<li><strong>Compression Benchmark</strong>: Generate a 1 MB repetitive JSON-like <code>bytes</code> payload and compare compressed size and round-trip speed across <code>zlib</code>, <code>gzip</code>, <code>bz2</code>, and <code>lzma</code> (and <code>compression.zstd</code> if you are running Python 3.14+).</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on, make sure you can answer:</p>
+<ul>
+<li>Why does <code>memoryview(b"abc" * 1_000_000)[100:500]</code> use almost no extra RAM?</li>
+<li>What is the difference between <code>RawIOBase</code>, <code>BufferedIOBase</code>, and <code>TextIOWrapper</code>?</li>
+<li>Why should you always specify <code>&lt;</code> or <code>&gt;</code> in <code>struct</code> format strings?</li>
+<li>How do you prevent a decompression bomb when accepting compressed uploads from users?</li>
+<li>What does Python 3.14 PEP 784 add to the standard library?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch04-streams-io-and-streaming-pipelines.html">Chapter 4: Streams, I/O and Streaming Pipelines →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-08-runtime-stdlib-internals/ch02-file-system-and-paths.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-08-runtime-stdlib-internals/ch04-streams-io-and-streaming-pipelines.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-08-runtime-stdlib-internals/ch02-file-system-and-paths.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-08-runtime-stdlib-internals/ch04-streams-io-and-streaming-pipelines.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

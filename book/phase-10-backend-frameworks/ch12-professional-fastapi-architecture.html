@@ -1,0 +1,560 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 12: Professional FastAPI Architecture - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-12-professional-fastapi-architecture"><a class="header" href="#chapter-12-professional-fastapi-architecture">Chapter 12: Professional FastAPI Architecture</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch11-testing-fastapi-apis.html">← Chapter 11: Testing FastAPI APIs</a> | <a href="./README.html">Phase 10 Home</a> | <a href="./capstone-project.html">Capstone Project →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Putting every route, SQLAlchemy model, business rule, and Redis call inside one giant <code>main.py</code> works for a 100-line prototype, but it quickly turns into a tangled mess when a team of engineers ships features every week. On the other hand, blindly copying enterprise Java folder hierarchies into a 3-endpoint microservice is just as painful.</p>
+<p>In this final chapter of Phase 10, you will learn how to structure real-world, maintainable FastAPI backends—knowing both <strong>what</strong> clean architecture layers look like and <strong>when</strong> to introduce them.</p>
+<p>By the end of this chapter, you will clearly understand:</p>
+<ul>
+<li><strong>Modular FastAPI applications:</strong> domain-based vs. layer-based package layouts.</li>
+<li><strong>Routers, services, and repositories</strong> (and strict separation of concerns).</li>
+<li><strong>ORM models vs. Pydantic schemas</strong> (why you never leak database models as API contracts).</li>
+<li><strong>Dependency wiring</strong> (<code>core/deps.py</code> + <code>Annotated</code>) and <strong>core configuration</strong> (<code>pydantic-settings</code>).</li>
+<li><strong>Database layer</strong> and <strong>infrastructure layer</strong> (Redis, S3, LLM/HTTP clients).</li>
+<li><strong>Clean Architecture</strong> principles and <strong>domain events</strong> (in-process vs. transactional outbox).</li>
+<li><strong>API versioning strategies</strong> (<code>/api/v1</code> vs. headers) and <strong>project templates</strong>.</li>
+<li><strong>Error-handling strategy:</strong> domain exceptions → global <code>@app.exception_handler</code> → <strong>RFC 9457</strong> (<code>application/problem+json</code>).</li>
+<li><strong>Avoiding overengineering:</strong> start simple and extract layers only when complexity demands it.</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, you should be comfortable with:</p>
+<ul>
+<li><code>APIRouter</code>, <code>Annotated</code>, and <code>Depends</code> from Chapters 2–3.</li>
+<li>Pydantic v2 schemas and RFC 9457 Problem Details from Chapter 4.</li>
+<li>Async SQLAlchemy 2.0, repositories, and Unit of Work from Chapter 9.</li>
+<li>Testing with <code>dependency_overrides</code> from Chapter 11.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-modular-fastapi-applications-layer-based-vs-domain-based"><a class="header" href="#31-modular-fastapi-applications-layer-based-vs-domain-based">3.1 Modular FastAPI Applications: Layer-Based vs. Domain-Based</a></h3>
+<p><strong>Everyday analogy:</strong> Imagine organizing a supermarket. You can group everything by <strong>shelf type</strong> (“all canned goods together, all frozen goods together” = <em>layer-based</em>), or by <strong>meal/department</strong> (“bakery”, “deli”, “pharmacy”, each with its own shelves and counter = <em>domain-based</em>).</p>
+<ol>
+<li><strong>Layer-based (great for small-to-medium apps, 1–10 models):</strong>
+<pre><code class="language-text">src/app/
+├── core/          # config.py, deps.py, exceptions.py, security.py
+├── db/            # session.py, base.py
+├── models/        # SQLAlchemy ORM models
+├── schemas/       # Pydantic v2 request/response DTOs
+├── repositories/  # Data-access queries
+├── services/      # Business logic
+└── api/v1/        # APIRouters
+</code></pre>
+</li>
+<li><strong>Domain-based / feature-sliced (great for large apps &amp; multiple teams):</strong>
+<pre><code class="language-text">src/app/
+├── core/          # Shared config, deps, exceptions, infra clients
+├── users/         # router.py, schemas.py, service.py, repository.py, models.py
+├── billing/       # router.py, schemas.py, service.py, repository.py, models.py
+└── orders/        # router.py, schemas.py, service.py, repository.py, models.py
+</code></pre>
+Domain-based packaging keeps everything related to <code>orders</code> in one folder so you don’t jump across 6 directories to change one feature.</li>
+</ol>
+<hr>
+<h3 id="32-routers-services-and-repositories-separation-of-concerns"><a class="header" href="#32-routers-services-and-repositories-separation-of-concerns">3.2 Routers, Services, and Repositories (Separation of Concerns)</a></h3>
+<p><strong>Everyday analogy:</strong> In a restaurant:</p>
+<ul>
+<li><strong>Router (<code>api/</code>)</strong> is the <strong>waiter</strong>: takes the HTTP order, validates the menu item (Pydantic), and delivers the plate (JSON). It never cooks or washes dishes.</li>
+<li><strong>Service (<code>services/</code>)</strong> is the <strong>head chef</strong>: enforces business rules (“is the item in stock?”, “apply 10% discount”, “emit an <code>OrderPlaced</code> event”). It never writes raw SQL or HTTP status codes.</li>
+<li><strong>Repository (<code>repositories/</code>)</strong> is the <strong>pantry clerk</strong>: fetches and saves rows in PostgreSQL using SQLAlchemy 2.0. It knows nothing about HTTP or business discounts.</li>
+</ul>
+<p>This <strong>separation of concerns</strong> means you can unit-test your Service without HTTP, swap PostgreSQL queries in your Repository without touching business rules, and reuse the same Service from both an HTTP router and a background worker!</p>
+<hr>
+<h3 id="33-orm-models-vs-pydantic-schemas"><a class="header" href="#33-orm-models-vs-pydantic-schemas">3.3 ORM Models vs. Pydantic Schemas</a></h3>
+<p><strong>Everyday analogy:</strong> Your passport (<code>ORM model</code>) has internal government numbers and stamps you should <em>never</em> hand to a coffee shop. You show a simple coffee loyalty card (<code>Pydantic schema</code>) with only your name and points.</p>
+<p>Never return a SQLAlchemy ORM model directly without a strict Pydantic <code>response_model</code> (or explicit schema mapping), because:</p>
+<ol>
+<li><strong>Security leaks:</strong> An ORM <code>User</code> model often has <code>hashed_password</code>, <code>is_superuser</code>, or <code>internal_notes</code>.</li>
+<li><strong>Lazy-loading crashes:</strong> In Async SQLAlchemy, accessing an unloaded relationship during JSON serialization raises <code>MissingGreenlet</code>.</li>
+<li><strong>Coupling:</strong> Renaming a DB column shouldn’t silently break your public mobile API contract.</li>
+</ol>
+<hr>
+<h3 id="34-dependency-wiring-coredepspy--annotated--core-config-pydantic-settings"><a class="header" href="#34-dependency-wiring-coredepspy--annotated--core-config-pydantic-settings">3.4 Dependency Wiring (<code>core/deps.py</code> + <code>Annotated</code>) &amp; Core Config (<code>pydantic-settings</code>)</a></h3>
+<ul>
+<li><strong><code>core/deps.py</code> + <code>Annotated</code>:</strong> Instead of repeating <code>db: AsyncSession = Depends(get_db)</code> and <code>user: User = Depends(get_current_user)</code> in 40 endpoints, define reusable type aliases once:</li>
+</ul>
+<pre><code class="language-python">DbSession = Annotated[AsyncSession, Depends(get_db)]
+CurrentUser = Annotated[User, Depends(get_current_user)]
+</code></pre>
+<p>Your route signatures stay clean: <code>async def create_order(body: OrderCreate, db: DbSession, user: CurrentUser):</code>.</p>
+<ul>
+<li><strong>Core configuration (<code>pydantic-settings</code>):</strong> Load <code>.env</code> and environment variables once into a typed, validated <code>Settings(BaseSettings)</code> singleton cached with <code>@lru_cache</code>, so missing secrets fail fast at startup instead of at 3 a.m. in production.</li>
+</ul>
+<hr>
+<h3 id="35-database-layer--infrastructure-layer"><a class="header" href="#35-database-layer--infrastructure-layer">3.5 Database Layer &amp; Infrastructure Layer</a></h3>
+<ul>
+<li><strong>Database layer (<code>db/</code>):</strong> Owns the async <code>create_async_engine</code>, <code>async_sessionmaker</code>, declarative <code>Base</code>, and <code>get_db()</code> generator.</li>
+<li><strong>Infrastructure layer (<code>infra/</code>):</strong> Wraps external I/O clients behind clean interfaces:
+<ul>
+<li><strong>Redis</strong> (<code>redis.asyncio</code>) for caching, rate limiting, and Pub/Sub.</li>
+<li><strong>S3 / Object Storage</strong> (<code>aioboto3</code> / presigned URLs) for file uploads.</li>
+<li><strong>LLM / External HTTP clients</strong> (<code>httpx.AsyncClient</code> initialized in <code>lifespan</code> with timeouts &amp; retries).</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="36-clean-architecture--domain-events-in-process-vs-outbox"><a class="header" href="#36-clean-architecture--domain-events-in-process-vs-outbox">3.6 Clean Architecture &amp; Domain Events (In-Process vs. Outbox)</a></h3>
+<p><strong>Everyday analogy:</strong> Clean Architecture is like a castle with concentric rings: your core <strong>domain rules</strong> sit in the center and <em>never</em> import FastAPI, SQLAlchemy, or Redis. The outer rings (HTTP routers, SQLAlchemy repositories, S3 adapters) depend inward on the domain—never the other way around.</p>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong>
+When an important business action happens (e.g., <code>OrderPaid</code>), <strong>Domain Events</strong> decouple side effects (sending an email, updating analytics) from the main transaction:</p>
+<ul>
+<li><strong>In-process events</strong> (e.g., FastAPI <code>BackgroundTasks</code> or an in-memory dispatcher): Simple and fast, but if the process crashes right after <code>db.commit()</code>, the email is lost forever.</li>
+<li><strong>Transactional Outbox pattern:</strong> Inside the <em>exact same</em> DB transaction as <code>INSERT INTO orders</code>, you <code>INSERT INTO outbox_events (event_type, payload)</code>. A background worker reliably polls/streams <code>outbox_events</code> and publishes to Kafka/RabbitMQ/email—guaranteeing <strong>at-least-once delivery</strong> with zero dual-write bugs.</li>
+</ul>
+</blockquote>
+<hr>
+<h3 id="37-api-versioning-strategies--project-templates"><a class="header" href="#37-api-versioning-strategies--project-templates">3.7 API Versioning Strategies &amp; Project Templates</a></h3>
+<ul>
+<li><strong>URI path versioning (<code>/api/v1/...</code>, <code>/api/v2/...</code>):</strong> The most common, explicit, and cache-friendly strategy in FastAPI. Mount <code>v1_router</code> under <code>app.include_router(v1_router, prefix="/api/v1")</code>.</li>
+<li><strong>Header versioning (<code>Accept: application/vnd.myapi.v2+json</code> or <code>X-API-Version: 2</code>):</strong> Keeps URLs clean, but harder to test in browsers and Swagger UI.</li>
+<li><strong>Project templates:</strong> Teams standardize on a <code>src/</code> layout with <code>pyproject.toml</code> (<code>uv</code>), <code>ruff</code>, <code>mypy</code>/<code>pyright</code>, <code>alembic/</code>, <code>tests/</code>, and <code>Dockerfile</code> (such as FastAPI’s official full-stack template or an internal company cookiecutter).</li>
+</ul>
+<hr>
+<h3 id="38-error-handling-strategy-domain-exceptions--global-appexception_handler--rfc-9457"><a class="header" href="#38-error-handling-strategy-domain-exceptions--global-appexception_handler--rfc-9457">3.8 Error-Handling Strategy: Domain Exceptions → Global <code>@app.exception_handler</code> → RFC 9457</a></h3>
+<p><strong>Everyday analogy:</strong> Your head chef (<code>Service</code>) shouldn’t know HTTP status codes (<code>404</code> or <code>409</code>). The chef simply yells <code>"OrderNotFound!"</code> (a pure Python <strong>domain exception</strong>). The front-of-house manager (<code>@app.exception_handler</code>) translates that into a polite, standardized <strong>RFC 9457</strong> <code>application/problem+json</code> response for the customer.</p>
+<ol>
+<li>Services raise <strong>domain exceptions</strong> (<code>InsufficientStockError</code>, <code>OrderNotFoundError</code>).</li>
+<li>A global <code>@app.exception_handler(DomainError)</code> catches them and returns <strong>RFC 9457 Problem Details</strong> (<code>type</code>, <code>title</code>, <code>status</code>, <code>detail</code>, <code>instance</code>) with <code>Content-Type: application/problem+json</code>.</li>
+<li>Routers stay 100% free of repetitive <code>try ... except</code> blocks!</li>
+</ol>
+<hr>
+<h3 id="39-avoiding-overengineering"><a class="header" href="#39-avoiding-overengineering">3.9 Avoiding Overengineering</a></h3>
+<p><strong>Everyday analogy:</strong> Don’t buy an 18-wheeler semi-truck just to pick up groceries.</p>
+<p>Start simple:</p>
+<ol>
+<li><strong>Stage 1 (Prototype / Small service):</strong> Routers + Pydantic schemas + <code>get_db</code> directly in routes.</li>
+<li><strong>Stage 2 (Growing app):</strong> Extract a <strong>Service</strong> when business logic gets non-trivial or is shared across routes/tasks.</li>
+<li><strong>Stage 3 (Complex queries / multiple stores):</strong> Extract <strong>Repositories</strong>, <strong>Domain Events</strong>, and <strong>Clean Architecture</strong> boundaries only when the codebase and team size justify the extra files.</li>
+</ol>
+<hr>
+<h2 id="4-visual--mental-model"><a class="header" href="#4-visual--mental-model">4. Visual / Mental Model</a></h2>
+<pre><code class="language-mermaid">flowchart TD
+    Client["HTTP Client"] --&gt;|"POST /api/v1/orders"| Router["APIRouter (v1) + core/deps.py (Annotated)"]
+    Router --&gt;|"Validates OrderCreate DTO"| Service["Service Layer (Business Rules)"]
+    Service --&gt;|"Raises DomainError"| Handler["Global @app.exception_handler"]
+    Handler --&gt;|"RFC 9457 application/problem+json"| Client
+    Service --&gt;|"Calls"| Repo["Repository / DB Layer (AsyncSession + ORM)"]
+    Service --&gt;|"Calls"| Infra["Infrastructure Layer (Redis, S3, httpx)"]
+    Service --&gt;|"Optional"| Events["Domain Events (In-Process / Outbox)"]
+    Repo --&gt;|"Maps ORM -&gt; Pydantic OrderOut"| Router
+    Router --&gt;|"201 Created JSON"| Client
+</code></pre>
+<hr>
+<h2 id="5-complete-code-examples"><a class="header" href="#5-complete-code-examples">5. Complete Code Examples</a></h2>
+<h3 id="example-1-pydantic-settings--coredepspy-annotated--domain-exceptions--rfc-9457"><a class="header" href="#example-1-pydantic-settings--coredepspy-annotated--domain-exceptions--rfc-9457">Example 1: <code>pydantic-settings</code> + <code>core/deps.py</code> (<code>Annotated</code>) + Domain Exceptions → RFC 9457</a></h3>
+<pre><code class="language-python">from functools import lru_cache
+from typing import Annotated
+
+from fastapi import Depends, FastAPI, Request
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel, Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    app_name: str = "Orders API"
+    database_url: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/app"
+    redis_url: str = "redis://localhost:6379/0"
+
+
+@lru_cache
+def get_settings() -&gt; Settings:
+    return Settings()
+
+
+# --- Domain Exceptions (zero HTTP coupling) ---
+class DomainError(Exception):
+    status_code: int = 400
+    error_type: str = "about:blank"
+    title: str = "Domain Error"
+
+    def __init__(self, detail: str) -&gt; None:
+        self.detail = detail
+        super().__init__(detail)
+
+
+class InsufficientStockError(DomainError):
+    status_code = 409
+    error_type = "https://api.example.com/errors/insufficient-stock"
+    title = "Insufficient Stock"
+
+
+# --- Clean Service &amp; Repository ---
+class OrderRepository:
+    async def get_stock(self, sku: str) -&gt; int:
+        # Real app queries AsyncSession here
+        return 3 if sku == "WIDGET-1" else 0
+
+
+class OrderService:
+    def __init__(self, repo: OrderRepository) -&gt; None:
+        self.repo = repo
+
+    async def place_order(self, sku: str, qty: int) -&gt; dict[str, str | int]:
+        available = await self.repo.get_stock(sku)
+        if qty &gt; available:
+            raise InsufficientStockError(
+                f"Requested {qty} of {sku}, but only {available} available."
+            )
+        return {"sku": sku, "quantity": qty, "status": "confirmed"}
+
+
+# --- Dependency Wiring (core/deps.py) ---
+def get_order_service() -&gt; OrderService:
+    return OrderService(repo=OrderRepository())
+
+
+AppSettings = Annotated[Settings, Depends(get_settings)]
+OrderSvc = Annotated[OrderService, Depends(get_order_service)]
+
+
+# --- App &amp; Global RFC 9457 Exception Handler ---
+app = FastAPI(title="Clean Architecture Demo")
+
+
+@app.exception_handler(DomainError)
+async def domain_error_handler(request: Request, exc: DomainError) -&gt; JSONResponse:
+    return JSONResponse(
+        status_code=exc.status_code,
+        media_type="application/problem+json",
+        content={
+            "type": exc.error_type,
+            "title": exc.title,
+            "status": exc.status_code,
+            "detail": exc.detail,
+            "instance": str(request.url.path),
+        },
+    )
+
+
+class OrderCreate(BaseModel):
+    sku: str = Field(min_length=3)
+    quantity: int = Field(ge=1)
+
+
+class OrderOut(BaseModel):
+    sku: str
+    quantity: int
+    status: str
+
+
+@app.post("/api/v1/orders", response_model=OrderOut, status_code=201)
+async def create_order(
+    body: OrderCreate,
+    service: OrderSvc,
+    settings: AppSettings,
+) -&gt; dict[str, str | int]:
+    return await service.place_order(body.sku, body.quantity)
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Putting SQLAlchemy queries directly inside routers:</strong> Makes routes impossible to unit-test without HTTP and duplicates query logic across endpoints.</li>
+<li><strong>Returning ORM models directly without a Pydantic <code>response_model</code>:</strong> Risks leaking sensitive fields (<code>hashed_password</code>) and triggering <code>MissingGreenlet</code> errors on lazy relationships.</li>
+<li><strong>Raising <code>HTTPException</code> inside the Service layer:</strong> Couples your business logic to HTTP. Raise domain exceptions instead and translate them in <code>@app.exception_handler</code>.</li>
+<li><strong>Overengineering day one:</strong> Creating 12 abstract base classes and 5 repository interfaces for a 2-table CRUD service slows everyone down. Add layers when real complexity appears.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>Multi-team scaling:</strong> Feature-sliced modules (<code>users/</code>, <code>billing/</code>, <code>orders/</code>) let squads own their vertical slice end-to-end with minimal merge conflicts.</li>
+<li><strong>Zero-boilerplate routes:</strong> <code>Annotated</code> aliases in <code>core/deps.py</code> + global <code>@app.exception_handler</code> keep routers to 5–10 readable lines.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept / File</th><th style="text-align: left">Responsibility</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>api/v1/*.py</code> (<code>APIRouter</code>)</td><td style="text-align: left">HTTP parsing, Pydantic validation, calling Services</td></tr>
+<tr><td style="text-align: left"><code>services/*.py</code></td><td style="text-align: left">Pure business rules, raising <code>DomainError</code></td></tr>
+<tr><td style="text-align: left"><code>repositories/*.py</code></td><td style="text-align: left">SQLAlchemy 2.0 queries, returning ORM/domain objects</td></tr>
+<tr><td style="text-align: left"><code>schemas/*.py</code></td><td style="text-align: left">Pydantic v2 public API contracts (never leak ORM!)</td></tr>
+<tr><td style="text-align: left"><code>core/config.py</code></td><td style="text-align: left"><code>pydantic-settings</code> <code>BaseSettings</code> + <code>@lru_cache</code></td></tr>
+<tr><td style="text-align: left"><code>core/deps.py</code></td><td style="text-align: left"><code>Annotated[..., Depends(...)]</code> wiring aliases</td></tr>
+<tr><td style="text-align: left"><code>infra/</code></td><td style="text-align: left">Redis, S3, shared <code>httpx.AsyncClient</code> adapters</td></tr>
+<tr><td style="text-align: left"><code>@app.exception_handler</code></td><td style="text-align: left">Maps <code>DomainError</code> → RFC 9457 <code>application/problem+json</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Refactor to Layers:</strong> Take a single-file FastAPI app from an earlier chapter and split it into <code>core/config.py</code>, <code>core/deps.py</code>, <code>schemas.py</code>, <code>repository.py</code>, <code>service.py</code>, and <code>router.py</code> mounted under <code>/api/v1</code>.</li>
+<li><strong>RFC 9457 Error Handler:</strong> Add a <code>NotFoundError(DomainError)</code> (<code>status_code = 404</code>) and verify that raising it from a Service returns <code>Content-Type: application/problem+json</code> with <code>type</code>, <code>title</code>, <code>status</code>, <code>detail</code>, and <code>instance</code>.</li>
+<li><strong>Settings Validation:</strong> Remove a required variable from <code>.env</code> and confirm <code>pydantic-settings</code> fails immediately at app startup with a clear <code>ValidationError</code>.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to the Phase 10 Capstone Project, make sure you can answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I compare domain-based vs. layer-based FastAPI project layouts?</li>
+<li><input disabled="" type="checkbox"> Do I understand the distinct responsibilities of routers, services, repositories, and infrastructure adapters?</li>
+<li><input disabled="" type="checkbox"> Can I explain why ORM models must not be leaked directly as API contracts?</li>
+<li><input disabled="" type="checkbox"> Can I wire dependencies cleanly using <code>core/deps.py</code> + <code>Annotated</code> and load config with <code>pydantic-settings</code>?</li>
+<li><input disabled="" type="checkbox"> Do I know how domain exceptions map to RFC 9457 via <code>@app.exception_handler</code>?</li>
+<li><input disabled="" type="checkbox"> Can I recognize when to keep an app simple vs. when to introduce Clean Architecture &amp; outbox events?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./capstone-project.html">Phase 10 Capstone Project →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-10-backend-frameworks/ch11-testing-fastapi-apis.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-10-backend-frameworks/capstone-project.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-10-backend-frameworks/ch11-testing-fastapi-apis.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-10-backend-frameworks/capstone-project.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

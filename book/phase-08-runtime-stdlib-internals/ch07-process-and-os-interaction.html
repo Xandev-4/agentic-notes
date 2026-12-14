@@ -1,0 +1,651 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 7: Process and OS Interaction - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-7-process-and-os-interaction"><a class="header" href="#chapter-7-process-and-os-interaction">Chapter 7: Process and OS Interaction</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch06-networking-in-python.html">← Chapter 6: Networking in Python</a> | <a href="./README.html">Phase 8 Home</a> | <a href="./ch08-cpython-internals-deep-dive.html">Chapter 8: CPython Internals Deep Dive →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Your Python program never runs in a vacuum. The moment you type <code>python app.py</code> or launch <code>uvicorn main:app</code>, the <strong>operating system (OS)</strong> creates a <strong>process</strong> — an isolated container with its own memory space, file descriptors, environment variables, CPU budget, and exit status.</p>
+<p>When you build real backend services, CLIs, and deployment scripts, your Python code constantly talks to the OS:</p>
+<ul>
+<li>Reading command-line flags (<code>argparse</code>, Click, <strong>Typer</strong>) and environment variables (<code>os.environ</code>) for configuration.</li>
+<li>Spawning external tools (<code>ffmpeg</code>, <code>git</code>, <code>pg_dump</code>) safely without opening <strong>command injection</strong> holes.</li>
+<li>Responding to <code>SIGTERM</code> from Kubernetes or <code>systemd</code> so <strong>FastAPI / Uvicorn</strong> finishes in-flight HTTP requests before exiting cleanly.</li>
+<li>Inspecting CPU cores (<code>os.process_cpu_count()</code>, <code>psutil</code>), enforcing memory/file-descriptor limits (<code>resource</code>), and running non-blocking subprocesses in <code>asyncio</code>.</li>
+</ul>
+<p>In this chapter, you will learn how Python interacts with processes, signals, pipes, and OS resources from the ground up.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, you should be familiar with:</p>
+<ul>
+<li>Basic Python functions, exceptions, and context managers (<code>with</code>).</li>
+<li>Streams and pipes from <a href="./ch04-streams-io-and-streaming-pipelines.html">Chapter 4: Streams, I/O and Streaming Pipelines</a>.</li>
+<li>Signal basics (<code>SIGINT</code>, <code>SIGTERM</code>, <code>sys.excepthook</code>) from <a href="./ch05-signals-events-and-hooks.html">Chapter 5: Signals, Events and Hooks</a>.</li>
+<li><code>async def</code> / <code>await</code> from Phase 4.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-command-line-arguments-sysargv-argparse-click-and-typer"><a class="header" href="#31-command-line-arguments-sysargv-argparse-click-and-typer">3.1 Command-Line Arguments: <code>sys.argv</code>, <code>argparse</code>, Click, and Typer</a></h3>
+<p>Think of a <strong>restaurant order slip</strong>: when you start a Python script from the terminal, the OS hands your script the exact words you typed on the command line as a list of strings called <code>sys.argv</code>.</p>
+<ul>
+<li><strong><code>sys.argv</code></strong>: Raw list of strings. <code>sys.argv[0]</code> is always the script name (or <code>"-c"</code>), and <code>sys.argv[1:]</code> are the arguments. Great for tiny 5-line scripts, painful for flags, types, and <code>--help</code>.</li>
+<li><strong><code>argparse</code></strong> (stdlib): Built into Python. Defines positional arguments, <code>--flags</code>, default values, types (<code>int</code>, <code>Path</code>), and auto-generates <code>--help</code>. Zero external dependencies.</li>
+<li><strong>Click</strong>: Popular third-party library using decorators (<code>@click.command()</code>, <code>@click.option()</code>). Powers Flask’s CLI and many DevOps tools.</li>
+<li><strong>Typer</strong>: Built by <strong>Sebastián Ramírez (<code>tiangolo</code>) — the creator of FastAPI</strong>! Just as FastAPI uses Python type hints (<code>int</code>, <code>str</code>, <code>Annotated</code>) to validate HTTP requests and generate OpenAPI docs, <strong>Typer</strong> uses type hints to validate CLI arguments and generate rich <code>--help</code> output.</li>
+</ul>
+<h3 id="32-environment-variables-osenviron"><a class="header" href="#32-environment-variables-osenviron">3.2 Environment Variables: <code>os.environ</code></a></h3>
+<p>Think of <code>os.environ</code> as a <strong>sticky note pinned to the process’s office door</strong> when it starts. Every process receives a copy of its parent’s environment variables (like <code>DATABASE_URL</code>, <code>PATH</code>, <code>PORT</code>, <code>LOG_LEVEL</code>).</p>
+<ul>
+<li><code>os.environ</code> behaves like a dictionary, <strong>but keys and values must always be <code>str</code></strong> (assigning an <code>int</code> raises <code>TypeError</code>).</li>
+<li><code>os.environ["PORT"]</code> raises <code>KeyError</code> if missing; <code>os.environ.get("PORT", "8000")</code> or <code>os.getenv("PORT", "8000")</code> safely returns a default.</li>
+<li>Changes to <code>os.environ</code> inside Python <strong>only affect the current process and any child processes it spawns later</strong> — they never leak upward to your shell (<code>bash</code>/<code>zsh</code>).</li>
+</ul>
+<h3 id="33-exit-codes-and-sysexit"><a class="header" href="#33-exit-codes-and-sysexit">3.3 Exit Codes and <code>sys.exit</code></a></h3>
+<p>When a process finishes, it hands the OS a single integer from <code>0</code> to <code>255</code> called an <strong>exit code</strong> (like a thumbs-up or an error code on a receipt):</p>
+<ul>
+<li><code>0</code>: <strong>Success</strong> (everything worked).</li>
+<li><code>1</code>: General error (unhandled exception, failed check).</li>
+<li><code>2</code>: Command-line usage/syntax error (used by <code>argparse</code> and Click/Typer).</li>
+<li><code>128 + N</code>: Terminated by signal <code>N</code> (for example, <code>137</code> = <code>128 + 9</code> for <code>SIGKILL</code>; <code>143</code> = <code>128 + 15</code> for <code>SIGTERM</code>).</li>
+</ul>
+<p>Calling <code>sys.exit(code)</code> does <strong>not</strong> immediately kill the interpreter at the C level — it raises <code>SystemExit(code)</code>. That means <code>finally:</code> blocks, <code>with</code> context managers, and <code>atexit</code> handlers still run cleanly! (If you pass a string like <code>sys.exit("bad config")</code>, Python prints it to <code>stderr</code> and exits with code <code>1</code>.)</p>
+<h3 id="34-signals-and-graceful-shutdown-uvicorn--fastapi"><a class="header" href="#34-signals-and-graceful-shutdown-uvicorn--fastapi">3.4 Signals and Graceful Shutdown (Uvicorn / FastAPI)</a></h3>
+<p>Think of a <strong>signal</strong> as a tap on the shoulder from the OS or container orchestrator (Docker, Kubernetes, <code>systemd</code>):</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Signal</th><th style="text-align: center">Number (Linux)</th><th style="text-align: left">Meaning</th><th style="text-align: center">Can Catch?</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>SIGINT</code></td><td style="text-align: center">2</td><td style="text-align: left">Interrupt from keyboard (<code>Ctrl+C</code>)</td><td style="text-align: center">Yes</td></tr>
+<tr><td style="text-align: left"><code>SIGTERM</code></td><td style="text-align: center">15</td><td style="text-align: left">Polite request to shut down gracefully</td><td style="text-align: center">Yes</td></tr>
+<tr><td style="text-align: left"><code>SIGKILL</code></td><td style="text-align: center">9</td><td style="text-align: left">Immediate, forced termination by the kernel</td><td style="text-align: center"><strong>No</strong></td></tr>
+<tr><td style="text-align: left"><code>SIGHUP</code></td><td style="text-align: center">1</td><td style="text-align: left">Terminal closed / reload config convention</td><td style="text-align: center">Yes</td></tr>
+</tbody>
+</table>
+</div>
+<p>In production, Kubernetes or <code>systemd</code> sends <strong><code>SIGTERM</code></strong> first, then waits a grace period (e.g., 30 seconds) before sending <code>SIGKILL</code>.</p>
+<p>How <strong>Uvicorn + FastAPI</strong> handle <code>SIGTERM</code>:</p>
+<ol>
+<li>Uvicorn catches <code>SIGTERM</code> (via <code>signal.signal</code> or <code>loop.add_signal_handler</code>).</li>
+<li>It stops accepting <em>new</em> TCP connections on the listening socket.</li>
+<li>It waits for in-flight HTTP requests to finish sending their responses.</li>
+<li>It runs FastAPI’s <strong><code>lifespan</code> shutdown</strong> block (closing database connection pools, flushing metrics, closing <code>httpx.AsyncClient</code>).</li>
+<li>It exits with code <code>0</code>.</li>
+</ol>
+<h3 id="35-subprocess-run-popen-check_output-pipes-communicate-timeouts"><a class="header" href="#35-subprocess-run-popen-check_output-pipes-communicate-timeouts">3.5 <code>subprocess</code>: <code>run</code>, <code>Popen</code>, <code>check_output</code>, Pipes, <code>communicate</code>, Timeouts</a></h3>
+<p>When Python needs to run another program (like <code>git</code>, <code>ffmpeg</code>, or <code>pg_dump</code>), use the <code>subprocess</code> module:</p>
+<ul>
+<li><strong><code>subprocess.run(args, ...)</code></strong>: The modern default for 90% of cases. Runs the command, waits for it to finish, and returns a <code>CompletedProcess</code> object (<code>.returncode</code>, <code>.stdout</code>, <code>.stderr</code>). Pass <code>check=True</code> to raise <code>CalledProcessError</code> on non-zero exit, <code>capture_output=True</code> to capture stdout/stderr, <code>text=True</code> to decode strings, and <code>timeout=10</code> to raise <code>TimeoutExpired</code>.</li>
+<li><strong><code>subprocess.check_output(args, ...)</code></strong>: Shortcut that runs the command with <code>check=True</code> and returns just <code>stdout</code> bytes (or <code>str</code> if <code>text=True</code>).</li>
+<li><strong><code>subprocess.Popen(args, ...)</code></strong>: Low-level handle that starts the process <strong>without waiting</strong> for it to finish. Use <code>Popen</code> when you want to stream stdout line-by-line while it runs, or connect two processes with pipes.</li>
+<li><strong><code>proc.communicate(input=..., timeout=...)</code></strong>: Safely sends <code>stdin</code> data and reads <strong>both</strong> <code>stdout</code> and <code>stderr</code> until EOF without deadlocking on full OS pipe buffers.</li>
+</ul>
+<h3 id="36-command-injection-and-shlex"><a class="header" href="#36-command-injection-and-shlex">3.6 Command Injection and <code>shlex</code></a></h3>
+<p>Imagine a receptionist who passes whatever a visitor writes directly into a command prompt. If you run:</p>
+<pre><code class="language-python"># DANGEROUS: Never do this with untrusted input!
+import subprocess
+filename = "report.txt; rm -rf /"
+subprocess.run(f"cat {filename}", shell=True)
+</code></pre>
+<p>With <code>shell=True</code>, <code>/bin/sh</code> interprets <code>;</code>, <code>|</code>, <code>&amp;&amp;</code>, <code>$()</code>, and backticks — executing arbitrary commands (<strong>command injection</strong>).</p>
+<p><strong>The Fix:</strong></p>
+<ol>
+<li><strong>Default to <code>shell=False</code> with a list of strings</strong>: <code>subprocess.run(["cat", filename], check=True)</code>. The OS passes <code>filename</code> directly as a literal argument (<code>argv[1]</code>) to <code>cat</code>, never invoking a shell.</li>
+<li>If you <em>must</em> parse a shell-like string into a list, use <strong><code>shlex.split(cmd_str)</code></strong>.</li>
+<li>If you <em>must</em> build a shell command string for logging or SSH, escape every argument with <strong><code>shlex.quote(arg)</code></strong>.</li>
+</ol>
+<h3 id="37-osfork-osexec-oskill-oswait"><a class="header" href="#37-osfork-osexec-oskill-oswait">3.7 <code>os.fork</code>, <code>os.exec*</code>, <code>os.kill</code>, <code>os.wait</code></a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> Under POSIX (Linux/macOS), <code>subprocess</code> itself is built on top of <code>fork</code> + <code>exec</code> + <code>wait</code>.</p>
+</blockquote>
+<p>Think of <strong><code>fork</code> + <code>exec</code></strong> like photocopying a chef and then handing the clone a brand-new recipe book:</p>
+<ul>
+<li><strong><code>os.fork()</code></strong> (POSIX only): Duplicates the current process into a parent and child. Returns the child’s PID (<code>&gt; 0</code>) to the parent, and <code>0</code> to the child. Both share read-only memory pages via <strong>Copy-on-Write (CoW)</strong> (pages are shared until either process modifies them, triggering a copy).</li>
+<li><strong><code>os.execvp(file, args)</code></strong> (and <code>execl</code>, <code>execve</code>, etc.): <strong>Replaces</strong> the current process’s memory image with a completely new program (keeping the same PID and open file descriptors unless marked <code>CLOEXEC</code> — <em>close-on-exec</em>, which closes them automatically on <code>exec</code>).</li>
+<li><strong><code>os.waitpid(pid, 0)</code> / <code>os.wait()</code></strong>: Parent waits for the child to finish and <strong>reaps</strong> its exit status. If a parent never waits, the finished child stays in the OS process table as a <strong>zombie process</strong> (<code>Z</code> state).</li>
+<li><strong><code>os.kill(pid, sig)</code></strong>: Despite its scary name, <code>os.kill</code> simply <strong>sends any signal</strong> (e.g., <code>signal.SIGTERM</code> or <code>0</code> to check if PID exists) to a process.</li>
+</ul>
+<h3 id="38-multiprocessing-revisited"><a class="header" href="#38-multiprocessing-revisited">3.8 <code>multiprocessing</code> Revisited</a></h3>
+<p>Because of the Global Interpreter Lock (GIL) in standard CPython, CPU-bound Python threads cannot run Python bytecode in parallel across cores. <code>multiprocessing</code> spawns <strong>separate Python processes</strong>, each with its own interpreter and memory.</p>
+<p>Start methods matter hugely:</p>
+<ul>
+<li><strong><code>fork</code></strong> (old Linux default): Fast, inherits parent memory via Copy-on-Write, <strong>but unsafe if the parent already has threads or open DB/GPU locks</strong> (deadlocks!). Deprecated for multithreaded processes in Python 3.12+, and <strong>no longer the default in Python 3.14</strong>, which changed the non-macOS POSIX default to <code>forkserver</code> (macOS and Windows remain <code>spawn</code>).</li>
+<li><strong><code>spawn</code></strong> (Windows/macOS default, safest): Starts a fresh Python interpreter from scratch and imports only what’s needed. Requires <code>if __name__ == "__main__":</code> guard.</li>
+<li><strong><code>forkserver</code></strong>: A clean single-threaded helper process forks workers on demand — fast <em>and</em> thread-safe.</li>
+</ul>
+<h3 id="39-platform-oscpu_count-osprocess_cpu_count-and-psutil"><a class="header" href="#39-platform-oscpu_count-osprocess_cpu_count-and-psutil">3.9 <code>platform</code>, <code>os.cpu_count</code>, <code>os.process_cpu_count()</code>, and <code>psutil</code></a></h3>
+<p>When sizing worker pools (like Gunicorn/Uvicorn <code>--workers</code> or <code>ProcessPoolExecutor</code>), you need to know how many CPUs you actually have:</p>
+<ul>
+<li><strong><code>platform</code></strong>: Reports OS and Python build details (<code>platform.system()</code>, <code>platform.machine()</code>, <code>platform.python_version()</code>).</li>
+<li><strong><code>os.cpu_count()</code></strong>: Returns the <strong>total logical CPUs on the host machine</strong>. Beware in Docker/Kubernetes: if your container is throttled to 2 CPUs on a 64-core host, <code>os.cpu_count()</code> still says <code>64</code>!</li>
+<li><strong><code>os.process_cpu_count()</code></strong> (added in <strong>Python 3.13</strong>): Returns the number of logical CPUs <strong>usable by the current process</strong> (respecting Linux CPU affinity / <code>sched_getaffinity</code> and <strong>cgroup</strong> — Linux control group used by Docker/K8s to enforce CPU/RAM limits — limits where exposed). Prefer <code>os.process_cpu_count()</code> in Python 3.13+!</li>
+<li><strong><code>psutil</code></strong> (third-party): Cross-platform swiss-army knife for live process &amp; system metrics: RAM (<code>psutil.virtual_memory()</code>), per-process <strong>RSS</strong> (<em>Resident Set Size</em> — actual physical RAM) memory (<code>psutil.Process().memory_info().rss</code>), open files, and CPU percent.</li>
+</ul>
+<h3 id="310-daemons-and-services-systemd"><a class="header" href="#310-daemons-and-services-systemd">3.10 Daemons and Services (<code>systemd</code>)</a></h3>
+<p>In production Linux servers, you don’t run <code>uvicorn</code> in an interactive SSH terminal that dies when you log out. You run it as a <strong>service</strong> managed by <strong><code>systemd</code></strong> (<strong>PID 1</strong>, the root init process that starts and reaps all other services).</p>
+<p>A <code>systemd</code> unit file (e.g., <code>/etc/systemd/system/myapi.service</code>) defines:</p>
+<ul>
+<li><code>[Unit]</code>: Description and startup ordering (<code>After=network.target</code>).</li>
+<li><code>[Service]</code>: <code>User=www-data</code>, <code>WorkingDirectory=...</code>, <code>EnvironmentFile=...</code>, <code>ExecStart=/path/to/venv/bin/uvicorn main:app --host 0.0.0.0 --port 8000</code>, <code>Restart=always</code>, <code>RestartSec=5</code>.</li>
+<li><code>[Install]</code>: <code>WantedBy=multi-user.target</code> (starts automatically on boot).</li>
+</ul>
+<p><code>systemd</code> captures stdout/stderr into <strong><code>journald</code></strong> (Linux’s structured system log daemon, viewable with <code>journalctl -u myapi -f</code>) and sends <strong><code>SIGTERM</code></strong> on <code>systemctl stop myapi</code>.</p>
+<h3 id="311-pipes-between-processes"><a class="header" href="#311-pipes-between-processes">3.11 Pipes Between Processes</a></h3>
+<p>An <strong>anonymous pipe</strong> (<code>os.pipe()</code>) is a one-way byte stream in the OS kernel with two file descriptors: a <strong>read end</strong> (<code>r_fd</code>) and a <strong>write end</strong> (<code>w_fd</code>).</p>
+<ul>
+<li>Writing to <code>w_fd</code> buffers bytes in kernel memory (typically 64 KB on Linux).</li>
+<li>If the buffer fills, <code>write()</code> blocks until the reader reads from <code>r_fd</code> (natural <strong>backpressure</strong>).</li>
+<li>Closing <code>w_fd</code> sends <strong>EOF</strong> to the reader.</li>
+<li>Shell pipelines like <code>cat access.log | grep 500 | wc -l</code> simply connect process 1’s <code>stdout</code> to process 2’s <code>stdin</code> via <code>os.pipe()</code>.</li>
+</ul>
+<h3 id="312-handling-uncaught-exceptions-at-the-top-level"><a class="header" href="#312-handling-uncaught-exceptions-at-the-top-level">3.12 Handling Uncaught Exceptions at the Top Level</a></h3>
+<p>If an exception escapes <code>main()</code>, Python prints a traceback to <code>stderr</code> and exits with code <code>1</code>. As seen in <a href="./ch05-signals-events-and-hooks.html">Chapter 5</a>, you can intercept uncaught exceptions globally for <strong>structured JSON logging</strong> or a clean user message instead of raw tracebacks:</p>
+<ul>
+<li><strong><code>sys.excepthook(exc_type, exc_value, exc_tb)</code></strong>: Global hook called for any uncaught exception on the main thread.</li>
+<li><strong><code>threading.excepthook(args)</code></strong>: Catches uncaught exceptions in background <code>threading.Thread</code>s (which otherwise only print to <code>stderr</code> without crashing the main thread!).</li>
+<li><strong><code>loop.set_exception_handler(handler)</code></strong>: Catches unhandled exceptions inside <code>asyncio</code> background tasks (<code>asyncio.create_task</code>).</li>
+</ul>
+<h3 id="313-the-resource-module-and-limits"><a class="header" href="#313-the-resource-module-and-limits">3.13 The <code>resource</code> Module and Limits</a></h3>
+<p>On POSIX systems, <code>resource</code> lets you inspect and tighten OS limits for your process (or a child process):</p>
+<ul>
+<li><strong>Soft limit</strong>: Current enforced cap (a process can raise it up to the hard limit).</li>
+<li><strong>Hard limit</strong>: Ceiling that only root (or a process with the <code>CAP_SYS_RESOURCE</code> Linux capability) can raise.</li>
+<li>Common limits:
+<ul>
+<li><code>resource.RLIMIT_NOFILE</code>: Max open file descriptors (sockets + files). High-concurrency servers often need this raised from 1024 to 65536+.</li>
+<li><code>resource.RLIMIT_AS</code>: Max virtual memory address space (bytes).</li>
+<li><code>resource.RLIMIT_CPU</code>: Max CPU time in seconds (sends <code>SIGXCPU</code> when exceeded).</li>
+<li><code>resource.getrusage(resource.RUSAGE_SELF)</code>: Reports peak RSS (<code>ru_maxrss</code>), user/system CPU time.</li>
+</ul>
+</li>
+</ul>
+<h3 id="314-asynciocreate_subprocess_exec"><a class="header" href="#314-asynciocreate_subprocess_exec">3.14 <code>asyncio.create_subprocess_exec</code></a></h3>
+<p>Never call blocking <code>subprocess.run()</code> inside an <code>async def</code> FastAPI endpoint — it freezes the entire event loop for all concurrent users!</p>
+<p>Instead, use <strong><code>await asyncio.create_subprocess_exec(...)</code></strong>:</p>
+<ul>
+<li>Launches the subprocess asynchronously and returns an <code>asyncio.subprocess.Process</code>.</li>
+<li><code>await proc.communicate()</code> reads stdout/stderr without blocking the event loop.</li>
+<li><code>await asyncio.wait_for(proc.communicate(), timeout=5.0)</code> enforces async timeouts cleanly.</li>
+</ul>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<h3 id="subprocess-fork--exec-and-pipes"><a class="header" href="#subprocess-fork--exec-and-pipes">Subprocess <code>fork</code> + <code>exec</code> and Pipes</a></h3>
+<pre><code class="language-mermaid">flowchart LR
+    P["Parent Python Process (PID 100)"] --&gt;|"1. os.pipe()"| PIPE["Kernel Pipe Buffer (64 KB)"]
+    P --&gt;|"2. fork() / posix_spawn()"| C["Child Process (PID 101)"]
+    C --&gt;|"3. dup2(w_fd, stdout) + execvp()"| CMD["External Program (e.g. git)"]
+    CMD --&gt;|"4. writes stdout"| PIPE
+    PIPE --&gt;|"5. proc.communicate() reads"| P
+    CMD --&gt;|"6. exits with code 0"| W["Parent waitpid() reaps child"]
+</code></pre>
+<h3 id="graceful-sigterm-shutdown-in-uvicorn--fastapi"><a class="header" href="#graceful-sigterm-shutdown-in-uvicorn--fastapi">Graceful <code>SIGTERM</code> Shutdown in Uvicorn / FastAPI</a></h3>
+<pre><code class="language-mermaid">sequenceDiagram
+    participant K8s as "Orchestrator (K8s / systemd)"
+    participant Uv as "Uvicorn Server"
+    participant App as "FastAPI Lifespan &amp; Routes"
+    K8s-&gt;&gt;Uv: "Send SIGTERM (15)"
+    Uv-&gt;&gt;Uv: "Stop accepting new connections"
+    Uv-&gt;&gt;App: "Finish in-flight HTTP requests"
+    Uv-&gt;&gt;App: "Run lifespan shutdown (after yield)"
+    App-&gt;&gt;App: "Close DB pools &amp; httpx clients"
+    Uv-&gt;&gt;K8s: "Exit with code 0"
+</code></pre>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="51-argparse-vs-typer-cli"><a class="header" href="#51-argparse-vs-typer-cli">5.1 <code>argparse</code> vs Typer CLI</a></h3>
+<pre><code class="language-python">import argparse
+import sys
+
+
+def build_parser() -&gt; argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="Check service health.")
+    parser.add_argument("url", help="Target health endpoint URL")
+    parser.add_argument("--timeout", type=float, default=2.0, help="Timeout in seconds")
+    parser.add_argument("--verbose", action="store_true", help="Enable verbose output")
+    return parser
+
+
+def main(argv: list[str] | None = None) -&gt; int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.verbose:
+        print(f"Checking {args.url} (timeout={args.timeout}s)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(["https://api.example.com/health", "--timeout", "1.5"]))
+</code></pre>
+<p>With <strong>Typer</strong> (by FastAPI’s creator, <code>pip install typer</code>), the same CLI uses type hints:</p>
+<pre><code class="language-python"># Requires: pip install typer
+# import typer
+#
+# app = typer.Typer()
+#
+# @app.command()
+# def check(url: str, timeout: float = 2.0, verbose: bool = False) -&gt; None:
+#     if verbose:
+#         typer.echo(f"Checking {url} (timeout={timeout}s)")
+#
+# if __name__ == "__main__":
+#     app()
+</code></pre>
+<h3 id="52-safe-subprocessrun-popen-pipe-and-shlex"><a class="header" href="#52-safe-subprocessrun-popen-pipe-and-shlex">5.2 Safe <code>subprocess.run</code>, <code>Popen</code> Pipe, and <code>shlex</code></a></h3>
+<pre><code class="language-python">import shlex
+import subprocess
+import sys
+
+
+def run_safe_command() -&gt; None:
+    # Safe: shell=False (default) with argument list
+    result = subprocess.run(
+        [sys.executable, "-c", "print('hello from child')"],
+        capture_output=True,
+        text=True,
+        timeout=5.0,
+        check=True,
+    )
+    print("Captured:", result.stdout.strip())
+
+
+def quote_for_logging(user_input: str) -&gt; str:
+    # Safely quote untrusted text if displaying or passing to a shell
+    return f"ls -la {shlex.quote(user_input)}"
+
+
+def pipe_two_processes() -&gt; str:
+    # Equivalent to: python -c "print('a\nb\nc')" | python -c "import sys; print(len(sys.stdin.readlines()))"
+    p1 = subprocess.Popen(
+        [sys.executable, "-c", "print('alpha\\nbeta\\ngamma')"],
+        stdout=subprocess.PIPE,
+    )
+    p2 = subprocess.Popen(
+        [sys.executable, "-c", "import sys; print(len(sys.stdin.readlines()))"],
+        stdin=p1.stdout,
+        stdout=subprocess.PIPE,
+        text=True,
+    )
+    if p1.stdout is not None:
+        p1.stdout.close()  # Allow p1 to receive SIGPIPE (broken-pipe signal) if p2 exits early
+    out, _ = p2.communicate(timeout=5.0)
+    p1.wait()
+    return out.strip()
+</code></pre>
+<h3 id="53-graceful-sigterm-handler-in-asyncio"><a class="header" href="#53-graceful-sigterm-handler-in-asyncio">5.3 Graceful <code>SIGTERM</code> Handler in <code>asyncio</code></a></h3>
+<pre><code class="language-python">import asyncio
+import signal
+
+
+async def run_service() -&gt; None:
+    stop_event = asyncio.Event()
+    loop = asyncio.get_running_loop()
+
+    def handle_signal(sig_name: str) -&gt; None:
+        print(f"Received {sig_name}, starting graceful shutdown...")
+        stop_event.set()
+
+    for sig in (signal.SIGINT, signal.SIGTERM):
+        try:
+            loop.add_signal_handler(sig, handle_signal, sig.name)
+        except NotImplementedError:
+            # Fallback for Windows event loops
+            signal.signal(sig, lambda s, _f: stop_event.set())
+
+    print("Service running. Waiting for stop_event...")
+    # In a real app: await stop_event.wait()
+</code></pre>
+<h3 id="54-inspecting-cpus-resource-limits-and-top-level-exception-hooks"><a class="header" href="#54-inspecting-cpus-resource-limits-and-top-level-exception-hooks">5.4 Inspecting CPUs, <code>resource</code> Limits, and Top-Level Exception Hooks</a></h3>
+<pre><code class="language-python">import json
+import os
+import platform
+import resource
+import sys
+
+
+def inspect_runtime_environment() -&gt; None:
+    print("OS:", platform.system(), platform.release())
+    print("Host CPUs:", os.cpu_count())
+    if hasattr(os, "process_cpu_count"):
+        print("Process-usable CPUs:", os.process_cpu_count())
+
+    soft_nofile, hard_nofile = resource.getrlimit(resource.RLIMIT_NOFILE)
+    print(f"Open file limit: soft={soft_nofile}, hard={hard_nofile}")
+
+
+def install_top_level_excepthook() -&gt; None:
+    def structured_hook(exc_type, exc_value, exc_tb) -&gt; None:
+        payload = json.dumps({
+            "event": "unhandled_exception",
+            "type": exc_type.__name__,
+            "msg": str(exc_value),
+        })
+        print(payload, file=sys.stderr)
+
+    sys.excepthook = structured_hook
+</code></pre>
+<h3 id="55-non-blocking-asynciocreate_subprocess_exec"><a class="header" href="#55-non-blocking-asynciocreate_subprocess_exec">5.5 Non-Blocking <code>asyncio.create_subprocess_exec</code></a></h3>
+<pre><code class="language-python">import asyncio
+import sys
+
+
+async def run_async_subprocess() -&gt; str:
+    proc = await asyncio.create_subprocess_exec(
+        sys.executable,
+        "-c",
+        "import time; time.sleep(0.1); print('async done')",
+        stdout=asyncio.subprocess.PIPE,
+        stderr=asyncio.subprocess.PIPE,
+    )
+    stdout, stderr = await asyncio.wait_for(proc.communicate(), timeout=5.0)
+    if proc.returncode != 0:
+        raise RuntimeError(f"Subprocess failed: {stderr.decode()}")
+    return stdout.decode().strip()
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Using <code>shell=True</code> with f-strings</strong>: Opens your backend to instant <strong>command injection</strong>. Always pass a list of strings <code>[cmd, arg1, arg2]</code> with <code>shell=False</code>.</li>
+<li><strong>Reading <code>proc.stdout.read()</code> before <code>proc.wait()</code></strong>: If the child writes more than 64 KB to <code>stderr</code>, it blocks waiting for you to read <code>stderr</code>, while you block waiting for <code>stdout</code> — classic <strong>pipe deadlock</strong>. Always use <code>proc.communicate()</code>.</li>
+<li><strong>Calling <code>subprocess.run()</code> inside <code>async def</code> routes</strong>: Blocks the entire <code>asyncio</code> event loop. Use <code>await asyncio.create_subprocess_exec()</code>.</li>
+<li><strong>Assuming <code>os.cpu_count()</code> equals container CPU quota</strong>: In Docker/K8s, <code>os.cpu_count()</code> reports host cores. Prefer <code>os.process_cpu_count()</code> (Python 3.13+) or read cgroup quotas.</li>
+<li><strong>Forgetting <code>if __name__ == "__main__":</code> with <code>multiprocessing</code> <code>spawn</code></strong>: Causes infinite recursive process spawning on Windows, macOS, and Python 3.14+!</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>FastAPI / Uvicorn</strong>: Uses <code>signal</code> handlers for graceful <code>SIGTERM</code> shutdown, <code>uvicorn --workers N</code> (via <code>multiprocessing</code> sockets) to scale across CPU cores, and <code>os.environ</code> (often via <code>pydantic-settings</code>) for 12-factor config.</li>
+<li><strong>Background CLI &amp; DevOps Runners</strong>: <code>typer</code> for developer CLIs, <code>subprocess.run(..., timeout=..., check=True)</code> for running migrations (<code>alembic upgrade head</code>) or <code>ffmpeg</code> media jobs, and <code>systemd</code> unit files to keep services alive on Linux VMs.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Task</th><th style="text-align: left">Tool / API</th><th style="text-align: left">Key Gotcha</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Parse CLI flags</td><td style="text-align: left"><code>argparse</code> / <code>typer</code></td><td style="text-align: left">Never parse complex flags manually from <code>sys.argv</code></td></tr>
+<tr><td style="text-align: left">Read env vars</td><td style="text-align: left"><code>os.environ.get("KEY", "default")</code></td><td style="text-align: left">Values are always <code>str</code>; never leak upward to parent shell</td></tr>
+<tr><td style="text-align: left">Exit cleanly</td><td style="text-align: left"><code>sys.exit(0)</code> / <code>sys.exit(1)</code></td><td style="text-align: left">Raises <code>SystemExit</code> so <code>finally:</code> blocks still run</td></tr>
+<tr><td style="text-align: left">Run external tool (sync)</td><td style="text-align: left"><code>subprocess.run(list_args, check=True, timeout=10)</code></td><td style="text-align: left">Avoid <code>shell=True</code>; use <code>communicate()</code> for <code>Popen</code></td></tr>
+<tr><td style="text-align: left">Run external tool (async)</td><td style="text-align: left"><code>await asyncio.create_subprocess_exec(...)</code></td><td style="text-align: left">Never block the event loop with <code>subprocess.run</code></td></tr>
+<tr><td style="text-align: left">Escape shell args</td><td style="text-align: left"><code>shlex.quote(arg)</code> / <code>shlex.split(cmd)</code></td><td style="text-align: left">Only needed when interacting with a shell string</td></tr>
+<tr><td style="text-align: left">Usable CPU count</td><td style="text-align: left"><code>os.process_cpu_count()</code> (3.13+)</td><td style="text-align: left"><code>os.cpu_count()</code> ignores affinity/container limits</td></tr>
+<tr><td style="text-align: left">Check OS limits</td><td style="text-align: left"><code>resource.getrlimit(resource.RLIMIT_NOFILE)</code></td><td style="text-align: left">POSIX only (<code>RLIMIT_NOFILE</code> caps open sockets + files)</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Safe Subprocess Wrapper</strong>: Write a function <code>git_status(repo_path: str) -&gt; str</code> using <code>subprocess.run</code> with <code>shell=False</code>, <code>capture_output=True</code>, <code>text=True</code>, <code>timeout=5</code>, and <code>check=True</code>.</li>
+<li><strong>Async Timeout Runner</strong>: Write an <code>async def</code> function using <code>asyncio.create_subprocess_exec</code> that runs <code>sleep 10</code> with <code>asyncio.wait_for(..., timeout=1.0)</code>, catches <code>asyncio.TimeoutError</code>, calls <code>proc.kill()</code>, and awaits <code>proc.wait()</code>.</li>
+<li><strong>Graceful Exit Counter</strong>: Write a script that registers a <code>SIGINT</code> handler, prints <code>"Shutting down cleanly..."</code>, and exits with code <code>0</code> via <code>sys.exit(0)</code> while verifying a <code>finally:</code> block runs.</li>
+<li><strong>Systemd Unit Draft</strong>: Write a minimal <code>systemd</code> <code>.service</code> file for a FastAPI app running via <code>uvicorn app.main:app</code> with <code>Restart=always</code> and <code>EnvironmentFile=/etc/myapi/env</code>.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on, make sure you can answer:</p>
+<ul>
+<li>Why is <code>subprocess.run(f"ls {user_input}", shell=True)</code> dangerous, and how do <code>shell=False</code> and <code>shlex</code> prevent it?</li>
+<li>What happens step-by-step when Kubernetes or <code>systemd</code> sends <code>SIGTERM</code> to a Uvicorn + FastAPI process?</li>
+<li>Why does <code>proc.communicate()</code> prevent pipe deadlocks compared to reading <code>proc.stdout</code> and <code>proc.stderr</code> manually?</li>
+<li>What is the difference between <code>os.cpu_count()</code> and <code>os.process_cpu_count()</code> (Python 3.13+)?</li>
+<li>Why is <code>fork</code> unsafe in multithreaded Python processes, and how do <code>spawn</code> and <code>forkserver</code> solve it?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch08-cpython-internals-deep-dive.html">Chapter 8: CPython Internals Deep Dive →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-08-runtime-stdlib-internals/ch06-networking-in-python.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-08-runtime-stdlib-internals/ch08-cpython-internals-deep-dive.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-08-runtime-stdlib-internals/ch06-networking-in-python.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-08-runtime-stdlib-internals/ch08-cpython-internals-deep-dive.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

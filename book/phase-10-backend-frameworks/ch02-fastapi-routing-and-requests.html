@@ -1,0 +1,636 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 2: FastAPI Routing and Requests - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-2-fastapi-routing-and-requests"><a class="header" href="#chapter-2-fastapi-routing-and-requests">Chapter 2: FastAPI Routing and Requests</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch01-fastapi-and-asgi-introduction.html">← Chapter 1: FastAPI &amp; ASGI Introduction</a> | <a href="./README.html">Phase 10 Home</a> | <a href="./ch03-dependency-injection-middleware-and-lifecycle.html">Chapter 3: Dependency Injection, Middleware and Lifecycle →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>An HTTP API is fundamentally a mapping from <strong>(HTTP Method + URL Path + Input Data)</strong> to <strong>(Python Function + Status Code + Response Body)</strong>. In Chapter 1, you started your first FastAPI server. Now it is time to master how FastAPI routes incoming requests, extracts and validates every part of an HTTP request, organizes growing codebases with <code>APIRouter</code>, and shapes outgoing responses safely.</p>
+<p>By the end of this chapter, you will clearly understand:</p>
+<ul>
+<li><strong>The <code>FastAPI</code> application object</strong> and its configuration options (<code>title</code>, <code>version</code>, <code>docs_url</code>, <code>lifespan</code>).</li>
+<li><strong>Path operation decorators</strong> and the five core HTTP methods (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code>).</li>
+<li><strong>Path parameters</strong> with automatic type validation and the <strong>route ordering pitfall</strong> (<code>/users/me</code> before <code>/users/{user_id}</code>).</li>
+<li><strong>Query parameters</strong> (required, optional, defaults, and <code>Annotated</code> constraints).</li>
+<li><strong>Request bodies</strong> validated with <strong>Pydantic v2</strong> models.</li>
+<li><strong>Headers, cookies, and form fields</strong> (<code>Header</code>, <code>Cookie</code>, <code>Form</code>).</li>
+<li><strong>Response classes and HTTP status codes</strong> (<code>status.HTTP_201_CREATED</code>, <code>JSONResponse</code>, <code>PlainTextResponse</code>, <code>HTMLResponse</code>, <code>RedirectResponse</code>).</li>
+<li><strong><code>APIRouter</code></strong> and <strong>API versioning</strong> (<code>/api/v1/...</code>).</li>
+<li><strong>Serving static files</strong> with <code>StaticFiles</code>.</li>
+<li><strong><code>async def</code> vs. <code>def</code> handlers and the <code>anyio</code> threadpool</strong> (including why <code>time.sleep</code> inside <code>async def</code> freezes the entire server).</li>
+<li><strong><code>response_model</code> and response filtering</strong> (like ensuring <code>hashed_password</code> is never leaked to clients).</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, you should be comfortable with:</p>
+<ul>
+<li>Running a FastAPI app with <code>fastapi dev</code> or <code>uvicorn</code> (<a href="./ch01-fastapi-and-asgi-introduction.html">Chapter 1</a>).</li>
+<li>Pydantic <code>BaseModel</code> basics and Python <code>Annotated</code> type hints from Phase 5.</li>
+<li>HTTP methods and status codes (<code>200</code>, <code>201</code>, <code>204</code>, <code>404</code>, <code>422</code>) from Phase 7.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-the-fastapi-application-object"><a class="header" href="#31-the-fastapi-application-object">3.1 The <code>FastAPI</code> Application Object</a></h3>
+<p><strong>Everyday analogy:</strong> The <code>FastAPI()</code> object is the <strong>front desk and switchboard</strong> of a hotel. Every guest (HTTP request) arrives at the front desk first, and the switchboard decides which room (endpoint function) handles them—and also holds the hotel directory (<code>/docs</code>).</p>
+<p><code>FastAPI</code> inherits from Starlette’s <code>Starlette</code> class and adds OpenAPI generation, Pydantic validation, and dependency injection. You can configure metadata and docs paths right when creating <code>app</code>:</p>
+<pre><code class="language-python">from fastapi import FastAPI
+
+app = FastAPI(
+    title="TaskFlow API",
+    description="Project management backend",
+    version="1.0.0",
+    docs_url="/docs",       # Set to None to disable Swagger UI in production
+    redoc_url="/redoc",
+)
+</code></pre>
+<hr>
+<h3 id="32-path-operation-decorators-get-post-put-patch-delete"><a class="header" href="#32-path-operation-decorators-get-post-put-patch-delete">3.2 Path Operation Decorators (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code>)</a></h3>
+<p><strong>Everyday analogy:</strong> A URL path (<code>/tasks</code>) is a <strong>street address</strong>, and the HTTP method (<code>GET</code>, <code>POST</code>, etc.) is <strong>what you want to do at that address</strong>—read the mailbox (<code>GET</code>), drop off a new package (<code>POST</code>), replace the whole sign (<code>PUT</code>), repaint one letter (<code>PATCH</code>), or tear down the mailbox (<code>DELETE</code>).</p>
+<p>In FastAPI, a <strong>path operation</strong> is a function decorated with <code>@app.&lt;method&gt;("/path")</code>:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Decorator</th><th style="text-align: left">HTTP Method</th><th style="text-align: left">Typical Use</th><th style="text-align: left">Idempotent?</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>@app.get("/tasks")</code></td><td style="text-align: left"><code>GET</code></td><td style="text-align: left">Read/list resources (no side effects)</td><td style="text-align: left">Yes</td></tr>
+<tr><td style="text-align: left"><code>@app.post("/tasks")</code></td><td style="text-align: left"><code>POST</code></td><td style="text-align: left">Create a new resource or trigger an action</td><td style="text-align: left">No</td></tr>
+<tr><td style="text-align: left"><code>@app.put("/tasks/{id}")</code></td><td style="text-align: left"><code>PUT</code></td><td style="text-align: left"><strong>Full replacement</strong> of an existing resource</td><td style="text-align: left">Yes</td></tr>
+<tr><td style="text-align: left"><code>@app.patch("/tasks/{id}")</code></td><td style="text-align: left"><code>PATCH</code></td><td style="text-align: left"><strong>Partial update</strong> (only send fields you want to change)</td><td style="text-align: left">Usually</td></tr>
+<tr><td style="text-align: left"><code>@app.delete("/tasks/{id}")</code></td><td style="text-align: left"><code>DELETE</code></td><td style="text-align: left">Delete a resource (often returns <code>204 No Content</code>)</td><td style="text-align: left">Yes</td></tr>
+</tbody>
+</table>
+</div>
+<p><em>Note: <strong>Idempotent</strong> means repeating the exact same request multiple times produces the same server state as making it once.</em></p>
+<hr>
+<h3 id="33-path-parameters--the-route-ordering-pitfall"><a class="header" href="#33-path-parameters--the-route-ordering-pitfall">3.3 Path Parameters &amp; the Route Ordering Pitfall</a></h3>
+<p><strong>Everyday analogy:</strong> Path parameters are <strong>blank spaces on a printed form</strong>—like <code>/users/{user_id}</code>. Whatever the client puts in that slot gets handed to your Python function as an argument.</p>
+<p>Because you add a Python type hint (<code>user_id: int</code>), FastAPI automatically:</p>
+<ol>
+<li>Parses <code>"42"</code> from the URL into the Python <code>int</code> <code>42</code>.</li>
+<li>Rejects <code>/users/abc</code> with a clean <code>422 Unprocessable Entity</code> JSON error before your function even runs!</li>
+</ol>
+<h4 id="critical-pitfall-route-ordering"><a class="header" href="#critical-pitfall-route-ordering">Critical Pitfall: Route Ordering!</a></h4>
+<p>FastAPI (via Starlette) evaluates routes <strong>in the exact order they are registered, top to bottom</strong>.</p>
+<p>If you define <code>/users/{user_id}</code> <strong>before</strong> <code>/users/me</code>, a request to <code>GET /users/me</code> matches <code>/users/{user_id}</code> with <code>user_id = "me"</code>, which fails integer validation (<code>422</code>) or hits the wrong handler!</p>
+<p><strong>Rule:</strong> Always place <strong>static/specific routes</strong> (<code>/users/me</code>) <strong>before</strong> dynamic parameterized routes (<code>/users/{user_id}</code>).</p>
+<hr>
+<h3 id="34-query-parameters"><a class="header" href="#34-query-parameters">3.4 Query Parameters</a></h3>
+<p><strong>Everyday analogy:</strong> If a path parameter identifies <em>which</em> resource (<code>/tasks</code>), query parameters are the <strong>filter and sort knobs</strong> after the <code>?</code>—like <code>/tasks?status=open&amp;limit=20&amp;offset=0</code>.</p>
+<p>Any function parameter in a FastAPI endpoint that is <strong>not</strong> in the URL path and is a simple scalar type (<code>int</code>, <code>str</code>, <code>bool</code>, <code>float</code>, or <code>Enum</code>) is automatically treated as a <strong>query parameter</strong>:</p>
+<ul>
+<li><strong>Required query param:</strong> <code>q: str</code> (no default value -&gt; client must send <code>?q=...</code>).</li>
+<li><strong>Optional with default:</strong> <code>limit: int = 20</code> (if omitted, uses <code>20</code>).</li>
+<li><strong>Optional nullable:</strong> <code>status: str | None = None</code>.</li>
+<li><strong>Validated with <code>Query</code>:</strong> <code>q: Annotated[str | None, Query(min_length=2, max_length=50)] = None</code>.</li>
+</ul>
+<hr>
+<h3 id="35-request-bodies-with-pydantic-models"><a class="header" href="#35-request-bodies-with-pydantic-models">3.5 Request Bodies with Pydantic Models</a></h3>
+<p>For <code>POST</code>, <code>PUT</code>, and <code>PATCH</code> requests, clients send structured JSON in the <strong>request body</strong>. In FastAPI, you declare a <strong>Pydantic <code>BaseModel</code></strong> parameter:</p>
+<ol>
+<li>FastAPI reads the JSON body.</li>
+<li>Validates every field type and constraint via Pydantic v2.</li>
+<li>Passes a fully typed Python model instance to your function.</li>
+<li>Documents the JSON schema automatically in <code>/docs</code>.</li>
+</ol>
+<p>If the client sends invalid JSON or wrong types (e.g., <code>"priority": "high"</code> when <code>int</code> is expected), FastAPI returns <code>422</code> with exact field-level error locations.</p>
+<hr>
+<h3 id="36-headers-cookies-and-form-fields"><a class="header" href="#36-headers-cookies-and-form-fields">3.6 Headers, Cookies, and Form Fields</a></h3>
+<p>Not all inputs come from the URL or JSON body:</p>
+<ul>
+<li><strong>HTTP Headers (<code>Header</code>):</strong> Metadata like <code>X-Request-ID</code>, <code>User-Agent</code>, or <code>Authorization</code>. Note: FastAPI automatically converts underscores to hyphens (<code>x_api_key: Annotated[str, Header()]</code> reads <code>X-Api-Key</code>), because HTTP headers are case-insensitive and use hyphens.</li>
+<li><strong>Cookies (<code>Cookie</code>):</strong> Small key-value pairs stored by browsers (e.g., <code>session_id: Annotated[str | None, Cookie()] = None</code>).</li>
+<li><strong>Form Fields (<code>Form</code>):</strong> Used for HTML forms or OAuth2 login endpoints (<code>application/x-www-form-urlencoded</code>), e.g. <code>username: Annotated[str, Form()]</code>. Requires <code>python-multipart</code> (included in <code>fastapi[standard]</code>).</li>
+</ul>
+<hr>
+<h3 id="37-response-classes-and-status-codes"><a class="header" href="#37-response-classes-and-status-codes">3.7 Response Classes and Status Codes</a></h3>
+<p>By default, returning a <code>dict</code>, <code>list</code>, or Pydantic model returns <strong><code>200 OK</code></strong> with <code>JSONResponse</code>.</p>
+<p>You can customize both:</p>
+<ul>
+<li><strong>Status codes (<code>status</code> module):</strong> Always use named constants like <code>status.HTTP_201_CREATED</code> (for <code>POST</code> creation) or <code>status.HTTP_204_NO_CONTENT</code> (for <code>DELETE</code> with no body) instead of magic numbers.</li>
+<li><strong>Response classes (<code>fastapi.responses</code>):</strong>
+<ul>
+<li><code>JSONResponse</code>: Explicit JSON with custom status/headers.</li>
+<li><code>PlainTextResponse</code>: Plain text (<code>text/plain</code>)—great for <code>/robots.txt</code> or Prometheus metrics.</li>
+<li><code>HTMLResponse</code>: HTML pages (<code>text/html</code>).</li>
+<li><code>RedirectResponse</code>: HTTP <code>307</code> / <code>302</code> / <code>301</code> redirects.</li>
+<li><code>FileResponse</code> / <code>StreamingResponse</code>: Covered in depth in Chapter 5.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="38-apirouter-and-api-versioning-apiv1"><a class="header" href="#38-apirouter-and-api-versioning-apiv1">3.8 <code>APIRouter</code> and API Versioning (<code>/api/v1/...</code>)</a></h3>
+<p><strong>Everyday analogy:</strong> A growing company doesn’t put HR, Finance, and Engineering in one giant room. It gives each department its own office (<code>APIRouter</code>), and the main building directory (<code>app.include_router(...)</code>) connects them under clear floor numbers (<code>/api/v1/users</code>, <code>/api/v1/tasks</code>).</p>
+<p><code>APIRouter</code> works just like <code>FastAPI()</code>, letting you group related endpoints in separate files (<code>users.py</code>, <code>tasks.py</code>) with shared:</p>
+<ul>
+<li><code>prefix</code> (e.g., <code>prefix="/tasks"</code> or <code>prefix="/api/v1"</code>)</li>
+<li><code>tags</code> (groups endpoints cleanly in Swagger UI)</li>
+<li><code>dependencies</code> (e.g., require auth on every route in a router)</li>
+</ul>
+<p><strong>API Versioning:</strong> Mounting routers under <code>/api/v1</code> (e.g., <code>app.include_router(v1_router, prefix="/api/v1")</code>) lets you later introduce <code>/api/v2</code> with breaking schema changes without breaking existing mobile apps or customers still on <code>v1</code>.</p>
+<hr>
+<h3 id="39-static-files-staticfiles"><a class="header" href="#39-static-files-staticfiles">3.9 Static Files (<code>StaticFiles</code>)</a></h3>
+<p>If your FastAPI backend also serves static assets (CSS, JavaScript bundles, images, or a built frontend), you can mount a directory using Starlette’s <code>StaticFiles</code> (re-exported by <code>fastapi.staticfiles</code>):</p>
+<pre><code class="language-python">from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+
+app = FastAPI()
+app.mount("/static", StaticFiles(directory="static"), name="static")
+</code></pre>
+<p>Now a request to <code>GET /static/logo.png</code> serves <code>./static/logo.png</code> directly without needing a route function.</p>
+<hr>
+<h3 id="310-async-def-vs-def-handlers-and-the-anyio-threadpool"><a class="header" href="#310-async-def-vs-def-handlers-and-the-anyio-threadpool">3.10 <code>async def</code> vs. <code>def</code> Handlers and the <code>anyio</code> Threadpool</a></h3>
+<p>This is one of the most important performance concepts in FastAPI:</p>
+<ul>
+<li><strong><code>async def</code> handlers</strong> run <strong>directly on the main <code>asyncio</code> event loop thread</strong>. There is only <strong>one</strong> event loop thread per worker process!
+<ul>
+<li>If you <code>await asyncio.sleep(2)</code> or <code>await db.execute(...)</code>, the event loop pauses <em>just that coroutine</em> and serves other users immediately.</li>
+<li><strong>Danger:</strong> If you call <strong><code>time.sleep(2)</code></strong> (or <code>requests.get()</code>, or <code>sqlite3</code>) inside <code>async def</code>, there is no <code>await</code> yield point—the <strong>entire event loop thread freezes</strong> for 2 seconds. Every single user hitting your server stalls!</li>
+</ul>
+</li>
+<li><strong><code>def</code> (sync) handlers</strong> are automatically detected by FastAPI/Starlette and dispatched to <strong><code>anyio</code>’s worker threadpool</strong> (default limit: <strong>40 threads</strong> per worker process).
+<ul>
+<li>That means <code>time.sleep(2)</code> inside a <code>def</code> handler blocks <em>one worker thread</em>, <strong>not</strong> the event loop, so other requests continue normally.</li>
+<li>However, if all 40 threads get stuck on slow sync calls, new <code>def</code> requests queue up waiting for a free thread.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="311-response_model-and-response-filtering"><a class="header" href="#311-response_model-and-response-filtering">3.11 <code>response_model</code> and Response Filtering</a></h3>
+<p><strong>Everyday analogy:</strong> A restaurant kitchen has raw ingredients, supplier invoices, and secret recipes—but the waiter only brings the <strong>plated dish</strong> to the customer’s table.</p>
+<p>Your internal database or user dictionary often contains sensitive or internal fields like <code>hashed_password</code>, <code>internal_notes</code>, or <code>is_superuser</code>. If you return that object directly, you leak secrets!</p>
+<p>Setting <code>response_model=UserPublic</code> on your decorator tells FastAPI + Pydantic v2 to <strong>filter and validate</strong> the outgoing data:</p>
+<ol>
+<li>Any field <strong>not</strong> in <code>UserPublic</code> (such as <code>hashed_password</code>) is <strong>stripped out</strong> automatically.</li>
+<li>Output types are serialized cleanly and documented in OpenAPI.</li>
+</ol>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<h3 id="41-route-matching-order"><a class="header" href="#41-route-matching-order">4.1 Route Matching Order</a></h3>
+<pre><code class="language-mermaid">flowchart TD
+    Req["Incoming Request: GET /users/me"] --&gt; R1{"Match /users/me ?"}
+    R1 --&gt;|"Yes (Static route first!)"| H1["Run read_current_user()"]
+    R1 --&gt;|"No (e.g. GET /users/42)"| R2{"Match /users/{user_id: int} ?"}
+    R2 --&gt;|"Yes &amp; valid int"| H2["Run read_user(user_id=42)"]
+    R2 --&gt;|"Invalid int (e.g. /users/abc)"| Err422["Return 422 Validation Error"]
+    R2 --&gt;|"No match"| Err404["Return 404 Not Found"]
+</code></pre>
+<h3 id="42-async-def-vs-def-execution-path-anyio-threadpool"><a class="header" href="#42-async-def-vs-def-execution-path-anyio-threadpool">4.2 <code>async def</code> vs. <code>def</code> Execution Path (<code>anyio</code> Threadpool)</a></h3>
+<pre><code class="language-mermaid">flowchart LR
+    EL["Main Asyncio Event Loop (1 Thread)"] --&gt;|"Handler is async def"| Coro["Runs directly on Event Loop"]
+    Coro --&gt;|"await I/O"| Free["Event Loop stays FREE"]
+    Coro --&gt;|"time.sleep() (BUG!)"| Freeze["FREEZES entire server!"]
+    EL --&gt;|"Handler is def (sync)"| TP["Dispatched to AnyIO Threadpool (40 threads)"]
+    TP --&gt;|"time.sleep() / sync DB"| Safe["Blocks 1 thread; Event Loop stays FREE"]
+</code></pre>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-complete-routing-validation-apirouter-and-response_model"><a class="header" href="#example-1-complete-routing-validation-apirouter-and-response_model">Example 1: Complete Routing, Validation, <code>APIRouter</code>, and <code>response_model</code></a></h3>
+<p>Here is a complete, runnable FastAPI application demonstrating path/query/body/header/cookie parameters, route ordering, status codes, <code>response_model</code> filtering, and <code>/api/v1</code> versioning with <code>APIRouter</code>:</p>
+<pre><code class="language-python">from typing import Annotated
+from fastapi import APIRouter, Cookie, FastAPI, Header, HTTPException, Path, Query, status
+from fastapi.responses import PlainTextResponse
+from pydantic import BaseModel, EmailStr, Field
+
+
+# --- 1. Pydantic Schemas (Input vs. Public Output) ---
+class UserCreate(BaseModel):
+    email: EmailStr
+    full_name: str = Field(min_length=2, max_length=80)
+    password: str = Field(min_length=8)
+
+
+class UserPublic(BaseModel):
+    id: int
+    email: EmailStr
+    full_name: str
+
+
+class TaskUpdate(BaseModel):
+    title: str | None = Field(default=None, min_length=1, max_length=120)
+    done: bool | None = None
+
+
+# Fake in-memory store (contains sensitive hashed_password!)
+FAKE_USERS: dict[int, dict[str, object]] = {
+    1: {
+        "id": 1,
+        "email": "ada@example.com",
+        "full_name": "Ada Lovelace",
+        "hashed_password": "argon2id$secret_never_leak_this",
+    }
+}
+FAKE_TASKS: dict[int, dict[str, object]] = {
+    1: {"id": 1, "title": "Learn FastAPI routing", "done": False}
+}
+
+
+# --- 2. Modular APIRouter ---
+users_router = APIRouter(prefix="/users", tags=["Users"])
+tasks_router = APIRouter(prefix="/tasks", tags=["Tasks"])
+
+
+# IMPORTANT: Static route `/users/me` MUST come BEFORE `/users/{user_id}`!
+@users_router.get("/me", response_model=UserPublic)
+async def read_current_user(
+    x_client_version: Annotated[str | None, Header()] = None,
+    session_id: Annotated[str | None, Cookie()] = None,
+) -&gt; dict[str, object]:
+    _ = (x_client_version, session_id)  # Available for logging/auth
+    return FAKE_USERS[1]
+
+
+@users_router.get("/{user_id}", response_model=UserPublic)
+async def read_user(
+    user_id: Annotated[int, Path(ge=1, description="Positive integer user ID")],
+) -&gt; dict[str, object]:
+    user = FAKE_USERS.get(user_id)
+    if user is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
+    return user
+
+
+@users_router.post(
+    "/",
+    response_model=UserPublic,
+    status_code=status.HTTP_201_CREATED,
+)
+async def create_user(payload: UserCreate) -&gt; dict[str, object]:
+    new_id = max(FAKE_USERS) + 1
+    new_user: dict[str, object] = {
+        "id": new_id,
+        "email": payload.email,
+        "full_name": payload.full_name,
+        "hashed_password": f"hashed_{payload.password}",  # Filtered out by UserPublic!
+    }
+    FAKE_USERS[new_id] = new_user
+    return new_user
+
+
+@tasks_router.get("/")
+async def list_tasks(
+    done: Annotated[bool | None, Query(description="Filter by completion")] = None,
+    limit: Annotated[int, Query(ge=1, le=100)] = 20,
+) -&gt; list[dict[str, object]]:
+    items = list(FAKE_TASKS.values())
+    if done is not None:
+        items = [t for t in items if t["done"] is done]
+    return items[:limit]
+
+
+@tasks_router.patch("/{task_id}")
+async def patch_task(task_id: int, payload: TaskUpdate) -&gt; dict[str, object]:
+    task = FAKE_TASKS.get(task_id)
+    if task is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Task not found")
+    # exclude_unset=True updates ONLY fields the client actually sent
+    updates = payload.model_dump(exclude_unset=True)
+    task.update(updates)
+    return task
+
+
+@tasks_router.delete("/{task_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_task(task_id: int) -&gt; None:
+    if task_id not in FAKE_TASKS:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Task not found")
+    del FAKE_TASKS[task_id]
+
+
+# --- 3. Versioned API Router (/api/v1) &amp; Main App ---
+api_v1 = APIRouter(prefix="/api/v1")
+api_v1.include_router(users_router)
+api_v1.include_router(tasks_router)
+
+app = FastAPI(title="TaskFlow API", version="1.0.0")
+app.include_router(api_v1)
+
+
+@app.get("/robots.txt", response_class=PlainTextResponse, include_in_schema=False)  # Hide from /docs and /openapi.json
+def robots() -&gt; str:
+    return "User-agent: *\nDisallow: /api/\n"
+</code></pre>
+<h3 id="example-2-form-fields-form-endpoint"><a class="header" href="#example-2-form-fields-form-endpoint">Example 2: Form Fields (<code>Form</code>) Endpoint</a></h3>
+<pre><code class="language-python">from typing import Annotated
+from fastapi import FastAPI, Form
+
+app = FastAPI()
+
+
+@app.post("/login")
+async def login_form(
+    username: Annotated[str, Form()],
+    password: Annotated[str, Form(min_length=6)],
+) -&gt; dict[str, str]:
+    # In real apps, verify password hash and issue a JWT (Chapter 6)
+    return {"logged_in_as": username}
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Defining <code>/users/{user_id}</code> before <code>/users/me</code>:</strong> FastAPI matches routes top-to-bottom. Always put fixed paths (<code>/users/me</code>) above parameterized paths (<code>/users/{user_id}</code>).</li>
+<li><strong>Returning ORM/DB objects without <code>response_model</code>:</strong> Returning a raw user dict or SQLAlchemy model without <code>response_model</code> can accidentally expose <code>hashed_password</code> or internal columns in JSON responses.</li>
+<li><strong>Using <code>PUT</code> semantics for <code>PATCH</code> without <code>exclude_unset=True</code>:</strong> If a client sends <code>{"done": true}</code> to <code>PATCH /tasks/1</code>, calling <code>payload.model_dump()</code> without <code>exclude_unset=True</code> will include <code>"title": None</code> and overwrite the existing title!</li>
+<li><strong>Calling <code>time.sleep()</code> or <code>requests.get()</code> inside <code>async def</code>:</strong> This blocks the single event loop thread and freezes all concurrent requests.</li>
+<li><strong>Forgetting <code>python-multipart</code> for <code>Form(...)</code>:</strong> <code>Form</code> and <code>UploadFile</code> require <code>python-multipart</code> (already included if you installed <code>"fastapi[standard]"</code>).</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>Modular microservices &amp; monoliths:</strong> Real FastAPI codebases split domains into <code>APIRouter</code> modules (<code>auth.py</code>, <code>users.py</code>, <code>billing.py</code>) and mount them under <code>/api/v1</code>.</li>
+<li><strong>Strict input/output separation:</strong> Every endpoint uses separate input schemas (<code>UserCreate</code>, <code>UserUpdate</code>) and output schemas (<code>UserPublic</code>) via <code>response_model</code>, guaranteeing API contracts never leak database internals.</li>
+<li><strong>Mixed async/sync workloads:</strong> I/O endpoints use <code>async def</code> with <code>asyncpg</code>/<code>httpx.AsyncClient</code>, while legacy sync SDKs (like <code>boto3</code> or PDF generation) use plain <code>def</code> so FastAPI’s <code>anyio</code> threadpool isolates the blocking call.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Feature</th><th style="text-align: left">FastAPI Syntax</th><th style="text-align: left">Notes</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Path parameter</td><td style="text-align: left"><code>@app.get("/items/{item_id}")</code></td><td style="text-align: left">Type hint (<code>item_id: int</code>) validates &amp; converts</td></tr>
+<tr><td style="text-align: left">Query parameter</td><td style="text-align: left"><code>limit: Annotated[int, Query(le=100)] = 20</code></td><td style="text-align: left">Function arg not in path</td></tr>
+<tr><td style="text-align: left">JSON body</td><td style="text-align: left"><code>payload: ItemCreate</code></td><td style="text-align: left">Pydantic <code>BaseModel</code> parameter</td></tr>
+<tr><td style="text-align: left">Header / Cookie</td><td style="text-align: left"><code>Annotated[str, Header()]</code> / <code>Cookie()</code></td><td style="text-align: left">Underscores map to hyphens in <code>Header</code></td></tr>
+<tr><td style="text-align: left">Form field</td><td style="text-align: left"><code>Annotated[str, Form()]</code></td><td style="text-align: left">Needs <code>python-multipart</code></td></tr>
+<tr><td style="text-align: left">Status code</td><td style="text-align: left"><code>status_code=status.HTTP_201_CREATED</code></td><td style="text-align: left">Set on the route decorator</td></tr>
+<tr><td style="text-align: left">Response filter</td><td style="text-align: left"><code>response_model=UserPublic</code></td><td style="text-align: left">Strips unlisted fields like <code>hashed_password</code></td></tr>
+<tr><td style="text-align: left">Router &amp; versioning</td><td style="text-align: left"><code>APIRouter(prefix="/api/v1")</code></td><td style="text-align: left">Included with <code>app.include_router(...)</code></td></tr>
+<tr><td style="text-align: left">Static files</td><td style="text-align: left"><code>app.mount("/static", StaticFiles(directory="static"))</code></td><td style="text-align: left">Serves files directly</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Route Ordering Fix:</strong> Write a FastAPI app with <code>/products/featured</code> and <code>/products/{product_id: int}</code>. Intentionally put <code>{product_id}</code> first, call <code>GET /products/featured</code> in <code>/docs</code> to observe the <code>422</code> error, and then fix the ordering.</li>
+<li><strong>Safe <code>PATCH</code> + <code>response_model</code>:</strong> Build a <code>POST /accounts</code> and <code>PATCH /accounts/{account_id}</code> endpoint using <code>AccountCreate</code>, <code>AccountUpdate</code> (with <code>model_dump(exclude_unset=True)</code>), and <code>AccountPublic</code> (<code>response_model=AccountPublic</code>) so <code>secret_token</code> is stored in memory but never returned in any response.</li>
+<li><strong>API Versioning:</strong> Create two routers (<code>v1</code> and <code>v2</code>) under <code>/api/v1/status</code> and <code>/api/v2/status</code> returning different payload shapes, and mount both on one <code>FastAPI</code> app.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 3, make sure you can answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I configure a <code>FastAPI</code> app and attach <code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, and <code>DELETE</code> routes?</li>
+<li><input disabled="" type="checkbox"> Do I know why static routes like <code>/users/me</code> must be declared before <code>/users/{user_id}</code>?</li>
+<li><input disabled="" type="checkbox"> Can I extract and validate <strong>path</strong>, <strong>query</strong>, <strong>body</strong>, <strong>header</strong>, <strong>cookie</strong>, and <strong>form</strong> inputs?</li>
+<li><input disabled="" type="checkbox"> Do I know how to return custom status codes (<code>status.HTTP_201_CREATED</code>, <code>204</code>) and response classes (<code>PlainTextResponse</code>, <code>HTMLResponse</code>)?</li>
+<li><input disabled="" type="checkbox"> Can I organize endpoints into <code>APIRouter</code> modules with <code>/api/v1</code> versioning and mount <code>StaticFiles</code>?</li>
+<li><input disabled="" type="checkbox"> Can I explain why <code>time.sleep()</code> inside <code>async def</code> freezes the server while <code>def</code> uses the <code>anyio</code> threadpool?</li>
+<li><input disabled="" type="checkbox"> Do I use <code>response_model</code> to filter out sensitive fields like <code>hashed_password</code>?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch03-dependency-injection-middleware-and-lifecycle.html">Chapter 3: Dependency Injection, Middleware and Lifecycle →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-10-backend-frameworks/ch01-fastapi-and-asgi-introduction.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-10-backend-frameworks/ch03-dependency-injection-middleware-and-lifecycle.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-10-backend-frameworks/ch01-fastapi-and-asgi-introduction.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-10-backend-frameworks/ch03-dependency-injection-middleware-and-lifecycle.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,598 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 7: Transformer Architecture - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-7-transformer-architecture"><a class="header" href="#chapter-7-transformer-architecture">Chapter 7: Transformer Architecture</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch06-attention-mechanism.html">← Chapter 6: Attention Mechanism</a> | <a href="./README.html">Phase 12 Home</a> | <a href="./ch08-llm-inference-and-sampling.html">Chapter 8: LLM Inference and Sampling →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>In Chapter 6, we built <code>MultiHeadSelfAttention</code>—the spotlight mechanism that lets every token look at previous tokens in parallel. But attention alone isn’t an LLM! If you only stack attention layers, you have a machine that blends vectors together without any “thinking” step to transform what it gathered, no way to know word order, and no way to keep gradients alive across 32, 80, or 120 layers.</p>
+<p>In 2017, eight Google researchers published <em>“Attention Is All You Need”</em>, introducing the <strong>Transformer</strong> architecture. They wrapped self-attention inside a clean, repeatable building block—combining <strong>positional information</strong>, <strong>feed-forward networks (MLPs)</strong>, <strong>residual highway connections</strong>, and <strong>layer normalization</strong>—and stacked it $N$ times.</p>
+<p>In this chapter, you will learn how all the pieces of a modern LLM fit together: why <strong>decoder-only</strong> models (GPT, Claude, Llama, Gemini) beat encoder-decoder models at general intelligence, how <strong>embeddings</strong> and <strong>weight tying</strong> work, why <strong>RoPE</strong> replaced absolute positional encodings, how <strong>Pre-Norm</strong>, <strong>RMSNorm</strong>, <strong>SwiGLU</strong>, and <strong>residual connections</strong> stabilize deep networks, what <strong>GQA</strong>, <strong>MoE</strong>, and <strong>FlashAttention</strong> do for efficiency, and how to read a complete, nanoGPT-style <strong><code>TinyGPT</code></strong> implementation in PyTorch.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<ul>
+<li><a href="./ch03-numpy-neural-networks-and-math-for-llms.html">Chapter 3: NumPy, Neural Networks and Math for LLMs</a> — <code>nn.Module</code>, <code>nn.Linear</code>, <code>nn.Embedding</code>, activation functions, and matrix shapes.</li>
+<li><a href="./ch04-nlp-foundations-and-tokenization.html">Chapter 4: NLP Foundations and Tokenization</a> — token IDs and vocabulary size <code>V</code>.</li>
+<li><a href="./ch05-embeddings.html">Chapter 5: Embeddings</a> — dense token vectors of size <code>d_model</code>.</li>
+<li><a href="./ch06-attention-mechanism.html">Chapter 6: Attention Mechanism</a> — <code>MultiHeadSelfAttention</code> and causal masking.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-transformer-origins-attention-is-all-you-need-2017"><a class="header" href="#31-transformer-origins-attention-is-all-you-need-2017">3.1 Transformer Origins (<em>“Attention Is All You Need”</em>, 2017)</a></h3>
+<ul>
+<li><strong>Everyday analogy:</strong> Before 2017, translating a book meant hiring a reader to memorize sentence 1 word-by-word, whisper a summary to a writer, and repeat. The Transformer fired the sequential reader and hired a team of analysts who can read the entire page at once and cross-reference any word with any other word instantly.</li>
+<li><strong>Technical milestone:</strong> Vaswani et al. (2017) originally designed the Transformer for <strong>machine translation</strong> (e.g., English → French). Their original diagram had two halves: an <strong>Encoder</strong> (left side, reading the English sentence) and a <strong>Decoder</strong> (right side, writing the French sentence).</li>
+</ul>
+<h3 id="32-encoder-vs-decoder-bert-vs-t5-vs-gpt"><a class="header" href="#32-encoder-vs-decoder-bert-vs-t5-vs-gpt">3.2 Encoder vs. Decoder (BERT vs. T5 vs. GPT)</a></h3>
+<p>Different LLM families kept different halves of that 2017 blueprint:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Family</th><th style="text-align: left">Architecture</th><th style="text-align: left">Attention Mask</th><th style="text-align: left">Best At</th><th style="text-align: left">Examples</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Encoder-Only</strong></td><td style="text-align: left">Left half only</td><td style="text-align: left"><strong>Bidirectional</strong> (every token sees every token, past &amp; future)</td><td style="text-align: left">Embeddings, classification, search, NER (Named Entity Recognition)</td><td style="text-align: left">BERT, RoBERTa, <code>bge-large</code></td></tr>
+<tr><td style="text-align: left"><strong>Encoder-Decoder</strong></td><td style="text-align: left">Both halves</td><td style="text-align: left">Bidirectional encoder + Causal decoder (with cross-attention)</td><td style="text-align: left">Translation, seq2seq (sequence-to-sequence) summarization</td><td style="text-align: left">T5, BART, Whisper</td></tr>
+<tr><td style="text-align: left"><strong>Decoder-Only</strong></td><td style="text-align: left">Right half only</td><td style="text-align: left"><strong>Causal</strong> (tokens only see the past + themselves)</td><td style="text-align: left">Chat, code, reasoning, general-purpose LLMs</td><td style="text-align: left">GPT-4, Claude, Llama 3, Gemini</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="33-why-modern-llms-are-decoder-only"><a class="header" href="#33-why-modern-llms-are-decoder-only">3.3 Why Modern LLMs Are Decoder-Only</a></h3>
+<p>Why did GPT, Claude, Llama, and Gemini all converge on <strong>decoder-only</strong>?</p>
+<ol>
+<li><strong>One universal task (Next-Token Prediction):</strong> Almost any task—translation, summarization, coding, Q&amp;A—can be phrased as <em>“given everything so far, predict the next token.”</em> You don’t need a separate encoder and decoder!</li>
+<li><strong>Maximum training efficiency per token:</strong> In a causal decoder-only model with a 1,000-token sequence, <strong>all 1,000 positions</strong> produce a training loss signal at once (token 1 predicts token 2, token 2 predicts token 3, …, token 999 predicts token 1000). Encoder models like BERT only mask ~15% of tokens per pass.</li>
+<li><strong>Clean scaling &amp; KV caching:</strong> Decoder-only stacks are uniform, simple to scale to 100B+ parameters, and work naturally with <strong>KV caching</strong> during generation (Chapter 9).</li>
+</ol>
+<h3 id="34-embedding-layer--weight-tying"><a class="header" href="#34-embedding-layer--weight-tying">3.4 Embedding Layer &amp; Weight Tying</a></h3>
+<ul>
+<li><strong>Everyday analogy:</strong> A massive lookup dictionary where every word ID (<code>0</code> to <code>V - 1</code>) points to a unique row of <code>d_model</code> numbers describing that token’s initial meaning.</li>
+<li><strong>Technical definition:</strong>
+<ul>
+<li><code>nn.Embedding(vocab_size, d_model)</code> is simply a matrix of shape <code>(V, d_model)</code>.</li>
+<li>Given token IDs of shape <code>(B, T)</code>, indexing into this table returns vectors of shape <code>(B, T, d_model)</code>.</li>
+</ul>
+</li>
+<li><strong>Weight Tying (Input = Output):</strong> At the very end of the Transformer, the <strong>LM Head</strong> (<code>nn.Linear(d_model, vocab_size)</code>) converts the final hidden vector back into <code>vocab_size</code> scores (logits). Many models (like GPT-2 and Gemma) <strong>tie</strong> these two matrices together (<code>lm_head.weight = token_emb.weight</code>), cutting millions of parameters and ensuring tokens with similar input embeddings also get similar output probabilities.</li>
+</ul>
+<h3 id="35-positional-information-sinusoidallearned-vs-rope"><a class="header" href="#35-positional-information-sinusoidallearned-vs-rope">3.5 Positional Information (Sinusoidal/Learned vs. RoPE)</a></h3>
+<p>Remember from Chapter 6: self-attention by itself is <strong>order-blind</strong> (<em>“dog bites man”</em> and <em>“man bites dog”</em> look identical without position info).</p>
+<ul>
+<li><strong>Absolute Positional Embeddings (2017–2020):</strong>
+<ul>
+<li><strong>Sinusoidal (original 2017 paper):</strong> Fixed sine/cosine waves added directly to token embeddings: <code>x = token_emb + pos_emb</code>.</li>
+<li><strong>Learned (GPT-2):</strong> An <code>nn.Embedding(max_seq_len, d_model)</code> table learned during training.</li>
+<li><strong>Limitation:</strong> Hard to extrapolate beyond <code>max_seq_len</code> seen in training, and absolute positions (<code>"I am token #42"</code>) matter less in language than <strong>relative distance</strong> (<code>"I am 3 words before you"</code>).</li>
+</ul>
+</li>
+<li><strong>RoPE — Rotary Position Embeddings (Modern Standard: Llama, Qwen, Mistral, Gemma):</strong>
+<ul>
+<li><strong>Everyday analogy:</strong> Instead of stamping a permanent serial number (<code>#42</code>) onto a token’s forehead, imagine giving every token a <strong>clock hand</strong>. Token 1’s hand points to 1 o’clock, Token 2’s to 2 o’clock, Token 3’s to 3 o’clock. When two tokens compare their Queries and Keys via dot product, the result depends <strong>only on the angle between their clock hands</strong> (their relative distance!), never on what time of day it is.</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): How RoPE Works Under the Hood</strong></p>
+<p>Instead of adding position vectors to <code>x</code> at the input, <strong>RoPE</strong> rotates the <strong>Query ($Q$)</strong> and <strong>Key ($K$)</strong> vectors inside each attention layer in 2D pairs $(x_{2i}, x_{2i+1})$ by an angle $m \theta_i$, where $m$ is the token’s position index and $\theta_i = 10000^{-2i/d_k}$.</p>
+<p>Because rotating $Q$ by angle $m \theta$ and $K$ by angle $n \theta$ produces a dot product $Q_m \cdot K_n$ that mathematically depends <strong>only on $(m - n)\theta$</strong>, RoPE naturally encodes <strong>exact relative distance</strong> without adding any extra learned parameters—and pairs cleanly with <strong>KV caching</strong> and context-length extension techniques (like YaRN).</p>
+</blockquote>
+<h3 id="36-self-attention-layers-the-communication-step"><a class="header" href="#36-self-attention-layers-the-communication-step">3.6 Self-Attention Layers (The Communication Step)</a></h3>
+<p>Inside each Transformer block, <strong>Causal Multi-Head Self-Attention</strong> is the <strong>communication</strong> step: tokens talk to earlier tokens and gather relevant context into their residual stream. (We built this in Chapter 6.)</p>
+<h3 id="37-feed-forward-networks-mlp--swiglu--the-thinking-step"><a class="header" href="#37-feed-forward-networks-mlp--swiglu--the-thinking-step">3.7 Feed-Forward Networks (MLP / SwiGLU — The “Thinking” Step)</a></h3>
+<ul>
+<li><strong>Everyday analogy:</strong> Attention is a <strong>team meeting</strong> where everyone shares notes with each other. The <strong>Feed-Forward Network (FFN / MLP)</strong> is each person going back to their <strong>private desk</strong> afterward to process those notes individually and draw conclusions.</li>
+<li><strong>Technical definition:</strong>
+<ul>
+<li>Every token vector passes through the <strong>same</strong> two-layer MLP independently (no mixing between tokens!).</li>
+<li><strong>Classic Transformer (GPT-2):</strong> Expand from <code>d_model</code> → <code>4 * d_model</code> (<code>nn.Linear</code>), apply <code>GELU</code>, then project back down to <code>d_model</code> (<code>nn.Linear</code>).</li>
+<li><strong>Modern LLMs (Llama 3, Mistral, Qwen — SwiGLU):</strong> Use a gated variant called <strong>SwiGLU</strong>, which has three linear projections (<code>gate_proj</code>, <code>up_proj</code>, <code>down_proj</code>) with <code>SiLU</code> activation. To keep parameter count similar to a <code>4x</code> classic MLP, SwiGLU typically expands to <code>~2.67x</code> (e.g., $\frac{8}{3} d_{\text{model}}$) instead of <code>4x</code>.</li>
+<li>Research shows FFNs act like <strong>key-value fact memories</strong> (storing world knowledge like <em>“Paris is the capital of France”</em>).</li>
+</ul>
+</li>
+</ul>
+<h3 id="38-residual-connections-highway-bypass-lanes"><a class="header" href="#38-residual-connections-highway-bypass-lanes">3.8 Residual Connections (Highway Bypass Lanes)</a></h3>
+<ul>
+<li><strong>Everyday analogy:</strong> Imagine a 96-story building where a message has to be whispered through 96 people standing in a line. By floor 96, the original message is completely garbled—and during training, gradients shrink to zero (<strong>vanishing gradients</strong>). Now add an <strong>express elevator (highway bypass lane)</strong> running straight from floor 1 to floor 96: each floor just <em>adds a small update</em> to what’s already on the highway!</li>
+<li><strong>Technical definition:</strong>
+<ul>
+<li>Instead of <code>x = sublayer(x)</code>, we write:
+$$x = x + \text{sublayer}(x)$$</li>
+<li>This <code>x</code> path is called the <strong>residual stream</strong>. During backpropagation, gradients flow straight backward through the <code>+</code> sign untouched, allowing 100+ layer networks to train smoothly.</li>
+</ul>
+</li>
+</ul>
+<h3 id="39-layer-normalization-pre-norm-vs-post-norm-layernorm-vs-rmsnorm"><a class="header" href="#39-layer-normalization-pre-norm-vs-post-norm-layernorm-vs-rmsnorm">3.9 Layer Normalization (Pre-Norm vs. Post-Norm, LayerNorm vs. RMSNorm)</a></h3>
+<p>As numbers get added onto the residual stream across dozens of layers, they can grow too large or drift unevenly. <strong>Normalization</strong> keeps every token’s vector well-scaled (mean ~0, unit variance).</p>
+<ul>
+<li><strong>LayerNorm vs. BatchNorm:</strong> In LLMs, we normalize across the <code>d_model</code> features of <strong>each individual token</strong> (<code>LayerNorm</code>), never across the batch (<code>BatchNorm</code>), because sequence lengths and batch sizes vary.</li>
+<li><strong>Post-Norm vs. Pre-Norm:</strong>
+<ul>
+<li><strong>Post-Norm (2017 original):</strong> <code>x = Norm(x + Sublayer(x))</code> — normalizes <em>after</em> adding to the residual stream, which can destabilize deep models without careful learning-rate warmup <em>(starting with a tiny learning rate and ramping up gradually over early steps so random weights don’t destabilize training)</em>.</li>
+<li><strong>Pre-Norm (all modern LLMs):</strong> <code>x = x + Sublayer(Norm(x))</code> — normalizes <em>before</em> entering the sublayer, keeping the residual highway completely clean from input to output!</li>
+</ul>
+</li>
+<li><strong>RMSNorm (Modern Standard: Llama, Gemma, Mistral):</strong> Drops the mean-subtraction step of <code>LayerNorm</code> and only divides by the Root Mean Square (RMS) of the vector. It gives the same training stability while being <strong>10–15% faster</strong> on GPUs.</li>
+</ul>
+<h3 id="310-the-transformer-block-stacking-n-times"><a class="header" href="#310-the-transformer-block-stacking-n-times">3.10 The Transformer Block (Stacking N Times)</a></h3>
+<p>Put it all together and one <strong>Decoder-Only Transformer Block</strong> (Pre-Norm) is just two lines of residual updates:</p>
+<ol>
+<li><code>x = x + Attention(Norm1(x))</code>  <em>(tokens communicate)</em></li>
+<li><code>x = x + MLP(Norm2(x))</code>        <em>(each token thinks)</em></li>
+</ol>
+<p>Modern LLMs simply stack this exact block <strong>$N$ times</strong> (e.g., <code>N = 12</code> for GPT-2 Small, <code>N = 32</code> for Llama-3-8B, <code>N = 80</code> for Llama-3-70B).</p>
+<h3 id="311-full-forward-pass-flow"><a class="header" href="#311-full-forward-pass-flow">3.11 Full Forward-Pass Flow</a></h3>
+<p>From raw integer token IDs <code>(B, T)</code> to next-token scores <code>(B, T, V)</code>:</p>
+<ol>
+<li><strong>Token Embedding (+ optional Pos Embedding):</strong> <code>(B, T)</code> → <code>(B, T, d_model)</code></li>
+<li><strong>$N$ Transformer Blocks:</strong> <code>(B, T, d_model)</code> → <code>(B, T, d_model)</code> (shape never changes inside the blocks!)</li>
+<li><strong>Final Norm (<code>RMSNorm</code> / <code>LayerNorm</code>):</strong> <code>(B, T, d_model)</code> → <code>(B, T, d_model)</code></li>
+<li><strong>LM Head (<code>nn.Linear(d_model, vocab_size)</code>):</strong> <code>(B, T, d_model)</code> → <strong><code>(B, T, V)</code> logits</strong></li>
+</ol>
+<h3 id="312-efficiency-variants-awareness-gqa-moe-and-flashattention"><a class="header" href="#312-efficiency-variants-awareness-gqa-moe-and-flashattention">3.12 Efficiency Variants Awareness: GQA, MoE, and FlashAttention</a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): How Frontier Models Scale Without Melting GPUs</strong></p>
+<ol>
+<li><strong>Grouped-Query Attention (GQA — Llama 3, Mistral, Qwen):</strong> Like sharing one notepad across a small team of readers instead of giving every reader a separate copy. Standard Multi-Head Attention gives every Query head its own Key and Value head, which makes the <strong>KV cache</strong> huge during inference. <strong>GQA</strong> shares one Key/Value head across a <em>group</em> of Query heads (e.g., 32 Q heads share 8 KV heads). Same quality, <strong>4x smaller KV cache</strong>! (Extreme case: 1 KV head = <strong>Multi-Query Attention / MQA</strong>.)</li>
+<li><strong>Mixture of Experts (MoE — Mixtral, DeepSeek-V3, GPT-4 rumors):</strong> Like routing each token to a couple of specialist experts instead of waking up the entire network. Instead of one giant FFN that runs on every token, an MoE layer has, say, <strong>8 or 64 smaller “expert” FFNs</strong> and a tiny <strong>router</strong>. For each token, the router picks only the <strong>top-2 experts</strong>! Result: you can have a <strong>47B-parameter</strong> model (massive knowledge capacity) that only uses <strong>13B active parameters</strong> per token (fast inference!).</li>
+<li><strong>FlashAttention:</strong> Like doing math on a tiny fast desk (<code>SRAM</code> — ultra-fast on-chip GPU memory) in tiles instead of walking back and forth to the warehouse (<code>HBM</code> — slower main GPU memory). Not a change to the math—an <strong>IO-aware GPU kernel</strong> that computes exact attention in fast on-chip <strong>SRAM</strong> tiles instead of reading/writing the huge <code>(T, T)</code> matrix to slower <strong>HBM (VRAM)</strong>. Gives 2–4x speedups and makes 128k+ context windows physically possible.</li>
+</ol>
+</blockquote>
+<hr>
+<h2 id="4-visual--mental-model"><a class="header" href="#4-visual--mental-model">4. Visual / Mental Model</a></h2>
+<h3 id="decoder-only-transformer-block-pre-norm"><a class="header" href="#decoder-only-transformer-block-pre-norm">Decoder-Only Transformer Block (Pre-Norm)</a></h3>
+<pre><code class="language-mermaid">flowchart TD
+    In["Input Hidden State x: (B, T, d_model)"] --&gt; Fork1{"Residual Split"}
+    Fork1 --&gt; N1["Norm 1 (RMSNorm / LayerNorm)"]
+    N1 --&gt; Attn["Causal Multi-Head Self-Attention"]
+    Attn --&gt; Add1["Add: x + Attn(Norm1(x))"]
+    Fork1 --&gt; Add1
+    Add1 --&gt; Fork2{"Residual Split"}
+    Fork2 --&gt; N2["Norm 2 (RMSNorm / LayerNorm)"]
+    N2 --&gt; MLP["Feed-Forward Network (MLP / SwiGLU)"]
+    MLP --&gt; Add2["Add: h + MLP(Norm2(h))"]
+    Fork2 --&gt; Add2
+    Add2 --&gt; Out["Block Output: (B, T, d_model)"]
+</code></pre>
+<h3 id="full-forward-pass-token-ids-to-logits"><a class="header" href="#full-forward-pass-token-ids-to-logits">Full Forward Pass (Token IDs to Logits)</a></h3>
+<pre><code class="language-mermaid">flowchart LR
+    IDs["Token IDs: (B, T)"] --&gt; Emb["Token + Pos Embedding: (B, T, d_model)"]
+    Emb --&gt; B1["Block 1"]
+    B1 --&gt; B2["... N Transformer Blocks ..."]
+    B2 --&gt; BN["Block N"]
+    BN --&gt; FNorm["Final Norm"]
+    FNorm --&gt; Head["LM Head Linear: (B, T, vocab_size)"]
+    Head --&gt; Logits["Logits (Raw Scores)"]
+</code></pre>
+<hr>
+<h2 id="5-complete-code-examples"><a class="header" href="#5-complete-code-examples">5. Complete Code Examples</a></h2>
+<h3 id="example-1-reading-a-minimal-gpt-implementation-tinygpt-nanogpt-style"><a class="header" href="#example-1-reading-a-minimal-gpt-implementation-tinygpt-nanogpt-style">Example 1: Reading a Minimal GPT Implementation (<code>TinyGPT</code>, nanoGPT-style)</a></h3>
+<p>Every major open-weights LLM follows this exact skeleton. Read it top to bottom—you already know every single piece!</p>
+<pre><code class="language-python">import math
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+
+class CausalSelfAttention(nn.Module):
+    def __init__(self, d_model: int, num_heads: int, max_seq_len: int):
+        super().__init__()
+        assert d_model % num_heads == 0
+        self.num_heads = num_heads
+        self.d_k = d_model // num_heads
+        self.qkv_proj = nn.Linear(d_model, 3 * d_model, bias=False)
+        self.out_proj = nn.Linear(d_model, d_model, bias=False)
+        mask = torch.tril(torch.ones(max_seq_len, max_seq_len))
+        self.register_buffer("mask", mask.view(1, 1, max_seq_len, max_seq_len))
+
+    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+        B, T, C = x.shape
+        qkv = self.qkv_proj(x).view(B, T, 3, self.num_heads, self.d_k)
+        q, k, v = [t.transpose(1, 2) for t in qkv.unbind(dim=2)]
+
+        scores = (q @ k.transpose(-2, -1)) / math.sqrt(self.d_k)
+        scores = scores.masked_fill(self.mask[:, :, :T, :T] == 0, float("-inf"))
+        weights = F.softmax(scores, dim=-1)
+        out = (weights @ v).transpose(1, 2).contiguous().view(B, T, C)
+        return self.out_proj(out)
+
+
+class FeedForward(nn.Module):
+    def __init__(self, d_model: int):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Linear(d_model, 4 * d_model),
+            nn.GELU(),
+            nn.Linear(4 * d_model, d_model),
+        )
+
+    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+        return self.net(x)
+
+
+class TransformerBlock(nn.Module):
+    def __init__(self, d_model: int, num_heads: int, max_seq_len: int):
+        super().__init__()
+        self.norm1 = nn.LayerNorm(d_model)
+        self.attn = CausalSelfAttention(d_model, num_heads, max_seq_len)
+        self.norm2 = nn.LayerNorm(d_model)
+        self.mlp = FeedForward(d_model)
+
+    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+        x = x + self.attn(self.norm1(x))  # Pre-Norm + Residual
+        x = x + self.mlp(self.norm2(x))   # Pre-Norm + Residual
+        return x
+
+
+class TinyGPT(nn.Module):
+    def __init__(
+        self,
+        vocab_size: int = 50257,
+        d_model: int = 128,
+        num_heads: int = 4,
+        num_layers: int = 4,
+        max_seq_len: int = 256,
+    ):
+        super().__init__()
+        self.token_emb = nn.Embedding(vocab_size, d_model)
+        self.pos_emb = nn.Embedding(max_seq_len, d_model)
+        self.blocks = nn.ModuleList(
+            [TransformerBlock(d_model, num_heads, max_seq_len) for _ in range(num_layers)]
+        )
+        self.final_norm = nn.LayerNorm(d_model)
+        self.lm_head = nn.Linear(d_model, vocab_size, bias=False)
+
+        # Weight tying: share weights between token_emb and lm_head
+        self.lm_head.weight = self.token_emb.weight
+
+    def forward(self, idx: torch.Tensor) -&gt; torch.Tensor:
+        B, T = idx.shape
+        positions = torch.arange(T, device=idx.device)  # (T,)
+        x = self.token_emb(idx) + self.pos_emb(positions)  # (B, T, d_model)
+
+        for block in self.blocks:
+            x = block(x)
+
+        x = self.final_norm(x)
+        logits = self.lm_head(x)  # (B, T, vocab_size)
+        return logits
+
+
+if __name__ == "__main__":
+    model = TinyGPT(vocab_size=1000, d_model=64, num_heads=4, num_layers=3, max_seq_len=128)
+    token_ids = torch.randint(0, 1000, (2, 16))  # batch=2, seq_len=16
+    logits = model(token_ids)
+    total_params = sum(p.numel() for p in model.parameters())
+    print("Input shape: ", token_ids.shape)   # (2, 16)
+    print("Logits shape:", logits.shape)      # (2, 16, 1000)
+    print("Parameters:  ", total_params)
+</code></pre>
+<h3 id="example-2-comparing-layernorm-vs-rmsnorm-in-10-lines"><a class="header" href="#example-2-comparing-layernorm-vs-rmsnorm-in-10-lines">Example 2: Comparing <code>LayerNorm</code> vs. <code>RMSNorm</code> in 10 Lines</a></h3>
+<pre><code class="language-python">import torch
+import torch.nn as nn
+
+
+class SimpleRMSNorm(nn.Module):
+    def __init__(self, d_model: int, eps: float = 1e-6):
+        super().__init__()
+        self.weight = nn.Parameter(torch.ones(d_model))
+        self.eps = eps
+
+    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+        rms = torch.sqrt(x.pow(2).mean(dim=-1, keepdim=True) + self.eps)
+        return (x / rms) * self.weight
+
+
+x = torch.randn(2, 5, 64)
+ln = nn.LayerNorm(64)
+rms = SimpleRMSNorm(64)
+print("LayerNorm out shape:", ln(x).shape)
+print("RMSNorm out shape:  ", rms(x).shape)
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Forgetting <code>self.final_norm</code> before <code>lm_head</code>:</strong> In a Pre-Norm Transformer, each block adds to the unnormalized residual stream. Without a final <code>LayerNorm</code>/<code>RMSNorm</code> right before <code>lm_head</code>, the logit magnitudes grow uncontrollably with depth.</li>
+<li><strong>Expecting the shape to change inside Transformer blocks:</strong> Every single block takes <code>(B, T, d_model)</code> in and outputs <code>(B, T, d_model)</code>. The shape only becomes <code>(B, T, vocab_size)</code> at the very last <code>lm_head</code> projection.</li>
+<li><strong>Confusing <code>max_seq_len</code> (context window) with <code>d_model</code> (embedding width):</strong> <code>T</code> is how many tokens are in the prompt; <code>d_model</code> is the size of each token’s vector. Changing <code>T</code> doesn’t change the model’s weights—unless learned absolute <code>pos_emb</code> runs out of rows (another reason RoPE is preferred!).</li>
+<li><strong>Assuming MoE models use all their parameters on every token:</strong> A <code>8x7B</code> MoE model (~47B total params) only activates ~13B params per token—so its <em>memory (VRAM)</em> needs match 47B, while its <em>compute speed</em> matches 13B!</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>Reading Hugging Face <code>config.json</code> files:</strong> Open any model’s <code>config.json</code> on Hugging Face (e.g., Llama-3-8B) and you can now read every field:
+<ul>
+<li><code>vocab_size</code>: <code>128256</code></li>
+<li><code>hidden_size</code> (<code>d_model</code>): <code>4096</code></li>
+<li><code>num_hidden_layers</code> (<code>N</code>): <code>32</code></li>
+<li><code>num_attention_heads</code>: <code>32</code></li>
+<li><code>num_key_value_heads</code> (GQA!): <code>8</code></li>
+<li><code>intermediate_size</code> (SwiGLU FFN width): <code>14336</code></li>
+<li><code>rms_norm_eps</code>: <code>1e-05</code></li>
+<li><code>rope_theta</code>: <code>500000.0</code></li>
+</ul>
+</li>
+<li><strong>Why this matters for FastAPI AI engineering:</strong> Knowing <code>hidden_size</code>, <code>num_hidden_layers</code>, and <code>num_key_value_heads</code> lets you calculate exact VRAM requirements, KV-cache limits, and throughput before deploying a model.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<ul>
+<li><strong>2017 Paper:</strong> <em>“Attention Is All You Need”</em> introduced the Transformer (Encoder + Decoder).</li>
+<li><strong>BERT / T5 / GPT:</strong> Encoder-only (bidirectional, embeddings) / Encoder-Decoder (seq2seq) / Decoder-only (causal, modern LLMs).</li>
+<li><strong>Embedding + Weight Tying:</strong> <code>token_ids (B, T)</code> → <code>(B, T, d_model)</code>; <code>lm_head</code> often shares weights with <code>token_emb</code>.</li>
+<li><strong>RoPE:</strong> Rotates $Q$ and $K$ by position angles so dot products encode <strong>relative distance</strong>.</li>
+<li><strong>Attention + FFN:</strong> Attention = tokens communicate; FFN (<code>4x</code> MLP / SwiGLU) = each token thinks individually.</li>
+<li><strong>Residual Connections:</strong> <code>x = x + sublayer(x)</code> creates a gradient highway across $N$ layers.</li>
+<li><strong>Pre-Norm + RMSNorm:</strong> Normalize <em>before</em> each sublayer; <code>RMSNorm</code> skips mean-centering for speed.</li>
+<li><strong>GQA / MoE / FlashAttention:</strong> GQA shrinks KV cache; MoE routes each token to top-$k$ experts; FlashAttention tiles attention in GPU SRAM.</li>
+</ul>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Trace the Shapes:</strong> In <code>TinyGPT</code> with <code>B=4, T=32, d_model=128, num_heads=4, vocab_size=5000</code>, write down the exact tensor shape after: (a) <code>token_emb</code>, (b) <code>qkv_proj</code>, (c) <code>q @ k^T</code>, (d) <code>FeedForward</code> first <code>nn.Linear</code>, and (e) <code>lm_head</code>.</li>
+<li><strong>Swap <code>LayerNorm</code> for <code>SimpleRMSNorm</code>:</strong> Replace <code>nn.LayerNorm</code> in <code>TinyGPT</code> with <code>SimpleRMSNorm</code> from Example 2 and verify the forward pass still outputs <code>(B, T, vocab_size)</code>.</li>
+<li><strong>Inspect a Real <code>config.json</code>:</strong> Look up <code>meta-llama/Meta-Llama-3-8B</code> or <code>Qwen/Qwen2.5-7B-Instruct</code> on Hugging Face and identify its <code>d_model</code>, <code>num_layers</code>, <code>num_attention_heads</code>, <code>num_key_value_heads</code> (GQA ratio), and <code>vocab_size</code>.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<ul>
+<li><input disabled="" type="checkbox"> How do <strong>encoder-only</strong> (BERT), <strong>encoder-decoder</strong> (T5), and <strong>decoder-only</strong> (GPT/Claude/Llama) Transformers differ, and why do modern LLMs use decoder-only?</li>
+<li><input disabled="" type="checkbox"> Why does a Transformer need <strong>positional information</strong>, and how does <strong>RoPE</strong> improve on absolute positional embeddings?</li>
+<li><input disabled="" type="checkbox"> What is the distinct role of <strong>Self-Attention</strong> vs. the <strong>Feed-Forward Network (MLP)</strong> inside a Transformer block?</li>
+<li><input disabled="" type="checkbox"> How do <strong>residual connections</strong> (<code>x + sublayer(x)</code>) and <strong>Pre-Norm (<code>RMSNorm</code>)</strong> allow 100-layer Transformers to train without vanishing gradients?</li>
+<li><input disabled="" type="checkbox"> What problems do <strong>GQA</strong>, <strong>MoE</strong>, and <strong>FlashAttention</strong> each solve?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch08-llm-inference-and-sampling.html">Chapter 8: LLM Inference and Sampling →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-12-ai-foundations-llm-architecture/ch06-attention-mechanism.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-12-ai-foundations-llm-architecture/ch08-llm-inference-and-sampling.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-12-ai-foundations-llm-architecture/ch06-attention-mechanism.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-12-ai-foundations-llm-architecture/ch08-llm-inference-and-sampling.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

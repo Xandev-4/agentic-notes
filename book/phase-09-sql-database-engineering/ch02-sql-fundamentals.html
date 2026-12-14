@@ -1,0 +1,610 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 2: SQL Fundamentals - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-2-sql-fundamentals"><a class="header" href="#chapter-2-sql-fundamentals">Chapter 2: SQL Fundamentals</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch01-database-fundamentals.html">← Chapter 1: Database Fundamentals</a> | <a href="./README.html">Phase 9 Home</a> | <a href="./ch03-joins.html">Chapter 3: Joins →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>In Chapter 1, you learned how to design tables and protect them with constraints. Now it is time to <strong>talk to your data</strong> using <strong>SQL (Structured Query Language)</strong>.</p>
+<p>Every backend endpoint—whether it registers a new user, lists filtered products, updates an order status, or builds an analytics dashboard—boils down to four core operations (<strong>CRUD</strong>: Create, Read, Update, Delete) plus filtering, sorting, grouping, and summarizing.</p>
+<p>Most SQL bugs happen for two reasons:</p>
+<ol>
+<li><strong>Misunderstanding <code>NULL</code>:</strong> Treating <code>NULL</code> as <code>0</code> or <code>""</code> instead of <em>“unknown”</em>.</li>
+<li><strong>Misunderstanding execution order:</strong> Assuming SQL runs top-to-bottom in the order you write it (<code>SELECT</code> first, <code>WHERE</code> second)—when in reality, the database executes <code>FROM</code> and <code>WHERE</code> <em>long before</em> <code>SELECT</code>!</li>
+</ol>
+<p>By the end of this chapter, you will clearly understand:</p>
+<ul>
+<li><strong><code>INSERT</code></strong>, <strong><code>SELECT</code></strong>, <strong><code>UPDATE</code></strong>, and <strong><code>DELETE</code></strong> (including multi-row inserts and <code>RETURNING</code>).</li>
+<li><strong>Filtering with <code>WHERE</code></strong> (<code>=</code>, <code>&lt;&gt;</code>, <code>IN</code>, <code>BETWEEN</code>, <code>LIKE</code>/<code>ILIKE</code>, <code>AND</code>/<code>OR</code>).</li>
+<li><strong>Sorting &amp; slicing</strong> with <strong><code>ORDER BY</code></strong> (<code>ASC</code>/<code>DESC</code>, <code>NULLS FIRST</code>/<code>LAST</code>), <strong><code>LIMIT</code>/<code>OFFSET</code></strong>, and <strong><code>DISTINCT</code></strong> / PostgreSQL <strong><code>DISTINCT ON</code></strong>.</li>
+<li><strong>Grouping &amp; aggregating</strong> with <strong><code>GROUP BY</code></strong>, <strong><code>HAVING</code></strong> (vs. <code>WHERE</code>), <code>COUNT(*)</code>, <code>COUNT(col)</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>, and PostgreSQL <strong><code>FILTER (WHERE ...)</code></strong>.</li>
+<li><strong><code>NULL</code> and Three-Valued Logic</strong> (<code>TRUE</code>, <code>FALSE</code>, <code>UNKNOWN</code>), <code>IS NULL</code> vs. <code>= NULL</code>, <code>COALESCE</code>, and <code>NULLIF</code>.</li>
+<li><strong>SQL Logical Execution Order</strong> (<code>FROM</code> → <code>WHERE</code> → <code>GROUP BY</code> → <code>HAVING</code> → <code>SELECT</code> → <code>DISTINCT</code> → <code>ORDER BY</code> → <code>LIMIT</code>).</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<ul>
+<li>Chapter 1: <a href="./ch01-database-fundamentals.html">Database Fundamentals</a> (tables, rows, columns, primary keys, <code>sqlite3</code>).</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-select-reading-data"><a class="header" href="#31-select-reading-data">3.1 <code>SELECT</code> (Reading Data)</a></h3>
+<p><strong>Everyday analogy:</strong> Asking an assistant to bring you specific columns from a spreadsheet—or rename them on the printout.</p>
+<pre><code class="language-sql">SELECT id, email, full_name AS name
+FROM users;
+</code></pre>
+<ul>
+<li>Avoid <code>SELECT *</code> in production backend queries: fetching only the columns you need saves network bandwidth, memory, and enables faster index-only scans later.</li>
+</ul>
+<h3 id="32-insert-multi-row--returning"><a class="header" href="#32-insert-multi-row--returning">3.2 <code>INSERT</code> (Multi-Row &amp; <code>RETURNING</code>)</a></h3>
+<p><strong>Everyday analogy:</strong> Adding new rows to the bottom of your spreadsheet and immediately getting back the auto-assigned IDs.</p>
+<ul>
+<li><strong>Single-row insert:</strong>
+<pre><code class="language-sql">INSERT INTO users (email, full_name)
+VALUES ('ada@example.com', 'Ada Lovelace');
+</code></pre>
+</li>
+<li><strong>Multi-row insert (much faster than a loop of single inserts!):</strong>
+<pre><code class="language-sql">INSERT INTO users (email, full_name)
+VALUES
+    ('grace@example.com', 'Grace Hopper'),
+    ('linus@example.com', 'Linus Torvalds');
+</code></pre>
+</li>
+<li><strong><code>RETURNING</code> (PostgreSQL &amp; SQLite 3.35+):</strong> Gives you back the newly created row (including generated <code>id</code> and <code>created_at</code>) in <strong>one</strong> round-trip instead of running a second <code>SELECT</code>:
+<pre><code class="language-sql">INSERT INTO users (email, full_name)
+VALUES ('alan@example.com', 'Alan Turing')
+RETURNING id, email;
+</code></pre>
+</li>
+</ul>
+<h3 id="33-update-and-delete"><a class="header" href="#33-update-and-delete">3.3 <code>UPDATE</code> and <code>DELETE</code></a></h3>
+<ul>
+<li><strong><code>UPDATE</code>:</strong> Modifies existing rows. <strong>Always include a <code>WHERE</code> clause</strong> unless you genuinely intend to overwrite every row in the table!
+<pre><code class="language-sql">UPDATE orders
+SET status = 'paid'
+WHERE id = 42
+RETURNING id, status;
+</code></pre>
+</li>
+<li><strong><code>DELETE</code>:</strong> Removes matching rows. Again, <strong>never forget <code>WHERE</code></strong>!
+<pre><code class="language-sql">DELETE FROM orders
+WHERE status = 'cancelled' AND created_at &lt; '2025-01-01';
+</code></pre>
+</li>
+</ul>
+<h3 id="34-where-operators---in-between-likeilike-andor"><a class="header" href="#34-where-operators---in-between-likeilike-andor">3.4 <code>WHERE</code> Operators (<code>=</code>, <code>&lt;&gt;</code>, <code>IN</code>, <code>BETWEEN</code>, <code>LIKE</code>/<code>ILIKE</code>, <code>AND</code>/<code>OR</code>)</a></h3>
+<p><code>WHERE</code> filters rows <strong>before</strong> any grouping or <code>SELECT</code> expressions run.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Operator</th><th style="text-align: left">Meaning</th><th style="text-align: left">Example</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>=</code> / <code>&lt;&gt;</code> (or <code>!=</code>)</td><td style="text-align: left">Equal / Not equal</td><td style="text-align: left"><code>WHERE status &lt;&gt; 'cancelled'</code></td></tr>
+<tr><td style="text-align: left"><code>IN (...)</code></td><td style="text-align: left">Matches any value in a list</td><td style="text-align: left"><code>WHERE status IN ('pending', 'paid')</code></td></tr>
+<tr><td style="text-align: left"><code>BETWEEN a AND b</code></td><td style="text-align: left">Inclusive range (<code>&gt;= a AND &lt;= b</code>)</td><td style="text-align: left"><code>WHERE price_cents BETWEEN 1000 AND 5000</code></td></tr>
+<tr><td style="text-align: left"><code>LIKE</code></td><td style="text-align: left">Case-sensitive pattern (<code>%</code> = any chars, <code>_</code> = 1 char)</td><td style="text-align: left"><code>WHERE email LIKE '%@gmail.com'</code></td></tr>
+<tr><td style="text-align: left"><code>ILIKE</code></td><td style="text-align: left"><strong>PostgreSQL only:</strong> Case-insensitive <code>LIKE</code></td><td style="text-align: left"><code>WHERE full_name ILIKE 'ada%'</code></td></tr>
+<tr><td style="text-align: left"><code>AND</code> / <code>OR</code></td><td style="text-align: left">Combine conditions (<code>AND</code> binds tighter than <code>OR</code>)</td><td style="text-align: left"><code>WHERE is_active = TRUE AND (role = 'admin' OR role = 'staff')</code></td></tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<p><strong>Tip:</strong> In SQLite, <code>LIKE</code> is case-insensitive for ASCII characters by default, and <code>ILIKE</code> does not exist. In PostgreSQL, <code>LIKE</code> is case-sensitive and <code>ILIKE</code> is case-insensitive. Always use parentheses when mixing <code>AND</code> and <code>OR</code>!</p>
+</blockquote>
+<h3 id="35-order-by-ascdesc-nulls-firstlast"><a class="header" href="#35-order-by-ascdesc-nulls-firstlast">3.5 <code>ORDER BY</code> (<code>ASC</code>/<code>DESC</code>, <code>NULLS FIRST</code>/<code>LAST</code>)</a></h3>
+<p>Sorts the final result set.</p>
+<pre><code class="language-sql">SELECT id, total_cents, shipped_at
+FROM orders
+ORDER BY shipped_at DESC NULLS LAST, id ASC;
+</code></pre>
+<ul>
+<li><code>ASC</code> (smallest to largest) is the default; <code>DESC</code> sorts largest to smallest.</li>
+<li><strong>How <code>NULL</code> sorts:</strong>
+<ul>
+<li>In <strong>PostgreSQL</strong>, <code>NULL</code>s sort <em>largest</em> by default (<code>ASC</code> puts <code>NULL</code>s last; <code>DESC</code> puts <code>NULL</code>s first).</li>
+<li>In <strong>SQLite</strong>, <code>NULL</code>s sort <em>smallest</em> by default (<code>ASC</code> puts <code>NULL</code>s first; <code>DESC</code> puts <code>NULL</code>s last).</li>
+<li>Use explicit <strong><code>NULLS FIRST</code></strong> or <strong><code>NULLS LAST</code></strong> (supported by both PostgreSQL and SQLite 3.30+) so your sorting is never a surprise!</li>
+</ul>
+</li>
+</ul>
+<h3 id="36-limit-and-offset"><a class="header" href="#36-limit-and-offset">3.6 <code>LIMIT</code> and <code>OFFSET</code></a></h3>
+<ul>
+<li><strong><code>LIMIT n</code>:</strong> Returns at most <code>n</code> rows.</li>
+<li><strong><code>OFFSET k</code>:</strong> Skips the first <code>k</code> rows before returning <code>LIMIT</code>.
+<pre><code class="language-sql">SELECT id, email FROM users ORDER BY id LIMIT 20 OFFSET 40;
+</code></pre>
+</li>
+<li><strong>Production warning:</strong> <code>OFFSET 100000</code> still forces the database to scan and discard 100,000 rows! For deep pagination in APIs, <strong>keyset (cursor) pagination</strong> (<code>WHERE id &gt; last_seen_id ORDER BY id LIMIT 20</code>) is dramatically faster—we’ll cover this in Chapter 4.</li>
+</ul>
+<h3 id="37-distinct-and-postgresql-distinct-on"><a class="header" href="#37-distinct-and-postgresql-distinct-on">3.7 <code>DISTINCT</code> and PostgreSQL <code>DISTINCT ON</code></a></h3>
+<ul>
+<li><strong><code>DISTINCT</code>:</strong> Removes duplicate rows from the output:
+<pre><code class="language-sql">SELECT DISTINCT country FROM users;
+</code></pre>
+</li>
+<li><strong><code>DISTINCT ON (col)</code> (PostgreSQL exclusive superpower):</strong> Keeps only the <strong>first row</strong> of each group according to <code>ORDER BY</code>. Perfect for <em>“latest order per user”</em>:
+<pre><code class="language-sql">SELECT DISTINCT ON (user_id) user_id, id AS latest_order_id, created_at
+FROM orders
+ORDER BY user_id, created_at DESC;
+</code></pre>
+</li>
+</ul>
+<h3 id="38-group-by-and-aggregate-functions"><a class="header" href="#38-group-by-and-aggregate-functions">3.8 <code>GROUP BY</code> and Aggregate Functions</a></h3>
+<p><strong>Everyday analogy:</strong> Imagine sorting a deck of receipts into piles—one pile per <code>user_id</code>—and then writing one summary line per pile (total spent, number of orders).</p>
+<p>Common aggregate functions:</p>
+<ul>
+<li><code>COUNT(*)</code>: Counts <strong>all rows</strong> in the group (including rows with <code>NULL</code>s).</li>
+<li><code>COUNT(col)</code>: Counts only rows where <code>col</code> is <strong>NOT <code>NULL</code></strong>.</li>
+<li><code>SUM(col)</code>, <code>AVG(col)</code>, <code>MIN(col)</code>, <code>MAX(col)</code>: Ignore <code>NULL</code> values automatically (except <code>COUNT(*)</code>).</li>
+<li><strong>PostgreSQL <code>FILTER (WHERE ...)</code>:</strong> Cleanly compute conditional counts/sums in one pass:
+<pre><code class="language-sql">SELECT
+    user_id,
+    COUNT(*) AS total_orders,
+    COUNT(*) FILTER (WHERE status = 'paid') AS paid_orders,
+    SUM(total_cents) FILTER (WHERE status = 'paid') AS paid_revenue_cents
+FROM orders
+GROUP BY user_id;
+</code></pre>
+<em>(In SQLite 3.30+, <code>FILTER (WHERE ...)</code> is also supported!)</em></li>
+</ul>
+<p><strong>Golden rule of <code>GROUP BY</code>:</strong> Every column in <code>SELECT</code> must either be inside <code>GROUP BY</code> or wrapped in an aggregate function (<code>COUNT</code>, <code>SUM</code>, etc.).</p>
+<h3 id="39-having-vs-where"><a class="header" href="#39-having-vs-where">3.9 <code>HAVING</code> vs. <code>WHERE</code></a></h3>
+<p>Both filter data, but at completely different times:</p>
+<ul>
+<li><strong><code>WHERE</code></strong> filters <strong>individual rows <em>before</em></strong> <code>GROUP BY</code> creates the piles. (Cannot reference <code>COUNT(*)</code> or <code>SUM(...)</code>.)</li>
+<li><strong><code>HAVING</code></strong> filters <strong>grouped piles <em>after</em></strong> <code>GROUP BY</code> and aggregates are computed.</li>
+</ul>
+<pre><code class="language-sql">SELECT user_id, COUNT(*) AS paid_count, SUM(total_cents) AS total_spent
+FROM orders
+WHERE status = 'paid'          -- Step 1: keep only paid orders
+GROUP BY user_id               -- Step 2: group by user
+HAVING SUM(total_cents) &gt;= 10000; -- Step 3: keep only big spenders
+</code></pre>
+<h3 id="310-null-behavior--three-valued-logic-true-false-unknown"><a class="header" href="#310-null-behavior--three-valued-logic-true-false-unknown">3.10 <code>NULL</code> Behavior &amp; Three-Valued Logic (<code>TRUE</code>, <code>FALSE</code>, <code>UNKNOWN</code>)</a></h3>
+<p><strong>Everyday analogy:</strong> Imagine a blank sticky note that says <strong>“I don’t know.”</strong></p>
+<ul>
+<li><code>NULL</code> does <strong>not</strong> mean <code>0</code>, <code>false</code>, or <code>""</code> (empty string). It means <strong>missing or unknown</strong>.</li>
+<li>If Alice’s age is <em>“I don’t know”</em> (<code>NULL</code>) and Bob’s age is <em>“I don’t know”</em> (<code>NULL</code>), is Alice’s age equal to Bob’s age? You can’t say <code>TRUE</code> and you can’t say <code>FALSE</code>—the answer is <strong><code>UNKNOWN</code></strong>!</li>
+</ul>
+<p>Because of <strong>Three-Valued Logic (<code>TRUE</code>, <code>FALSE</code>, <code>UNKNOWN</code>)</strong>:</p>
+<ul>
+<li><code>NULL = NULL</code> evaluates to <code>UNKNOWN</code> (which <code>WHERE</code> treats as <strong>not true</strong>, so it drops the row!).</li>
+<li><code>NULL &lt;&gt; 5</code> evaluates to <code>UNKNOWN</code> (also dropped by <code>WHERE</code>!).</li>
+<li><strong>Always use <code>IS NULL</code> or <code>IS NOT NULL</code></strong> to test for <code>NULL</code>.</li>
+</ul>
+<p>Two lifesaving <code>NULL</code> functions:</p>
+<ol>
+<li><strong><code>COALESCE(a, b, ...)</code>:</strong> Returns the first non-<code>NULL</code> argument.
+<pre><code class="language-sql">SELECT COALESCE(nickname, full_name, 'Anonymous') AS display_name FROM users;
+</code></pre>
+</li>
+<li><strong><code>NULLIF(a, b)</code>:</strong> Returns <code>NULL</code> if <code>a = b</code>, otherwise returns <code>a</code>. Classic trick to prevent division-by-zero errors:
+<pre><code class="language-sql">SELECT total_cents / NULLIF(item_count, 0) AS avg_item_cents FROM orders;
+</code></pre>
+</li>
+</ol>
+<hr>
+<h2 id="4-how-it-works-under-the-hood-sql-logical-execution-order"><a class="header" href="#4-how-it-works-under-the-hood-sql-logical-execution-order">4. How It Works Under the Hood: SQL Logical Execution Order</a></h2>
+<p>You <em>write</em> <code>SELECT</code> first, but the database <em>executes</em> your query in a very different order. Understanding this order explains almost every “weird” SQL error!</p>
+<pre><code class="language-mermaid">flowchart LR
+    A["1. FROM"] --&gt; B["2. WHERE"]
+    B --&gt; C["3. GROUP BY"]
+    C --&gt; D["4. HAVING"]
+    D --&gt; E["5. SELECT"]
+    E --&gt; F["6. DISTINCT"]
+    F --&gt; G["7. ORDER BY"]
+    G --&gt; H["8. LIMIT / OFFSET"]
+</code></pre>
+<p>Why this matters in practice:</p>
+<ol>
+<li><strong>Why can’t <code>WHERE</code> use a column alias defined in <code>SELECT</code>?</strong> Because <code>WHERE</code> (step 2) runs <strong>before</strong> <code>SELECT</code> (step 5)!</li>
+<li><strong>Why <em>can</em> <code>ORDER BY</code> use a <code>SELECT</code> alias?</strong> Because <code>ORDER BY</code> (step 7) runs <strong>after</strong> <code>SELECT</code> (step 5)!</li>
+<li><strong>Why can’t <code>WHERE</code> use <code>COUNT(*)</code>?</strong> Because <code>GROUP BY</code> (step 3) hasn’t happened yet when <code>WHERE</code> (step 2) runs!</li>
+</ol>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> This is the <strong>logical</strong> execution order that defines what a query <em>means</em>. Inside the engine, the <strong>query planner/optimizer</strong> may reorder physical operations (e.g., pushing a <code>LIMIT</code> down or using an index so it doesn’t even sort) as long as the final result is guaranteed to be identical.</p>
+</blockquote>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<p>Let’s run a complete, self-contained Python <code>sqlite3</code> script demonstrating <code>INSERT ... RETURNING</code>, <code>WHERE</code>, <code>NULL</code> Three-Valued Logic, <code>COALESCE</code>, <code>GROUP BY</code>, <code>HAVING</code>, <code>FILTER (WHERE ...)</code>, and <code>ORDER BY ... NULLS LAST</code>.</p>
+<pre><code class="language-python">import sqlite3
+
+with sqlite3.connect(":memory:") as conn:
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA foreign_keys = ON;")
+
+    conn.executescript(
+        """
+        CREATE TABLE users (
+            id        INTEGER PRIMARY KEY,
+            email     TEXT NOT NULL UNIQUE,
+            nickname  TEXT,
+            country   TEXT NOT NULL
+        ) STRICT;
+
+        CREATE TABLE orders (
+            id           INTEGER PRIMARY KEY,
+            user_id      INTEGER NOT NULL REFERENCES users(id),
+            status       TEXT NOT NULL CHECK (status IN ('pending', 'paid', 'cancelled')),
+            total_cents  INTEGER NOT NULL CHECK (total_cents &gt;= 0),
+            shipped_at   TEXT
+        ) STRICT;
+        """
+    )
+
+    # Multi-row INSERT with RETURNING
+    created_users = conn.execute(
+        """
+        INSERT INTO users (email, nickname, country)
+        VALUES
+            ('ada@example.com', 'Ada', 'UK'),
+            ('grace@example.com', NULL, 'US'),
+            ('alan@example.com', NULL, 'UK')
+        RETURNING id, email;
+        """
+    ).fetchall()
+    print("Inserted users:", [dict(row) for row in created_users])
+
+    conn.executemany(
+        "INSERT INTO orders (user_id, status, total_cents, shipped_at) VALUES (?, ?, ?, ?);",
+        [
+            (1, "paid", 5000, "2026-02-01"),
+            (1, "paid", 7500, None),
+            (1, "cancelled", 2000, None),
+            (2, "paid", 3000, "2026-02-03"),
+            (3, "pending", 4000, None),
+        ],
+    )
+
+    # 1. NULL &amp; COALESCE &amp; ORDER BY NULLS LAST
+    rows = conn.execute(
+        """
+        SELECT
+            id,
+            COALESCE(nickname, email) AS display_name
+        FROM users
+        WHERE nickname IS NULL
+        ORDER BY id DESC;
+        """
+    ).fetchall()
+    print("Users without nickname:", [dict(r) for r in rows])
+
+    # 2. GROUP BY + HAVING + FILTER (WHERE ...)
+    summary = conn.execute(
+        """
+        SELECT
+            user_id,
+            COUNT(*) AS total_orders,
+            COUNT(*) FILTER (WHERE status = 'paid') AS paid_orders,
+            COALESCE(SUM(total_cents) FILTER (WHERE status = 'paid'), 0) AS paid_cents
+        FROM orders
+        WHERE status &lt;&gt; 'cancelled'
+        GROUP BY user_id
+        HAVING COALESCE(SUM(total_cents) FILTER (WHERE status = 'paid'), 0) &gt;= 5000
+        ORDER BY paid_cents DESC;
+        """
+    ).fetchall()
+    print("High-value users:", [dict(r) for r in summary])
+
+    # 3. NULLS LAST demonstration
+    shipped = conn.execute(
+        """
+        SELECT id, shipped_at
+        FROM orders
+        ORDER BY shipped_at DESC NULLS LAST, id ASC;
+        """
+    ).fetchall()
+    print("Orders sorted with NULLS LAST:", [dict(r) for r in shipped])
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Writing <code>WHERE col = NULL</code> or <code>WHERE col &lt;&gt; NULL</code>:</strong> Both evaluate to <code>UNKNOWN</code> and return <strong>zero rows</strong>. Always use <code>IS NULL</code> / <code>IS NOT NULL</code>.</li>
+<li><strong>Putting <code>AND</code> and <code>OR</code> together without parentheses:</strong> <code>WHERE a = 1 OR b = 2 AND c = 3</code> is parsed as <code>a = 1 OR (b = 2 AND c = 3)</code> because <code>AND</code> has higher precedence than <code>OR</code>. Always parenthesize!</li>
+<li><strong>Referencing a <code>SELECT</code> alias inside <code>WHERE</code>:</strong> <code>SELECT price * 2 AS doubled FROM items WHERE doubled &gt; 10</code> fails because <code>WHERE</code> runs before <code>SELECT</code>.</li>
+<li><strong>Using <code>COUNT(col)</code> when you meant <code>COUNT(*)</code>:</strong> <code>COUNT(col)</code> silently skips <code>NULL</code> values; <code>COUNT(*)</code> counts all rows in the group.</li>
+<li><strong>Running <code>UPDATE</code> or <code>DELETE</code> without <code>WHERE</code>:</strong> Always write (and test) your <code>WHERE</code> clause in a <code>SELECT</code> first before turning it into a <code>DELETE</code> or <code>UPDATE</code>.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>API Filtering &amp; Search:</strong> FastAPI endpoints translate query parameters (<code>?status=paid&amp;min_price=1000&amp;limit=20&amp;offset=0</code>) into parameterized <code>WHERE</code>, <code>ORDER BY</code>, and <code>LIMIT</code> clauses.</li>
+<li><strong>Analytics &amp; Dashboards:</strong> <code>GROUP BY</code> + <code>FILTER (WHERE ...)</code> powers admin metrics (e.g., <em>“signups, active users, and revenue per day”</em> in a single table scan).</li>
+<li><strong>Safe Mutations:</strong> <code>INSERT ... RETURNING</code> and <code>UPDATE ... RETURNING</code> let your backend immediately serialize the updated database row into a Pydantic response model without a second query.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Clause / Function</th><th style="text-align: center">When It Runs</th><th style="text-align: left">Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>FROM</code></td><td style="text-align: center">1</td><td style="text-align: left">Choose source table(s)</td></tr>
+<tr><td style="text-align: left"><code>WHERE</code></td><td style="text-align: center">2</td><td style="text-align: left">Filter individual rows (<code>IS NULL</code>, <code>IN</code>, <code>BETWEEN</code>, <code>ILIKE</code>)</td></tr>
+<tr><td style="text-align: left"><code>GROUP BY</code></td><td style="text-align: center">3</td><td style="text-align: left">Collapse rows into groups</td></tr>
+<tr><td style="text-align: left"><code>HAVING</code></td><td style="text-align: center">4</td><td style="text-align: left">Filter groups after aggregation</td></tr>
+<tr><td style="text-align: left"><code>SELECT</code></td><td style="text-align: center">5</td><td style="text-align: left">Compute output columns, <code>COALESCE</code>, <code>NULLIF</code>, aggregates</td></tr>
+<tr><td style="text-align: left"><code>DISTINCT</code> / <code>DISTINCT ON</code></td><td style="text-align: center">6</td><td style="text-align: left">Deduplicate output rows</td></tr>
+<tr><td style="text-align: left"><code>ORDER BY</code></td><td style="text-align: center">7</td><td style="text-align: left">Sort (<code>ASC</code>/<code>DESC</code>, <code>NULLS FIRST</code>/<code>LAST</code>)</td></tr>
+<tr><td style="text-align: left"><code>LIMIT</code> / <code>OFFSET</code></td><td style="text-align: center">8</td><td style="text-align: left">Slice top N rows</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Three-Valued Logic Check:</strong> Given a <code>products</code> table where some rows have <code>discount_cents = NULL</code>, write a query that finds all products with a discount under <code>500</code> cents <strong>or</strong> no discount at all. (Hint: <code>WHERE discount_cents &lt; 500 OR discount_cents IS NULL</code> — why wouldn’t <code>WHERE discount_cents &lt; 500</code> alone work?)</li>
+<li><strong>Order Summary:</strong> Using the <code>orders</code> table from Section 5, write a query that returns each <code>user_id</code>, their <code>paid</code> order count, and their average <code>paid</code> order total (using <code>ROUND(AVG(...), 2)</code>), showing only users with at least 2 paid orders.</li>
+<li><strong>Safe Division:</strong> Write a <code>SELECT</code> expression using <code>NULLIF</code> that calculates <code>total_cents / quantity</code> without crashing if <code>quantity</code> is <code>0</code>.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 3, make sure you can answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I write <code>SELECT</code>, multi-row <code>INSERT ... RETURNING</code>, <code>UPDATE</code>, and <code>DELETE</code> safely with <code>WHERE</code>?</li>
+<li><input disabled="" type="checkbox"> Do I know how <code>=</code>, <code>&lt;&gt;</code>, <code>IN</code>, <code>BETWEEN</code>, <code>LIKE</code>/<code>ILIKE</code>, and <code>AND</code>/<code>OR</code> precedence work?</li>
+<li><input disabled="" type="checkbox"> Can I sort reliably across PostgreSQL and SQLite using <code>ORDER BY ... ASC/DESC NULLS FIRST/LAST</code>?</li>
+<li><input disabled="" type="checkbox"> Do I know why <code>OFFSET</code> slows down on deep pages and when <code>DISTINCT</code> vs. PostgreSQL <code>DISTINCT ON</code> is used?</li>
+<li><input disabled="" type="checkbox"> Can I explain the difference between <strong><code>WHERE</code></strong> (pre-grouping) and <strong><code>HAVING</code></strong> (post-grouping)?</li>
+<li><input disabled="" type="checkbox"> Do I know the difference between <code>COUNT(*)</code> and <code>COUNT(col)</code>, and how <code>FILTER (WHERE ...)</code> works?</li>
+<li><input disabled="" type="checkbox"> Can I explain <strong>Three-Valued Logic (<code>TRUE</code>, <code>FALSE</code>, <code>UNKNOWN</code>)</strong>, <code>IS NULL</code> vs. <code>= NULL</code>, <code>COALESCE</code>, and <code>NULLIF</code>?</li>
+<li><input disabled="" type="checkbox"> Can I recite the <strong>8-step SQL Logical Execution Order</strong> from <code>FROM</code> to <code>LIMIT</code>?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch03-joins.html">Chapter 3: Joins →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-09-sql-database-engineering/ch01-database-fundamentals.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-09-sql-database-engineering/ch03-joins.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-09-sql-database-engineering/ch01-database-fundamentals.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-09-sql-database-engineering/ch03-joins.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

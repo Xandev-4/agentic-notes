@@ -1,0 +1,1012 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 7: Modern Python Project Setup - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-7-modern-python-project-setup"><a class="header" href="#chapter-7-modern-python-project-setup">Chapter 7: Modern Python Project Setup</a></h1>
+<blockquote>
+<p><strong>Phase 0 — Python Environment and Development Foundations</strong>
+<em>From a messy folder of loose scripts to a clean, reproducible, industry-standard Python project.</em></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Imagine you decide to cook a quick meal for yourself. You might toss a cutting board on the counter, leave the spice jars open, and eyeball the salt. That works fine when you are cooking once for yourself.</p>
+<p>Now imagine you are opening a restaurant where five chefs share the same kitchen, health inspectors visit weekly, and every dish must taste identical whether it is cooked in New York or Tokyo. Suddenly, you need labeled shelves, a written recipe book, a standard list of ingredients, and a cleanup checklist before anyone leaves the kitchen.</p>
+<p>A professional Python project is that restaurant kitchen. Up until now, you may have written single <code>.py</code> files in a folder. In real-world software engineering, a project needs a predictable folder layout, a central configuration file (<code>pyproject.toml</code>), locked dependency versions so code works identically on every machine, safe handling of passwords and API keys, automated code formatting, and one-command shortcuts for testing.</p>
+<p>In this chapter, you will learn how modern Python projects are structured and configured from scratch using today’s community standards (PEPs, the <strong>PyPA</strong> — <em>Python Packaging Authority</em> — Packaging User Guide, <code>uv</code>, Ruff, and <code>pre-commit</code>).</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before diving into this chapter, you should be comfortable with:</p>
+<ul>
+<li><strong>Basic terminal navigation</strong> (<code>cd</code>, <code>mkdir</code>, <code>ls</code>, <code>pwd</code>) — covered in <a href="./ch05-terminal-fundamentals.html">Chapter 5: Terminal Fundamentals</a>.</li>
+<li><strong>Virtual environments and package managers</strong> (<code>venv</code>, <code>pip</code>, <code>uv</code>, PyPI) — covered in <a href="./ch06-packages-virtual-environments-package-managers.html">Chapter 6: Packages, Virtual Environments and Package Managers</a>.</li>
+<li><strong>What a Python module and package are</strong> (<code>.py</code> files, folders with <code>__init__.py</code>, <code>import</code> statements).</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-project-directory-structure-src-layout-vs-flat-layout"><a class="header" href="#31-project-directory-structure-src-layout-vs-flat-layout">3.1 Project Directory Structure: <code>src</code> Layout vs Flat Layout</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Think of organizing your house. A <strong>flat layout</strong> is like putting your clothes, shoes, tax documents, and groceries all on the living room table. Everything is right there when you walk in, which feels convenient at first — until you trip over your shoes while looking for a fork. A <strong><code>src</code> layout</strong> is like keeping your living room table clean (for bills, keys, and manuals) while storing your actual clothes neatly inside a closet labeled <code>src/</code>.</p>
+<p><strong>Technical Definition:</strong>
+In Python packaging (see the <a href="https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/">PyPA Packaging User Guide</a>), there are two common ways to organize a project’s folders:</p>
+<ol>
+<li>
+<p><strong>Flat Layout:</strong> Your package folder sits directly in the project root alongside <code>README.md</code>, <code>pyproject.toml</code>, and <code>tests/</code>.</p>
+<pre><code class="language-text">my-project/
+├── pyproject.toml
+├── README.md
+├── my_app/
+│   ├── __init__.py
+│   └── main.py
+└── tests/
+    └── test_main.py
+</code></pre>
+</li>
+<li>
+<p><strong><code>src</code> Layout (Recommended for Modern Projects):</strong> Your package folder lives inside a dedicated <code>src/</code> directory. Notice that <code>src/</code> itself does <strong>not</strong> have an <code>__init__.py</code> file — it is just a container folder, not a Python package.</p>
+<pre><code class="language-text">my-project/
+├── pyproject.toml
+├── README.md
+├── src/
+│   └── my_app/
+│       ├── __init__.py
+│       └── main.py
+└── tests/
+    └── test_main.py
+</code></pre>
+</li>
+</ol>
+<p><strong>Why is the <code>src</code> layout recommended?</strong>
+How Python populates <code>sys.path</code> (the list of folders Python searches for imports) depends on how you launch it:</p>
+<ul>
+<li><strong><code>python</code> (interactive REPL) or <code>python -m &lt;module&gt;</code>:</strong> Python prepends <code>""</code> (your current working directory, CWD) to <code>sys.path</code> unless <code>-P</code> or <code>PYTHONSAFEPATH=1</code> is set.</li>
+<li><strong><code>python script.py</code>:</strong> Python prepends the <em>script’s directory</em> (not CWD) to <code>sys.path</code>.</li>
+<li><strong><code>pytest</code>:</strong> Manages <code>sys.path</code> itself, defaulting to <code>--import-mode=prepend</code> (which prepends test/root paths as needed).</li>
+</ul>
+<p>Because of this:</p>
+<ul>
+<li>With a <strong>flat layout</strong>, running <code>python</code> or <code>pytest</code> from the project root lets Python see <code>my_app/</code> directly on disk and import it — <strong>even if you forgot to install your package or broke your <code>pyproject.toml</code> packaging config</strong>. Your tests pass locally, and then everything crashes when a user installs your package!</li>
+<li>With a <strong><code>src</code> layout</strong>, <code>my_app/</code> is hidden inside <code>src/</code>, so Python <strong>cannot</strong> accidentally import it from the root directory. You are forced to install the package into your virtual environment (usually as an <em>editable install</em>, covered in Section 3.12). Your tests therefore test the <em>installed</em> package, catching packaging bugs early and keeping the project root clean.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph Flat["Flat Layout (Risky)"]
+        F1["pytest from root"] --&gt; F2["sys.path includes CWD"]
+        F2 --&gt; F3["Imports local my_app/ directly"]
+        F3 --&gt; F4["Packaging bugs hidden"]
+    end
+    subgraph Src["src Layout (Recommended)"]
+        S1["pytest from root"] --&gt; S2["my_app/ hidden in src/"]
+        S2 --&gt; S3["Must install package in .venv"]
+        S3 --&gt; S4["Tests verify installed package"]
+    end
+</code></pre>
+<hr>
+<h3 id="32-pyprojecttoml-metadata-name-version-requires-python-dependencies"><a class="header" href="#32-pyprojecttoml-metadata-name-version-requires-python-dependencies">3.2 <code>pyproject.toml</code> Metadata: <code>name</code>, <code>version</code>, <code>requires-python</code>, <code>dependencies</code></a></h3>
+<p><strong>Everyday Analogy:</strong>
+<code>pyproject.toml</code> is your project’s <strong>passport and nutrition label</strong> combined. Just as a food box lists the product name, batch version, allergy warnings, and exact ingredients on one standardized label, <code>pyproject.toml</code> tells every Python tool who your project is, which Python version it needs, and which libraries it depends on.</p>
+<p><strong>Technical Definition:</strong>
+Introduced by <strong>PEP 518</strong> and expanded by <strong>PEP 621</strong>, <code>pyproject.toml</code> is the single, standardized configuration file for Python projects, written in <strong>TOML</strong> (<em>Tom’s Obvious, Minimal Language</em> — a clean <code>key = value</code> format).</p>
+<p>Inside the <code>[project]</code> table, four core metadata fields appear in almost every project:</p>
+<pre><code class="language-toml">[project]
+name = "weather-cli"
+version = "0.1.0"
+requires-python = "&gt;=3.12"
+dependencies = [
+    "httpx&gt;=0.27.0",
+    "rich&gt;=13.9.0",
+]
+</code></pre>
+<p>Let’s break down each field:</p>
+<ul>
+<li><strong><code>name</code></strong>: The <strong>distribution name</strong> of your project (how it would appear on PyPI or in <code>pip list</code>). Per PEP 503, names are case-insensitive and hyphens/underscores/dots are treated as equivalent (e.g., <code>weather-cli</code> is standard for the project name, while the Python folder you <code>import</code> uses underscores: <code>weather_cli</code>).</li>
+<li><strong><code>version</code></strong>: The release version of your project, following <strong>PEP 440</strong> (most commonly <strong>Semantic Versioning</strong>: <code>MAJOR.MINOR.PATCH</code>, like <code>0.1.0</code>).
+<ul>
+<li><code>MAJOR</code>: breaking changes</li>
+<li><code>MINOR</code>: new features that stay backwards-compatible</li>
+<li><code>PATCH</code>: backwards-compatible bug fixes</li>
+</ul>
+</li>
+<li><strong><code>requires-python</code></strong>: A version constraint telling <code>pip</code> or <code>uv</code> the minimum (or range of) Python interpreter versions your code supports (e.g., <code>"&gt;=3.12"</code>). If someone tries to install your project on Python 3.9, the installer refuses cleanly instead of crashing with syntax errors later.</li>
+<li><strong><code>dependencies</code></strong>: A list of external packages your project <strong>needs at runtime</strong> to function, written using <strong>PEP 508</strong> dependency specifiers (e.g., <code>"rich&gt;=13.9.0"</code> means version <code>13.9.0</code> or higher).</li>
+</ul>
+<p><strong>Bonus sections you will see in <code>pyproject.toml</code>:</strong></p>
+<ul>
+<li><strong><code>[build-system]</code></strong> (PEP 517 / PEP 518): Tells tools <em>which</em> builder packages your code (for example, <code>hatchling</code> or <code>setuptools</code>).</li>
+<li><strong><code>[dependency-groups]</code></strong> (PEP 735): Lists tools developers need while working on the project (like <code>pytest</code> and <code>ruff</code>), without forcing end users to install them.</li>
+</ul>
+<hr>
+<h3 id="33-entry-points-and-projectscripts"><a class="header" href="#33-entry-points-and-projectscripts">3.3 Entry Points and <code>[project.scripts]</code></a></h3>
+<p><strong>Everyday Analogy:</strong>
+Imagine buying a new TV. You do not open the back panel and touch two copper wires together every time you want to turn it on — you press the <strong>Power</strong> button on the remote. An <strong>entry point</strong> is that remote-control button for your Python code.</p>
+<p><strong>Technical Definition:</strong>
+Normally, to run a Python module, you might type <code>python -m weather_cli.cli</code>. With <code>[project.scripts]</code> in <code>pyproject.toml</code> (standardized by <strong>PEP 621</strong>), you can register friendly terminal commands that point directly to a Python function:</p>
+<pre><code class="language-toml">[project.scripts]
+weather = "weather_cli.cli:main"
+</code></pre>
+<p>Read <code>"weather_cli.cli:main"</code> from left to right:</p>
+<ol>
+<li><code>weather_cli.cli</code> — the Python module (<code>src/weather_cli/cli.py</code>).</li>
+<li><code>:</code> — separates the module path from the function/object name.</li>
+<li><code>main</code> — the function inside <code>cli.py</code> to call when the user types <code>weather</code> in the terminal.</li>
+</ol>
+<p>Once the package is installed, typing <code>weather</code> anywhere inside that virtual environment automatically runs <code>main()</code>.</p>
+<hr>
+<h3 id="34-python-version-pinning-python-version-requires-python"><a class="header" href="#34-python-version-pinning-python-version-requires-python">3.4 Python Version Pinning (<code>.python-version</code>, <code>requires-python</code>)</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Imagine hiring a chef.</p>
+<ul>
+<li><strong><code>requires-python</code></strong> in <code>pyproject.toml</code> is the <strong>job posting</strong>: <em>“Must know how to cook with at least Oven Model 3.12 or newer.”</em></li>
+<li><strong><code>.python-version</code></strong> is the <strong>exact oven installed in your restaurant kitchen</strong>: <em>“Today, this kitchen runs on Oven 3.13.2.”</em></li>
+</ul>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong><code>requires-python</code></strong> (in <code>pyproject.toml</code>): Declares the <strong>compatible range</strong> of Python versions for anyone who installs your library or app (e.g., <code>"&gt;=3.12"</code>).</li>
+<li><strong><code>.python-version</code></strong>: A plain-text file at the root of your project containing a single line, such as:
+<pre><code class="language-text">3.13
+</code></pre>
+or a full patch version like <code>3.13.2</code>.</li>
+</ul>
+<p>Tools like <strong><code>uv</code></strong>, <strong><code>pyenv</code></strong>, <strong><code>mise</code></strong>, and <strong><code>asdf</code></strong> automatically read <code>.python-version</code> when you enter the project directory. When a teammate clones your repository and runs <code>uv sync</code>, <code>uv</code> checks <code>.python-version</code>, downloads Python 3.13 if needed, and builds the virtual environment with that exact version — eliminating <em>“Well, it worked on my Python 3.13, why did it break on your Python 3.10?”</em></p>
+<hr>
+<h3 id="35-lock-files-and-reproducibility"><a class="header" href="#35-lock-files-and-reproducibility">3.5 Lock Files and Reproducibility</a></h3>
+<p><strong>Everyday Analogy:</strong>
+<code>pyproject.toml</code> is like a <strong>grocery shopping list</strong>: <em>“1 carton of milk, 1 loaf of bread.”</em> If you send two friends to different stores on different days, one might buy almond milk and sourdough, while the other buys whole milk and rye.</p>
+<p>A <strong>lock file</strong> (<code>uv.lock</code>, <code>poetry.lock</code>, <code>pdm.lock</code>, or the standardized <strong>PEP 751</strong> <code>pylock.toml</code>) is the <strong>exact store receipt</strong>: <em>“Brand X Whole Milk, 1 Gallon, Barcode #849201, Batch #44.”</em> Every single ingredient — including ingredients inside other ingredients — is recorded down to its exact version and cryptographic fingerprint.</p>
+<p><strong>Technical Definition:</strong>
+Suppose your <code>pyproject.toml</code> says <code>"httpx&gt;=0.27.0"</code>. Today, <code>httpx</code> might be at <code>0.28.1</code>, and <code>httpx</code> itself depends on <code>anyio</code>, <code>certifi</code>, and <code>httpcore</code>. Next month, <code>httpcore</code> might release an update that subtly changes behavior.</p>
+<p>A <strong>lock file</strong>:</p>
+<ol>
+<li>Resolves your entire dependency tree (both <strong>direct</strong> dependencies you asked for and <strong>transitive</strong> dependencies that your dependencies asked for).</li>
+<li>Records the <strong>exact version</strong> of every package (e.g., <code>0.28.1</code>, not <code>&gt;=0.27.0</code>).</li>
+<li>Stores <strong>SHA-256 cryptographic hashes</strong> for every wheel/source file to guarantee the downloaded file has not been tampered with.</li>
+</ol>
+<p><strong>Golden Rule:</strong></p>
+<ul>
+<li>For <strong>applications</strong> (web backends, CLIs, data pipelines): <strong>Always commit your lock file (<code>uv.lock</code>) to Git</strong> so every developer, CI server, and production container installs the exact same bytes.</li>
+</ul>
+<hr>
+<h3 id="36-gitignore-for-python-projects"><a class="header" href="#36-gitignore-for-python-projects">3.6 <code>.gitignore</code> for Python Projects</a></h3>
+<p><strong>Everyday Analogy:</strong>
+When you move to a new apartment, you pack your furniture and clothes, but you do <strong>not</strong> pack your trash can, yesterday’s takeout boxes, or the keys to your old mailbox. <code>.gitignore</code> is your <strong>“Do Not Pack” list</strong> for Git.</p>
+<p><strong>Technical Definition:</strong>
+<code>.gitignore</code> is a plain-text file at the root of your repository telling Git which files and folders should never be tracked or uploaded to GitHub/GitLab.</p>
+<p>In Python projects, you <strong>must ignore</strong>:</p>
+<ul>
+<li><strong>Virtual environments</strong> (<code>.venv/</code>, <code>venv/</code>): Huge folders containing thousands of files tied to your specific OS. Teammates recreate <code>.venv</code> from <code>pyproject.toml</code> and <code>uv.lock</code>.</li>
+<li><strong>Bytecode caches</strong> (<code>__pycache__/</code>, <code>*.py[cod]</code>): Compiled <code>.pyc</code> files CPython generates automatically when running code.</li>
+<li><strong>Secrets and local config</strong> (<code>.env</code>, <code>.env.local</code>): Passwords, API keys, and database URLs. <strong>Never commit secrets to Git!</strong></li>
+<li><strong>Build &amp; test artifacts</strong> (<code>dist/</code>, <code>build/</code>, <code>*.egg-info/</code>, <code>.pytest_cache/</code>, <code>.ruff_cache/</code>, <code>.coverage</code>, <code>htmlcov/</code>): Generated outputs that can be rebuilt anytime.</li>
+<li><strong>OS &amp; editor clutter</strong> (<code>.DS_Store</code>, <code>Thumbs.db</code>): Files created by macOS or Windows Explorer.</li>
+</ul>
+<hr>
+<h3 id="37-environment-configuration-env-python-dotenv-pydantic-settings"><a class="header" href="#37-environment-configuration-env-python-dotenv-pydantic-settings">3.7 Environment Configuration (<code>.env</code>, <code>python-dotenv</code>, <code>pydantic-settings</code>)</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Imagine writing a public cookbook. You share the ingredients and cooking steps with the world, <strong>but you never print your personal credit card PIN inside the cookbook</strong>. Sensitive or machine-specific settings belong in a private envelope kept on your own desk.</p>
+<p><strong>Technical Definition:</strong>
+Following the <a href="https://12factor.net/config">Twelve-Factor App</a> methodology (a widely used set of 12 best practices for building reliable, portable apps and services), configuration that changes between environments (local laptop vs. staging vs. production) — especially <strong>secrets</strong> like <code>DATABASE_URL</code> or <code>OPENAI_API_KEY</code> — should live in <strong>environment variables</strong>, never hardcoded in <code>.py</code> files.</p>
+<p>Three tools work together here:</p>
+<ol>
+<li>
+<p><strong><code>.env</code> file (Local Development Only):</strong>
+A simple <code>KEY=VALUE</code> file in your project root (listed in <code>.gitignore</code>!). You also commit a safe template called <code>.env.example</code> with fake placeholder values so teammates know which variables are required.</p>
+<pre><code class="language-ini"># .env (NEVER commit this file!)
+APP_ENV=development
+DEBUG=true
+DATABASE_URL=postgresql://localhost:5432/mydb
+API_KEY=super-secret-key-123
+</code></pre>
+</li>
+<li>
+<p><strong><code>python-dotenv</code> (Simple Loader):</strong>
+Python does not read <code>.env</code> files automatically. The <code>python-dotenv</code> library reads <code>.env</code> and loads its values into <code>os.environ</code>:</p>
+<pre><code class="language-python">import os
+from dotenv import load_dotenv
+
+load_dotenv()  # Reads .env into environment variables
+api_key = os.getenv("API_KEY")
+</code></pre>
+<p><em>Limitation:</em> Everything from <code>os.getenv()</code> comes back as a plain string (<code>"true"</code> instead of boolean <code>True</code>), and if you forget a variable, you might only notice when the app crashes 10 minutes later.</p>
+</li>
+<li>
+<p><strong><code>pydantic-settings</code> (Production-Grade, Type-Safe Config):</strong>
+Built on top of Pydantic, <code>pydantic-settings</code> lets you define a Python class describing your expected configuration. It automatically reads environment variables <em>and</em> <code>.env</code> files, converts types (<code>"true"</code> → <code>True</code>, <code>"8000"</code> → <code>8000</code>), and <strong>validates everything on startup</strong> (failing fast with a clear error if <code>API_KEY</code> is missing).</p>
+<pre><code class="language-python">from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+# Note: Classes and inheritance are covered in full in Phase 2 — just follow this pattern for now.
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
+
+    app_env: str = "development"
+    debug: bool = False
+    port: int = 8000
+    api_key: str  # Required! App refuses to start if missing.
+
+
+settings = Settings()
+</code></pre>
+</li>
+</ol>
+<hr>
+<h3 id="38-editorconfig-editorconfig"><a class="header" href="#38-editorconfig-editorconfig">3.8 EditorConfig (<code>.editorconfig</code>)</a></h3>
+<p><strong>Everyday Analogy:</strong>
+If five authors co-write a book, you agree beforehand: <em>“Everyone uses 12-point font, single spacing, and starts each chapter on a new page.”</em> Otherwise, the manuscript turns into an unreadable patchwork.</p>
+<p><strong>Technical Definition:</strong>
+<strong>EditorConfig</strong> is an editor-agnostic standard (<code>.editorconfig</code> file at the project root) supported natively or via plugins by VS Code, PyCharm, Vim, Neovim, Zed, and Sublime Text.</p>
+<p>It enforces basic text-file formatting rules <em>as you type and save</em>:</p>
+<ul>
+<li>Spaces vs. tabs (<code>indent_style = space</code>)</li>
+<li>Indent width (<code>indent_size = 4</code> for Python per PEP 8; <code>2</code> for TOML/YAML/JSON)</li>
+<li>Line endings (<code>end_of_line = lf</code> — prevents <code>CRLF</code> vs. <code>LF</code> conflicts in Git; Windows historically uses <strong>CRLF</strong> / Carriage Return + Line Feed <code>\r\n</code>, while macOS and Linux use <strong>LF</strong> / Line Feed <code>\n</code>)</li>
+<li>Character encoding (<code>charset = utf-8</code>)</li>
+<li>Clean file endings (<code>trim_trailing_whitespace = true</code>, <code>insert_final_newline = true</code>)</li>
+</ul>
+<hr>
+<h3 id="39-ruff-lint-and-format-introduction"><a class="header" href="#39-ruff-lint-and-format-introduction">3.9 Ruff (Lint and Format) Introduction</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Think of <strong>Ruff</strong> as an ultra-fast copyeditor and typesetter for your code:</p>
+<ul>
+<li><strong>Linting (<code>ruff check</code>)</strong> is the <strong>copyeditor</strong>: It spots grammar mistakes, unused variables, forgotten imports, and subtle bugs (<em>“Hey, you imported <code>os</code> on line 1, but never used it!”</em>).</li>
+<li><strong>Formatting (<code>ruff format</code>)</strong> is the <strong>typesetter</strong>: It makes every file look clean and uniform — consistent quotes, clean line wrapping, and proper spacing — so you never waste time arguing about style in code reviews.</li>
+</ul>
+<p><strong>Technical Definition:</strong>
+<strong>Ruff</strong> (by Astral, the creators of <code>uv</code>) is an extremely fast Python linter and code formatter written in Rust. It replaces older, slower multi-tool setups (<code>flake8</code> + <code>isort</code> + <code>black</code> + <code>pyupgrade</code>) with a single tool configured in <code>pyproject.toml</code>:</p>
+<pre><code class="language-toml">[tool.ruff]
+line-length = 88
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+</code></pre>
+<p>What those Ruff rule codes mean:</p>
+<ul>
+<li><code>E</code> — <strong>pycodestyle</strong> style errors (like bad indentation or spacing)</li>
+<li><code>F</code> — <strong>Pyflakes</strong> logic checks (unused imports, undefined variables)</li>
+<li><code>I</code> — <strong>isort</strong> import sorting (groups and alphabetizes <code>import</code> statements)</li>
+<li><code>UP</code> — <strong>pyupgrade</strong> (modernizes older Python syntax automatically)</li>
+<li><code>B</code> — <strong>flake8-bugbear</strong> (catches common bugs and design gotchas)</li>
+</ul>
+<p>Key commands:</p>
+<ul>
+<li><code>ruff check .</code> — Scan all files for lint issues.</li>
+<li><code>ruff check --fix .</code> — Automatically fix safe lint issues (like sorting or removing unused imports).</li>
+<li><code>ruff format .</code> — Format all Python files cleanly.</li>
+<li><code>ruff format --check .</code> — Check formatting without modifying files (great for CI).</li>
+</ul>
+<hr>
+<h3 id="310-pre-commit-introduction"><a class="header" href="#310-pre-commit-introduction">3.10 <code>pre-commit</code> Introduction</a></h3>
+<p><strong>Everyday Analogy:</strong>
+<code>pre-commit</code> is like <strong>airport security before boarding a plane</strong>. You cannot board the flight (<code>git commit</code>) until your bags pass through the scanner. If you accidentally left a water bottle in your bag (or unformatted code, or a secret key), security stops you <em>before</em> you take off.</p>
+<p><strong>Technical Definition:</strong>
+<strong><code>pre-commit</code></strong> is a framework for managing Git <strong>hook</strong> scripts. You list checks in a <code>.pre-commit-config.yaml</code> file, and every time you run <code>git commit</code>, <code>pre-commit</code> automatically runs those checks on the files you are about to commit:</p>
+<ul>
+<li>Checking for trailing whitespace or broken TOML/YAML syntax</li>
+<li>Blocking accidentally large files or private keys</li>
+<li>Running <code>ruff check</code> and <code>ruff format</code></li>
+</ul>
+<p>If any hook fails (or auto-fixes a file), the commit is aborted so you can review the fix, <code>git add</code> the updated file, and commit cleanly.</p>
+<blockquote>
+<p><strong>Git &amp; <code>pre-commit</code> in 60 Seconds:</strong></p>
+<ol>
+<li>Initialize Git once per project: <code>git init</code></li>
+<li>Install the Git hook once per clone: <code>uv run pre-commit install</code></li>
+<li>Stage your files as usual: <code>git add .</code></li>
+<li>Commit: <code>git commit -m "feat: initial setup"</code> — <code>pre-commit</code> runs automatically! If it auto-fixes formatting, just run <code>git add .</code> and <code>git commit</code> again.</li>
+</ol>
+</blockquote>
+<hr>
+<h3 id="311-task-runners-makefile-just-nox-uv-run"><a class="header" href="#311-task-runners-makefile-just-nox-uv-run">3.11 Task Runners (<code>Makefile</code>, <code>just</code>, <code>nox</code>, <code>uv run</code>)</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Instead of dialing a 14-digit international phone number every time you call your friend, you save it as <strong>Speed Dial #1</strong>. Task runners give your project short, memorable commands (<code>make check</code> or <code>just test</code>) instead of forcing you to type long chains of flags.</p>
+<p><strong>Technical Definition:</strong>
+Here are the four most common ways Python projects run tasks:</p>
+<ol>
+<li>
+<p><strong><code>uv run</code> (Environment Runner):</strong>
+Runs any command inside your project’s managed <code>.venv</code> without needing to manually activate it first (<code>source .venv/bin/activate</code> on macOS/Linux, or <code>.venv\Scripts\Activate.ps1</code> in Windows PowerShell):</p>
+<pre><code class="language-bash">uv run pytest
+uv run ruff check .
+</code></pre>
+</li>
+<li>
+<p><strong><code>Makefile</code> (Classic Unix Task Runner):</strong>
+Built into macOS and Linux (and available via WSL/Git Bash on Windows). Uses a file named <code>Makefile</code>.
+<em>Watch out:</em> <code>Makefile</code> recipes <strong>must</strong> be indented with a real <strong>Tab</strong> character, not spaces! Use <code>.PHONY</code> so <code>make</code> knows targets like <code>test</code> are commands, not filenames.</p>
+</li>
+<li>
+<p><strong><code>just</code> (<code>justfile</code> — Modern Alternative to <code>make</code>):</strong>
+A cross-platform command runner written in Rust. Looks like <code>Makefile</code>, but fixes its quirks: works with spaces or tabs, needs no <code>.PHONY</code>, natively loads <code>.env</code> files, and lists available commands cleanly with <code>just --list</code>.</p>
+</li>
+<li>
+<p><strong><code>nox</code> (<code>noxfile.py</code> — Multi-Version Test Runner):</strong>
+A Python-based automation tool written in pure Python (<code>noxfile.py</code>). Unlike <code>make</code> or <code>just</code>, <code>nox</code> specializes in creating fresh, isolated virtual environments to test your code across <strong>multiple Python versions</strong> (e.g., running <code>pytest</code> on both Python 3.12 and Python 3.13).</p>
+</li>
+</ol>
+<hr>
+<h3 id="312-editable-installs-pip-install--e-uv-sync"><a class="header" href="#312-editable-installs-pip-install--e-uv-sync">3.12 Editable Installs (<code>pip install -e</code>, <code>uv sync</code>)</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Suppose you are writing a book.</p>
+<ul>
+<li>A <strong>normal install</strong> (<code>pip install .</code>) is like <strong>printing a hardcover copy</strong> and putting it on a shelf. If you fix a typo in your rough draft on your computer, the printed hardcover on the shelf still has the typo until you print a brand-new book.</li>
+<li>An <strong>editable install</strong> (<code>pip install -e .</code> or <code>uv sync</code>) is like putting a <strong>live tablet link</strong> on the shelf that points directly to your rough draft. Every time you edit a word in <code>src/</code>, the book on the shelf updates <strong>instantly</strong> with zero reprinting!</li>
+</ul>
+<p><strong>Technical Definition:</strong>
+When you install a package normally, <code>pip</code> copies your code into <code>.venv/lib/pythonX.Y/site-packages/my_app/</code>. If you edit <code>src/my_app/cli.py</code>, Python ignores your edits because it is running the copy inside <code>site-packages/</code>.</p>
+<p>An <strong>editable install</strong> (standardized by <strong>PEP 660</strong>) installs a tiny pointer/hook inside <code>site-packages/</code> that redirects imports straight to your <code>src/</code> folder:</p>
+<ul>
+<li><strong>With <code>pip</code> (<code>pip &gt;= 25.1</code>):</strong>
+<pre><code class="language-bash">python -m pip install -e . --group dev
+</code></pre>
+(The <code>-e</code> stands for <em>editable</em>, <code>.</code> means “the project in the current directory”, and <code>--group dev</code> installs the <code>[dependency-groups]</code> <code>dev</code> tools.)
+<ul>
+<li><strong>Why <code>--group dev</code> instead of <code>".[dev]"</code>?</strong> <code>".[dev]"</code> installs <strong>optional runtime extras</strong> defined under <code>[project.optional-dependencies]</code> (features end users can opt into, like <code>pip install mypkg[postgres]</code>). By contrast, <code>--group dev</code> installs <strong>PEP 735 <code>[dependency-groups]</code></strong> (developer-only tools like <code>pytest</code> and <code>ruff</code>), which requires <code>pip &gt;= 25.1</code>. On older <code>pip</code>, run <code>python -m pip install -e . pytest ruff</code> instead.</li>
+</ul>
+</li>
+<li><strong>With <code>uv</code>:</strong>
+<pre><code class="language-bash">uv sync
+</code></pre>
+<code>uv sync</code> automatically creates <code>.venv</code> if missing, installs all dependencies (including <code>[dependency-groups]</code> <code>dev</code>) from <code>uv.lock</code>, <strong>and</strong> installs your current project in editable mode by default!</li>
+</ul>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>Let’s trace what actually happens on your computer when you set up and run a modern <code>src</code>-layout Python project with <code>uv</code>:</p>
+<pre><code class="language-text">1. You run `uv sync` in `my-project/`
+   ├── Reads `.python-version` ──▶ Picks/downloads Python 3.13
+   ├── Reads `pyproject.toml`  ──▶ Sees name, dependencies, dev group, build-system
+   ├── Reads/writes `uv.lock`  ──▶ Resolves exact versions + SHA-256 hashes
+   ├── Creates `.venv/`        ──▶ Installs Python 3.13 + external packages into site-packages/
+   ├── PEP 660 editable hook   ──▶ Drops `_weather_cli.pth` / finder in `.venv/.../site-packages/`
+   │                               pointing back to `/path/to/my-project/src/`
+   └── Entry point script      ──▶ Creates `.venv/bin/weather` wrapper calling `weather_cli.cli:main`
+
+2. You run `uv run weather --city Tokyo`
+   ├── `uv` activates `.venv/` in a subprocess
+   ├── Shell executes `.venv/bin/weather`
+   ├── Wrapper imports `weather_cli.cli` (resolved via PEP 660 hook -&gt; `src/weather_cli/cli.py`!)
+   ├── `pydantic-settings` reads `.env` + OS environment variables &amp; validates types
+   └── `main()` executes and prints the result!
+</code></pre>
+<p>Notice how <strong>all twelve concepts</strong> fit together into one seamless pipeline:</p>
+<ul>
+<li><code>.python-version</code> + <code>uv.lock</code> guarantee identical environments.</li>
+<li><code>src/</code> layout + PEP 660 editable install guarantee imports work cleanly without root-directory accidents.</li>
+<li><code>[project.scripts]</code> wires your terminal command to your Python function.</li>
+<li><code>.env</code> + <code>pydantic-settings</code> keep secrets out of Git (<code>.gitignore</code>) and validate config safely.</li>
+<li><code>.editorconfig</code>, <code>ruff</code>, <code>pre-commit</code>, and <code>just</code>/<code>make</code> keep code clean before it ever reaches GitHub.</li>
+</ul>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<p>Let’s build a complete, real-world mini project called <strong><code>weather-cli</code></strong> using every single file and tool from this chapter.</p>
+<h3 id="step-1-create-the-src-layout-directory-structure"><a class="header" href="#step-1-create-the-src-layout-directory-structure">Step 1: Create the <code>src</code>-Layout Directory Structure</a></h3>
+<p><strong>macOS / Linux (Bash/Zsh):</strong></p>
+<pre><code class="language-bash">mkdir weather-cli
+cd weather-cli
+mkdir -p src/weather_cli tests
+touch pyproject.toml .python-version .gitignore .editorconfig .env.example .pre-commit-config.yaml justfile README.md
+touch src/weather_cli/__init__.py src/weather_cli/config.py src/weather_cli/cli.py
+touch tests/test_cli.py
+</code></pre>
+<p><strong>Windows (PowerShell):</strong></p>
+<pre><code class="language-powershell">mkdir weather-cli
+cd weather-cli
+mkdir src\weather_cli, tests
+New-Item -ItemType File pyproject.toml, .python-version, .gitignore, .editorconfig, .env.example, .pre-commit-config.yaml, justfile, README.md
+New-Item -ItemType File src\weather_cli\__init__.py, src\weather_cli\config.py, src\weather_cli\cli.py, tests\test_cli.py
+</code></pre>
+<p>Your directory tree should look like this:</p>
+<pre><code class="language-text">weather-cli/
+├── .editorconfig
+├── .env.example
+├── .gitignore
+├── .pre-commit-config.yaml
+├── .python-version
+├── README.md
+├── justfile
+├── pyproject.toml
+├── src/
+│   └── weather_cli/
+│       ├── __init__.py
+│       ├── cli.py
+│       └── config.py
+└── tests/
+    └── test_cli.py
+</code></pre>
+<h3 id="step-2-pin-python-version-python-version"><a class="header" href="#step-2-pin-python-version-python-version">Step 2: Pin Python Version (<code>.python-version</code>)</a></h3>
+<pre><code class="language-text">3.13
+</code></pre>
+<h3 id="step-3-write-pyprojecttoml"><a class="header" href="#step-3-write-pyprojecttoml">Step 3: Write <code>pyproject.toml</code></a></h3>
+<pre><code class="language-toml">[project]
+name = "weather-cli"
+version = "0.1.0"
+description = "A clean modern Python CLI example"
+readme = "README.md"
+requires-python = "&gt;=3.12"
+dependencies = [
+    "pydantic-settings&gt;=2.7.0",
+    "rich&gt;=13.9.0",
+]
+
+[project.scripts]
+weather = "weather_cli.cli:main"
+
+[dependency-groups]
+dev = [
+    "pre-commit&gt;=4.0.0",
+    "pytest&gt;=8.3.0",
+    "ruff&gt;=0.9.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/weather_cli"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+</code></pre>
+<h3 id="step-4-add-gitignore-and-editorconfig"><a class="header" href="#step-4-add-gitignore-and-editorconfig">Step 4: Add <code>.gitignore</code> and <code>.editorconfig</code></a></h3>
+<p><strong><code>.gitignore</code></strong>:</p>
+<pre><code class="language-gitignore"># Virtual environments
+.venv/
+venv/
+
+# Python bytecode &amp; caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environment variables &amp; secrets
+.env
+.env.local
+.env.*.local
+
+# Build &amp; distribution artifacts
+build/
+dist/
+*.egg-info/
+
+# Coverage &amp; OS files
+.coverage
+htmlcov/
+.DS_Store
+Thumbs.db
+</code></pre>
+<p><strong><code>.editorconfig</code></strong>:</p>
+<pre><code class="language-ini">root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{toml,yml,yaml,json}]
+indent_size = 2
+
+[Makefile]
+indent_style = tab
+</code></pre>
+<h3 id="step-5-configure-environment-variables-envexample--configpy"><a class="header" href="#step-5-configure-environment-variables-envexample--configpy">Step 5: Configure Environment Variables (<code>.env.example</code> &amp; <code>config.py</code>)</a></h3>
+<p><strong><code>.env.example</code></strong> (safe to commit):</p>
+<pre><code class="language-ini">WEATHER_DEFAULT_CITY=London
+WEATHER_UNITS=metric
+WEATHER_API_KEY=replace-with-your-key
+</code></pre>
+<p>Create your local <strong><code>.env</code></strong> (ignored by Git):</p>
+<pre><code class="language-bash">cp .env.example .env
+</code></pre>
+<p><strong><code>src/weather_cli/config.py</code></strong>:</p>
+<pre><code class="language-python">from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+# Note: Classes and inheritance are covered in full in Phase 2 — just follow this pattern for now.
+class Settings(BaseSettings):
+    """Application settings loaded from environment variables and .env."""
+
+    model_config = SettingsConfigDict(
+        env_prefix="WEATHER_",
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    default_city: str = "London"
+    units: str = "metric"
+    api_key: str = "demo-key"
+</code></pre>
+<h3 id="step-6-write-the-cli-and-a-test"><a class="header" href="#step-6-write-the-cli-and-a-test">Step 6: Write the CLI and a Test</a></h3>
+<p><strong><code>src/weather_cli/cli.py</code></strong>:</p>
+<pre><code class="language-python">import sys
+from rich.console import Console
+from weather_cli.config import Settings
+
+console = Console()
+
+
+def main() -&gt; None:
+    """Entry point registered under [project.scripts]."""
+    settings = Settings()
+    city = sys.argv[1] if len(sys.argv) &gt; 1 else settings.default_city
+    console.print(
+        f"[bold cyan]Checking weather for {city}[/bold cyan] "
+        f"(units: {settings.units})"
+    )
+</code></pre>
+<p><strong><code>tests/test_cli.py</code></strong>:</p>
+<pre><code class="language-python">from weather_cli.config import Settings
+
+
+def test_default_settings(monkeypatch) -&gt; None:
+    # Note: pytest and fixtures like `monkeypatch` are taught in full in Phases 1–6 — just follow the pattern for now.
+    monkeypatch.setenv("WEATHER_DEFAULT_CITY", "Tokyo")
+    settings = Settings(_env_file=None)
+    assert settings.default_city == "Tokyo"
+    assert settings.units == "metric"
+</code></pre>
+<h3 id="step-7-add-pre-commit-and-a-task-runner-justfile"><a class="header" href="#step-7-add-pre-commit-and-a-task-runner-justfile">Step 7: Add <code>pre-commit</code> and a Task Runner (<code>justfile</code>)</a></h3>
+<p><strong><code>.pre-commit-config.yaml</code></strong>:</p>
+<pre><code class="language-yaml">repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-toml
+      - id: check-yaml
+      - id: detect-private-key
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.9.0
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+</code></pre>
+<p><strong><code>justfile</code></strong>:</p>
+<pre><code class="language-just"># List available commands
+default:
+    @just --list
+
+# Sync dependencies and create/update .venv
+sync:
+    uv sync
+
+# Run linter and formatter checks
+lint:
+    uv run ruff check .
+    uv run ruff format --check .
+
+# Auto-fix lint issues and format code
+format:
+    uv run ruff check --fix .
+    uv run ruff format .
+
+# Run test suite
+test:
+    uv run pytest
+
+# Run all quality checks
+check: lint test
+</code></pre>
+<h3 id="step-8-sync-lock-and-run"><a class="header" href="#step-8-sync-lock-and-run">Step 8: Sync, Lock, and Run!</a></h3>
+<pre><code class="language-bash"># 1. Create .venv, generate uv.lock, and perform an editable install
+uv sync
+
+# 2. Run your new CLI entry point
+uv run weather Tokyo
+
+# 3. Run tests and linting
+uv run pytest
+uv run ruff check .
+uv run ruff format --check .
+</code></pre>
+<p><em>(If you are using <code>venv</code> + <code>pip</code> instead of <code>uv</code>:)</em></p>
+<ul>
+<li><strong>macOS / Linux:</strong> <code>python3 -m venv .venv &amp;&amp; source .venv/bin/activate &amp;&amp; python -m pip install -e . --group dev</code></li>
+<li><strong>Windows (PowerShell):</strong> <code>python -m venv .venv; .venv\Scripts\Activate.ps1; python -m pip install -e . --group dev</code></li>
+<li><em>(Requires <code>pip &gt;= 25.1</code> for <code>--group dev</code>; on older <code>pip</code>, run <code>python -m pip install -e . pre-commit pytest ruff</code>.) Then run <code>weather Tokyo</code>.</em></li>
+</ul>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li>
+<p><strong>Putting <code>__init__.py</code> inside <code>src/</code></strong></p>
+<ul>
+<li><em>Mistake:</em> Creating <code>src/__init__.py</code>.</li>
+<li><em>Why it breaks:</em> It turns <code>src</code> itself into a Python package, forcing ugly imports like <code>import src.weather_cli</code>. Only the folder <em>inside</em> <code>src/</code> (<code>src/weather_cli/</code>) should have <code>__init__.py</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Committing <code>.venv/</code> or <code>.env</code> to Git</strong></p>
+<ul>
+<li><em>Mistake:</em> Running <code>git add .</code> before creating <code>.gitignore</code>.</li>
+<li><em>Why it breaks:</em> <code>.venv/</code> bloats your repository with thousands of OS-specific files, and <code>.env</code> leaks your API keys and database passwords permanently into Git history!</li>
+</ul>
+</li>
+<li>
+<p><strong>Forgetting to run <code>uv sync</code> or <code>pip install -e .</code> in a <code>src</code> layout</strong></p>
+<ul>
+<li><em>Mistake:</em> Running <code>pytest</code> immediately after creating <code>src/my_app/</code> and getting <code>ModuleNotFoundError: No module named 'my_app'</code>.</li>
+<li><em>Why it happens:</em> <code>src/</code> is not on <code>sys.path</code> until you install the project in editable mode.</li>
+</ul>
+</li>
+<li>
+<p><strong>Confusing distribution <code>name</code> with import <code>package</code> name</strong></p>
+<ul>
+<li><em>Mistake:</em> Naming the project <code>my-app</code> in <code>pyproject.toml</code> and also naming the folder <code>src/my-app/</code>.</li>
+<li><em>Why it breaks:</em> Hyphens (<code>-</code>) are invalid in Python <code>import</code> statements (<code>import my-app</code> is a syntax error). Use hyphens for the project <code>name</code> (<code>my-app</code>) and underscores for the Python folder (<code>src/my_app/</code>).</li>
+</ul>
+</li>
+<li>
+<p><strong>Using spaces instead of tabs in a <code>Makefile</code></strong></p>
+<ul>
+<li><em>Mistake:</em> Indenting <code>Makefile</code> commands with 4 spaces.</li>
+<li><em>Why it breaks:</em> <code>make</code> strictly requires literal Tab characters and fails with <code>Makefile:4: *** missing separator. Stop.</code> (That is one reason many developers love <code>justfile</code>!).</li>
+</ul>
+</li>
+<li>
+<p><strong>Forgetting to commit <code>uv.lock</code> for an application</strong></p>
+<ul>
+<li><em>Mistake:</em> Adding <code>uv.lock</code> to <code>.gitignore</code> in a backend/CLI app.</li>
+<li><em>Why it breaks:</em> Teammates and CI servers may pull newer, incompatible versions of transitive dependencies, breaking reproducibility.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<p>How do real engineering teams use these tools day to day?</p>
+<ul>
+<li><strong>Onboarding a new teammate:</strong> Instead of a 3-page wiki full of manual setup steps, the README simply says:
+<pre><code class="language-bash">git clone &lt;repo&gt;
+cd &lt;repo&gt;
+cp .env.example .env
+uv sync
+uv run pre-commit install
+just check
+</code></pre>
+In under 60 seconds, the new engineer has the exact Python version, exact locked dependencies, automated commit hooks, and passing tests.</li>
+<li><strong>CI/CD Pipelines (GitHub Actions):</strong> Continuous Integration runs <code>uv sync --frozen</code> (which refuses to run if <code>uv.lock</code> is out of date with <code>pyproject.toml</code>), followed by <code>ruff check .</code>, <code>ruff format --check .</code>, and <code>pytest</code>.</li>
+<li><strong>Multi-version Library Testing (<code>nox</code>):</strong> Open-source library maintainers use <code>noxfile.py</code> to test their package automatically against Python 3.11, 3.12, and 3.13 before publishing to PyPI.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept / File</th><th style="text-align: left">Purpose</th><th style="text-align: left">Key Command or Example</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong><code>src/</code> layout</strong></td><td style="text-align: left">Isolates source code so tests test the installed package</td><td style="text-align: left"><code>src/my_app/__init__.py</code> (no <code>src/__init__.py</code>)</td></tr>
+<tr><td style="text-align: left"><strong><code>pyproject.toml</code></strong></td><td style="text-align: left">Central project metadata, dependencies, &amp; tool config</td><td style="text-align: left"><code>[project]</code>, <code>[dependency-groups]</code>, <code>[tool.ruff]</code></td></tr>
+<tr><td style="text-align: left"><strong><code>[project.scripts]</code></strong></td><td style="text-align: left">Creates terminal commands from Python functions</td><td style="text-align: left"><code>weather = "weather_cli.cli:main"</code></td></tr>
+<tr><td style="text-align: left"><strong><code>.python-version</code></strong></td><td style="text-align: left">Pins exact local Python version for <code>uv</code> / <code>pyenv</code></td><td style="text-align: left"><code>3.13</code></td></tr>
+<tr><td style="text-align: left"><strong><code>requires-python</code></strong></td><td style="text-align: left">Declares supported Python range in <code>pyproject.toml</code></td><td style="text-align: left"><code>requires-python = "&gt;=3.12"</code></td></tr>
+<tr><td style="text-align: left"><strong>Lock file (<code>uv.lock</code>)</strong></td><td style="text-align: left">Pins exact direct + transitive versions &amp; SHA-256 hashes</td><td style="text-align: left"><code>uv lock</code> / <code>uv sync</code> (commit to Git for apps)</td></tr>
+<tr><td style="text-align: left"><strong><code>.gitignore</code></strong></td><td style="text-align: left">Prevents committing <code>.venv/</code>, <code>__pycache__/</code>, <code>.env</code>, caches</td><td style="text-align: left">Always create before your first <code>git commit</code></td></tr>
+<tr><td style="text-align: left"><strong><code>.env</code> + <code>python-dotenv</code></strong></td><td style="text-align: left">Loads local <code>KEY=VALUE</code> secrets into <code>os.environ</code></td><td style="text-align: left"><code>load_dotenv()</code> (never commit <code>.env</code>!)</td></tr>
+<tr><td style="text-align: left"><strong><code>pydantic-settings</code></strong></td><td style="text-align: left">Type-safe, validated config from env vars &amp; <code>.env</code></td><td style="text-align: left"><code>class Settings(BaseSettings): ...</code></td></tr>
+<tr><td style="text-align: left"><strong><code>.editorconfig</code></strong></td><td style="text-align: left">Unifies spaces/tabs, UTF-8, and LF line endings across IDEs</td><td style="text-align: left"><code>indent_style = space</code>, <code>indent_size = 4</code></td></tr>
+<tr><td style="text-align: left"><strong>Ruff</strong></td><td style="text-align: left">Ultra-fast Rust-based Python linter &amp; formatter</td><td style="text-align: left"><code>ruff check --fix .</code> &amp; <code>ruff format .</code></td></tr>
+<tr><td style="text-align: left"><strong><code>pre-commit</code></strong></td><td style="text-align: left">Runs automated checks on staged files before <code>git commit</code></td><td style="text-align: left"><code>pre-commit install</code> / <code>.pre-commit-config.yaml</code></td></tr>
+<tr><td style="text-align: left"><strong>Task Runners</strong></td><td style="text-align: left">Short aliases for common project commands</td><td style="text-align: left"><code>uv run</code>, <code>make</code>, <code>just</code>, <code>nox</code></td></tr>
+<tr><td style="text-align: left"><strong>Editable Install</strong></td><td style="text-align: left">Links <code>.venv</code> directly to <code>src/</code> so edits apply immediately</td><td style="text-align: left"><code>pip install -e .</code> or <code>uv sync</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li>
+<p><strong>Spot the Bug:</strong>
+A beginner creates this structure and runs <code>pytest</code>, but gets <code>ImportError</code> or accidentally imports stale code:</p>
+<pre><code class="language-text">my-tool/
+├── pyproject.toml
+└── src/
+    ├── __init__.py
+    └── my_tool/
+        └── core.py
+</code></pre>
+<p>What two things are wrong or missing here?</p>
+</li>
+<li>
+<p><strong>Write a <code>[project.scripts]</code> Entry:</strong>
+You have a function <code>run_server()</code> inside <code>src/api_service/server.py</code>. Write the <code>[project.scripts]</code> section in <code>pyproject.toml</code> so typing <code>serve</code> in the terminal calls <code>run_server()</code>.</p>
+</li>
+<li>
+<p><strong>Secret Safety Drill:</strong>
+Your teammate sends you a <code>.env</code> file with <code>STRIPE_SECRET_KEY=sk_live_12345</code>.</p>
+<ul>
+<li>Which file should hold the real key?</li>
+<li>Which file should be committed to Git to document that <code>STRIPE_SECRET_KEY</code> is needed?</li>
+<li>How do you make sure Git never tracks the real key?</li>
+</ul>
+</li>
+<li>
+<p><strong>Upgrade <code>os.getenv</code> to <code>pydantic-settings</code>:</strong>
+Convert this fragile code into a <code>pydantic-settings</code> <code>BaseSettings</code> class where <code>port</code> defaults to <code>8080</code> (as an integer) and <code>debug</code> defaults to <code>False</code>:</p>
+<pre><code class="language-python">import os
+port = int(os.getenv("PORT", "8080"))
+debug = os.getenv("DEBUG", "false").lower() == "true"
+</code></pre>
+</li>
+<li>
+<p><strong>Build &amp; Verify:</strong>
+Follow Section 5 to create <code>weather-cli</code> in a practice directory, run <code>uv sync</code>, run <code>uv run weather</code>, and test <code>uv run ruff check .</code> and <code>uv run pytest</code>.</p>
+</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to Phase 1, check off every statement you can explain in your own words:</p>
+<ul>
+<li><input disabled="" type="checkbox"> I can explain why the <code>src</code> layout prevents accidental local imports compared to a flat layout.</li>
+<li><input disabled="" type="checkbox"> I know what <code>name</code>, <code>version</code>, <code>requires-python</code>, and <code>dependencies</code> do in <code>pyproject.toml</code>.</li>
+<li><input disabled="" type="checkbox"> I can wire a Python function to a terminal command using <code>[project.scripts]</code>.</li>
+<li><input disabled="" type="checkbox"> I understand the difference between <code>.python-version</code> (local pin) and <code>requires-python</code> (compatibility range).</li>
+<li><input disabled="" type="checkbox"> I understand why lock files (<code>uv.lock</code>) are essential for reproducible builds and why they should be committed for applications.</li>
+<li><input disabled="" type="checkbox"> I know which files belong in <code>.gitignore</code> (and why <code>.venv</code> and <code>.env</code> must never be committed).</li>
+<li><input disabled="" type="checkbox"> I can explain the progression from <code>.env</code> + <code>python-dotenv</code> to type-safe <code>pydantic-settings</code>.</li>
+<li><input disabled="" type="checkbox"> I know what <code>.editorconfig</code>, Ruff (<code>check</code> &amp; <code>format</code>), and <code>pre-commit</code> each automate.</li>
+<li><input disabled="" type="checkbox"> I know when to use <code>uv run</code>, <code>Makefile</code>, <code>just</code>, and <code>nox</code>.</li>
+<li><input disabled="" type="checkbox"> I understand how editable installs (<code>pip install -e .</code> / <code>uv sync</code>) link <code>site-packages</code> to <code>src/</code> under PEP 660.</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-00-environment-foundations/ch06-packages-virtual-environments-package-managers.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-00-environment-foundations/capstone-project.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-00-environment-foundations/ch06-packages-virtual-environments-package-managers.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-00-environment-foundations/capstone-project.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

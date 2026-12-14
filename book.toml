@@ -1,0 +1,7 @@
+[book]
+title = "The Road To Agentic"
+authors = ["Xandev-4"]
+language = "en"
+
+[output.html]
+mathjax-support = true

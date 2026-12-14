@@ -1,0 +1,748 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Phase 0, Chapter 5: Terminal Fundamentals - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="phase-0-chapter-5-terminal-fundamentals"><a class="header" href="#phase-0-chapter-5-terminal-fundamentals">Phase 0, Chapter 5: Terminal Fundamentals</a></h1>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>If you have never programmed before, the black-and-white window filled with blinking text—called the <strong>terminal</strong>—can look intimidating, like something out of a 1990s hacker movie. In reality, it is simply a <strong>text-based remote control</strong> for your computer.</p>
+<p>Instead of clicking folders with a mouse, you type short instructions like “show me what is in this folder” or “run my Python file.” Every backend developer, data engineer, and DevOps engineer lives in the terminal because it is faster, repeatable, and works identically on remote servers that do not even have a mouse or monitor attached.</p>
+<p>By the end of this chapter, you will be able to navigate your computer’s file system, manage files, run Python scripts, understand how programs talk to each other using streams and exit codes, and know exactly which version of a command is actually running.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, you should have:</p>
+<ul>
+<li>Completed Chapters 1–4 of Phase 0 (understanding how computers store files, basic Python installation, and how text files work).</li>
+<li>Access to a terminal application:
+<ul>
+<li><strong>macOS</strong>: The built-in <strong>Terminal</strong> app (or iTerm2).</li>
+<li><strong>Linux</strong>: Your distribution’s Terminal (e.g., GNOME Terminal, Konsole).</li>
+<li><strong>Windows</strong>: <strong>Windows Terminal</strong> with PowerShell or <strong>WSL (Windows Subsystem for Linux)</strong> (covered at the end of this chapter).</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-what-is-a-shell"><a class="header" href="#31-what-is-a-shell">3.1 What Is a Shell?</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Imagine walking into a restaurant where the kitchen staff only speaks a strict, literal language. You cannot just point at pictures; you have to speak to a <strong>waiter</strong> who takes your order, checks if it makes sense, translates it for the kitchen (the operating system’s core, called the <strong>kernel</strong>), and brings back your food (the output). The <strong>shell</strong> is that waiter.</p>
+<p><strong>Technical Definition:</strong>
+A <strong>shell</strong> is a command-line interpreter program that acts as the outer layer around the operating system’s kernel. It reads the text commands you type, parses them, asks the operating system to run the requested programs, and displays the results back to you.</p>
+<hr>
+<h3 id="32-shell-vs-terminal"><a class="header" href="#32-shell-vs-terminal">3.2 Shell vs Terminal</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Think of a <strong>walkie-talkie</strong> versus the <strong>person talking on it</strong>. The terminal is the plastic walkie-talkie box (the window, the screen, the keyboard input, the font size, and the colors). The shell is the intelligent voice inside it that actually understands your words and does work.</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li>A <strong>terminal</strong> (or <strong>terminal emulator</strong>, such as Windows Terminal, macOS Terminal.app, GNOME Terminal, or the VS Code integrated terminal) is a graphical window program that captures your keystrokes and draws text characters on your screen.</li>
+<li>A <strong>shell</strong> (such as <code>bash</code>, <code>zsh</code>, <code>fish</code>, or <code>pwsh</code>) is the program running <em>inside</em> that terminal window that interprets your commands.</li>
+</ul>
+<p>You can run different shells inside the same terminal window, just like you can open different websites inside the same web browser.</p>
+<hr>
+<h3 id="33-bash-zsh-fish-and-powershell-overview"><a class="header" href="#33-bash-zsh-fish-and-powershell-overview">3.3 <code>bash</code>, <code>zsh</code>, <code>fish</code>, and PowerShell Overview</a></h3>
+<p>Just like there are different web browsers (Chrome, Firefox, Safari) that all let you browse the web with slightly different features, there are several popular shells:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Shell</th><th style="text-align: left">Full Name</th><th style="text-align: left">Default Where?</th><th style="text-align: left">Key Characteristics</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong><code>bash</code></strong></td><td style="text-align: left">Bourne Again SHell</td><td style="text-align: left">Almost all Linux distributions, Git Bash on Windows</td><td style="text-align: left">The universal standard on Linux servers and in tutorials. Reliable, installed almost everywhere.</td></tr>
+<tr><td style="text-align: left"><strong><code>zsh</code></strong></td><td style="text-align: left">Z SHell</td><td style="text-align: left">macOS (since Catalina)</td><td style="text-align: left">Very similar to <code>bash</code> for basic commands, with nicer auto-completion, spelling correction, and themes (like Oh My Zsh).</td></tr>
+<tr><td style="text-align: left"><strong><code>fish</code></strong></td><td style="text-align: left">Friendly Interactive SHell</td><td style="text-align: left">Optional install</td><td style="text-align: left">Designed for beginners with out-of-the-box syntax highlighting and smart autosuggestions, though its scripting syntax differs from <code>bash</code>.</td></tr>
+<tr><td style="text-align: left"><strong>PowerShell</strong> (<code>pwsh</code>)</td><td style="text-align: left">PowerShell</td><td style="text-align: left">Windows (default)</td><td style="text-align: left">Built by Microsoft. Instead of passing plain text between commands like <code>bash</code>/<code>zsh</code>, PowerShell passes structured <strong>.NET objects</strong> (data items with named fields/properties, rather than raw lines of text).</td></tr>
+</tbody>
+</table>
+</div>
+<blockquote class="blockquote-tag blockquote-tag-tip">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>Tip</p>
+<p>Most Python backend tutorials—including this course—use <code>bash</code>/<code>zsh</code> (<strong>POSIX-style</strong>, meaning Linux/macOS-style) commands because Linux servers run <code>bash</code> or <code>sh</code>. On Windows, using <strong>WSL (Ubuntu)</strong> gives you a real <code>bash</code> shell so every command matches industry servers.</p>
+</blockquote>
+<hr>
+<h3 id="34-commands-and-arguments"><a class="header" href="#34-commands-and-arguments">3.4 Commands and Arguments</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Giving a command in a shell is like giving an instruction to a dog:</p>
+<ul>
+<li><strong>“Sit”</strong> is the <strong>command</strong> (the action).</li>
+<li><strong>“Fetch <em>the red ball</em>”</strong> has a <strong>command</strong> (<code>Fetch</code>) and an <strong>argument</strong> (<code>the red ball</code> — <em>what</em> to act on).</li>
+<li><strong>“Fetch <em>slowly</em> the red ball”</strong> adds an <strong>option/flag</strong> (<code>slowly</code> — <em>how</em> to do it).</li>
+</ul>
+<p><strong>Technical Definition:</strong>
+A shell command line is split by spaces into tokens:</p>
+<ol>
+<li><strong>Command</strong>: The first word, naming the program or built-in action to run (e.g., <code>ls</code>, <code>mkdir</code>, <code>python3</code>).</li>
+<li><strong>Options / Flags</strong>: Modifiers that change how the command behaves, usually starting with a single dash <code>-</code> for short flags (e.g., <code>-l</code>, <code>-a</code>) or double dash <code>--</code> for long flags (e.g., <code>--all</code>, <code>--help</code>). Short flags can often be combined (<code>-la</code> means <code>-l</code> and <code>-a</code>).</li>
+<li><strong>Arguments</strong>: The targets or inputs passed to the command (e.g., a filename or folder name).</li>
+</ol>
+<pre><code class="language-bash">ls -la projects/
+# │  │   └── Argument: which folder to list
+# │  └────── Options/Flags: -l (long format) and -a (show hidden files)
+# └───────── Command: list directory contents
+</code></pre>
+<blockquote class="blockquote-tag blockquote-tag-important">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Important</p>
+<p>If a filename or folder name contains spaces (like <code>My Documents</code>), wrap it in quotes (<code>"My Documents"</code>), otherwise the shell thinks <code>My</code> and <code>Documents</code> are two separate arguments!</p>
+</blockquote>
+<hr>
+<h3 id="35-current-working-directory"><a class="header" href="#35-current-working-directory">3.5 Current Working Directory</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Imagine standing inside a huge office building. You are always standing in <strong>one specific room</strong> at any moment. If someone asks you to “open the filing cabinet,” they mean the filing cabinet in <em>the room you are currently standing in</em>.</p>
+<p><strong>Technical Definition:</strong>
+The <strong>current working directory</strong> (CWD) is the folder in the file system that your shell is currently “located” inside. Any command you run without specifying a full path looks inside your current working directory by default.</p>
+<ul>
+<li>To print where you currently are, run <code>pwd</code> (<strong>p</strong>rint <strong>w</strong>orking <strong>d</strong>irectory):</li>
+</ul>
+<pre><code class="language-bash">pwd
+# Example output: /home/abhi/pythonBackend
+</code></pre>
+<hr>
+<h3 id="36-absolute-vs-relative-paths"><a class="header" href="#36-absolute-vs-relative-paths">3.6 Absolute vs Relative Paths</a></h3>
+<p><strong>Everyday Analogy:</strong></p>
+<ul>
+<li>An <strong>absolute path</strong> is like a full postal address: <em>“1600 Pennsylvania Avenue NW, Washington, DC, USA”</em>. It works no matter where in the world you are standing.</li>
+<li>A <strong>relative path</strong> is like directions from where you are right now: <em>“Go out the door, turn left, second room on the right”</em>. It only makes sense relative to your current room.</li>
+</ul>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong>Absolute path</strong>: Starts from the <strong>root</strong> of the file system:
+<ul>
+<li>On Linux/macOS: starts with <code>/</code> (e.g., <code>/home/abhi/pythonBackend/app.py</code>).</li>
+<li>On Windows: starts with a drive letter like <code>C:\</code> (e.g., <code>C:\Users\abhi\app.py</code>).</li>
+</ul>
+</li>
+<li><strong>Relative path</strong>: Starts from your <strong>current working directory</strong> (no leading <code>/</code>). Uses special shorthand symbols:
+<ul>
+<li><code>.</code> means <strong>this current directory</strong>.</li>
+<li><code>..</code> means <strong>the parent directory</strong> (one level up).</li>
+<li><code>~</code> means <strong>your home directory</strong> (e.g., <code>/home/abhi</code> on Linux or <code>/Users/abhi</code> on macOS).</li>
+</ul>
+</li>
+</ul>
+<pre><code class="language-bash"># Suppose your CWD is /home/abhi/pythonBackend
+python3 app.py            # Relative: looks for /home/abhi/pythonBackend/app.py
+python3 ./app.py          # Relative (explicit): same thing
+cd ..                     # Moves up one level to /home/abhi
+cd ~/pythonBackend        # Uses ~ shortcut to jump to /home/abhi/pythonBackend
+</code></pre>
+<hr>
+<h3 id="37-creating-and-navigating-directories"><a class="header" href="#37-creating-and-navigating-directories">3.7 Creating and Navigating Directories</a></h3>
+<p>Directories are just folders. Here are the essential commands for moving around and building folder structures:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Command</th><th style="text-align: left">Meaning</th><th style="text-align: left">Example</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>pwd</code></td><td style="text-align: left">Print working directory</td><td style="text-align: left"><code>pwd</code></td></tr>
+<tr><td style="text-align: left"><code>ls</code></td><td style="text-align: left">List files and folders</td><td style="text-align: left"><code>ls</code>, <code>ls -l</code> (details), <code>ls -la</code> (include hidden <code>.</code> files)</td></tr>
+<tr><td style="text-align: left"><code>cd &lt;path&gt;</code></td><td style="text-align: left">Change directory</td><td style="text-align: left"><code>cd phase-00</code>, <code>cd ..</code>, <code>cd ~</code></td></tr>
+<tr><td style="text-align: left"><code>mkdir &lt;name&gt;</code></td><td style="text-align: left">Make a new directory</td><td style="text-align: left"><code>mkdir my_project</code></td></tr>
+<tr><td style="text-align: left"><code>mkdir -p &lt;path&gt;</code></td><td style="text-align: left">Make nested directories at once</td><td style="text-align: left"><code>mkdir -p src/api/routes</code></td></tr>
+</tbody>
+</table>
+</div>
+<blockquote class="blockquote-tag blockquote-tag-note">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
+<p>On Linux and macOS, any file or folder whose name starts with a dot (like <code>.env</code> or <code>.git</code>) is <strong>hidden</strong> by default. Use <code>ls -a</code> to see them.</p>
+</blockquote>
+<hr>
+<h3 id="38-file-operations"><a class="header" href="#38-file-operations">3.8 File Operations</a></h3>
+<p>Just like dragging, dropping, renaming, and deleting files in a graphical file explorer, you can do all of these from the shell:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Command</th><th style="text-align: left">Meaning</th><th style="text-align: left">Example</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>touch &lt;file&gt;</code></td><td style="text-align: left">Create an empty file (or update its timestamp)</td><td style="text-align: left"><code>touch notes.txt</code></td></tr>
+<tr><td style="text-align: left"><code>cat &lt;file&gt;</code></td><td style="text-align: left">Print the entire contents of a file</td><td style="text-align: left"><code>cat notes.txt</code></td></tr>
+<tr><td style="text-align: left"><code>less &lt;file&gt;</code></td><td style="text-align: left">View a long file one screen at a time (press <code>q</code> to quit)</td><td style="text-align: left"><code>less server.log</code></td></tr>
+<tr><td style="text-align: left"><code>cp &lt;src&gt; &lt;dst&gt;</code></td><td style="text-align: left">Copy a file (<code>cp -r</code> to copy a whole folder)</td><td style="text-align: left"><code>cp app.py app_backup.py</code></td></tr>
+<tr><td style="text-align: left"><code>mv &lt;src&gt; &lt;dst&gt;</code></td><td style="text-align: left">Move or <strong>rename</strong> a file or folder</td><td style="text-align: left"><code>mv old_name.py new_name.py</code></td></tr>
+<tr><td style="text-align: left"><code>rm &lt;file&gt;</code></td><td style="text-align: left"><strong>Permanently</strong> delete a file (no Trash/Recycle Bin!)</td><td style="text-align: left"><code>rm temp.txt</code></td></tr>
+<tr><td style="text-align: left"><code>rm -r &lt;dir&gt;</code></td><td style="text-align: left"><strong>Permanently</strong> delete a folder and everything inside it</td><td style="text-align: left"><code>rm -r old_folder</code></td></tr>
+</tbody>
+</table>
+</div>
+<blockquote class="blockquote-tag blockquote-tag-caution">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M4.47.22A.749.749 0 0 1 5 0h6c.199 0 .389.079.53.22l4.25 4.25c.141.14.22.331.22.53v6a.749.749 0 0 1-.22.53l-4.25 4.25A.749.749 0 0 1 11 16H5a.749.749 0 0 1-.53-.22L.22 11.53A.749.749 0 0 1 0 11V5c0-.199.079-.389.22-.53Zm.84 1.28L1.5 5.31v5.38l3.81 3.81h5.38l3.81-3.81V5.31L10.69 1.5ZM8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4Zm0 8a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Caution</p>
+<p>The <code>rm</code> command does <strong>not</strong> send files to the Trash or Recycle Bin—they are deleted immediately and permanently. Always double-check your path before running <code>rm</code>, especially with <code>-r</code> (recursive) or <code>-f</code> (force).</p>
+</blockquote>
+<hr>
+<h3 id="39-running-python-scripts-from-the-terminal"><a class="header" href="#39-running-python-scripts-from-the-terminal">3.9 Running Python Scripts from the Terminal</a></h3>
+<p>You can run Python in two main ways from the terminal:</p>
+<ol>
+<li><strong>Interactive Mode (REPL — Read-Eval-Print Loop)</strong>:
+Type <code>python3</code> (or <code>python</code> on Windows) and press Enter. You get a <code>&gt;&gt;&gt;</code> prompt where you can type Python lines one at a time. Type <code>exit()</code> or press <code>Ctrl+D</code> (Linux/macOS) / <code>Ctrl+Z</code> + Enter (Windows) to leave.</li>
+<li><strong>Running a Script File</strong>:
+Save Python code in a <code>.py</code> file (e.g., <code>hello.py</code>) and pass its path as an argument to the <code>python3</code> command:
+<pre><code class="language-bash">python3 hello.py
+</code></pre>
+You can also pass command-line arguments to your script after the filename:
+<pre><code class="language-bash">python3 greet.py Alice 25
+</code></pre>
+Inside Python, <code>sys.argv</code> (a list of the words typed after <code>python3</code> on the command line) holds <code>['greet.py', 'Alice', '25']</code>.</li>
+</ol>
+<hr>
+<h3 id="310-exit-codes--and-sysexit"><a class="header" href="#310-exit-codes--and-sysexit">3.10 Exit Codes (<code>$?</code> and <code>sys.exit</code>)</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Imagine asking a friend to mail a letter for you. When they come back, you ask: “Did it work?” They give you a thumbs-up (<code>0</code> problems!) or a specific error number (“Error 1: post office was closed”, “Error 2: no stamp”).</p>
+<p><strong>Technical Definition:</strong>
+Every command or program that finishes running returns an integer <strong>exit code</strong> (also called a <strong>return code</strong> or <strong>exit status</strong>, between <code>0</code> and <code>255</code>) to the shell:</p>
+<ul>
+<li><strong><code>0</code></strong> means <strong>success</strong> (zero errors).</li>
+<li><strong>Any non-zero number (<code>1</code>–<code>255</code>)</strong> means <strong>failure</strong> (something went wrong).</li>
+</ul>
+<p>In <code>bash</code> and <code>zsh</code>, the special variable <code>$?</code> holds the exit code of the <strong>most recently executed command</strong>:</p>
+<pre><code class="language-bash">ls /folder_that_exists
+echo $?   # Prints: 0
+
+ls /folder_that_does_not_exist
+echo $?   # Prints: 2 (non-zero = error)
+</code></pre>
+<p>In PowerShell, the equivalent variable is <code>$LASTEXITCODE</code> (for external programs) or <code>$?</code> (which is <code>True</code>/<code>False</code>).</p>
+<p>In Python, you can set your script’s exit code explicitly using <code>sys.exit()</code> from the built-in <code>sys</code> module:</p>
+<pre><code class="language-python">import sys
+
+if something_went_wrong:
+    print("Error: missing config file", file=sys.stderr)
+    sys.exit(1)  # Tell the shell the script failed
+
+sys.exit(0)      # Tell the shell the script succeeded (also the default at script end)
+</code></pre>
+<p>Exit codes are how automation scripts, <strong>CI/CD pipelines</strong> (automated test and deployment bots), and chained commands (<code>cmd1 &amp;&amp; cmd2</code>, where <code>cmd2</code> only runs if <code>cmd1</code> exited with <code>0</code>) know whether a step succeeded.</p>
+<hr>
+<h3 id="311-standard-input-output-and-error"><a class="header" href="#311-standard-input-output-and-error">3.11 Standard Input, Output, and Error</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Think of a factory machine with three pipes attached to it:</p>
+<ol>
+<li>A <strong>feed chute</strong> going in (<strong>Standard Input</strong>): where raw materials (keyboard typing or piped data) enter.</li>
+<li>A <strong>finished-goods chute</strong> coming out (<strong>Standard Output</strong>): where normal results go.</li>
+<li>A <strong>defect/alarm chute</strong> coming out (<strong>Standard Error</strong>): where error messages and warnings go so they do not mix with the finished goods.</li>
+</ol>
+<p><strong>Technical Definition:</strong>
+When the operating system starts any program, it opens three standard <strong>data streams</strong> (identified by numbers called <strong>file descriptors</strong>):</p>
+<ul>
+<li><strong><code>stdin</code> (Standard Input, fd <code>0</code>)</strong>: Where the program reads input (by default, your keyboard). In Python: <code>input()</code>.</li>
+<li><strong><code>stdout</code> (Standard Output, fd <code>1</code>)</strong>: Where the program writes normal output (by default, your terminal screen). In Python: <code>print("Hello")</code>.</li>
+<li><strong><code>stderr</code> (Standard Error, fd <code>2</code>)</strong>: Where the program writes error messages and diagnostics (by default, also your terminal screen, <em>but</em> separate from <code>stdout</code> so you can redirect them independently). In Python: <code>print("Oops!", file=sys.stderr)</code>.</li>
+</ul>
+<hr>
+<h3 id="312-environment-variables-in-the-shell"><a class="header" href="#312-environment-variables-in-the-shell">3.12 Environment Variables in the Shell</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Before a chef starts cooking, someone writes sticky notes on the kitchen wall: <em>“OVEN_TEMP=350”</em>, <em>“HEAD_CHEF=Abhi”</em>. Every cook in that kitchen can glance at the wall to read those settings without you having to repeat them for every single dish.</p>
+<p><strong>Technical Definition:</strong>
+<strong>Environment variables</strong> are named key-value pairs stored in your shell’s memory and inherited by programs launched from that shell. They store configuration like where programs live (<code>PATH</code>), your username (<code>USER</code>), API keys, or database URLs.</p>
+<pre><code class="language-bash"># View all environment variables
+env
+
+# Print one specific variable (prefix with $ to read its value)
+echo $HOME
+echo $PATH
+
+# Set a variable for the current shell AND any programs it starts (like Python)
+export APP_ENV="development"
+
+# Set a variable for ONE command only
+PORT=8000 python3 server.py
+</code></pre>
+<blockquote class="blockquote-tag blockquote-tag-warning">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Warning</p>
+<p>Do not put spaces around <code>=</code> when setting variables in <code>bash</code>/<code>zsh</code>! <code>APP_ENV="dev"</code> works; <code>APP_ENV = "dev"</code> fails because the shell thinks <code>APP_ENV</code> is a command name.</p>
+</blockquote>
+<p>In Python, you read environment variables using <code>os.environ</code> (e.g., <code>os.environ.get("APP_ENV")</code>).</p>
+<hr>
+<h3 id="313-pipes-and-redirection"><a class="header" href="#313-pipes-and-redirection">3.13 Pipes and Redirection</a></h3>
+<p>Because programs use <code>stdin</code>, <code>stdout</code>, and <code>stderr</code>, the shell lets you rewire those streams like plumbing:</p>
+<p><strong>Redirection (<code>&gt;</code>, <code>&gt;&gt;</code>, <code>&lt;</code>, <code>2&gt;</code>):</strong> Sends output to a file or reads input from a file instead of the screen/keyboard.</p>
+<ul>
+<li><code>&gt;</code> : Write <code>stdout</code> to a file (<strong>overwrites</strong> the file if it exists).</li>
+<li><code>&gt;&gt;</code>: Append <code>stdout</code> to the end of a file.</li>
+<li><code>2&gt;</code>: Write <code>stderr</code> (file descriptor <code>2</code>) to a file.</li>
+<li><code>&lt;</code> : Read <code>stdin</code> from a file.</li>
+</ul>
+<pre><code class="language-bash">python3 report.py &gt; output.txt        # Save normal output to output.txt
+python3 report.py &gt;&gt; output.txt       # Append normal output to output.txt
+python3 report.py 2&gt; errors.log       # Save only error messages to errors.log
+python3 report.py &gt; all.log 2&gt;&amp;1      # Save BOTH stdout and stderr to all.log
+</code></pre>
+<p><strong>Pipes (<code>|</code>):</strong> Connects the <code>stdout</code> of the command on the left directly into the <code>stdin</code> of the command on the right.</p>
+<ul>
+<li><code>grep "&lt;text&gt;"</code> searches incoming lines and keeps only the ones that match <code>&lt;text&gt;</code>.</li>
+<li><code>wc -l</code> (<strong>w</strong>ord <strong>c</strong>ount, <code>-l</code> for lines) counts how many lines were piped into it.</li>
+</ul>
+<pre><code class="language-bash"># List all files, then filter only lines containing ".py"
+ls -la | grep ".py"
+
+# Count how many Python files are in the current folder
+ls *.py | wc -l
+</code></pre>
+<p><em>(On <strong>Windows PowerShell</strong>, <code>Select-String</code> replaces <code>grep</code> and <code>Measure-Object -Line</code> counts lines: <code>ls | Select-String ".py"</code> and <code>ls *.py | Out-String | Measure-Object -Line</code>.)</em>
+This “small tools chained together” design is known as the <strong>Unix philosophy</strong>.</p>
+<pre><code class="language-mermaid">flowchart LR
+    In["stdin (0)"] --&gt; Prog["Program"]
+    Prog --&gt;|"stdout (1)"| Pipe["| Next Command"]
+    Prog --&gt;|"stdout (1)"| File["&gt; output.txt"]
+    Prog --&gt;|"stderr (2)"| Screen["Errors to Screen"]
+</code></pre>
+<hr>
+<h3 id="314-which-type-and-finding-what-actually-runs"><a class="header" href="#314-which-type-and-finding-what-actually-runs">3.14 <code>which</code>, <code>type</code>, and Finding What Actually Runs</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Suppose you shout “Hey, Alex!” in a crowded room where three different people are named Alex. Who actually answers? The one standing closest to the front of the line.</p>
+<p><strong>Technical Definition:</strong>
+When you type a command like <code>python3</code> or <code>pip</code>, the shell checks a list of folders stored in the <code>PATH</code> environment variable (from left to right) and runs the <strong>first</strong> matching executable it finds. Sometimes you have multiple versions of Python installed, or a command is actually a shell <strong>alias</strong> or <strong>built-in</strong> rather than a file on disk.</p>
+<ul>
+<li><strong><code>which &lt;cmd&gt;</code></strong>: Shows the exact file path of the external executable that will run from <code>PATH</code>.
+<pre><code class="language-bash">which python3
+# Example: /usr/bin/python3  (or /home/abhi/project/.venv/bin/python3)
+</code></pre>
+</li>
+<li><strong><code>type &lt;cmd&gt;</code></strong>: More thorough than <code>which</code>—tells you whether a command is a <strong>shell built-in</strong> (like <code>cd</code>), an <strong>alias</strong>, a <strong>function</strong>, or an <strong>executable file</strong> (and shows all matches with <code>type -a</code>).
+<pre><code class="language-bash">type cd        # cd is a shell builtin
+type python3   # python3 is /usr/bin/python3
+type -a python3
+</code></pre>
+<em>(On PowerShell, use <code>Get-Command python</code>.)</em></li>
+</ul>
+<hr>
+<h3 id="315-windows-terminal-and-wsl-basics"><a class="header" href="#315-windows-terminal-and-wsl-basics">3.15 Windows Terminal and WSL Basics</a></h3>
+<p>If you are on <strong>Windows</strong>, you have two key tools to know:</p>
+<ol>
+<li><strong>Windows Terminal</strong>: A modern, tabbed terminal emulator app from Microsoft. Inside it, you can open tabs for PowerShell, Command Prompt (<code>cmd.exe</code>), or Linux shells via WSL.</li>
+<li><strong>WSL (Windows Subsystem for Linux)</strong>: A compatibility layer built into Windows 10/11 that lets you run a real Linux environment (usually <strong>Ubuntu</strong>) directly inside Windows without dual-booting or heavy virtual machines.
+<ul>
+<li>Install it from an Administrator PowerShell with: <code>wsl --install</code></li>
+<li>Once installed, opening Ubuntu gives you a genuine <code>bash</code> shell, Linux file paths (<code>/home/yourname/...</code>), and native compatibility with Linux Python packages, Docker, and cloud servers.</li>
+<li>Your Windows <code>C:\</code> drive is accessible inside WSL at <code>/mnt/c/</code>, though for speed you should keep your Linux/WSL coding projects inside your Linux home directory (<code>~</code>).</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>When you type <code>python3 hello.py &gt; out.txt</code> and press Enter, here is what happens step by step:</p>
+<ol>
+<li><strong>Terminal captures keystrokes</strong>: The terminal emulator sends the characters to the running shell (<code>bash</code>/<code>zsh</code>).</li>
+<li><strong>Shell parses the line</strong>:
+<ul>
+<li>Splits tokens: command = <code>python3</code>, argument = <code>hello.py</code>.</li>
+<li>Sees <code>&gt; out.txt</code> and prepares to redirect file descriptor <code>1</code> (<code>stdout</code>).</li>
+</ul>
+</li>
+<li><strong>Command lookup</strong>:
+<ul>
+<li>Checks if <code>python3</code> is a shell built-in, function, or alias.</li>
+<li>It is not, so the shell searches every directory in <code>$PATH</code> (separated by <code>:</code>), e.g., <code>/usr/local/bin:/usr/bin:/bin</code>, until it finds <code>/usr/bin/python3</code>.</li>
+</ul>
+</li>
+<li><strong>Process creation (<code>fork</code> + <code>exec</code>)</strong>:
+<ul>
+<li>In plain English: the shell clones itself to make a worker process (<code>fork</code>), sets up that worker’s environment and output file, and then swaps the worker’s brain out for Python (<code>exec</code>).</li>
+<li>Specifically, the shell asks the OS kernel to create a child process (<code>fork</code>), copies its environment variables (like <code>PATH</code>, <code>HOME</code>, <code>APP_ENV</code>) into that child, wires file descriptor <code>1</code> to <code>out.txt</code>, and replaces the child process with <code>/usr/bin/python3</code> (<code>exec</code>).</li>
+</ul>
+</li>
+<li><strong>Execution &amp; Exit</strong>:
+<ul>
+<li>Python runs <code>hello.py</code>, writes <code>print(...)</code> output to file descriptor <code>1</code> (which goes into <code>out.txt</code>), and exits with code <code>0</code>.</li>
+<li>The shell receives the exit code <code>0</code>, stores it in <code>$?</code>, and prints a new prompt for your next command.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-navigating-creating-a-project-and-running-a-script"><a class="header" href="#example-1-navigating-creating-a-project-and-running-a-script">Example 1: Navigating, Creating a Project, and Running a Script</a></h3>
+<p>Open your terminal and run these commands one by one:</p>
+<pre><code class="language-bash"># 1. Check where you are
+pwd
+
+# 2. Go to your home directory and create a practice folder
+cd ~
+mkdir -p terminal-practice/src
+cd terminal-practice
+
+# 3. Verify you are inside terminal-practice
+pwd
+</code></pre>
+<p>Now create a Python script <code>src/greeter.py</code> (you can use VS Code, <code>nano</code>, or <code>cat &lt;&lt; 'EOF'</code>, a “here-document” that writes every line until <code>EOF</code> into the file):</p>
+<pre><code class="language-bash">cat &lt;&lt; 'EOF' &gt; src/greeter.py
+import os
+import sys
+
+name = os.environ.get("USER_NAME", "Friend")
+print(f"Hello, {name}!")
+
+if len(sys.argv) &gt; 1 and sys.argv[1] == "--fail":
+    print("Error: forced failure requested.", file=sys.stderr)
+    sys.exit(2)
+
+sys.exit(0)
+EOF
+</code></pre>
+<p><em>(On <strong>Windows PowerShell</strong>, you can create the same file using a here-string with <code>@' ... '@ | Set-Content</code>:)</em></p>
+<pre><code class="language-powershell">@'
+import os
+import sys
+
+name = os.environ.get("USER_NAME", "Friend")
+print(f"Hello, {name}!")
+
+if len(sys.argv) &gt; 1 and sys.argv[1] == "--fail":
+    print("Error: forced failure requested.", file=sys.stderr)
+    sys.exit(2)
+
+sys.exit(0)
+'@ | Set-Content src/greeter.py
+</code></pre>
+<p>Run it and inspect <code>stdout</code>, <code>stderr</code>, environment variables, and exit codes:</p>
+<pre><code class="language-bash"># Run normally (exit code 0)
+python3 src/greeter.py
+echo "Exit code: $?"
+
+# Pass an environment variable for this run
+USER_NAME="Abhi" python3 src/greeter.py
+
+# Trigger an error and separate stdout from stderr
+python3 src/greeter.py --fail &gt; normal.txt 2&gt; error.txt
+echo "Exit code: $?"
+cat normal.txt
+cat error.txt
+</code></pre>
+<h3 id="example-2-inspecting-what-actually-runs"><a class="header" href="#example-2-inspecting-what-actually-runs">Example 2: Inspecting What Actually Runs</a></h3>
+<pre><code class="language-bash">which python3
+type python3
+type cd
+echo "$PATH"
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Spaces around <code>=</code> in environment variables</strong>:
+<ul>
+<li><em>Wrong</em>: <code>MY_KEY = "123"</code></li>
+<li><em>Right</em>: <code>MY_KEY="123"</code></li>
+</ul>
+</li>
+<li><strong>Unquoted spaces in file paths</strong>:
+<ul>
+<li><em>Wrong</em>: <code>cd My Folder</code> (shell thinks <code>My</code> and <code>Folder</code> are two arguments)</li>
+<li><em>Right</em>: <code>cd "My Folder"</code> or <code>cd My\ Folder</code></li>
+</ul>
+</li>
+<li><strong>Confusing relative and absolute paths</strong>:
+<ul>
+<li>Writing <code>cd home/abhi</code> (missing leading <code>/</code>) looks for a folder named <code>home</code> <em>inside</em> your current directory instead of starting from root <code>/</code>.</li>
+</ul>
+</li>
+<li><strong>Assuming <code>rm</code> goes to Trash</strong>:
+<ul>
+<li><code>rm</code> deletes permanently. Double-check with <code>ls</code> before running <code>rm -r</code>.</li>
+</ul>
+</li>
+<li><strong>Running <code>python</code> instead of <code>python3</code> (or vice versa)</strong>:
+<ul>
+<li>On some macOS/Linux systems, <code>python</code> may not exist or may point to an older version, while <code>python3</code> points to Python 3. Always verify with <code>which python3</code> and <code>python3 --version</code>.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<p>In real backend engineering:</p>
+<ul>
+<li><strong>Connecting to cloud servers (SSH)</strong>: Cloud servers (AWS, GCP, DigitalOcean) have no desktop GUI. You log into a <code>bash</code> shell over SSH and use <code>cd</code>, <code>ls</code>, <code>cat</code>, <code>grep</code>, and <code>less</code> to inspect logs and restart services.</li>
+<li><strong>Debugging environment issues</strong>: When a Python library works in your editor but fails in the terminal, <code>which python3</code> and <code>env</code> immediately reveal whether you are using a different Python installation or missing an environment variable like <code>DATABASE_URL</code>.</li>
+<li><strong>Log analysis</strong>: Combining <code>cat app.log | grep "ERROR" | wc -l</code> lets you count errors in a 500 MB log file in under a second.</li>
+<li><strong>CI/CD scripts</strong>: Automated deployment pipelines rely on exit codes (<code>$? == 0</code>) to decide whether tests passed before deploying code to production.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Category</th><th style="text-align: left">Command / Syntax</th><th style="text-align: left">Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Navigation</strong></td><td style="text-align: left"><code>pwd</code></td><td style="text-align: left">Print current working directory</td></tr>
+<tr><td style="text-align: left"></td><td style="text-align: left"><code>ls -la</code></td><td style="text-align: left">List all files (long format + hidden files)</td></tr>
+<tr><td style="text-align: left"></td><td style="text-align: left"><code>cd &lt;dir&gt;</code> / <code>cd ..</code> / <code>cd ~</code></td><td style="text-align: left">Change directory / parent / home</td></tr>
+<tr><td style="text-align: left"><strong>Files &amp; Dirs</strong></td><td style="text-align: left"><code>mkdir -p a/b/c</code></td><td style="text-align: left">Create nested directories</td></tr>
+<tr><td style="text-align: left"></td><td style="text-align: left"><code>touch file.txt</code></td><td style="text-align: left">Create empty file</td></tr>
+<tr><td style="text-align: left"></td><td style="text-align: left"><code>cp src dst</code> / <code>cp -r d1 d2</code></td><td style="text-align: left">Copy file / directory</td></tr>
+<tr><td style="text-align: left"></td><td style="text-align: left"><code>mv old new</code></td><td style="text-align: left">Move or rename file/directory</td></tr>
+<tr><td style="text-align: left"></td><td style="text-align: left"><code>rm file</code> / <code>rm -r dir</code></td><td style="text-align: left">Permanently delete file / directory</td></tr>
+<tr><td style="text-align: left"></td><td style="text-align: left"><code>cat file</code> / <code>less file</code></td><td style="text-align: left">Print file / page through file</td></tr>
+<tr><td style="text-align: left"><strong>Python &amp; Exit</strong></td><td style="text-align: left"><code>python3 script.py</code></td><td style="text-align: left">Run a Python script</td></tr>
+<tr><td style="text-align: left"></td><td style="text-align: left"><code>echo $?</code></td><td style="text-align: left">Print last command’s exit code (<code>0</code> = OK)</td></tr>
+<tr><td style="text-align: left"></td><td style="text-align: left"><code>sys.exit(1)</code></td><td style="text-align: left">Exit Python script with code <code>1</code> (error)</td></tr>
+<tr><td style="text-align: left"><strong>Streams &amp; Env</strong></td><td style="text-align: left"><code>cmd &gt; file</code> / <code>cmd &gt;&gt; file</code></td><td style="text-align: left">Redirect <code>stdout</code> (overwrite / append)</td></tr>
+<tr><td style="text-align: left"></td><td style="text-align: left"><code>cmd 2&gt; err.txt</code></td><td style="text-align: left">Redirect <code>stderr</code> to file</td></tr>
+<tr><td style="text-align: left"></td><td style="text-align: left"><code>cmd1 | cmd2</code></td><td style="text-align: left">Pipe <code>cmd1</code> <code>stdout</code> to <code>cmd2</code> <code>stdin</code></td></tr>
+<tr><td style="text-align: left"></td><td style="text-align: left"><code>export VAR="val"</code></td><td style="text-align: left">Set environment variable for child processes</td></tr>
+<tr><td style="text-align: left"><strong>Inspection</strong></td><td style="text-align: left"><code>which &lt;cmd&gt;</code> / <code>type &lt;cmd&gt;</code></td><td style="text-align: left">Find exact executable or shell built-in</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Directory Builder</strong>: Using a single <code>mkdir -p</code> command, create <code>~/practice_lab/backend/tests</code> and navigate into <code>tests</code> using a relative path. Run <code>pwd</code> to confirm.</li>
+<li><strong>Stream Separation</strong>: Write a Python script <code>check.py</code> that prints <code>"Checking system..."</code> to <code>stdout</code>, prints <code>"Warning: low disk"</code> to <code>stderr</code>, and exits with code <code>1</code>. Run it from the shell, redirect <code>stdout</code> to <code>out.log</code> and <code>stderr</code> to <code>err.log</code>, and verify <code>$?</code> equals <code>1</code>.</li>
+<li><strong>Pipe Challenge</strong>: In a directory with several <code>.py</code> and <code>.txt</code> files, use <code>ls</code> piped into <code>grep</code> and <code>wc -l</code> to count only the <code>.py</code> files.</li>
+<li><strong>Path Detective</strong>: Run <code>type -a python3</code> and <code>echo $PATH</code> to see every directory your shell searches when you type <code>python3</code>.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 6, make sure you can honestly answer “yes” to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> I can explain the difference between a <strong>terminal</strong> (the window) and a <strong>shell</strong> (<code>bash</code>, <code>zsh</code>, <code>fish</code>, PowerShell).</li>
+<li><input disabled="" type="checkbox"> I know how <code>pwd</code>, <code>ls -la</code>, <code>cd</code>, <code>..</code>, <code>.</code>, and <code>~</code> work, and can tell an <strong>absolute path</strong> from a <strong>relative path</strong>.</li>
+<li><input disabled="" type="checkbox"> I can safely create, copy, move/rename, view, and delete files and directories.</li>
+<li><input disabled="" type="checkbox"> I can run Python scripts from the terminal, pass environment variables with <code>export</code>, and check exit codes with <code>$?</code> and <code>sys.exit()</code>.</li>
+<li><input disabled="" type="checkbox"> I understand <code>stdin</code>, <code>stdout</code>, and <code>stderr</code>, and can use <code>&gt;</code>, <code>&gt;&gt;</code>, <code>2&gt;</code>, and <code>|</code> to redirect or pipe output.</li>
+<li><input disabled="" type="checkbox"> I can use <code>which</code> and <code>type</code> to verify which exact program or built-in is running.</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-00-environment-foundations/ch04-understanding-the-python-interpreter.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-00-environment-foundations/ch06-packages-virtual-environments-package-managers.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-00-environment-foundations/ch04-understanding-the-python-interpreter.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-00-environment-foundations/ch06-packages-virtual-environments-package-managers.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

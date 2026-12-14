@@ -1,0 +1,756 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 5: Executors and concurrent.futures - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-5-executors-and-concurrentfutures"><a class="header" href="#chapter-5-executors-and-concurrentfutures">Chapter 5: Executors and <code>concurrent.futures</code></a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch04-multiprocessing-and-process-pools.html">← Chapter 4: Multiprocessing and Process Pools</a> | <a href="./README.html">Phase 4 Home</a> | <a href="./ch06-coroutines-and-asyncio-fundamentals.html">Chapter 6: Coroutines and <code>asyncio</code> Fundamentals →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>In Chapters 2, 3, and 4, you worked directly with low-level building blocks: <code>threading.Thread</code>, <code>Lock</code>, <code>Queue</code>, <code>multiprocessing.Process</code>, and <code>Pool</code>. Those tools give you fine-grained control, but in everyday backend work you rarely want to manually spawn threads, wire up result queues, catch exceptions inside worker functions, and join every worker by hand.</p>
+<p>What you usually want is much simpler: <strong>“Here is a pool of workers and a bunch of jobs. Run them, give me a receipt for each job, let me collect results as they finish, and clean up the pool when I’m done.”</strong></p>
+<p>That is exactly what Python’s <code>concurrent.futures</code> module provides. It wraps both thread pools and process pools (and in Python 3.14, subinterpreter pools) behind <strong>one unified, high-level API</strong>.</p>
+<p>In this chapter, you will learn:</p>
+<ul>
+<li>How the <code>Executor</code> abstraction unifies <code>ThreadPoolExecutor</code>, <code>ProcessPoolExecutor</code>, and Python 3.14’s <code>InterpreterPoolExecutor</code>.</li>
+<li>How <code>Future</code> objects act as receipts for work that hasn’t finished yet.</li>
+<li>When to use <code>submit()</code>, <code>map()</code>, <code>as_completed()</code>, and <code>wait()</code>.</li>
+<li>How exceptions, timeouts, and cancellation behave (including what <code>cancel()</code> <em>cannot</em> do).</li>
+<li>How to size pools properly, shut them down safely, propagate <code>contextvars</code> into worker threads, avoid nested-pool deadlocks, and bridge pools into <code>asyncio</code>.</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong>Threads and the GIL</strong> (<a href="./ch02-threads-and-the-gil.html">Chapter 2</a>) — why threads help I/O-bound code but hit the GIL on CPU-bound Python code.</li>
+<li><strong>Thread safety</strong> (<a href="./ch03-thread-synchronisation-and-thread-safe-design.html">Chapter 3</a>) — race conditions, locks, and deadlocks.</li>
+<li><strong>Multiprocessing</strong> (<a href="./ch04-multiprocessing-and-process-pools.html">Chapter 4</a>) — process startup (<code>spawn</code> vs. <code>fork</code>), pickling, and the <code>if __name__ == "__main__":</code> guard.</li>
+<li><strong>Context managers (<code>with</code>)</strong> (Phase 2) — how <code>__enter__</code> and <code>__exit__</code> guarantee cleanup.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-the-concurrentfutures-api"><a class="header" href="#31-the-concurrentfutures-api">3.1 The <code>concurrent.futures</code> API</a></h3>
+<p><strong>Everyday Analogy:</strong> Imagine a <strong>delivery dispatch desk</strong>. Whether your packages are delivered by <strong>bicycles</strong> (threads—fast to start, share the same building, great for quick errands) or <strong>cargo trucks</strong> (processes—heavier to start, completely separate vehicles, great for heavy loads), you hand your package to the same dispatch window and get the same tracking slip back.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong>
+<code>concurrent.futures</code> defines an abstract base class <code>Executor</code> with three core methods:</p>
+<ul>
+<li><code>submit(fn, /, *args, **kwargs) -&gt; Future</code>: schedules one callable to run asynchronously and returns a <code>Future</code>.</li>
+<li><code>map(fn, *iterables, timeout=None, chunksize=1, buffersize=None) -&gt; Iterator</code>: applies <code>fn</code> to items concurrently and yields results in <strong>input order</strong> (<code>buffersize</code> was added in Python 3.14 to bound memory when mapping over large/infinite iterables).</li>
+<li><code>shutdown(wait=True, *, cancel_futures=False)</code>: stops accepting new work and cleans up worker resources.</li>
+</ul>
+<p>All concrete executors inherit from <code>Executor</code>, so switching between threads, processes, or subinterpreters often requires changing only one class name:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Executor Class</th><th style="text-align: left">Underlying Workers</th><th style="text-align: left">Best For</th><th style="text-align: left">Memory Model</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>ThreadPoolExecutor</code></td><td style="text-align: left">OS threads in one process</td><td style="text-align: left">I/O-bound tasks (HTTP calls, DB queries, file I/O)</td><td style="text-align: left">Shared memory (fast, needs thread-safety)</td></tr>
+<tr><td style="text-align: left"><code>ProcessPoolExecutor</code></td><td style="text-align: left">Separate OS processes</td><td style="text-align: left">CPU-bound tasks (image/video, parsing, ML math)</td><td style="text-align: left">Isolated memory (requires pickling)</td></tr>
+<tr><td style="text-align: left"><code>InterpreterPoolExecutor</code> <em>(3.14+)</em></td><td style="text-align: left">Subinterpreters in one process</td><td style="text-align: left">CPU-bound pure-Python tasks with lower overhead</td><td style="text-align: left">Isolated interpreters, per-interpreter GIL</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h3 id="32-threadpoolexecutor"><a class="header" href="#32-threadpoolexecutor">3.2 <code>ThreadPoolExecutor</code></a></h3>
+<p><strong>Everyday Analogy:</strong> A team of <strong>office assistants sharing the same desk and filing cabinet</strong>. They don’t need to photocopy documents to hand them to each other (shared memory), and hiring one takes almost no time. However, if they all try to use the single company calculator (the GIL) at once, they still take turns—unless they are waiting on the phone (I/O), in which case they can all wait simultaneously.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong></p>
+<pre><code class="language-python">from concurrent.futures import ThreadPoolExecutor
+</code></pre>
+<p><code>ThreadPoolExecutor(max_workers=None, thread_name_prefix='', initializer=None, initargs=())</code>:</p>
+<ul>
+<li><code>max_workers</code>: maximum number of worker threads.</li>
+<li><code>thread_name_prefix</code>: helpful prefix for thread names in logs and debuggers (e.g., <code>"http-worker"</code> produces <code>http-worker_0</code>, <code>http-worker_1</code>, …).</li>
+<li><code>initializer</code> and <code>initargs</code>: a function called once in each worker thread when that thread is created (useful for setting up thread-local database connections or HTTP clients).</li>
+</ul>
+<pre><code class="language-python">import time
+from concurrent.futures import ThreadPoolExecutor
+
+def fetch_user(user_id: int) -&gt; dict:
+    time.sleep(0.2)  # Simulates network I/O (releases the GIL)
+    return {"id": user_id, "name": f"User-{user_id}"}
+
+with ThreadPoolExecutor(max_workers=4, thread_name_prefix="api") as pool:
+    results = list(pool.map(fetch_user, [1, 2, 3, 4]))
+
+print(results)
+</code></pre>
+<p>Because threads share memory, you can pass almost any Python object (lambdas, closures, open connections) to <code>ThreadPoolExecutor</code> without pickling—though you must still protect shared mutable state with locks or queues.</p>
+<hr>
+<h3 id="33-processpoolexecutor"><a class="header" href="#33-processpoolexecutor">3.3 <code>ProcessPoolExecutor</code></a></h3>
+<p><strong>Everyday Analogy:</strong> A fleet of <strong>independent food trucks</strong>. Each truck has its own kitchen, its own ingredients, and its own chef (its own Python interpreter and GIL). Preparing a truck takes longer than calling an office assistant, and you have to pack ingredients into boxes (pickle) to send them over—but five trucks can chop vegetables at true 5x parallel speed.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong></p>
+<pre><code class="language-python">from concurrent.futures import ProcessPoolExecutor
+</code></pre>
+<p><code>ProcessPoolExecutor(max_workers=None, mp_context=None, initializer=None, initargs=(), max_tasks_per_child=None)</code>:</p>
+<ul>
+<li><code>mp_context</code>: choose <code>"spawn"</code>, <code>"fork"</code>, or <code>"forkserver"</code> via <code>multiprocessing.get_context(...)</code>. (Recall from Chapter 4: Python 3.14 changed the default on POSIX away from <code>fork</code> to <code>forkserver</code> because <code>fork</code> in multithreaded programs can deadlock.)</li>
+<li><code>max_tasks_per_child</code> <em>(added in Python 3.11)</em>: automatically recycles a worker process after it finishes <code>N</code> tasks—great for preventing slow memory leaks in long-running workers.</li>
+<li><strong>Pickling requirement:</strong> Both the callable <code>fn</code>, its arguments, and its return value must be <strong>picklable</strong> (top-level <code>def</code> functions, not lambdas or local nested functions).</li>
+<li><strong><code>__main__</code> guard:</strong> Always wrap <code>ProcessPoolExecutor</code> usage inside <code>if __name__ == "__main__":</code> on <code>spawn</code>/<code>forkserver</code> platforms so child processes don’t recursively re-execute your script.</li>
+</ul>
+<pre><code class="language-python">from concurrent.futures import ProcessPoolExecutor
+
+def count_primes(limit: int) -&gt; int:
+    count = 0
+    for n in range(2, limit):
+        if all(n % d != 0 for d in range(2, int(n ** 0.5) + 1)):
+            count += 1
+    return count
+
+if __name__ == "__main__":
+    with ProcessPoolExecutor(max_workers=4) as pool:
+        counts = list(pool.map(count_primes, [50_000, 60_000, 70_000, 80_000]))
+    print("Prime counts:", counts)
+</code></pre>
+<hr>
+<h3 id="34-future-objects"><a class="header" href="#34-future-objects">3.4 <code>Future</code> Objects</a></h3>
+<p><strong>Everyday Analogy:</strong> When you order food at a busy café, the cashier doesn’t make you stand at the register until the sandwich is toasted. Instead, they hand you a <strong>buzzing pizza/café pager (or order receipt)</strong>—that pager is a <strong><code>Future</code></strong>. You don’t have the sandwich yet, but the pager represents the <em>promise</em> of a sandwich (or an error message if they ran out of bread). You can check if it’s ready, wait until it buzzes, or ask the counter to text you when it’s done.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong>
+A <code>concurrent.futures.Future</code> encapsulates the asynchronous execution of a callable. You never instantiate <code>Future</code> directly in normal code; <code>executor.submit(...)</code> creates and returns one for you.</p>
+<p>Key <code>Future</code> methods:</p>
+<ul>
+<li><code>future.done() -&gt; bool</code>: <code>True</code> if the call was successfully cancelled or finished running (either with a result or an exception). Non-blocking.</li>
+<li><code>future.running() -&gt; bool</code>: <code>True</code> if currently executing and cannot be cancelled. Non-blocking.</li>
+<li><code>future.cancelled() -&gt; bool</code>: <code>True</code> if the call was successfully cancelled.</li>
+<li><code>future.result(timeout=None)</code>: blocks until the call finishes and returns its return value—or <strong>re-raises</strong> the exception if the call failed. Raises <code>TimeoutError</code> if <code>timeout</code> seconds pass without completion, or <code>CancelledError</code> if cancelled.</li>
+<li><code>future.exception(timeout=None)</code>: blocks until finished and returns the exception object (or <code>None</code> if no exception occurred), instead of raising it.</li>
+<li><code>future.add_done_callback(fn)</code>: registers <code>fn(future)</code> to be called automatically when the <code>Future</code> finishes (or immediately if already done).</li>
+</ul>
+<pre><code class="language-python">from concurrent.futures import ThreadPoolExecutor
+
+def double(x: int) -&gt; int:
+    return x * 2
+
+with ThreadPoolExecutor(max_workers=2) as pool:
+    fut = pool.submit(double, 21)
+    fut.add_done_callback(lambda f: print("Callback saw:", f.result()))
+    print("Done immediately?", fut.done())
+    print("Result:", fut.result(timeout=2.0))
+</code></pre>
+<hr>
+<h3 id="35-submit-map-as_completed-and-wait"><a class="header" href="#35-submit-map-as_completed-and-wait">3.5 <code>submit</code>, <code>map</code>, <code>as_completed</code>, and <code>wait</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Suppose you mail 5 lab samples to a clinic:</p>
+<ul>
+<li><strong><code>submit</code> + <code>as_completed</code>:</strong> You get 5 separate tracking numbers and process each report the <strong>instant</strong> it arrives back, fastest first.</li>
+<li><strong><code>map</code>:</strong> You send 5 samples in a numbered rack and wait for Report #1 before reading Report #2, even if #5 came back first.</li>
+<li><strong><code>wait</code>:</strong> You say, “Hold everything until <em>all</em> 5 are back—or until <em>at least one</em> comes back—and then hand me two piles: <code>done</code> and <code>not_done</code>.”</li>
+</ul>
+<p>Let’s visualize the <code>submit</code> → <code>Future</code> → <code>as_completed</code> flow:</p>
+<pre><code class="language-mermaid">flowchart LR
+    Main["Main Thread"] --&gt;|"1. pool.submit(fn, item)"| Q["Executor Work Queue"]
+    Main -.-&gt;|"returns immediately"| F["Future Receipt (pending)"]
+    Q --&gt;|"2. worker picks up task"| W["Worker Thread / Process"]
+    W --&gt;|"3. sets result or exception"| F
+    F --&gt;|"4. yields fastest-first"| AC["as_completed(futures)"]
+    AC --&gt;|"5. fut.result()"| Main
+</code></pre>
+<p><strong>Comparing the Four Patterns:</strong></p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Tool</th><th style="text-align: left">Input / Output</th><th style="text-align: left">Order of Results</th><th style="text-align: left">Best Used When</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>pool.submit(fn, *args)</code></td><td style="text-align: left">One task → one <code>Future</code></td><td style="text-align: left">You control when/how you read each <code>Future</code></td><td style="text-align: left">Tasks have different functions, arguments, or need callbacks/cancellation</td></tr>
+<tr><td style="text-align: left"><code>pool.map(fn, *iters)</code></td><td style="text-align: left">Iterable → iterator of values</td><td style="text-align: left"><strong>Input order</strong> (blocks on slowest item ahead)</td><td style="text-align: left">Same function over many items, and you want results in original order</td></tr>
+<tr><td style="text-align: left"><code>as_completed(futures)</code></td><td style="text-align: left">Collection of <code>Future</code>s → iterator of <code>Future</code>s</td><td style="text-align: left"><strong>Completion order</strong> (fastest first)</td><td style="text-align: left">You want to stream/process results as soon as <em>any</em> worker finishes</td></tr>
+<tr><td style="text-align: left"><code>wait(futures, return_when=...)</code></td><td style="text-align: left">Collection of <code>Future</code>s → <code>(done, not_done)</code></td><td style="text-align: left">Sets of <code>Future</code>s</td><td style="text-align: left">You want to race tasks (<code>FIRST_COMPLETED</code>), fail fast (<code>FIRST_EXCEPTION</code>), or batch-wait</td></tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-python">import time
+from concurrent.futures import ThreadPoolExecutor, as_completed, wait, FIRST_COMPLETED
+
+def task(name: str, delay: float) -&gt; str:
+    time.sleep(delay)
+    return f"{name} ({delay}s)"
+
+with ThreadPoolExecutor(max_workers=3) as pool:
+    # 1. submit + as_completed: fastest finishes first
+    futures = [
+        pool.submit(task, "slow", 0.3),
+        pool.submit(task, "fast", 0.05),
+        pool.submit(task, "medium", 0.15),
+    ]
+    for fut in as_completed(futures):
+        print("as_completed:", fut.result())
+
+    # 2. wait with FIRST_COMPLETED: race tasks
+    futs = {pool.submit(task, "A", 0.3), pool.submit(task, "B", 0.05)}
+    done, not_done = wait(futs, return_when=FIRST_COMPLETED)
+    print("Winner:", next(iter(done)).result())
+    for pending in not_done:
+        pending.cancel()
+</code></pre>
+<blockquote>
+<p><strong>Tip on <code>pool.map</code> with <code>buffersize</code> (Python 3.14):</strong> Previously, <code>pool.map</code> eagerly consumed the entire input iterable into memory. Python 3.14 added <code>buffersize</code> so <code>map</code> only submits up to <code>buffersize</code> items ahead of what you have consumed, keeping memory bounded on huge streams.</p>
+</blockquote>
+<hr>
+<h3 id="36-exception-propagation"><a class="header" href="#36-exception-propagation">3.6 Exception Propagation</a></h3>
+<p><strong>Everyday Analogy:</strong> If a chef drops your sandwich on the floor, they don’t sprint out into the dining room screaming. They quietly update your <strong>pager (<code>Future</code>)</strong> with an error slip. You only find out something went wrong when you bring your pager to the counter (<code>future.result()</code>).</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong></p>
+<ul>
+<li>With <strong><code>submit()</code></strong>: Exceptions raised inside the worker function are <strong>caught by the executor</strong> and stored inside the <code>Future</code>. If you never call <code>future.result()</code> or <code>future.exception()</code>, the exception is silently swallowed! Calling <code>future.result()</code> re-raises the original exception in the caller’s thread (with traceback).</li>
+<li>With <strong><code>map()</code></strong>: The exception is raised when the iterator reaches the item that failed.</li>
+</ul>
+<pre><code class="language-python">from concurrent.futures import ThreadPoolExecutor
+
+def divide(a: int, b: int) -&gt; float:
+    return a / b
+
+with ThreadPoolExecutor(max_workers=2) as pool:
+    bad_future = pool.submit(divide, 10, 0)
+    # Nothing crashes here!
+
+    # Check safely without raising:
+    err = bad_future.exception()
+    print("Caught via .exception():", repr(err))
+
+    # Or let .result() re-raise:
+    try:
+        bad_future.result()
+    except ZeroDivisionError as exc:
+        print("Re-raised by .result():", exc)
+</code></pre>
+<hr>
+<h3 id="37-cancellation-limits"><a class="header" href="#37-cancellation-limits">3.7 Cancellation Limits</a></h3>
+<p><strong>Everyday Analogy:</strong> You can cancel an online food order <strong>while it is still sitting in the “queued” pile</strong> before a chef picks it up. Once the chef has started frying your eggs, pressing “Cancel” in the app won’t un-fry the eggs—the kitchen finishes what’s already on the stove.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong>
+<code>future.cancel() -&gt; bool</code>:</p>
+<ul>
+<li>Returns <strong><code>True</code></strong> <em>only if</em> the task is still waiting in the executor’s pending queue and has <strong>not started running yet</strong>.</li>
+<li>Returns <strong><code>False</code></strong> if the task is already running (<code>future.running() == True</code>) or already finished.</li>
+<li><strong>Crucial limit:</strong> <code>concurrent.futures</code> <strong>cannot</strong> forcibly interrupt or kill a running thread or process via <code>future.cancel()</code>. Python threads have no safe external kill switch, and <code>ProcessPoolExecutor</code> does not terminate a busy worker on <code>cancel()</code>. If a task must be cancellable mid-flight, the worker function itself must periodically check a cooperative <code>threading.Event</code> (or <code>multiprocessing.Event</code>) and exit cleanly.</li>
+</ul>
+<hr>
+<h3 id="38-pool-sizing"><a class="header" href="#38-pool-sizing">3.8 Pool Sizing</a></h3>
+<p><strong>Everyday Analogy:</strong> Hiring 500 cashiers for a 2-register coffee shop doesn’t make coffee faster—they just bump into each other. Conversely, hiring 1 cashier when 20 customers are waiting on slow espresso machines wastes everyone’s time.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong>
+If you omit <code>max_workers</code> (<code>max_workers=None</code>):</p>
+<ul>
+<li><strong><code>ThreadPoolExecutor</code>:</strong>
+<ul>
+<li>Python 3.8–3.12 defaulted to <code>min(32, (os.cpu_count() or 1) + 4)</code>.</li>
+<li>Python 3.13+ defaults to <code>min(32, (os.process_cpu_count() or 1) + 4)</code>.</li>
+<li><em>Why <code>os.process_cpu_count()</code>?</em> Added in Python 3.13, <code>os.process_cpu_count()</code> respects container CPU limits (<em>cgroups / CPU affinity</em>—for example, Docker or Kubernetes CPU quotas and pinned CPU cores), whereas <code>os.cpu_count()</code> reports the host machine’s total cores!</li>
+</ul>
+</li>
+<li><strong><code>ProcessPoolExecutor</code>:</strong>
+<ul>
+<li>Defaults to <code>os.process_cpu_count() or 1</code> (in 3.13+; <code>os.cpu_count() or 1</code> in older versions).</li>
+</ul>
+</li>
+</ul>
+<p><strong>Practical Sizing Rules:</strong></p>
+<ul>
+<li><strong>CPU-bound (<code>ProcessPoolExecutor</code>):</strong> Set <code>max_workers</code> equal to <code>os.process_cpu_count()</code>. More processes than CPU cores only adds OS context-switching overhead and extra RAM usage.</li>
+<li><strong>I/O-bound (<code>ThreadPoolExecutor</code>):</strong> Threads spend most of their time sleeping while waiting on sockets or disks, so <code>max_workers</code> can be higher than CPU count (e.g., 10–50), <strong>bounded by downstream limits</strong> (database connection pool size, API rate limits, file descriptor limits, and memory per thread).</li>
+</ul>
+<hr>
+<h3 id="39-executorshutdown-and-context-manager-use"><a class="header" href="#39-executorshutdown-and-context-manager-use">3.9 <code>executor.shutdown</code> and Context-Manager Use</a></h3>
+<p>Always use <code>with ThreadPoolExecutor(...) as pool:</code> or <code>with ProcessPoolExecutor(...) as pool:</code>.</p>
+<p>When the <code>with</code> block exits:</p>
+<ol>
+<li>It calls <code>executor.shutdown(wait=True)</code>.</li>
+<li>No new tasks can be submitted (<code>RuntimeError: cannot schedule new futures after shutdown</code>).</li>
+<li>The main thread <strong>waits for all queued and running tasks to finish</strong> before leaving the <code>with</code> block, and then releases worker threads/processes.</li>
+</ol>
+<p>If you need to abort quickly without waiting for queued tasks:</p>
+<pre><code class="language-python">pool.shutdown(wait=False, cancel_futures=True)
+</code></pre>
+<ul>
+<li><code>cancel_futures=True</code> cancels all <em>pending</em> (not-yet-started) futures in the queue. Running tasks still finish on their own unless your process exits (note: <code>ThreadPoolExecutor</code> worker threads are non-daemon in Python 3.9+, so a process won’t exit until running tasks finish unless <code>shutdown(wait=False)</code> is paired with cooperative cancellation).</li>
+</ul>
+<blockquote>
+<p><strong>Broken Pools:</strong> If a worker process crashes abruptly (e.g., <code>SIGKILL</code> / out-of-memory killer / <code>os._exit(1)</code>), <code>ProcessPoolExecutor</code> raises <code>BrokenProcessPool</code> (a subclass of <code>BrokenExecutor</code>) on pending futures and rejects new submissions.</p>
+</blockquote>
+<hr>
+<h3 id="310-bridging-to-asyncio-run_in_executor-asyncioto_thread"><a class="header" href="#310-bridging-to-asyncio-run_in_executor-asyncioto_thread">3.10 Bridging to <code>asyncio</code> (<code>run_in_executor</code>, <code>asyncio.to_thread</code>)</a></h3>
+<p>In Chapter 6, you’ll see that <code>asyncio</code> runs everything on a single event loop thread. If you call a blocking synchronous library (like <code>requests.get</code>, <code>sqlite3</code>, <code>Pillow</code>, or <code>pandas</code>) directly inside <code>async def</code>, you freeze the entire event loop!</p>
+<p><code>concurrent.futures</code> is the official bridge that offloads blocking work off the event loop:</p>
+<ol>
+<li><strong><code>asyncio.to_thread(fn, *args, **kwargs)</code></strong> <em>(Python 3.9+, recommended for blocking I/O)</em>:
+<ul>
+<li>Runs <code>fn(*args, **kwargs)</code> in the event loop’s default <code>ThreadPoolExecutor</code> and returns an awaitable coroutine.</li>
+<li><strong>Bonus:</strong> Automatically copies the current <code>contextvars</code> context into the worker thread!</li>
+</ul>
+</li>
+<li><strong><code>loop.run_in_executor(executor, fn, *args)</code></strong>:
+<ul>
+<li>Pass <code>None</code> as <code>executor</code> to use the default <code>ThreadPoolExecutor</code>, OR pass your own custom <code>ThreadPoolExecutor</code> (e.g., to isolate a slow dependency) or a <strong><code>ProcessPoolExecutor</code></strong> (for CPU-bound work!).</li>
+<li>Note: <code>run_in_executor</code> does <strong>not</strong> accept <code>**kwargs</code> directly—use <code>functools.partial(fn, key=val)</code> if you need keyword arguments.</li>
+</ul>
+</li>
+</ol>
+<pre><code class="language-python">import asyncio
+import time
+from concurrent.futures import ProcessPoolExecutor
+
+def blocking_io(url: str) -&gt; str:
+    time.sleep(0.2)
+    return f"Fetched {url}"
+
+def cpu_heavy(n: int) -&gt; int:
+    return sum(i * i for i in range(n))
+
+async def main() -&gt; None:
+    # Offload blocking I/O to default thread pool
+    page = await asyncio.to_thread(blocking_io, "https://example.com")
+    print(page)
+
+    # Offload CPU work to a ProcessPoolExecutor
+    loop = asyncio.get_running_loop()
+    with ProcessPoolExecutor(max_workers=2) as cpu_pool:
+        total = await loop.run_in_executor(cpu_pool, cpu_heavy, 1_000_000)
+        print("CPU total:", total)
+
+if __name__ == "__main__":
+    asyncio.run(main())
+</code></pre>
+<hr>
+<h3 id="311-context-propagation-into-worker-threads"><a class="header" href="#311-context-propagation-into-worker-threads">3.11 Context Propagation into Worker Threads</a></h3>
+<p><strong>Everyday Analogy:</strong> Imagine a hospital nurse wearing a <strong>patient wristband</strong> (<code>contextvars.ContextVar</code> holding <code>request_id="req-42"</code>). If the nurse hands a lab sample to a technician in another room (<code>ThreadPoolExecutor.submit</code>), the technician does <strong>not</strong> automatically wear that wristband—unless the nurse photocopies the wristband and pins it onto the technician’s clipboard (<code>contextvars.copy_context().run(...)</code>).</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong>
+Unlike <code>asyncio.create_task()</code> and <code>asyncio.to_thread()</code>, <strong><code>ThreadPoolExecutor.submit()</code> does NOT automatically copy <code>contextvars</code> into worker threads.</strong> Worker threads are reused across many unrelated tasks, so each starts with its own empty context.</p>
+<p>If your backend stores <code>request_id</code>, <code>user_id</code>, or OpenTelemetry trace spans in a <code>ContextVar</code>, propagate it explicitly:</p>
+<pre><code class="language-python">import contextvars
+from concurrent.futures import ThreadPoolExecutor
+
+request_id: contextvars.ContextVar[str] = contextvars.ContextVar("request_id", default="none")
+
+def log_step(step: str) -&gt; str:
+    return f"[{request_id.get()}] {step}"
+
+def submit_with_context(pool: ThreadPoolExecutor, fn, *args, **kwargs):
+    ctx = contextvars.copy_context()
+    return pool.submit(ctx.run, fn, *args, **kwargs)
+
+token = request_id.set("req-987")
+try:
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        f_bad = pool.submit(log_step, "without copy")
+        f_good = submit_with_context(pool, log_step, "with copy")
+        print(f_bad.result())   # [none] without copy
+        print(f_good.result())  # [req-987] with copy
+finally:
+    request_id.reset(token)
+</code></pre>
+<ul>
+<li><strong><code>token = var.set(value)</code>:</strong> Sets the <code>ContextVar</code> in the current context and returns a <code>Token</code> recording its previous value.</li>
+<li><strong><code>var.reset(token)</code>:</strong> Restores the <code>ContextVar</code> back to its previous value (always put this in a <code>finally:</code> block so values don’t leak).</li>
+<li><strong><code>ctx.run(fn, *args, **kwargs)</code>:</strong> Runs <code>fn</code> inside the copied <code>Context</code> snapshot <code>ctx</code>. Always call <code>contextvars.copy_context()</code> <em>per task</em>—reusing the same <code>Context</code> object concurrently across multiple threads raises <code>RuntimeError: cannot enter context: ... is already entered</code>.</li>
+</ul>
+<hr>
+<h3 id="312-pitfalls-nested-pools-and-deadlocks"><a class="header" href="#312-pitfalls-nested-pools-and-deadlocks">3.12 Pitfalls: Nested Pools and Deadlocks</a></h3>
+<p><strong>1. Self-Deadlock in a Fixed-Size Pool:</strong>
+Suppose a <code>ThreadPoolExecutor(max_workers=2)</code> has 2 tasks running inside it. Both of those tasks submit a child task <em>back into the same pool</em> and call <code>child_future.result()</code>.</p>
+<ul>
+<li>Both worker threads are now blocked waiting on <code>child_future.result()</code>.</li>
+<li>Both child tasks are sitting in the queue waiting for a free worker thread.</li>
+<li><strong>Result: Permanent deadlock.</strong> Nobody can ever finish.</li>
+</ul>
+<pre><code class="language-python"># DEADLOCK EXAMPLE — DO NOT DO THIS
+from concurrent.futures import ThreadPoolExecutor
+
+def parent(pool: ThreadPoolExecutor) -&gt; int:
+    # Blocks the worker thread while waiting for a free worker in the SAME pool!
+    return pool.submit(lambda: 42).result()
+
+# With max_workers=1 (or N tasks with max_workers=N), this hangs forever:
+# with ThreadPoolExecutor(max_workers=1) as pool:
+#     pool.submit(parent, pool).result()
+</code></pre>
+<p><strong>Fix:</strong> Never block a worker thread waiting on a future from the <em>same</em> pool. Either pass data instead of pools, use separate pools for outer vs. inner work, or use <code>asyncio</code> for nested fan-out.</p>
+<p><strong>2. <code>fork</code> + Threads Deadlock:</strong>
+If your process already has background threads (e.g., logging, metrics, or a <code>ThreadPoolExecutor</code>) and you create a <code>ProcessPoolExecutor</code> using <code>fork</code>, the child process only copies the calling thread—any lock held by another thread at that instant stays locked forever in the child. Always use <code>"spawn"</code> or <code>"forkserver"</code> (the default on POSIX in Python 3.14+).</p>
+<hr>
+<h3 id="313-interpreterpoolexecutor-awareness-added-in-python-314"><a class="header" href="#313-interpreterpoolexecutor-awareness-added-in-python-314">3.13 <code>InterpreterPoolExecutor</code> Awareness (Added in Python 3.14!)</a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> In Python 3.14 (PEP 734), Python gained <code>concurrent.futures.InterpreterPoolExecutor</code> alongside the new <code>concurrent.interpreters</code> standard library module.</p>
+<p><strong>Why does it exist?</strong></p>
+<ul>
+<li><code>ThreadPoolExecutor</code> shares one GIL (on standard GIL builds), so pure-Python CPU work doesn’t scale across cores.</li>
+<li><code>ProcessPoolExecutor</code> bypasses the GIL by launching whole OS processes, which is heavier on RAM and startup time.</li>
+<li><strong><code>InterpreterPoolExecutor</code></strong> runs multiple <strong>isolated subinterpreters inside the same OS process</strong>. Since Python 3.12 (PEP 684), each subinterpreter can have its <strong>own independent GIL</strong>, giving you true multi-core parallelism for pure-Python CPU work with lower memory and faster startup than full OS processes!</li>
+</ul>
+<p><strong>Caveats to keep in mind:</strong></p>
+<ul>
+<li>Like <code>ProcessPoolExecutor</code>, objects cannot be shared directly between subinterpreters (arguments/results are serialized or passed via shareable types).</li>
+<li>Not all C extensions support multiple subinterpreters yet (<code>ImportError</code> / module compatibility checks apply).</li>
+<li>Free-threaded Python (<code>3.13t</code> / <code>3.14t</code>, PEP 703) is another path where <code>ThreadPoolExecutor</code> itself scales across cores without the GIL.</li>
+</ul>
+</blockquote>
+<hr>
+<h2 id="4-real-world-backend-example-resilient-parallel-health-checker"><a class="header" href="#4-real-world-backend-example-resilient-parallel-health-checker">4. Real-World Backend Example: Resilient Parallel Health Checker</a></h2>
+<p>Let’s build a realistic backend utility that checks 6 microservice health endpoints concurrently using <code>ThreadPoolExecutor</code>, enforces per-request and overall timeouts, propagates a <code>request_id</code> <code>ContextVar</code> into worker threads, and streams results as they complete with <code>as_completed</code>.</p>
+<pre><code class="language-python">import contextvars
+import random
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from dataclasses import dataclass
+
+trace_id_var: contextvars.ContextVar[str] = contextvars.ContextVar("trace_id", default="unknown")
+
+@dataclass(frozen=True)
+class HealthResult:
+    service: str
+    ok: bool
+    latency_ms: float
+    trace_id: str
+    error: str | None = None
+
+def probe_service(service: str) -&gt; HealthResult:
+    start = time.perf_counter()
+    trace_id = trace_id_var.get()
+
+    # Simulate variable network latency &amp; occasional failures
+    delay = random.uniform(0.05, 0.35)
+    time.sleep(delay)
+    if service == "billing-svc":
+        raise ConnectionError("Connection refused on port 8083")
+
+    elapsed = (time.perf_counter() - start) * 1000
+    return HealthResult(service=service, ok=True, latency_ms=round(elapsed, 1), trace_id=trace_id)
+
+def check_all_services(services: list[str], max_workers: int = 4) -&gt; list[HealthResult]:
+    results: list[HealthResult] = []
+
+    with ThreadPoolExecutor(max_workers=max_workers, thread_name_prefix="health") as pool:
+        future_to_service = {
+            # Each task needs its own copy_context(); sharing one Context across threads raises RuntimeError
+            pool.submit(contextvars.copy_context().run, probe_service, svc): svc
+            for svc in services
+        }
+
+        # An overall timeout raises TimeoutError from as_completed() outside the per-future try/except
+        for future in as_completed(future_to_service, timeout=2.0):
+            svc = future_to_service[future]
+            try:
+                results.append(future.result())
+            except Exception as exc:
+                results.append(
+                    HealthResult(
+                        service=svc,
+                        ok=False,
+                        latency_ms=0.0,
+                        trace_id=trace_id_var.get(),
+                        error=str(exc),
+                    )
+                )
+    return results
+
+if __name__ == "__main__":
+    token = trace_id_var.set("trace-abc-123")
+    try:
+        services = ["auth-svc", "users-svc", "billing-svc", "search-svc", "notify-svc"]
+        for res in check_all_services(services):
+            print(res)
+    finally:
+        trace_id_var.reset(token)
+</code></pre>
+<hr>
+<h2 id="5-common-pitfalls--anti-patterns"><a class="header" href="#5-common-pitfalls--anti-patterns">5. Common Pitfalls &amp; Anti-Patterns</a></h2>
+<ol>
+<li><strong>Ignoring <code>Future</code> exceptions:</strong> Submitting tasks with <code>pool.submit(...)</code> and never calling <code>.result()</code> or <code>.exception()</code> hides failures completely.</li>
+<li><strong>Expecting <code>future.cancel()</code> to kill a running task:</strong> <code>cancel()</code> only removes <em>pending</em> tasks from the queue; running tasks cannot be killed externally.</li>
+<li><strong>Using <code>ThreadPoolExecutor</code> for pure-Python CPU work (on GIL builds):</strong> Threads contend on the GIL and run no faster (often slower) than sequential code. Use <code>ProcessPoolExecutor</code> (or <code>InterpreterPoolExecutor</code> in 3.14+).</li>
+<li><strong>Submitting lambdas or nested functions to <code>ProcessPoolExecutor</code>:</strong> Only top-level, importable functions can be pickled.</li>
+<li><strong>Forgetting <code>if __name__ == "__main__":</code> with <code>ProcessPoolExecutor</code>:</strong> Causes infinite process-spawning loops on <code>spawn</code>/<code>forkserver</code> platforms.</li>
+<li><strong>Nested pools:</strong> Submitting child tasks from inside a pool back into the <em>same</em> pool and blocking on <code>.result()</code> causes pool-starvation deadlocks.</li>
+<li><strong>Assuming <code>contextvars</code> auto-propagate to <code>ThreadPoolExecutor</code>:</strong> Unlike <code>asyncio.to_thread</code>, <code>ThreadPoolExecutor.submit</code> needs <code>contextvars.copy_context().run(...)</code>.</li>
+</ol>
+<hr>
+<h2 id="6-quick-cheat-sheet"><a class="header" href="#6-quick-cheat-sheet">6. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Feature / Pattern</th><th style="text-align: left">Purpose</th><th style="text-align: left">Key Gotcha</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>ThreadPoolExecutor(max_workers=N)</code></td><td style="text-align: left">Concurrent I/O-bound tasks</td><td style="text-align: left">Shares memory &amp; GIL; <code>contextvars</code> don’t auto-copy</td></tr>
+<tr><td style="text-align: left"><code>ProcessPoolExecutor(max_workers=N)</code></td><td style="text-align: left">Parallel CPU-bound tasks</td><td style="text-align: left">Needs pickling &amp; <code>if __name__ == "__main__":</code></td></tr>
+<tr><td style="text-align: left"><code>InterpreterPoolExecutor</code> <em>(3.14+)</em></td><td style="text-align: left">Subinterpreter parallelism in 1 process</td><td style="text-align: left">Needs pickling/shareable types; C-ext support varies</td></tr>
+<tr><td style="text-align: left"><code>pool.submit(fn, *args)</code></td><td style="text-align: left">Schedule 1 task → returns <code>Future</code></td><td style="text-align: left">Exceptions stay hidden until <code>.result()</code> / <code>.exception()</code></td></tr>
+<tr><td style="text-align: left"><code>pool.map(fn, it, buffersize=...)</code></td><td style="text-align: left">Map over items in <strong>input order</strong></td><td style="text-align: left">Blocks on slowest earlier item; <code>buffersize</code> is 3.14+</td></tr>
+<tr><td style="text-align: left"><code>as_completed(futures)</code></td><td style="text-align: left">Iterate <code>Future</code>s <strong>fastest-first</strong></td><td style="text-align: left">Pass a dict <code>{fut: key}</code> to know which input finished</td></tr>
+<tr><td style="text-align: left"><code>wait(futures, return_when=...)</code></td><td style="text-align: left">Returns <code>(done, not_done)</code> sets</td><td style="text-align: left">Supports <code>ALL_COMPLETED</code>, <code>FIRST_COMPLETED</code>, <code>FIRST_EXCEPTION</code></td></tr>
+<tr><td style="text-align: left"><code>future.cancel()</code></td><td style="text-align: left">Cancel a <strong>pending</strong> task</td><td style="text-align: left">Returns <code>False</code> if already running</td></tr>
+<tr><td style="text-align: left"><code>pool.shutdown(wait=True, cancel_futures=False)</code></td><td style="text-align: left">Clean up worker pool</td><td style="text-align: left">Use <code>with</code> block so <code>shutdown(wait=True)</code> always runs</td></tr>
+<tr><td style="text-align: left"><code>asyncio.to_thread(fn, *args)</code></td><td style="text-align: left">Run blocking I/O from <code>async def</code></td><td style="text-align: left">Copies <code>contextvars</code> automatically; uses default thread pool</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="7-practice-exercises"><a class="header" href="#7-practice-exercises">7. Practice Exercises</a></h2>
+<ol>
+<li><strong>Fastest-First URL Timer:</strong> Write a script that simulates fetching 5 URLs with random delays (<code>0.1s</code> to <code>0.6s</code>) using <code>ThreadPoolExecutor</code> + <code>as_completed</code>, printing each result the moment it finishes along with its elapsed time.</li>
+<li><strong>Fail-Safe Batch Processor:</strong> Modify Exercise 1 so one of the tasks raises <code>ValueError("bad payload")</code>. Ensure the other 4 tasks still complete and their results are collected without crashing the loop.</li>
+<li><strong>CPU Pool vs. Thread Pool:</strong> Write a CPU-bound function (e.g., summing squares or counting primes) and time it with <code>ThreadPoolExecutor(max_workers=4)</code> vs. <code>ProcessPoolExecutor(max_workers=4)</code> inside <code>if __name__ == "__main__":</code>. Observe the difference.</li>
+<li><strong>Context Propagation Helper:</strong> Write a <code>ContextThreadPoolExecutor</code> subclass (or wrapper function) that automatically captures <code>contextvars.copy_context()</code> on <code>submit()</code> so <code>ContextVar</code> values are always available inside worker threads.</li>
+</ol>
+<hr>
+<h2 id="8-mastery-checkpoint"><a class="header" href="#8-mastery-checkpoint">8. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 6, make sure you can answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I explain why <code>ThreadPoolExecutor</code>, <code>ProcessPoolExecutor</code>, and <code>InterpreterPoolExecutor</code> share the same <code>Executor</code> API?</li>
+<li><input disabled="" type="checkbox"> Can I explain <code>Future</code> using the café pager analogy and use <code>.done()</code>, <code>.result()</code>, <code>.exception()</code>, and <code>.add_done_callback()</code>?</li>
+<li><input disabled="" type="checkbox"> Do I know when to choose <code>submit</code> + <code>as_completed</code> vs. <code>map</code> vs. <code>wait</code>?</li>
+<li><input disabled="" type="checkbox"> Do I understand why <code>future.cancel()</code> cannot stop a task that has already started?</li>
+<li><input disabled="" type="checkbox"> Can I size thread pools vs. process pools appropriately using <code>os.process_cpu_count()</code>?</li>
+<li><input disabled="" type="checkbox"> Do I know how <code>asyncio.to_thread</code> and <code>loop.run_in_executor</code> bridge sync pools into <code>asyncio</code>?</li>
+<li><input disabled="" type="checkbox"> Can I propagate <code>contextvars</code> into worker threads and spot nested-pool deadlocks?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch06-coroutines-and-asyncio-fundamentals.html">Chapter 6: Coroutines and <code>asyncio</code> Fundamentals →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-04-concurrency-parallelism-asyncio/ch04-multiprocessing-and-process-pools.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-04-concurrency-parallelism-asyncio/ch06-coroutines-and-asyncio-fundamentals.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-04-concurrency-parallelism-asyncio/ch04-multiprocessing-and-process-pools.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-04-concurrency-parallelism-asyncio/ch06-coroutines-and-asyncio-fundamentals.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

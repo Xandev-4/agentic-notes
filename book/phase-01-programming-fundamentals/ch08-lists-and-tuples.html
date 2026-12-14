@@ -1,0 +1,704 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 8: Lists and Tuples - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-8-lists-and-tuples"><a class="header" href="#chapter-8-lists-and-tuples">Chapter 8: Lists and Tuples</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch07-loops-and-iteration.html">← Chapter 7: Loops and Iteration</a> | <a href="./README.html">Phase 1 Overview</a> | <a href="./ch09-dictionaries-and-sets.html">Chapter 9: Dictionaries and Sets →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>In real programs, you rarely work with just one name or one number at a time. You work with a shopping cart of items, a leaderboard of high scores, a GPS coordinate <code>(latitude, longitude)</code>, or a list of tasks.</p>
+<p>Python gives you two foundational sequence types for storing ordered collections of items:</p>
+<ul>
+<li><strong>Lists (<code>list</code>)</strong>: Like a <strong>whiteboard</strong>—you can add, erase, reorder, and replace items anytime. Lists are <strong>mutable</strong>.</li>
+<li><strong>Tuples (<code>tuple</code>)</strong>: Like a <strong>printed receipt</strong>—once created, you cannot change, add, or remove items. Tuples are <strong>immutable</strong>.</li>
+</ul>
+<p>Understanding how lists and tuples work—and what happens in memory when you copy, sort, or search them—will save you from some of the most common bugs in Python.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, you should be comfortable with:</p>
+<ul>
+<li><strong>Variables, references, and mutability</strong> (<a href="./ch01-variables-names-and-assignment.html">Chapter 1</a>) — how names point to objects.</li>
+<li><strong>Indexing and slicing</strong> (<a href="./ch05-strings-and-text.html">Chapter 5</a>) — how <code>[0]</code>, <code>[-1]</code>, and <code>[start:stop:step]</code> work on sequences.</li>
+<li><strong><code>for</code> loops and list comprehensions</strong> (<a href="./ch07-loops-and-iteration.html">Chapter 7</a>) — iterating over items and building lists concisely.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-creating-lists"><a class="header" href="#31-creating-lists">3.1 Creating Lists</a></h3>
+<p><strong>Everyday Analogy:</strong> A list is like a numbered row of lockers. You can start with empty lockers, pre-filled lockers, or fill them from another container.</p>
+<p><strong>Technical Definition:</strong> A <code>list</code> is an ordered, mutable sequence of object references. Lists can hold mixed types, though they are most often used for homogeneous items (e.g., all strings or all numbers).</p>
+<pre><code class="language-python">empty = []                          # Empty list literal
+empty_alt = list()                  # Empty list via constructor
+nums = [10, 20, 30]                 # List literal
+letters = list("abc")               # ['a', 'b', 'c'] from any iterable
+zeros = [0] * 4                     # [0, 0, 0, 0] (safe ONLY for immutable items!)
+</code></pre>
+<hr>
+<h3 id="32-indexing-slicing-and-length"><a class="header" href="#32-indexing-slicing-and-length">3.2 Indexing, Slicing, and Length</a></h3>
+<p><strong>Everyday Analogy:</strong> Houses on a street have addresses starting at <code>0</code>. Negative numbers count backwards from the end of the street (<code>-1</code> is the last house). Slicing is like taking a photo of houses #1 through #3.</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong><code>len(lst)</code></strong>: Returns the number of items in $O(1)$ time (Python stores the length directly).</li>
+<li><strong>Indexing <code>lst[i]</code></strong>: Accesses a single element in $O(1)$ time. Raises <code>IndexError</code> if out of bounds.</li>
+<li><strong>Slicing <code>lst[start:stop:step]</code></strong>: Returns a <strong>new list</strong> containing the selected slice (<code>start</code> inclusive, <code>stop</code> exclusive). Slicing <em>never</em> raises <code>IndexError</code>—out-of-range bounds are clamped safely.</li>
+</ul>
+<pre><code class="language-python">colors = ["red", "green", "blue", "yellow"]
+print(len(colors))      # 4
+print(colors[0])        # 'red'
+print(colors[-1])       # 'yellow'
+print(colors[1:3])      # ['green', 'blue']
+print(colors[::-1])     # ['yellow', 'blue', 'green', 'red'] (reversed copy)
+</code></pre>
+<hr>
+<h3 id="33-mutating-methods-append-extend-insert-pop-remove-sort-reverse-clear"><a class="header" href="#33-mutating-methods-append-extend-insert-pop-remove-sort-reverse-clear">3.3 Mutating Methods (<code>append</code>, <code>extend</code>, <code>insert</code>, <code>pop</code>, <code>remove</code>, <code>sort</code>, <code>reverse</code>, <code>clear</code>)</a></h3>
+<p><strong>Everyday Analogy:</strong> Rearranging books directly on your shelf—the shelf itself changes, and you don’t get a second shelf back.</p>
+<p><strong>Technical Definition:</strong> Mutating methods modify the list <strong>in place</strong> and almost all return <strong><code>None</code></strong> (except <code>pop()</code>, which returns the removed item).</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Method</th><th style="text-align: left">What it does</th><th style="text-align: left">Time Complexity</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>lst.append(x)</code></td><td style="text-align: left">Adds <code>x</code> as a single item to the end</td><td style="text-align: left">Amortized $O(1)$</td></tr>
+<tr><td style="text-align: left"><code>lst.extend(it)</code></td><td style="text-align: left">Appends each item from iterable <code>it</code> to the end</td><td style="text-align: left">$O(k)$ where $k = \text{len}(it)$</td></tr>
+<tr><td style="text-align: left"><code>lst.insert(i, x)</code></td><td style="text-align: left">Inserts <code>x</code> before index <code>i</code> (shifts later items right)</td><td style="text-align: left">$O(n)$</td></tr>
+<tr><td style="text-align: left"><code>lst.pop([i])</code></td><td style="text-align: left">Removes and <strong>returns</strong> item at <code>i</code> (default <code>-1</code>, the last item)</td><td style="text-align: left">$O(1)$ at end; $O(n)$ at front/middle</td></tr>
+<tr><td style="text-align: left"><code>lst.remove(x)</code></td><td style="text-align: left">Removes the <strong>first</strong> occurrence of <code>x</code>; raises <code>ValueError</code> if missing</td><td style="text-align: left">$O(n)$</td></tr>
+<tr><td style="text-align: left"><code>lst.sort()</code></td><td style="text-align: left">Sorts the list in place (returns <code>None</code>!)</td><td style="text-align: left">$O(n \log n)$</td></tr>
+<tr><td style="text-align: left"><code>lst.reverse()</code></td><td style="text-align: left">Reverses the list in place (returns <code>None</code>!)</td><td style="text-align: left">$O(n)$</td></tr>
+<tr><td style="text-align: left"><code>lst.clear()</code></td><td style="text-align: left">Removes all items, leaving <code>[]</code></td><td style="text-align: left">$O(n)$</td></tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<p><strong>Plain-English Big-O:</strong> <strong>Amortized $O(1)$</strong> means “almost always instant, with an occasional rare resize that averages out to constant time”; <strong>$O(k)$</strong> means “proportional to the $k$ new items you’re adding”; and <strong>$O(n \log n)$</strong> is the standard speed of fast sorting—scaling gently even on large lists.</p>
+</blockquote>
+<blockquote>
+<p><strong>Trap alert:</strong> Writing <code>nums = nums.sort()</code> sets <code>nums</code> to <code>None</code> because <code>.sort()</code> mutates in place and returns <code>None</code>!</p>
+</blockquote>
+<hr>
+<h3 id="34-non-mutating-alternatives-sorted-reversed-slicing-concatenation"><a class="header" href="#34-non-mutating-alternatives-sorted-reversed-slicing-concatenation">3.4 Non-Mutating Alternatives (<code>sorted</code>, <code>reversed</code>, slicing, concatenation)</a></h3>
+<p>When you want to <strong>keep the original list untouched</strong> and produce a new result:</p>
+<ul>
+<li><strong><code>sorted(lst)</code></strong> returns a new sorted list (works on any iterable, not just lists).</li>
+<li><strong><code>reversed(lst)</code></strong> returns a lazy reverse iterator (wrap in <code>list(...)</code> if you need a list).</li>
+<li><strong>Slicing <code>lst[:]</code></strong> creates a shallow copy; <code>lst[::-1]</code> creates a reversed shallow copy.</li>
+<li><strong>Concatenation <code>a + b</code></strong> creates a brand-new list combining <code>a</code> and <code>b</code> without changing either.</li>
+</ul>
+<pre><code class="language-python">original = [3, 1, 2]
+ordered = sorted(original)
+print(original)  # [3, 1, 2] (unchanged!)
+print(ordered)   # [1, 2, 3]
+</code></pre>
+<hr>
+<h3 id="35-searching-index-count-in-and-its-cost"><a class="header" href="#35-searching-index-count-in-and-its-cost">3.5 Searching (<code>index</code>, <code>count</code>, <code>in</code>) and Its Cost</a></h3>
+<p><strong>Everyday Analogy:</strong> Looking for a specific receipt in an unsorted shoebox: you have to check them one by one from the top until you find it.</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong><code>x in lst</code></strong>: Returns <code>True</code> or <code>False</code>. Scans left-to-right → <strong>$O(n)$</strong>.</li>
+<li><strong><code>lst.index(x, [start, [stop]])</code></strong>: Returns the index of the first <code>x</code>, or raises <code>ValueError</code> if not found → <strong>$O(n)$</strong>.</li>
+<li><strong><code>lst.count(x)</code></strong>: Counts how many times <code>x</code> appears → <strong>$O(n)$</strong> (always scans the entire list).</li>
+</ul>
+<p>If you do many <code>in</code> membership checks on a large collection, convert it to a <code>set</code> first (<code>O(1)</code> average lookup).</p>
+<hr>
+<h3 id="36-sorting-key-reverse-stability-functoolscmp_to_key"><a class="header" href="#36-sorting-key-reverse-stability-functoolscmp_to_key">3.6 Sorting: <code>key=</code>, <code>reverse=</code>, Stability, <code>functools.cmp_to_key</code></a></h3>
+<p>Python uses <strong>Timsort</strong> (a hybrid of merge sort and insertion sort) for both <code>list.sort()</code> and <code>sorted()</code>.</p>
+<ul>
+<li><strong><code>reverse=True</code></strong>: Sorts in descending order.</li>
+<li><strong><code>key=func</code></strong>: A function called <strong>once per element</strong> to extract a comparison key (much faster and cleaner than custom comparators).
+<pre><code class="language-python">words = ["pear", "fig", "apple"]
+words.sort(key=len)  # ['fig', 'pear', 'apple']
+</code></pre>
+</li>
+<li><strong>Stability</strong>: Python’s sort is <strong>guaranteed stable</strong>—when two items have equal keys, their original relative order is preserved! This lets you sort by multiple criteria (sort by secondary key first, then primary key).</li>
+</ul>
+<blockquote>
+<p><strong>Deep Dive / Optional:</strong> <strong><code>functools.cmp_to_key</code></strong> is only needed when porting legacy two-argument comparison functions <code>cmp(a, b)</code> that return <code>-1</code>, <code>0</code>, or <code>+1</code>. Prefer <code>key=</code> in all new Python code.</p>
+</blockquote>
+<hr>
+<h3 id="37-slice-assignment-and-deletion"><a class="header" href="#37-slice-assignment-and-deletion">3.7 Slice Assignment and Deletion</a></h3>
+<p>Slices aren’t just for reading—you can assign to a slice to <strong>replace, insert, or delete</strong> chunks of a list in place:</p>
+<pre><code class="language-python">nums = [1, 2, 3, 4, 5]
+nums[1:4] = [20, 30]    # Replace indices 1..3 with [20, 30] -&gt; [1, 20, 30, 5]
+nums[1:1] = [10]        # Insert at index 1 without deleting -&gt; [1, 10, 20, 30, 5]
+del nums[1:3]           # Delete slice -&gt; [1, 30, 5]
+</code></pre>
+<hr>
+<h3 id="38-list-comprehensions-and-nested-comprehensions"><a class="header" href="#38-list-comprehensions-and-nested-comprehensions">3.8 List Comprehensions and Nested Comprehensions</a></h3>
+<p>A <strong>list comprehension</strong> builds a new list in one readable expression:</p>
+<pre><code class="language-python"># Simple comprehension
+squares = [n * n for n in range(5)]  # [0, 1, 4, 9, 16]
+
+# Nested comprehension (e.g., creating a 3x3 grid of independent rows)
+grid = [[0 for _ in range(3)] for _ in range(3)]
+
+# Flattening a 2D matrix (outer loop first, inner loop second!)
+matrix = [[1, 2], [3, 4]]
+flat = [val for row in matrix for val in row]  # [1, 2, 3, 4]
+</code></pre>
+<hr>
+<h3 id="39-shallow-vs-deep-copies-copycopy-copydeepcopy"><a class="header" href="#39-shallow-vs-deep-copies-copycopy-copydeepcopy">3.9 Shallow vs Deep Copies (<code>copy.copy</code>, <code>copy.deepcopy</code>)</a></h3>
+<p><strong>Everyday Analogy:</strong></p>
+<ul>
+<li><strong>Shallow copy</strong>: Photocopying a folder’s table of contents. You have a new cover page, but both tables of contents still point to the <strong>same physical documents</strong> inside.</li>
+<li><strong>Deep copy</strong>: Photocopying the cover page <strong>and every document inside</strong>, recursively, so the two folders share nothing.</li>
+</ul>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong>Shallow copy</strong> (<code>lst.copy()</code>, <code>lst[:]</code>, <code>list(lst)</code>, or <code>copy.copy(lst)</code>): Creates a new outer list, but the elements inside are still references to the <strong>same</strong> nested objects.</li>
+<li><strong>Deep copy</strong> (<code>copy.deepcopy(lst)</code>): Recursively copies the outer list <em>and</em> all nested mutable objects inside it.</li>
+</ul>
+<pre><code class="language-python">import copy
+
+a = [[1, 2], [3, 4]]
+shallow = a.copy()
+deep = copy.deepcopy(a)
+
+a[0].append(99)
+print(shallow)  # [[1, 2, 99], [3, 4]]  &lt;-- affected!
+print(deep)     # [[1, 2], [3, 4]]      &lt;-- completely independent!
+</code></pre>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph Original["a = [[1, 2], [3, 4]]"]
+        A0["a[0]"]
+        A1["a[1]"]
+    end
+
+    subgraph Shallow["shallow = a.copy()"]
+        S0["shallow[0]"]
+        S1["shallow[1]"]
+    end
+
+    subgraph SharedInner["Shared Inner Lists"]
+        L1["[1, 2]"]
+        L2["[3, 4]"]
+    end
+
+    subgraph Deep["deep = copy.deepcopy(a)"]
+        D0["deep[0]"]
+        D1["deep[1]"]
+    end
+
+    subgraph CopiedInner["Independent Inner Lists"]
+        DL1["[1, 2]"]
+        DL2["[3, 4]"]
+    end
+
+    A0 --&gt; L1
+    A1 --&gt; L2
+    S0 --&gt; L1
+    S1 --&gt; L2
+    D0 --&gt; DL1
+    D1 --&gt; DL2
+</code></pre>
+<hr>
+<h3 id="310-aliasing-traps-0--3--3"><a class="header" href="#310-aliasing-traps-0--3--3">3.10 Aliasing Traps (<code>[[0] * 3] * 3</code>)</a></h3>
+<p><strong>Everyday Analogy:</strong> Hanging three mirrors in a room pointing at the same whiteboard. If you draw on the whiteboard, it looks like all three mirrors changed at once—because there’s only <em>one</em> whiteboard!</p>
+<p><strong>Technical Definition:</strong> Writing <code>[[0] * 3] * 3</code> creates <strong>one</strong> inner list <code>[0, 0, 0]</code> and puts <strong>three references to that exact same inner list</strong> into the outer list.</p>
+<pre><code class="language-python"># TRAP: All 3 rows are the SAME list object!
+bad_grid = [[0] * 3] * 3
+bad_grid[0][0] = 99
+print(bad_grid)  # [[99, 0, 0], [99, 0, 0], [99, 0, 0]] !!
+
+# FIX: Use a comprehension so each row is a fresh list
+good_grid = [[0] * 3 for _ in range(3)]
+good_grid[0][0] = 99
+print(good_grid)  # [[99, 0, 0], [0, 0, 0], [0, 0, 0]]
+</code></pre>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph Trap["bad_grid = [[0] * 3] * 3 (Aliasing Trap)"]
+        B0["bad_grid[0]"]
+        B1["bad_grid[1]"]
+        B2["bad_grid[2]"]
+        SharedRow["One Shared List: [0, 0, 0]"]
+        B0 --&gt; SharedRow
+        B1 --&gt; SharedRow
+        B2 --&gt; SharedRow
+    end
+
+    subgraph Fix["good_grid = [[0] * 3 for _ in range(3)]"]
+        G0["good_grid[0]"]
+        G1["good_grid[1]"]
+        G2["good_grid[2]"]
+        R0["Row 0: [0, 0, 0]"]
+        R1["Row 1: [0, 0, 0]"]
+        R2["Row 2: [0, 0, 0]"]
+        G0 --&gt; R0
+        G1 --&gt; R1
+        G2 --&gt; R2
+    end
+</code></pre>
+<hr>
+<h3 id="311-tuples-immutability-packing-and-unpacking"><a class="header" href="#311-tuples-immutability-packing-and-unpacking">3.11 Tuples: Immutability, Packing, and Unpacking</a></h3>
+<p><strong>Everyday Analogy:</strong> A tuple is like a sealed envelope—you can read what’s inside, and pass it around, but you can’t swap out the contents without making a new envelope.</p>
+<p><strong>Technical Definition:</strong> A <code>tuple</code> is an ordered, <strong>immutable</strong> sequence.</p>
+<ul>
+<li><strong>Single-element tuple gotcha:</strong> <code>(42)</code> is just the integer <code>42</code>! You <strong>must</strong> include a trailing comma: <code>(42,)</code>.</li>
+<li><strong>Immutability nuance:</strong> A tuple cannot be resized or have its references reassigned, <em>but</em> if a tuple contains a mutable object like a list (<code>t = ([1, 2], "ok")</code>), that inner list can still be mutated (<code>t[0].append(3)</code>).</li>
+<li><strong>Packing &amp; Unpacking:</strong>
+<pre><code class="language-python">point = 10, 20                 # Packing (parentheses optional)
+x, y = point                   # Unpacking: x=10, y=20
+first, *rest = [1, 2, 3, 4]    # Starred unpacking: first=1, rest=[2, 3, 4]
+a, b = b, a                    # Classic Python swap via tuple packing/unpacking
+</code></pre>
+</li>
+</ul>
+<hr>
+<h3 id="312-named-tuples-collectionsnamedtuple-typingnamedtuple"><a class="header" href="#312-named-tuples-collectionsnamedtuple-typingnamedtuple">3.12 Named Tuples (<code>collections.namedtuple</code>, <code>typing.NamedTuple</code>)</a></h3>
+<p><strong>Everyday Analogy:</strong> Instead of remembering <em>“the 0th item in this tuple is the X coordinate and the 1st is Y”</em>, a named tuple puts clear labels on each slot.</p>
+<p><strong>Technical Definition:</strong> Named tuples are subclasses of <code>tuple</code> that let you access fields <strong>both by name (<code>p.x</code>) and by index (<code>p[0]</code>)</strong>, while keeping tuple immutability and low memory usage.</p>
+<pre><code class="language-python">from collections import namedtuple
+from typing import NamedTuple
+
+# Classic factory function
+Point = namedtuple("Point", ["x", "y"])
+p1 = Point(3, 4)
+
+# Modern typed class syntax (recommended in Python 3.6+)
+# (Preview: `class ...(NamedTuple):` is a compact blueprint for a typed record—covered in Ch 11/OOP.)
+class User(NamedTuple):
+    name: str
+    age: int
+    active: bool = True
+
+u = User("Ada", 36)
+print(u.name, u[0])  # Ada Ada
+</code></pre>
+<hr>
+<h3 id="313-lists-as-stacks-and-collectionsdeque-as-queues"><a class="header" href="#313-lists-as-stacks-and-collectionsdeque-as-queues">3.13 Lists as Stacks and <code>collections.deque</code> as Queues</a></h3>
+<ul>
+<li><strong>Stack (LIFO — Last-In, First-Out, like a stack of plates):</strong> A Python <code>list</code> is great for this! Use <code>lst.append(x)</code> to push and <code>lst.pop()</code> to pop—both are $O(1)$ at the end.</li>
+<li><strong>Queue (FIFO — First-In, First-Out, like a line at a coffee shop):</strong> <strong>Do NOT</strong> use <code>lst.pop(0)</code> or <code>lst.insert(0, x)</code> on a <code>list</code>—that shifts every element in the list and takes $O(n)$ time! Use <strong><code>collections.deque</code></strong> (double-ended queue), which supports $O(1)$ <code>append</code>, <code>appendleft</code>, <code>pop</code>, and <code>popleft</code>:</li>
+</ul>
+<pre><code class="language-python">from collections import deque
+
+queue = deque(["Alice", "Bob"])
+queue.append("Charlie")     # Enqueue at right: O(1)
+served = queue.popleft()    # Dequeue from left: O(1) -&gt; 'Alice'
+</code></pre>
+<hr>
+<h3 id="314-bisect-and-heapq"><a class="header" href="#314-bisect-and-heapq">3.14 <code>bisect</code> and <code>heapq</code></a></h3>
+<blockquote>
+<p><strong>Deep Dive / Optional:</strong> <code>bisect</code> and <code>heapq</code> are specialized standard-library tools for sorted lists and priority queues. Skim these now and revisit them when you need fast binary search or scheduling.</p>
+</blockquote>
+<p>Python’s standard library includes two specialized tools that operate on regular <code>list</code> objects:</p>
+<ol>
+<li><strong><code>bisect</code> (Binary Search on Sorted Lists):</strong> Finds where an item belongs in an <em>already sorted</em> list in <strong>$O(\log n)$</strong> time (much faster than <code>in</code> or <code>.index()</code> on large lists).
+<pre><code class="language-python">import bisect
+
+scores = [10, 20, 30, 40]
+pos = bisect.bisect_left(scores, 25)  # 2
+bisect.insort(scores, 25)             # [10, 20, 25, 30, 40]
+</code></pre>
+</li>
+<li><strong><code>heapq</code> (Min-Heap / Priority Queue):</strong> Keeps the <strong>smallest</strong> item at index <code>0</code> so you can push (<code>heappush</code>) and pop the minimum (<code>heappop</code>) in <strong>$O(\log n)$</strong> time—ideal for task schedulers or “top K” problems.
+<pre><code class="language-python">import heapq
+
+tasks = []
+heapq.heappush(tasks, (2, "medium"))
+heapq.heappush(tasks, (1, "urgent"))
+print(heapq.heappop(tasks))  # (1, 'urgent')
+</code></pre>
+</li>
+</ol>
+<hr>
+<h3 id="315-the-array-module-and-when-to-use-it"><a class="header" href="#315-the-array-module-and-when-to-use-it">3.15 The <code>array</code> Module and When to Use It</a></h3>
+<blockquote>
+<p><strong>Deep Dive / Optional:</strong> <code>array.array</code> is a memory-optimization tool for storing millions of raw numbers; for everyday Python, a regular <code>list</code> is what you want.</p>
+</blockquote>
+<p>A normal Python <code>list</code> stores <strong>pointers</strong> to full Python objects (each <code>int</code> is ~28+ bytes plus an 8-byte pointer). The standard library’s <strong><code>array.array</code></strong> stores <strong>raw, homogeneous C-style values</strong> (e.g., all 32-bit integers <code>'i'</code> or 64-bit floats <code>'d'</code>) packed tightly together in memory.</p>
+<pre><code class="language-python">from array import array
+
+readings = array("d", [1.5, 2.75, 3.0])  # Compact array of C doubles
+</code></pre>
+<p><strong>When to use it:</strong> When you need to store millions of numbers in pure Python with much lower memory usage (often 4×–8× smaller than a <code>list</code>), or when interfacing with binary files/C buffers. (For heavy numerical math, use NumPy.)</p>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<blockquote>
+<p><strong>Deep Dive / Optional:</strong> This section looks at CPython’s C-level <code>PyObject **</code> pointer array and over-allocation strategy. Skim it for intuition—you don’t need to memorize it to use lists effectively.</p>
+</blockquote>
+<h3 id="dynamic-array-growth-and-amortized-o1-append"><a class="header" href="#dynamic-array-growth-and-amortized-o1-append">Dynamic Array Growth and Amortized $O(1)$ Append</a></h3>
+<p>In CPython, a <code>list</code> is implemented as a <strong>contiguous dynamic array of pointers</strong> (<code>PyObject **</code>)—not a linked list.</p>
+<ul>
+<li>Because elements sit side by side in memory, indexing <code>lst[500]</code> is a single pointer arithmetic calculation: <strong>$O(1)$</strong>.</li>
+<li>When you create a list of 4 items, Python actually allocates <strong>extra spare slots</strong> (over-allocation) at the end.</li>
+<li>When you call <code>lst.append(x)</code>:
+<ul>
+<li>Most of the time, there is a spare slot ready, so Python just writes the pointer into the next slot: <strong>$O(1)$</strong>.</li>
+<li>Occasionally, the array is completely full. Python allocates a new, larger block of memory (~12.5% larger for large lists, more for small ones), copies the pointers over, and frees the old block: <strong>$O(n)$</strong> for that one call.</li>
+</ul>
+</li>
+<li>Because these resizes happen exponentially less often as the list grows, the <strong>average (amortized) cost per <code>append()</code> is $O(1)$</strong>.</li>
+</ul>
+<p>By contrast, a <strong><code>tuple</code></strong> is allocated with the <strong>exact</strong> size needed (no spare slots) and small tuples are cached by CPython—making tuples slightly smaller and faster to create than lists.</p>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph ListObj["list Object"]
+        H["Header: len=4, allocated=6"]
+    end
+
+    subgraph PtrBuf["Contiguous Pointer Array (PyObject **)"]
+        P0["[0] ptr"]
+        P1["[1] ptr"]
+        P2["[2] ptr"]
+        P3["[3] ptr"]
+        P4["[4] spare slot (O(1) append)"]
+        P5["[5] spare slot (O(1) append)"]
+    end
+
+    subgraph Heap["Heap Objects"]
+        O0["int: 10"]
+        O1["str: 'hi'"]
+        O2["float: 3.14"]
+        O3["bool: True"]
+    end
+
+    H --&gt; PtrBuf
+    P0 --&gt; O0
+    P1 --&gt; O1
+    P2 --&gt; O2
+    P3 --&gt; O3
+</code></pre>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-multi-criteria-sorting-with-key"><a class="header" href="#example-1-multi-criteria-sorting-with-key">Example 1: Multi-Criteria Sorting with <code>key=</code></a></h3>
+<p>Suppose we have student records <code>(name, grade)</code> and want to sort by <strong>highest grade first</strong>, breaking ties <strong>alphabetically by name</strong>:</p>
+<pre><code class="language-python">students = [("Zoe", 90), ("Ada", 95), ("Bob", 90)]
+
+# Negate the numeric grade so higher grades come first, then use name for ties
+# (Note: `lambda s: ...` is a mini one-line anonymous function—covered in Ch 10—that tells sorted() what key to sort by.)
+ranked = sorted(students, key=lambda s: (-s[1], s[0]))
+print(ranked)  # [('Ada', 95), ('Bob', 90), ('Zoe', 90)]
+</code></pre>
+<h3 id="example-2-safe-queue-processing-with-collectionsdeque"><a class="header" href="#example-2-safe-queue-processing-with-collectionsdeque">Example 2: Safe Queue Processing with <code>collections.deque</code></a></h3>
+<pre><code class="language-python">from collections import deque
+
+jobs = deque(["resize_img", "send_email", "backup_db"])
+
+while jobs:
+    current = jobs.popleft()
+    print(f"Processing: {current}")
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Assigning the result of <code>.sort()</code>, <code>.reverse()</code>, or <code>.append()</code>:</strong>
+<ul>
+<li><code>x = my_list.sort()</code> sets <code>x</code> to <code>None</code>. Use <code>my_list.sort()</code> on its own line, or <code>x = sorted(my_list)</code>.</li>
+</ul>
+</li>
+<li><strong>Multiplying lists containing mutable objects (<code>[[0] * 3] * 3</code>):</strong>
+<ul>
+<li>Creates shared references to the same inner list. Always use a list comprehension <code>[[0] * 3 for _ in range(3)]</code>.</li>
+</ul>
+</li>
+<li><strong>Forgetting the trailing comma in a 1-element tuple:</strong>
+<ul>
+<li><code>t = (5)</code> is an <code>int</code>, not a <code>tuple</code>. Write <code>t = (5,)</code>.</li>
+</ul>
+</li>
+<li><strong>Using <code>lst.pop(0)</code> in a loop for a queue:</strong>
+<ul>
+<li>Takes $O(n)$ per pop, turning a loop over $n$ items into $O(n^2)$. Use <code>collections.deque.popleft()</code>.</li>
+</ul>
+</li>
+<li><strong>Thinking <code>.copy()</code> copies nested lists:</strong>
+<ul>
+<li><code>b = a.copy()</code> is shallow; mutating <code>b[0][0]</code> mutates <code>a[0][0]</code>. Use <code>copy.deepcopy(a)</code> for nested structures.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>Web Backends:</strong> Returning paginated database results as lists of <code>NamedTuple</code>s or dataclasses, sorted by timestamp or relevance.</li>
+<li><strong>Task Workers &amp; Rate Limiters:</strong> Using <code>collections.deque</code> as a bounded sliding-window buffer (<code>deque(maxlen=100)</code>) to track the last 100 API requests.</li>
+<li><strong>Scheduling &amp; Pathfinding:</strong> Using <code>heapq</code> as a priority queue for job schedulers or Dijkstra’s shortest-path algorithm.</li>
+<li><strong>Lookup Tables &amp; Grading Tiers:</strong> Using <code>bisect.bisect</code> to map numeric scores <code>[60, 70, 80, 90]</code> to letter grades <code>["F", "D", "C", "B", "A"]</code> in $O(\log n)$.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Structure / Tool</th><th style="text-align: left">Mutable?</th><th style="text-align: left">Ordered?</th><th style="text-align: left">Key Strength</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>list</code></td><td style="text-align: left">Yes</td><td style="text-align: left">Yes</td><td style="text-align: left">General-purpose dynamic array, $O(1)$ index &amp; <code>append</code></td></tr>
+<tr><td style="text-align: left"><code>tuple</code></td><td style="text-align: left">No</td><td style="text-align: left">Yes</td><td style="text-align: left">Lightweight, fixed records, packing/unpacking, hashable (if items are)</td></tr>
+<tr><td style="text-align: left"><code>NamedTuple</code></td><td style="text-align: left">No</td><td style="text-align: left">Yes</td><td style="text-align: left">Self-documenting immutable records (<code>u.name</code> + <code>u[0]</code>)</td></tr>
+<tr><td style="text-align: left"><code>collections.deque</code></td><td style="text-align: left">Yes</td><td style="text-align: left">Yes</td><td style="text-align: left">$O(1)$ <code>append</code>/<code>pop</code> at <strong>both</strong> ends (queues)</td></tr>
+<tr><td style="text-align: left"><code>bisect</code></td><td style="text-align: left">—</td><td style="text-align: left">Sorted <code>list</code></td><td style="text-align: left">$O(\log n)$ binary search &amp; insertion on sorted lists</td></tr>
+<tr><td style="text-align: left"><code>heapq</code></td><td style="text-align: left">—</td><td style="text-align: left">Heap <code>list</code></td><td style="text-align: left">$O(\log n)$ min-heap priority queue</td></tr>
+<tr><td style="text-align: left"><code>array.array</code></td><td style="text-align: left">Yes</td><td style="text-align: left">Yes</td><td style="text-align: left">Compact homogeneous C-type numeric arrays</td></tr>
+<tr><td style="text-align: left"><code>copy.deepcopy</code></td><td style="text-align: left">—</td><td style="text-align: left">—</td><td style="text-align: left">Recursively clones nested mutable structures</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Grid Without Aliasing:</strong> Create a $4 \times 4$ matrix initialized to <code>0</code> using a list comprehension, set the diagonal elements <code>(0,0), (1,1), (2,2), (3,3)</code> to <code>1</code>, and verify that other cells remain <code>0</code>.</li>
+<li><strong>Custom Sort:</strong> Given <code>files = ["log10.txt", "log2.txt", "log1.txt"]</code>, sort them by the integer inside the filename (so <code>log1.txt</code> comes before <code>log2.txt</code> and <code>log10.txt</code>).</li>
+<li><strong>NamedTuple Records:</strong> Define a <code>Book(NamedTuple)</code> with <code>title: str</code>, <code>author: str</code>, and <code>pages: int</code>. Create a list of 3 books and print the title of the longest book using <code>max(..., key=...)</code>.</li>
+<li><strong>Priority Queue:</strong> Use <code>heapq</code> to insert 4 tasks with different numeric priorities <code>(priority, task_name)</code> and pop them in priority order.</li>
+<li><strong>Unpacking:</strong> Given <code>record = ("Alice", 92, 88, 95, "CS")</code>, unpack the name into <code>name</code>, all three scores into a list <code>scores</code>, and the major into <code>major</code> in a single line.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving to Chapter 9, verify you can say <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> I know the difference between mutating methods (<code>.sort()</code>, <code>.append()</code>) that return <code>None</code> and non-mutating functions (<code>sorted()</code>, <code>reversed()</code>).</li>
+<li><input disabled="" type="checkbox"> I understand why <code>[[0] * 3] * 3</code> is a bug and how shallow vs deep copies behave on nested lists.</li>
+<li><input disabled="" type="checkbox"> I can sort complex data cleanly using <code>key=</code> and know that Python’s sort is stable.</li>
+<li><input disabled="" type="checkbox"> I know when to use a <code>tuple</code> or <code>NamedTuple</code> instead of a <code>list</code>, and how <code>*</code> unpacking works.</li>
+<li><input disabled="" type="checkbox"> I know why <code>list.append</code>/<code>pop</code> is $O(1)$ (amortized dynamic array), why <code>list.pop(0)</code> is $O(n)$, and when to reach for <code>deque</code>, <code>bisect</code>, <code>heapq</code>, or <code>array</code>.</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-01-programming-fundamentals/ch07-loops-and-iteration.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-01-programming-fundamentals/ch09-dictionaries-and-sets.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-01-programming-fundamentals/ch07-loops-and-iteration.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-01-programming-fundamentals/ch09-dictionaries-and-sets.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,668 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 3: Thread Synchronisation and Thread-Safe Design - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-3-thread-synchronisation-and-thread-safe-design"><a class="header" href="#chapter-3-thread-synchronisation-and-thread-safe-design">Chapter 3: Thread Synchronisation and Thread-Safe Design</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch02-threads-and-the-gil.html">← Chapter 2: Threads and the GIL</a> | <a href="./README.html">Phase 4 Home</a> | <a href="./ch04-multiprocessing-and-process-pools.html">Chapter 4: Multiprocessing and Process Pools →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>In Chapter 2, you learned how threads let a Python program juggle multiple I/O tasks at once. The moment two threads <strong>share and modify the same data</strong> (a counter, a cache dictionary, a list of results, or a database connection), things can go silently and horribly wrong.</p>
+<p>Even worse, threading bugs are <strong>non-deterministic</strong>: your code might pass 999 times in tests and corrupt data on the 1,000th run in production.</p>
+<p>In this chapter, you will learn:</p>
+<ul>
+<li>Why seemingly simple lines like <code>counter += 1</code> are <strong>not safe</strong> across threads.</li>
+<li>How to coordinate threads using <code>Lock</code>, <code>RLock</code>, <code>Semaphore</code>, <code>BoundedSemaphore</code>, <code>Event</code>, <code>Condition</code>, and <code>Barrier</code>.</li>
+<li>How to build clean, lock-free pipelines using <code>queue.Queue</code> and the <strong>producer-consumer pattern</strong>.</li>
+<li>How to avoid <strong>deadlocks</strong>, <strong>livelocks</strong>, and <strong>starvation</strong>, and how to debug frozen programs with <code>faulthandler</code> and <code>py-spy</code>.</li>
+<li>What changes for thread safety in <strong>free-threaded Python</strong> (<code>3.13t</code> / <code>3.14t</code>).</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<ul>
+<li><a href="./ch01-execution-models.html">Chapter 1: Execution Models</a> — concurrency vs. parallelism, shared memory.</li>
+<li><a href="./ch02-threads-and-the-gil.html">Chapter 2: Threads and the GIL</a> — <code>threading.Thread</code>, <code>start()</code>, <code>join()</code>, context switching, and the GIL.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-race-conditions"><a class="header" href="#31-race-conditions">3.1 Race Conditions</a></h3>
+<p><strong>Analogy:</strong> Imagine you and your roommate share a fridge and a whiteboard. You look at the whiteboard: <em>“Milk: 1 carton.”</em> You both independently decide to buy milk, or worse, you both see <em>“Balance: $100”</em>, both withdraw $80 at the exact same moment, and the bank lets you take $160 out of a $100 account.</p>
+<p><strong>Exact Definition:</strong> A <strong>race condition</strong> happens when the correctness of a program depends on the unpredictable timing or interleaving of multiple threads accessing shared mutable state.</p>
+<p>Two classic patterns cause almost all race conditions:</p>
+<ol>
+<li><strong>Read-Modify-Write:</strong> Reading a value, computing a new one, and writing it back (<code>counter = counter + 1</code>).</li>
+<li><strong>Check-Then-Act:</strong> Checking a condition and acting on it (<code>if key not in cache: cache[key] = compute()</code>). Another thread can slip in between the check and the action!</li>
+</ol>
+<hr>
+<h3 id="32-atomicity-in-python-why-counter--1-is-not-atomic"><a class="header" href="#32-atomicity-in-python-why-counter--1-is-not-atomic">3.2 Atomicity in Python (Why <code>counter += 1</code> Is Not Atomic)</a></h3>
+<p><strong>Analogy:</strong> Updating a shared whiteboard is not one magic teleportation. You have to:</p>
+<ol>
+<li><strong>Read</strong> the number on the board (<code>10</code>).</li>
+<li><strong>Add</strong> <code>1</code> in your head (<code>11</code>).</li>
+<li><strong>Write</strong> <code>11</code> back on the board.</li>
+</ol>
+<p>If Thread A reads <code>10</code> and pauses to sneeze before writing, Thread B also reads <code>10</code>, adds <code>1</code>, and writes <code>11</code>. Then Thread A wakes up and writes <code>11</code>. Two increments happened, yet the board says <code>11</code> instead of <code>12</code>! One update was <strong>lost</strong>.</p>
+<p><strong>Exact Definition:</strong> An operation is <strong>atomic</strong> if it completes in a single, indivisible step from the perspective of other threads—no thread can observe it half-finished.</p>
+<p>In Python, <code>counter += 1</code> is <strong>not atomic</strong>. Under the hood, Python compiles it into multiple bytecode instructions:</p>
+<pre><code class="language-text">LOAD_GLOBAL / LOAD_FAST   counter   # 1. Read current value (e.g., 10)
+LOAD_CONST                1         # 2. Load 1
+BINARY_OP                 +=        # 3. Compute 10 + 1 -&gt; 11
+STORE_GLOBAL / STORE_FAST counter   # 4. Write 11 back
+</code></pre>
+<p>Even with the GIL enabled, Python can switch threads <strong>between bytecode instructions</strong> (every <code>sys.getswitchinterval()</code>, default 5 ms). In free-threaded Python (<code>3.13t</code>/<code>3.14t</code>), two threads can run those instructions at the exact same nanosecond on different CPU cores!</p>
+<pre><code class="language-mermaid">sequenceDiagram
+    participant T1 as "Thread 1"
+    participant Mem as "counter = 10"
+    participant T2 as "Thread 2"
+
+    Note over T1,T2: "Without a Lock (Lost Update)"
+    T1-&gt;&gt;Mem: "1. Read counter (gets 10)"
+    T2-&gt;&gt;Mem: "1. Read counter (gets 10)"
+    T1-&gt;&gt;T1: "2. Add 1 -&gt; 11"
+    T2-&gt;&gt;T2: "2. Add 1 -&gt; 11"
+    T1-&gt;&gt;Mem: "3. Write 11"
+    T2-&gt;&gt;Mem: "3. Write 11 (Overwrites!)"
+
+    Note over T1,T2: "With a Lock (Safe)"
+    T1-&gt;&gt;Mem: "Acquire Lock -&gt; Read 10 -&gt; Write 11 -&gt; Release"
+    T2-&gt;&gt;Mem: "Wait... -&gt; Acquire Lock -&gt; Read 11 -&gt; Write 12 -&gt; Release"
+</code></pre>
+<hr>
+<h3 id="33-lock-and-rlock"><a class="header" href="#33-lock-and-rlock">3.3 <code>Lock</code> and <code>RLock</code></a></h3>
+<h4 id="threadinglock-mutex"><a class="header" href="#threadinglock-mutex"><code>threading.Lock</code> (Mutex)</a></h4>
+<p><strong>Analogy:</strong> A single-stall coffee shop <strong>bathroom key</strong>. Only one person can hold the key at a time. Anyone else who wants to go in must wait in line until the holder comes out and hangs the key back on the hook.</p>
+<p><strong>Exact Definition:</strong> <code>threading.Lock</code> is a mutual-exclusion primitive with two states: <em>unlocked</em> and <em>locked</em>.</p>
+<ul>
+<li><code>lock.acquire()</code>: If unlocked, locks it and proceeds. If already locked by <em>any</em> thread (even the current one!), blocks until unlocked.</li>
+<li><code>lock.release()</code>: Unlocks it.</li>
+<li>Always use <code>with lock:</code> (a context manager) so the lock is <strong>guaranteed</strong> to be released even if an exception occurs inside the block.</li>
+</ul>
+<pre><code class="language-python">import threading
+
+counter = 0
+counter_lock = threading.Lock()
+
+def increment():
+    global counter
+    with counter_lock:  # Acquires on enter, releases on exit
+        counter += 1
+</code></pre>
+<h4 id="threadingrlock-reentrant-lock"><a class="header" href="#threadingrlock-reentrant-lock"><code>threading.RLock</code> (Reentrant Lock)</a></h4>
+<p><strong>Analogy:</strong> A <strong>VIP hotel keycard</strong>. If you are already inside the VIP lounge (holding the lock), and there is an inner door requiring the <em>same</em> keycard, you can swipe your own card again without locking yourself out. You just have to exit through both doors before someone else can enter.</p>
+<p><strong>Exact Definition:</strong> <code>threading.RLock</code> remembers <em>which thread</em> owns it and maintains a <strong>recursion count</strong>.</p>
+<ul>
+<li>The owning thread can call <code>acquire()</code> multiple times without deadlocking.</li>
+<li>It must call <code>release()</code> the exact same number of times before another thread can acquire it.</li>
+<li><strong>When to use it:</strong> When a locked method calls another method on the same object that also acquires the same lock (or in recursive functions). Otherwise, prefer plain <code>Lock</code> because it is slightly faster and catches accidental double-locking bugs.</li>
+</ul>
+<hr>
+<h3 id="34-semaphore-and-boundedsemaphore"><a class="header" href="#34-semaphore-and-boundedsemaphore">3.4 <code>Semaphore</code> and <code>BoundedSemaphore</code></a></h3>
+<p><strong>Analogy:</strong> A <strong>nightclub bouncer with <code>N</code> wristbands</strong> (say, 3 wristbands). Three people can enter at once. When a 4th person arrives, they wait outside until someone leaves and hands back a wristband.</p>
+<p><strong>Exact Definition:</strong></p>
+<ul>
+<li><code>threading.Semaphore(value=1)</code> manages an internal counter initialized to <code>value</code>.
+<ul>
+<li><code>acquire()</code> decrements the counter (blocking if it is <code>0</code>).</li>
+<li><code>release()</code> increments the counter.</li>
+</ul>
+</li>
+<li><strong>The bug with plain <code>Semaphore</code>:</strong> If you accidentally call <code>release()</code> more times than <code>acquire()</code>, the counter silently grows <em>above</em> the initial <code>value</code> (letting 4, 5, 6 people into a 3-person room!).</li>
+<li><code>threading.BoundedSemaphore(value=1)</code> behaves identically, except calling <code>release()</code> when the counter is already at its initial maximum raises <code>ValueError("Semaphore released too many times")</code>.</li>
+</ul>
+<p><strong>When to use it:</strong> Limiting concurrent access to a finite resource pool—for example, allowing at most 5 simultaneous database connections or 10 concurrent outbound API calls.</p>
+<hr>
+<h3 id="35-event-condition-and-barrier"><a class="header" href="#35-event-condition-and-barrier">3.5 <code>Event</code>, <code>Condition</code>, and <code>Barrier</code></a></h3>
+<p>These three primitives help threads <strong>coordinate timing</strong> rather than just protecting data.</p>
+<h4 id="threadingevent"><a class="header" href="#threadingevent"><code>threading.Event</code></a></h4>
+<p><strong>Analogy:</strong> A <strong>starting pistol</strong> or a <strong>traffic light</strong>. Runners wait at the line until the light turns green (<code>set()</code>). Once green, everyone waiting can go. You can turn it back to red with <code>clear()</code>.</p>
+<p><strong>Exact Definition:</strong> A simple boolean flag wrapper:</p>
+<ul>
+<li><code>event.wait(timeout=None)</code>: Blocks until the internal flag is <code>True</code> (or timeout expires).</li>
+<li><code>event.set()</code>: Sets the flag to <code>True</code> and wakes up <strong>all</strong> waiting threads.</li>
+<li><code>event.clear()</code>: Resets the flag to <code>False</code>.</li>
+<li><code>event.is_set()</code>: Checks the flag without blocking.</li>
+<li><strong>Common use:</strong> Graceful shutdown signals (<code>stop_event.set()</code>).</li>
+</ul>
+<h4 id="threadingcondition"><a class="header" href="#threadingcondition"><code>threading.Condition</code></a></h4>
+<p><strong>Analogy:</strong> A <strong>restaurant buzzer</strong> paired with a <strong>waiting room</strong>. You check if your table is ready (<code>while not table_ready:</code>). If not, you go to sleep (<code>cond.wait()</code>), which temporarily gives up your spot at the host stand so others can check or update the table list. When a table opens, the host buzzes one person (<code>notify()</code>) or everyone (<code>notify_all()</code>).</p>
+<p><strong>Exact Definition:</strong> <code>threading.Condition(lock=None)</code> combines a <code>Lock</code> (or <code>RLock</code>) with a wait queue:</p>
+<ul>
+<li>You <strong>must</strong> hold the condition’s lock (<code>with cond:</code>) before calling <code>wait()</code>, <code>notify()</code>, or <code>notify_all()</code>.</li>
+<li><code>cond.wait()</code> atomically releases the lock and sleeps until notified, then <strong>re-acquires</strong> the lock before returning.</li>
+<li><strong>Crucial rule:</strong> Always check your condition in a <code>while</code> loop (<code>while not ready: cond.wait()</code>), never an <code>if</code> statement, because another thread may consume the state before your thread wakes up (or due to spurious wakeups—rare OS-level wakeups that happen even when no <code>notify()</code> was called).</li>
+</ul>
+<h4 id="threadingbarrier"><a class="header" href="#threadingbarrier"><code>threading.Barrier</code></a></h4>
+<p><strong>Analogy:</strong> A <strong>tour bus</strong> or <strong>escape room</strong>. The bus has 4 seats. As each tourist arrives, they board and wait. The bus does <strong>not</strong> leave until all 4 tourists are on board; then everyone departs together.</p>
+<p><strong>Exact Definition:</strong> <code>threading.Barrier(parties)</code> blocks calling threads at <code>barrier.wait()</code> until <code>parties</code> threads have all called <code>wait()</code>. At that moment, all of them are released simultaneously, and the barrier resets for the next round.</p>
+<hr>
+<h3 id="36-queuequeue-lifoqueue-priorityqueue"><a class="header" href="#36-queuequeue-lifoqueue-priorityqueue">3.6 <code>queue.Queue</code>, <code>LifoQueue</code>, <code>PriorityQueue</code></a></h3>
+<p><strong>Analogy:</strong> A <strong>kitchen order ticket rail</strong>. Waiters (producers) clip tickets onto the rail; chefs (consumers) pull tickets off the rail. Waiters and chefs never grab a ticket out of each other’s hands—the rail handles all the synchronization safely.</p>
+<p><strong>Exact Definition:</strong> Python’s <code>queue</code> module provides thread-safe, lock-managed queues out of the box:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Queue Class</th><th style="text-align: left">Ordering</th><th style="text-align: left">Everyday Analogy</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>queue.Queue(maxsize=0)</code></td><td style="text-align: left"><strong>FIFO</strong> (First-In, First-Out)</td><td style="text-align: left">A grocery checkout line</td></tr>
+<tr><td style="text-align: left"><code>queue.LifoQueue(maxsize=0)</code></td><td style="text-align: left"><strong>LIFO</strong> (Last-In, First-Out)</td><td style="text-align: left">A stack of cafeteria trays</td></tr>
+<tr><td style="text-align: left"><code>queue.PriorityQueue(maxsize=0)</code></td><td style="text-align: left"><strong>Lowest item first</strong> (uses <code>heapq</code>, e.g., <code>(priority, data)</code>)</td><td style="text-align: left">Hospital ER triage</td></tr>
+</tbody>
+</table>
+</div>
+<p>Key methods:</p>
+<ul>
+<li><code>q.put(item, block=True, timeout=None)</code>: Adds an item. If <code>maxsize &gt; 0</code> and the queue is full, blocks until space opens (providing <strong>backpressure</strong> so producers don’t exhaust RAM), or raises <code>queue.Full</code> if <code>block=False</code> / timeout expires.</li>
+<li><code>q.get(block=True, timeout=None)</code>: Removes and returns an item. Blocks if empty, or raises <code>queue.Empty</code>.</li>
+<li><code>q.task_done()</code> + <code>q.join()</code>: A consumer calls <code>task_done()</code> after finishing an item. The main thread can call <code>q.join()</code> to block until every item put into the queue has been marked done.</li>
+</ul>
+<blockquote>
+<p><strong>Tip for <code>PriorityQueue</code>:</strong> If two items have the same priority <code>(1, task_a)</code> and <code>(1, task_b)</code>, Python compares <code>task_a &lt; task_b</code>. If <code>task_a</code> is a dict or custom object that doesn’t support <code>&lt;</code>, Python raises <code>TypeError</code>! Break ties with a monotonic sequence number: <code>(priority, next(counter), task)</code>.</p>
+</blockquote>
+<hr>
+<h3 id="37-the-producer-consumer-pattern"><a class="header" href="#37-the-producer-consumer-pattern">3.7 The Producer-Consumer Pattern</a></h3>
+<p>The <strong>producer-consumer pattern</strong> separates <em>generating work</em> (producers) from <em>doing work</em> (consumers) using a thread-safe <code>Queue</code> in the middle.</p>
+<p>Why is it so popular in backend systems?</p>
+<ol>
+<li><strong>No manual locks needed</strong> in your business logic—the <code>Queue</code> handles all locking.</li>
+<li><strong>Smooths out traffic spikes:</strong> Fast producers can buffer work in the queue while consumers process at a steady pace.</li>
+<li><strong>Clean shutdown:</strong> Producers send a special sentinel value (like <code>None</code> or a <code>_STOP = object()</code>), and each consumer exits cleanly when it sees the sentinel.</li>
+</ol>
+<hr>
+<h3 id="38-deadlocks-lock-ordering-and-livelock"><a class="header" href="#38-deadlocks-lock-ordering-and-livelock">3.8 Deadlocks, Lock Ordering, and Livelock</a></h3>
+<h4 id="deadlock"><a class="header" href="#deadlock">Deadlock</a></h4>
+<p><strong>Analogy:</strong> Two stubborn cooks in a kitchen. Cook 1 grabs the <strong>knife</strong> and waits for the <strong>cutting board</strong>. Cook 2 grabs the <strong>cutting board</strong> and waits for the <strong>knife</strong>. Neither will let go until they finish, so both starve forever.</p>
+<p><strong>Exact Definition:</strong> A <strong>deadlock</strong> occurs when two or more threads are permanently blocked, each waiting for a resource held by another thread in the cycle.</p>
+<pre><code class="language-mermaid">flowchart LR
+    T1["Thread 1"] --&gt;|"holds"| LA["Lock A"]
+    T2["Thread 2"] --&gt;|"holds"| LB["Lock B"]
+    T1 -.-&gt;|"waits for"| LB
+    T2 -.-&gt;|"waits for"| LA
+</code></pre>
+<h4 id="fixing-deadlocks-with-lock-ordering"><a class="header" href="#fixing-deadlocks-with-lock-ordering">Fixing Deadlocks with Lock Ordering</a></h4>
+<p>If both cooks agree on a strict rule—<em>“Always pick up the <strong>knife</strong> first, then the <strong>cutting board</strong>”</em>—the cycle becomes impossible. In code, assign every lock a consistent global order (e.g., always acquire <code>lock_a</code> before <code>lock_b</code>, or sort account IDs <code>min(a, b)</code> before <code>max(a, b)</code> when transferring money).</p>
+<h4 id="livelock"><a class="header" href="#livelock">Livelock</a></h4>
+<p><strong>Analogy:</strong> Two polite strangers walking toward each other in a narrow hallway. Both step left at the same time, blocking each other. Both apologize and step right at the same time, still blocking each other. They are <strong>actively moving</strong> (burning CPU!), yet making <strong>zero progress</strong>.</p>
+<p><strong>Exact Definition:</strong> Unlike a deadlock (where threads are asleep/blocked), in a <strong>livelock</strong> threads continuously change state in response to each other without ever moving forward. Adding randomized backoff (<code>time.sleep(random.uniform(0.01, 0.05))</code>) breaks the symmetry.</p>
+<hr>
+<h3 id="39-starvation"><a class="header" href="#39-starvation">3.9 Starvation</a></h3>
+<p><strong>Analogy:</strong> A busy restaurant where VIPs keep walking in and getting seated immediately, while a regular customer who arrived an hour ago never gets a table.</p>
+<p><strong>Exact Definition:</strong> <strong>Starvation</strong> occurs when a thread is perpetually denied access to a lock or CPU time because other threads continuously jump ahead of it. In Python, <code>threading.Lock</code> is not guaranteed to be strictly fair (FIFO) across OS platforms—a thread releasing and immediately re-acquiring a lock can sometimes starve waiting threads.</p>
+<hr>
+<h3 id="310-lock-timeouts"><a class="header" href="#310-lock-timeouts">3.10 Lock Timeouts</a></h3>
+<p>If a thread tries to acquire a lock that is deadlocked or held by a hung I/O call, <code>with lock:</code> will wait <strong>forever</strong>. You can prevent infinite hangs using <code>timeout</code>:</p>
+<pre><code class="language-python">if lock.acquire(timeout=2.0):
+    try:
+        # critical section
+        pass
+    finally:
+        lock.release()
+else:
+    print("Could not acquire lock within 2s; aborting or retrying")
+</code></pre>
+<p>Notice that <code>with lock:</code> does <strong>not</strong> accept a timeout argument directly. If you want <code>with</code> syntax with a timeout, wrap it in a small <code>@contextmanager</code> helper!</p>
+<hr>
+<h3 id="311-thread-safe-data-structures"><a class="header" href="#311-thread-safe-data-structures">3.11 Thread-Safe Data Structures</a></h3>
+<p>A common beginner trap is thinking <em>“Python’s <code>list</code> and <code>dict</code> are thread-safe because of the GIL.”</em></p>
+<p>Here is the exact truth:</p>
+<ul>
+<li><strong>Individual atomic-looking C operations</strong> (like <code>my_list.append(x)</code> or <code>d[k] = v</code>) are protected from internal memory corruption by the GIL in standard CPython.</li>
+<li><strong>Compound operations are NEVER thread-safe without a lock:</strong>
+<ul>
+<li><code>if k not in d: d[k] = compute()</code> (check-then-act race!)</li>
+<li><code>d[k] += 1</code> (read-modify-write race!)</li>
+<li>Iterating over a <code>dict</code> or <code>list</code> while another thread mutates it (<code>RuntimeError: dictionary changed size during iteration</code>).</li>
+</ul>
+</li>
+<li><strong>Truly thread-safe out of the box:</strong> <code>queue.Queue</code>, <code>queue.LifoQueue</code>, <code>queue.PriorityQueue</code>, <code>queue.SimpleQueue</code> (lock-free C implementation for basic <code>put</code>/<code>get</code>), and <code>logging</code> handlers.</li>
+</ul>
+<hr>
+<h3 id="312-immutability-and-message-passing-as-alternatives-to-locks"><a class="header" href="#312-immutability-and-message-passing-as-alternatives-to-locks">3.12 Immutability and Message Passing as Alternatives to Locks</a></h3>
+<p>The easiest way to avoid lock bugs is <strong>don’t share mutable state at all</strong>:</p>
+<ol>
+<li><strong>Immutability:</strong> Pass read-only objects (<code>tuple</code>, <code>str</code>, <code>frozenset</code>, <code>NamedTuple</code>, <code>@dataclass(frozen=True)</code>) between threads. If nobody can mutate an object, no lock is needed to read it!</li>
+<li><strong>Message Passing:</strong> Instead of threads mutating a shared dictionary, let one dedicated “owner” thread hold the dictionary and receive update messages via a <code>queue.Queue</code>. (This is the core idea behind the Actor model and Go’s <em>“Don’t communicate by sharing memory; share memory by communicating.”</em>)</li>
+</ol>
+<hr>
+<h3 id="313-debugging-hangs-with-faulthandler-and-py-spy-dump"><a class="header" href="#313-debugging-hangs-with-faulthandler-and-py-spy-dump">3.13 Debugging Hangs with <code>faulthandler</code> and <code>py-spy dump</code></a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> When a multi-threaded Python process freezes in production (0% CPU, no logs), you don’t have to guess where it’s stuck. You can inspect every thread’s live call stack!</p>
+</blockquote>
+<ol>
+<li><strong><code>faulthandler</code> (Built into the Python Standard Library):</strong>
+<ul>
+<li><strong>Auto-dump after a timeout:</strong> <code>faulthandler.dump_traceback_later(10, repeat=True)</code> prints all thread stack traces to <code>stderr</code> if the process runs longer than 10 seconds (cancel with <code>faulthandler.cancel_dump_traceback_later()</code>).</li>
+<li><strong>On-demand signal dump (POSIX):</strong></li>
+</ul>
+</li>
+</ol>
+<pre><code class="language-python">import faulthandler, signal
+faulthandler.register(signal.SIGUSR1)
+</code></pre>
+<pre><code> When the app hangs, run `kill -SIGUSR1 &lt;PID&gt;` in your terminal (`SIGUSR1` is a Unix user-defined signal, POSIX-only; `&lt;PID&gt;` is the process ID)—Python immediately prints the exact line every thread is stuck on!
+</code></pre>
+<ol start="2">
+<li><strong><code>py-spy dump</code> (External Profiler, Zero Code Changes):</strong>
+<ul>
+<li>Install <code>py-spy</code> (<code>pip install py-spy</code>), then attach to any running or hung Python process by PID (<em>process ID</em>):
+<pre><code class="language-bash">py-spy dump --pid 12345
+</code></pre>
+</li>
+<li><code>py-spy</code> reads the process memory from outside without pausing or modifying your code, showing every thread’s stack trace and whether it’s waiting on the GIL or a <code>Lock.acquire</code>.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 id="314-thread-safety-expectations-in-free-threaded-builds"><a class="header" href="#314-thread-safety-expectations-in-free-threaded-builds">3.14 Thread Safety Expectations in Free-Threaded Builds</a></h3>
+<p>In <strong>free-threaded Python</strong> (<code>python3.13t</code> and <code>python3.14t</code>, PEP 703, where the GIL is disabled):</p>
+<ul>
+<li>Multiple threads genuinely execute Python bytecode <strong>in parallel across CPU cores</strong>.</li>
+<li><strong>What CPython still guarantees:</strong> Internal interpreter structures (reference counts, <code>dict</code>/<code>list</code> internal resizing) are protected by per-object locks and critical sections so the interpreter won’t segfault.</li>
+<li><strong>What CPython does NOT guarantee:</strong> Your application-level invariants! Compound operations (<code>counter += 1</code>, <code>if k not in d</code>, reading a shared <code>list</code> while sorting it) will race <strong>much more frequently</strong> than under the GIL because true hardware parallelism removes the 5 ms switch interval cushion.</li>
+<li><strong>Rule of thumb:</strong> Write code as if the GIL does not exist—always protect shared mutable state with <code>Lock</code> or <code>queue.Queue</code>.</li>
+</ul>
+<hr>
+<h2 id="4-how-it-works-under-the-hood-deep-dive--optional--skim-for-now"><a class="header" href="#4-how-it-works-under-the-hood-deep-dive--optional--skim-for-now">4. How It Works Under the Hood <em>(Deep Dive — Optional / Skim for Now)</em></a></h2>
+<ol>
+<li><strong><code>threading.Lock</code> is an OS-level primitive:</strong> Under the hood on Linux, <code>Lock</code> wraps a POSIX <code>pthread_mutex</code> / <code>futex</code> (fast userspace mutex). When a thread blocks on <code>lock.acquire()</code>, it <strong>releases the GIL</strong> and asks the OS kernel to put it to sleep until the lock is released—meaning blocked threads consume <strong>0% CPU</strong>.</li>
+<li><strong><code>Condition</code> uses a wait queue:</strong> Calling <code>cond.wait()</code> puts a temporary per-thread <code>Lock</code> onto an internal <code>deque</code> of waiters, releases the main lock, and blocks on that temporary lock. <code>cond.notify()</code> pops one waiter from the <code>deque</code> and releases its temporary lock.</li>
+<li><strong><code>queue.Queue</code> is built on <code>Condition</code>:</strong> Inside CPython’s <code>Lib/queue.py</code>, <code>Queue</code> uses a <code>collections.deque</code> protected by a <code>threading.Lock</code> and two <code>Condition</code> objects: <code>not_empty</code> (for <code>get()</code>) and <code>not_full</code> (for <code>put()</code>).</li>
+</ol>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-fixing-a-race-condition-with-lock"><a class="header" href="#example-1-fixing-a-race-condition-with-lock">Example 1: Fixing a Race Condition with <code>Lock</code></a></h3>
+<pre><code class="language-python">import threading
+
+class SafeCounter:
+    def __init__(self) -&gt; None:
+        self._value = 0
+        self._lock = threading.Lock()
+
+    def increment(self) -&gt; None:
+        with self._lock:
+            self._value += 1
+
+    @property
+    def value(self) -&gt; int:
+        with self._lock:
+            return self._value
+
+counter = SafeCounter()
+
+def worker(n: int) -&gt; None:
+    for _ in range(n):
+        counter.increment()
+
+threads = [threading.Thread(target=worker, args=(100_000,)) for _ in range(4)]
+for t in threads:
+    t.start()
+for t in threads:
+    t.join()
+
+print("Final count:", counter.value)  # Always 400000
+</code></pre>
+<h3 id="example-2-producer-consumer-pipeline-with-queuequeue-and-sentinel-shutdown"><a class="header" href="#example-2-producer-consumer-pipeline-with-queuequeue-and-sentinel-shutdown">Example 2: Producer-Consumer Pipeline with <code>queue.Queue</code> and Sentinel Shutdown</a></h3>
+<pre><code class="language-python">import queue
+import threading
+import time
+
+STOP = object()  # Unique sentinel object
+
+def producer(q: queue.Queue, items: list[str]) -&gt; None:
+    for item in items:
+        q.put(item)  # Blocks if queue hits maxsize
+        print(f"[Producer] queued {item}")
+    q.put(STOP)      # Signal consumer to stop
+
+def consumer(q: queue.Queue) -&gt; None:
+    while True:
+        item = q.get()
+        try:
+            if item is STOP:
+                print("[Consumer] shutting down")
+                break
+            time.sleep(0.05)  # Simulate I/O work
+            print(f"[Consumer] processed {item}")
+        finally:
+            q.task_done()
+
+work_queue: queue.Queue = queue.Queue(maxsize=3)
+t_prod = threading.Thread(target=producer, args=(work_queue, ["job-1", "job-2", "job-3", "job-4"]))
+t_cons = threading.Thread(target=consumer, args=(work_queue,))
+
+t_prod.start()
+t_cons.start()
+work_queue.join()  # Wait until all items (including STOP) are marked task_done()
+t_prod.join()
+t_cons.join()
+</code></pre>
+<h3 id="example-3-avoiding-deadlocks-with-consistent-lock-ordering"><a class="header" href="#example-3-avoiding-deadlocks-with-consistent-lock-ordering">Example 3: Avoiding Deadlocks with Consistent Lock Ordering</a></h3>
+<pre><code class="language-python">import threading
+
+class BankAccount:
+    def __init__(self, account_id: int, balance: int) -&gt; None:
+        self.id = account_id
+        self.balance = balance
+        self.lock = threading.Lock()
+
+def transfer(src: BankAccount, dst: BankAccount, amount: int) -&gt; None:
+    if src.id == dst.id:
+        return
+    # Always acquire locks in ascending account ID order!
+    first, second = (src, dst) if src.id &lt; dst.id else (dst, src)
+    with first.lock:
+        with second.lock:
+            if src.balance &gt;= amount:
+                src.balance -= amount
+                dst.balance += amount
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Calling <code>lock.acquire()</code> without <code>try...finally</code> or <code>with lock:</code>:</strong> If an exception is raised before <code>lock.release()</code>, the lock stays locked forever and every other thread hangs.</li>
+<li><strong>Using <code>if</code> instead of <code>while</code> with <code>Condition.wait()</code>:</strong> Another thread can steal the condition between <code>notify()</code> and your thread resuming. Always write <code>while not condition_met: cond.wait()</code>.</li>
+<li><strong>Assuming <code>dict</code> / <code>list</code> compound operations are thread-safe:</strong> <code>if k not in d: d[k] = v</code> is a classic race condition, especially under free-threaded Python (<code>3.13t</code>/<code>3.14t</code>).</li>
+<li><strong>Creating a new <code>Lock()</code> inside the worker function:</strong> If each thread creates its own local <code>lock = threading.Lock()</code>, they are locking different bathroom doors! The lock must be <strong>shared</strong> across all threads accessing the resource.</li>
+<li><strong>Forgetting <code>q.task_done()</code> when using <code>q.join()</code>:</strong> <code>q.join()</code> will hang forever if consumers forget to call <code>q.task_done()</code> in a <code>finally:</code> block.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>Connection Pools (<code>Semaphore</code> / <code>Queue</code>):</strong> Libraries like <code>urllib3</code>, <code>SQLAlchemy</code>, and <code>psycopg</code> use a thread-safe <code>Queue</code> or <code>BoundedSemaphore</code> to cap active database/HTTP connections.</li>
+<li><strong>In-Memory Caches (<code>Lock</code>):</strong> A thread-safe TTL cache wraps dictionary lookups and evictions in a <code>Lock</code> or <code>RLock</code>.</li>
+<li><strong>Background Logging &amp; Telemetry (<code>Queue</code>):</strong> Python’s <code>logging.handlers.QueueHandler</code> and <code>QueueListener</code> offload slow disk/network log writes to a dedicated consumer thread so request threads never block.</li>
+<li><strong>Graceful Service Shutdown (<code>Event</code>):</strong> Web workers listen on <code>shutdown_event.is_set()</code> to finish in-flight requests and exit cleanly on <code>SIGTERM</code>.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Primitive</th><th style="text-align: left">Purpose</th><th style="text-align: left">Key Methods / Gotcha</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>Lock</code></td><td style="text-align: left">Mutual exclusion (1 thread at a time)</td><td style="text-align: left">Use <code>with lock:</code>; deadlocks if same thread re-acquires.</td></tr>
+<tr><td style="text-align: left"><code>RLock</code></td><td style="text-align: left">Re-entrant mutual exclusion</td><td style="text-align: left">Same thread can re-acquire; must release equal times.</td></tr>
+<tr><td style="text-align: left"><code>Semaphore(n)</code></td><td style="text-align: left">Allow up to <code>n</code> concurrent threads</td><td style="text-align: left"><code>release()</code> above <code>n</code> silently increases limit.</td></tr>
+<tr><td style="text-align: left"><code>BoundedSemaphore(n)</code></td><td style="text-align: left">Safe <code>Semaphore(n)</code></td><td style="text-align: left">Raises <code>ValueError</code> if <code>release()</code> exceeds <code>n</code>.</td></tr>
+<tr><td style="text-align: left"><code>Event</code></td><td style="text-align: left">One-to-many boolean signal</td><td style="text-align: left"><code>set()</code>, <code>clear()</code>, <code>wait()</code>, <code>is_set()</code>.</td></tr>
+<tr><td style="text-align: left"><code>Condition</code></td><td style="text-align: left">Wait for a state change</td><td style="text-align: left">Always hold <code>with cond:</code> and loop with <code>while</code>.</td></tr>
+<tr><td style="text-align: left"><code>Barrier(n)</code></td><td style="text-align: left">Sync <code>n</code> threads at a checkpoint</td><td style="text-align: left">All <code>n</code> threads wait until the <code>n</code>th arrives.</td></tr>
+<tr><td style="text-align: left"><code>queue.Queue</code></td><td style="text-align: left">Thread-safe FIFO work queue</td><td style="text-align: left"><code>put()</code>, <code>get()</code>, <code>task_done()</code>, <code>join()</code>.</td></tr>
+<tr><td style="text-align: left"><code>faulthandler</code> / <code>py-spy</code></td><td style="text-align: left">Debug hung threads</td><td style="text-align: left"><code>SIGUSR1</code> or <code>py-spy dump --pid &lt;PID&gt;</code>.</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Thread-Safe LRU/TTL Cache:</strong> Write a <code>ThreadSafeCache</code> class supporting <code>get(key)</code> and <code>set(key, value)</code> using <code>threading.Lock</code>. Spawn 8 threads that read and write keys concurrently and verify no <code>RuntimeError</code> or lost updates occur.</li>
+<li><strong>Bounded Rate Limiter:</strong> Use <code>threading.BoundedSemaphore(3)</code> to simulate 10 worker threads calling a rate-limited API where at most 3 calls can run simultaneously. Print timestamps to verify concurrency never exceeds 3.</li>
+<li><strong>Multi-Consumer Pipeline:</strong> Extend Example 2 to have <strong>2 producers</strong> and <strong>3 consumers</strong> sharing one <code>queue.Queue(maxsize=5)</code>. Ensure all 3 consumers shut down cleanly without hanging.</li>
+<li><strong>Deadlock &amp; Fix:</strong> Write a small script that intentionally deadlocks two threads using <code>Lock A</code> and <code>Lock B</code>, then fix it using <strong>lock ordering</strong>. (Bonus: trigger <code>faulthandler.dump_traceback_later(2)</code> on the deadlocked version to see the exact stack trace!)</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 4, make sure you can answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I explain why <code>counter += 1</code> is not atomic in Python bytecode?</li>
+<li><input disabled="" type="checkbox"> Do I know when to use <code>Lock</code> vs. <code>RLock</code> vs. <code>BoundedSemaphore</code>?</li>
+<li><input disabled="" type="checkbox"> Can I explain the difference between <code>Event</code>, <code>Condition</code> (with <code>while</code>), and <code>Barrier</code>?</li>
+<li><input disabled="" type="checkbox"> Can I build a producer-consumer pipeline using <code>queue.Queue</code>, <code>task_done()</code>, and <code>join()</code>?</li>
+<li><input disabled="" type="checkbox"> Can I identify a deadlock cycle and prevent it with lock ordering or timeouts?</li>
+<li><input disabled="" type="checkbox"> Do I know how <code>faulthandler</code> and <code>py-spy dump</code> help diagnose a frozen multi-threaded process?</li>
+<li><input disabled="" type="checkbox"> Do I understand why free-threaded Python (<code>3.13t</code>/<code>3.14t</code>) still requires explicit locks for application state?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch04-multiprocessing-and-process-pools.html">Chapter 4: Multiprocessing and Process Pools →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-04-concurrency-parallelism-asyncio/ch02-threads-and-the-gil.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-04-concurrency-parallelism-asyncio/ch04-multiprocessing-and-process-pools.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-04-concurrency-parallelism-asyncio/ch02-threads-and-the-gil.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-04-concurrency-parallelism-asyncio/ch04-multiprocessing-and-process-pools.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

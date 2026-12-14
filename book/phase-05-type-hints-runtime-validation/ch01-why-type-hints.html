@@ -1,0 +1,639 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 1: Why Type Hints - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-1-why-type-hints"><a class="header" href="#chapter-1-why-type-hints">Chapter 1: Why Type Hints</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="../phase-04-concurrency-parallelism-asyncio/capstone-project.html">← Phase 4 Capstone</a> | <a href="./README.html">Phase 5 Home</a> | <a href="./ch02-type-system-basics.html">Chapter 2: Type System Basics →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Imagine you are helping a friend move apartments. Every cardboard box is sealed with tape and has <strong>nothing written on the outside</strong>. You only discover whether a box holds cast-iron skillets or fragile wine glasses when you pick it up—or drop it.</p>
+<p>For its first 25 years, Python worked like those unlabeled boxes. A variable name like <code>user</code> or <code>payload</code> could hold a dictionary, a <code>None</code>, a string, or an integer, and Python only found out what was inside <strong>when the code actually ran</strong>. That flexibility makes Python fast to prototype in, but in a 100,000-line backend service with ten engineers, unlabeled boxes lead to <code>AttributeError: 'NoneType' object has no attribute 'email'</code> in production at 2:00 AM.</p>
+<p><strong>Type hints</strong> are the permanent marker labels on the outside of your moving boxes—or <strong>airport baggage tags</strong> that tell handlers where a bag is going before anyone unzips it. They let tools read your code <em>before it ever runs</em> and catch mismatches early, without changing how Python executes at runtime.</p>
+<p>By the end of this chapter, you will clearly understand:</p>
+<ul>
+<li><strong>Static vs. dynamic type checking</strong> and how Python combines both through <strong>gradual typing</strong>.</li>
+<li>Why <strong>type hints are not enforced at runtime</strong> (and what happens when you pass the wrong type anyway).</li>
+<li><strong>PEP 484</strong> and the family of typing PEPs that shaped modern Python 3.13/3.14.</li>
+<li>Practical benefits: <strong>IDE tooling, safe refactoring, and living documentation</strong>.</li>
+<li>Static type checkers: <strong><code>mypy</code></strong>, <strong><code>pyright</code></strong>, and newer Rust-based checkers (<strong><code>ty</code></strong>, <strong><code>pyrefly</code></strong>).</li>
+<li>Sharing typed packages with <strong><code>py.typed</code> (PEP 561)</strong>, <strong>stub files (<code>.pyi</code>)</strong>, and <strong><code>typeshed</code></strong>.</li>
+<li>Running type checkers and configuring <strong>strictness flags</strong>.</li>
+<li>Inspecting annotations at runtime (<strong><code>__annotations__</code></strong>, <strong><code>typing.get_type_hints()</code></strong>).</li>
+<li><strong>Deferred annotation evaluation</strong> (<code>from __future__ import annotations</code>, <strong>PEP 649</strong>, and <strong>PEP 749</strong>).</li>
+<li>The <strong>real-world trade-offs</strong> of typed Python.</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong>Variables, functions, and built-in types</strong> (Phase 1) — understanding <code>int</code>, <code>str</code>, <code>list</code>, <code>dict</code>, and <code>None</code>.</li>
+<li><strong>Objects, classes, and attributes</strong> (Phase 2) — knowing that every value in Python is an object with a runtime <code>type(obj)</code>.</li>
+<li><strong>Running CLI tools in a virtual environment</strong> (Phase 0) — using <code>uv</code>, <code>pip</code>, or <code>python -m ...</code> in your terminal.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-static-vs-dynamic-type-checking"><a class="header" href="#31-static-vs-dynamic-type-checking">3.1 Static vs. Dynamic Type Checking</a></h3>
+<p><strong>Everyday Analogy: Airport Security vs. Opening the Suitcase at Home</strong></p>
+<ul>
+<li><strong>Static type checking</strong> is like an <strong>X-ray scanner at the airport</strong>: before your flight even leaves the gate, a scanner inspects the baggage tags and X-ray shapes to flag obvious problems (“You packed a bowling ball in an envelope labeled <em>Fragile Paper</em>”).</li>
+<li><strong>Dynamic type checking</strong> is <strong>opening the suitcase when you arrive</strong>: Python waits until the line of code actually executes, opens the box, and checks whether the object inside can actually perform the operation you asked for (like <code>.upper()</code> or <code>+ 1</code>).</li>
+</ul>
+<p>In programming language terms:</p>
+<ul>
+<li><strong>Dynamic typing</strong> (what Python’s interpreter does): types are attached to <strong>values (objects)</strong> at runtime, not to variable names. A variable <code>x</code> can point to <code>42</code> on line 1 and <code>"hello"</code> on line 2. Errors like <code>"hello" + 5</code> only surface when that exact branch executes.</li>
+<li><strong>Static type checking</strong> (what tools like <code>mypy</code> or <code>pyright</code> do): a separate analyzer reads your source code <strong>without executing it</strong> and verifies that the types flowing through variables, parameters, and return values are consistent.</li>
+</ul>
+<p>Python is <strong>dynamically typed at runtime</strong>, and—when you add type hints and run a checker—<strong>statically checked before runtime</strong>.</p>
+<pre><code class="language-mermaid">flowchart LR
+    Code["Python Source Code (with Type Hints)"] --&gt; Static["Static Check Time (mypy / pyright / ty)"]
+    Code --&gt; Runtime["Runtime (CPython Interpreter)"]
+    Static --&gt;|"Reads annotations, checks mismatches"| Report["Type Errors Caught Before Running"]
+    Runtime --&gt;|"Ignores hints for execution speed"| Exec["Executes Objects Dynamically"]
+</code></pre>
+<hr>
+<h3 id="32-gradual-typing"><a class="header" href="#32-gradual-typing">3.2 Gradual Typing</a></h3>
+<p><strong>Everyday Analogy: Labeling One Room at a Time</strong>
+When you move into a new house, you do not have to label every single box on day one before you are allowed to unpack the coffee maker. You can label the kitchen boxes today, the bedroom boxes next week, and leave the miscellaneous garage box unlabeled until later.</p>
+<p><strong>Gradual typing</strong> means you can add type hints to a Python codebase <strong>incrementally</strong>:</p>
+<ul>
+<li>Unannotated functions are treated as accepting and returning <code>Any</code> (meaning “opt out of static checking here”).</li>
+<li>Annotated functions are strictly checked against their declared types.</li>
+<li>Both typed and untyped code coexist in the same file and call each other seamlessly.</li>
+</ul>
+<p>This is why massive legacy Python codebases (at Instagram, Dropbox, Stripe, and FastAPI shops) could adopt type hints module by module instead of rewriting everything from scratch.</p>
+<hr>
+<h3 id="33-type-hints-are-not-enforced-at-runtime"><a class="header" href="#33-type-hints-are-not-enforced-at-runtime">3.3 Type Hints Are Not Enforced at Runtime</a></h3>
+<p><strong>Everyday Analogy: A “Milk” Sticker on a Juice Carton</strong>
+Sticking a label that says <code>Milk</code> onto an orange juice carton does <strong>not</strong> magically turn the orange juice into milk, and it does <strong>not</strong> stop someone from pouring orange juice out of it.</p>
+<p>In Python, type hints are <strong>metadata</strong>, not runtime guards. When CPython runs your function, it <strong>does not check</strong> whether the arguments match the annotations:</p>
+<pre><code class="language-python">def add_tax(price: float, rate: float) -&gt; float:
+    return price * (1.0 + rate)
+
+# A static type checker (mypy / pyright) flags this line as an error!
+# Yet at runtime, Python executes it without raising TypeError from the hints:
+result = add_tax("100", 2)  # "100" * 3 -&gt; "100100100"
+print(result)
+</code></pre>
+<p>Python only raises an error at runtime if the <strong>actual operation inside the function fails</strong> on the object you passed (for example, <code>"100" * 3.0</code> raises <code>TypeError: can't multiply sequence by non-int of type 'float'</code>). If you need <em>runtime</em> validation of untrusted JSON, HTTP bodies, or environment variables, you use a runtime validator like <strong>Pydantic</strong> (covered in <a href="./ch07-runtime-validation-with-pydantic.html">Chapter 7</a>).</p>
+<hr>
+<h3 id="34-pep-484-and-the-family-of-typing-peps"><a class="header" href="#34-pep-484-and-the-family-of-typing-peps">3.4 PEP 484 and the Family of Typing PEPs</a></h3>
+<p>Python’s type system was not invented all at once. It evolved through a series of <strong>PEPs</strong> (Python Enhancement Proposals):</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">PEP</th><th style="text-align: center">Python Version</th><th style="text-align: left">What It Added</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>PEP 484</strong></td><td style="text-align: center">3.5</td><td style="text-align: left">Foundation of type hints, <code>typing</code> module, <code>Any</code>, <code>Union</code>, <code>Optional</code>, <code>Generic</code>, <code>.pyi</code> stubs</td></tr>
+<tr><td style="text-align: left"><strong>PEP 526</strong></td><td style="text-align: center">3.6</td><td style="text-align: left">Variable annotations syntax (<code>count: int = 0</code>, <code>ClassVar</code>)</td></tr>
+<tr><td style="text-align: left"><strong>PEP 544</strong></td><td style="text-align: center">3.8</td><td style="text-align: left">Structural subtyping via <code>Protocol</code> (“static duck typing”)</td></tr>
+<tr><td style="text-align: left"><strong>PEP 561</strong></td><td style="text-align: center">3.7+</td><td style="text-align: left">Packaging standard for distributing type info (<code>py.typed</code> marker, stub-only packages)</td></tr>
+<tr><td style="text-align: left"><strong>PEP 563</strong></td><td style="text-align: center">3.7</td><td style="text-align: left"><code>from __future__ import annotations</code> (stores annotations as strings)</td></tr>
+<tr><td style="text-align: left"><strong>PEP 585</strong></td><td style="text-align: center">3.9</td><td style="text-align: left">Built-in generics (<code>list[int]</code>, <code>dict[str, int]</code> instead of <code>typing.List</code>, <code>typing.Dict</code>)</td></tr>
+<tr><td style="text-align: left"><strong>PEP 586</strong></td><td style="text-align: center">3.8</td><td style="text-align: left"><code>Literal</code> types (<code>Literal["GET", "POST"]</code>)</td></tr>
+<tr><td style="text-align: left"><strong>PEP 593</strong></td><td style="text-align: center">3.9</td><td style="text-align: left"><code>Annotated[T, metadata]</code> for attaching runtime metadata (used heavily by FastAPI &amp; Pydantic)</td></tr>
+<tr><td style="text-align: left"><strong>PEP 604</strong></td><td style="text-align: center">3.10</td><td style="text-align: left">Union operator syntax (<code>int | str</code>, <code>User | None</code>)</td></tr>
+<tr><td style="text-align: left"><strong>PEP 612</strong></td><td style="text-align: center">3.10</td><td style="text-align: left"><code>ParamSpec</code> and <code>Concatenate</code> for typing decorators</td></tr>
+<tr><td style="text-align: left"><strong>PEP 647 / 742</strong></td><td style="text-align: center">3.10 / 3.13</td><td style="text-align: left">User-defined type narrowing (<code>TypeGuard</code> in 3.10, <code>TypeIs</code> in 3.13)</td></tr>
+<tr><td style="text-align: left"><strong>PEP 649 / 749</strong></td><td style="text-align: center">3.14</td><td style="text-align: left">Deferred evaluation of annotations via <code>__annotate__</code> and <code>annotationlib</code></td></tr>
+<tr><td style="text-align: left"><strong>PEP 695</strong></td><td style="text-align: center">3.12</td><td style="text-align: left">Clean <code>type</code> alias statement and inline generics (<code>def f[T](x: T) -&gt; T</code>)</td></tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong>
+Notice the trend across Python 3.9–3.14: early typing required importing capitalized wrappers (<code>List</code>, <code>Dict</code>, <code>Optional</code>, <code>Union</code>, <code>TypeVar</code>) from <code>typing</code>. Modern Python (3.12+) makes typing feel native with <code>list[int]</code>, <code>X | None</code>, <code>type Point = ...</code>, and <code>def first[T](items: list[T]) -&gt; T</code>.</p>
+</blockquote>
+<hr>
+<h3 id="35-benefits-tooling-refactoring-documentation"><a class="header" href="#35-benefits-tooling-refactoring-documentation">3.5 Benefits: Tooling, Refactoring, Documentation</a></h3>
+<p>Why do backend teams insist on type hints even though Python does not require them?</p>
+<ol>
+<li><strong>Supercharged IDE Tooling:</strong> Without type hints, your editor guesses what <code>user.</code> has. With <code>user: User</code>, your editor gives instant, accurate <strong>autocomplete</strong>, inline parameter docs, and red squiggles the moment you mistype <code>user.emial</code>.</li>
+<li><strong>Fearless Refactoring:</strong> Suppose you rename <code>User.full_name</code> to <code>User.display_name</code>, or add a required <code>tenant_id: str</code> parameter to <code>create_invoice()</code>. A static type checker immediately lists <strong>every single call site</strong> in the entire repository that needs updating—even in branches that rarely run.</li>
+<li><strong>Machine-Verified Documentation:</strong> Comments and docstrings rot; people update the function body and forget the docstring. Because CI runs the type checker on every pull request, type annotations stay <strong>honest and up to date</strong>.</li>
+</ol>
+<hr>
+<h3 id="36-type-checkers-mypy-pyright-and-rust-based-checkers"><a class="header" href="#36-type-checkers-mypy-pyright-and-rust-based-checkers">3.6 Type Checkers: <code>mypy</code>, <code>pyright</code>, and Rust-Based Checkers</a></h3>
+<p>Python has <strong>no single built-in type checker</strong> in the CPython interpreter. Instead, you choose from external static analyzers:</p>
+<ul>
+<li><strong><code>mypy</code></strong>: The original reference type checker (started by Jukka Lehtosalo and Guido van Rossum at Dropbox). Huge plugin ecosystem (e.g., <code>pydantic.mypy</code>, <code>django-stubs</code>), mature, battle-tested in CI.</li>
+<li><strong><code>pyright</code></strong> (and <strong>Pylance</strong> in VS Code): Built by Microsoft in TypeScript/Node. Very fast, powers VS Code’s Python IntelliSense, and has strong type narrowing and inference.</li>
+<li><strong>Newer Rust-based checkers (<code>ty</code>, <code>pyrefly</code>)</strong>: Written in Rust for extreme speed on massive monorepos—checking hundreds of thousands of lines in milliseconds rather than tens of seconds:
+<ul>
+<li><strong><code>ty</code></strong> (by Astral, the creators of <code>uv</code> and <code>ruff</code>).</li>
+<li><strong><code>pyrefly</code></strong> (by Meta, succeeding Pyre).</li>
+</ul>
+</li>
+</ul>
+<p>All of these tools read the <strong>same standard PEP syntax</strong> in your <code>.py</code> files, so writing standard type hints keeps your code portable across checkers.</p>
+<hr>
+<h3 id="37-pytyped-and-pep-561"><a class="header" href="#37-pytyped-and-pep-561">3.7 <code>py.typed</code> and PEP 561</a></h3>
+<p><strong>Everyday Analogy: A Certified Nutrition Label</strong>
+If you buy a box of cereal from the store, how do you know whether the ingredients list was officially verified or just scribbled on by someone? You look for the official certification seal.</p>
+<p>Suppose you publish a library called <code>acme-sdk</code> on PyPI. By default, type checkers <strong>do not trust</strong> third-party packages’ inline type hints unless the package explicitly opts in—because older libraries sometimes had incomplete or broken annotations.</p>
+<p><strong>PEP 561</strong> solves this with a tiny, empty marker file named <strong><code>py.typed</code></strong> placed inside the package root:</p>
+<pre><code class="language-text">acme_sdk/
+├── __init__.py
+├── client.py
+└── py.typed    &lt;-- Empty file! Signals "this package's inline type hints are official."
+</code></pre>
+<p>When <code>mypy</code> or <code>pyright</code> sees <code>py.typed</code> inside an installed package, it reads that package’s type hints directly. Without <code>py.typed</code> (and without external stubs), the checker treats imports from that package as <code>Any</code> or warns you about missing type stubs.</p>
+<hr>
+<h3 id="38-stub-files-pyi-and-typeshed"><a class="header" href="#38-stub-files-pyi-and-typeshed">3.8 Stub Files (<code>.pyi</code>) and <code>typeshed</code></a></h3>
+<p><strong>Everyday Analogy: A Restaurant Menu vs. the Kitchen</strong>
+A <strong><code>.pyi</code> stub file</strong> is like a <strong>restaurant menu</strong>: it lists every dish’s name, ingredients, and price (the function names, parameter types, and return types), without containing the actual recipes or cooking instructions (the implementation body).</p>
+<p>A <code>.pyi</code> file sits alongside (or in a separate package from) a <code>.py</code> or C-extension file:</p>
+<pre><code class="language-python"># math_helpers.pyi (stub file — contains only signatures, bodies replaced with ...)
+def clamp(value: float, low: float, high: float) -&gt; float: ...
+def normalize(items: list[float]) -&gt; list[float]: ...
+</code></pre>
+<p>Why do <code>.pyi</code> files exist?</p>
+<ol>
+<li><strong>C extensions &amp; built-ins:</strong> CPython’s <code>math</code>, <code>json</code>, or <code>numpy</code> C internals are written in C, not Python. Stubs describe their types to static checkers.</li>
+<li><strong>Untyped third-party libraries:</strong> You can add types to a library you do not own (via packages like <code>types-requests</code> or <code>boto3-stubs</code>) without modifying its runtime <code>.py</code> files.</li>
+<li><strong>Zero runtime overhead:</strong> Python’s interpreter never imports <code>.pyi</code> files at runtime; only type checkers and IDEs read them.</li>
+</ol>
+<p><strong><code>typeshed</code></strong> is the official, community-maintained repository of <code>.pyi</code> stub files for <strong>Python’s entire standard library</strong> plus popular third-party packages. Every major type checker (<code>mypy</code>, <code>pyright</code>, <code>ty</code>, <code>pyrefly</code>) bundles a copy of <code>typeshed</code> so it immediately knows that <code>os.path.join</code> returns <code>str</code> and <code>json.loads</code> returns <code>Any</code>.</p>
+<hr>
+<h3 id="39-running-a-type-checker-and-strictness-flags"><a class="header" href="#39-running-a-type-checker-and-strictness-flags">3.9 Running a Type Checker and Strictness Flags</a></h3>
+<p>Type checkers have a spectrum of strictness. Out of the box, default settings are gentle so legacy code doesn’t explode with errors. For new backend projects, you turn on <strong>strict mode</strong>:</p>
+<pre><code class="language-text"># mypy
+mypy src/
+mypy --strict src/
+
+# pyright (or via pyproject.toml with typeCheckingMode = "strict")
+pyright src/
+</code></pre>
+<p>What does <code>--strict</code> in <code>mypy</code> actually enable? Key flags include:</p>
+<ul>
+<li><code>--disallow-untyped-defs</code>: Every function must have parameter and return annotations.</li>
+<li><code>--disallow-any-generics</code>: Writing bare <code>list</code> or <code>dict</code> without type arguments (like <code>list[str]</code>) is an error.</li>
+<li><code>--warn-return-any</code>: Warns if a function declares <code>-&gt; str</code> but actually returns an <code>Any</code> value.</li>
+<li><code>--warn-unused-ignores</code>: Flags <code># type: ignore</code> comments that are no longer needed.</li>
+<li><code>--no-implicit-optional</code>: Prevents <code>x: int = None</code> (forces <code>x: int | None = None</code>).</li>
+</ul>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong>
+In real teams, you rarely pass 15 flags on the CLI. Instead, you store configuration in <code>pyproject.toml</code> under <code>[tool.mypy]</code> or <code>[tool.pyright]</code> so every developer’s editor and CI pipeline enforce the exact same rules. We will configure these files in detail in <a href="./ch08-typing-tooling-and-configuration.html">Chapter 8</a>.</p>
+</blockquote>
+<hr>
+<h3 id="310-annotations-at-runtime-__annotations__-get_type_hints"><a class="header" href="#310-annotations-at-runtime-__annotations__-get_type_hints">3.10 Annotations at Runtime (<code>__annotations__</code>, <code>get_type_hints</code>)</a></h3>
+<p>Even though Python does not <em>enforce</em> type hints at runtime, it <strong>does store them</strong> so frameworks like <strong>FastAPI</strong>, <strong>Pydantic</strong>, and <strong><code>dataclasses</code></strong> can inspect them.</p>
+<ol>
+<li><strong><code>__annotations__</code></strong>: Every module, class, and function stores its raw annotations in a dictionary attribute called <code>__annotations__</code>:</li>
+</ol>
+<pre><code class="language-python">def greet(name: str, times: int = 1) -&gt; str:
+    return (f"Hello, {name}! ") * times
+
+print(greet.__annotations__)
+# Output: {'name': &lt;class 'str'&gt;, 'times': &lt;class 'int'&gt;, 'return': &lt;class 'str'&gt;}
+</code></pre>
+<ol start="2">
+<li><strong><code>typing.get_type_hints()</code></strong>: Reading <code>__annotations__</code> directly can break if annotations are stored as strings (for example, with <code>from __future__ import annotations</code>) or if a class inherits annotations from a parent class. <strong><code>typing.get_type_hints(obj)</code></strong> resolves string annotations back into real Python type objects and merges inherited class annotations:</li>
+</ol>
+<pre><code class="language-python">from typing import get_type_hints
+
+class User:
+    user_id: int
+    email: str
+
+print(get_type_hints(User))
+# Output: {'user_id': &lt;class 'int'&gt;, 'email': &lt;class 'str'&gt;}
+</code></pre>
+<hr>
+<h3 id="311-deferred-annotation-evaluation-from-__future__-import-annotations-pep-649--pep-749"><a class="header" href="#311-deferred-annotation-evaluation-from-__future__-import-annotations-pep-649--pep-749">3.11 Deferred Annotation Evaluation (<code>from __future__ import annotations</code>, PEP 649 / PEP 749)</a></h3>
+<p>Why did Python ever need <em>deferred</em> annotation evaluation? Consider a <strong>self-referential class</strong> (like a linked list node or a tree):</p>
+<pre><code class="language-python">class Node:
+    def __init__(self, value: int, next_node: Node | None = None) -&gt; None:
+        self.value = value
+        self.next_node = next_node
+</code></pre>
+<p>In standard Python 3.13 without deferral, Python evaluates <code>Node | None</code> <strong>at the moment <code>class Node</code> is still being defined</strong>—before the name <code>Node</code> even exists in the module! That raises <code>NameError: name 'Node' is not defined</code>.</p>
+<p>Python tackled this in two eras:</p>
+<ol>
+<li>
+<p><strong>The Stringification Workaround — PEP 563 (<code>from __future__ import annotations</code>):</strong>
+Adding <code>from __future__ import annotations</code> at the top of a file tells Python: <em>“Do not evaluate annotations when defining functions/classes. Just save them as plain strings!”</em></p>
+<ul>
+<li>Pros: Fixes forward references (<code>Node</code>) and avoids runtime import cost for type-only symbols.</li>
+<li>Cons: Breaks runtime tools that inspect <code>__annotations__</code> expecting real types inside local function scopes, where <code>get_type_hints()</code> cannot easily see local variables.</li>
+</ul>
+</li>
+<li>
+<p><strong>The Modern Solution — PEP 649 &amp; PEP 749 (Python 3.14):</strong>
+Instead of turning annotations into strings, Python 3.14 compiles annotations into a lazy <strong><code>__annotate__</code> function</strong> and only evaluates them on demand when someone actually asks for <code>__annotations__</code> or calls the new <strong><code>annotationlib</code></strong> module (<code>annotationlib.get_annotations()</code>).</p>
+<ul>
+<li>You get <strong>both</strong> fast startup/forward-reference support <strong>and</strong> real Python type objects at runtime!</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 id="312-trade-offs-of-typed-python"><a class="header" href="#312-trade-offs-of-typed-python">3.12 Trade-offs of Typed Python</a></h3>
+<p>Type hints are a superpower, not a free lunch. Understanding the trade-offs makes you a pragmatic engineer:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Benefit</th><th style="text-align: left">Cost / Trade-off</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Catches <code>None</code>, typo, and contract bugs before production</td><td style="text-align: left"><strong>Extra syntax &amp; boilerplate</strong> on function signatures and complex generics</td></tr>
+<tr><td style="text-align: left">Instant IDE autocomplete and safe multi-file refactoring</td><td style="text-align: left"><strong>Learning curve</strong> for advanced concepts (<code>Protocol</code>, variance, <code>ParamSpec</code>)</td></tr>
+<tr><td style="text-align: left">Living, CI-checked documentation</td><td style="text-align: left"><strong>False sense of security</strong>: static types cannot validate untrusted JSON/HTTP data at runtime</td></tr>
+<tr><td style="text-align: left">Faster onboarding for new teammates</td><td style="text-align: left"><strong>Untyped third-party libraries</strong> sometimes require writing stubs or <code>cast()</code> (covered in Ch. 2)</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>Let’s trace what happens inside CPython vs. a static type checker when you write a typed function:</p>
+<ol>
+<li>
+<p><strong>At Parse / Compile Time (CPython):</strong></p>
+<ul>
+<li>CPython parses annotations (<code>: int</code>, <code>-&gt; str</code>) into the AST.</li>
+<li>In Python ≤ 3.13 (without <code>from __future__ import annotations</code>), CPython emits bytecode to evaluate those expressions immediately when <code>def</code> or <code>class</code> runs and stores the resulting objects in <code>__annotations__</code>.</li>
+<li>With <code>from __future__ import annotations</code> (PEP 563), CPython skips evaluating the expressions and stores literal <code>str</code> objects in <code>__annotations__</code>.</li>
+<li>In Python 3.14 (PEP 649/749), CPython stores an <code>__annotate__</code> closure that lazily evaluates annotations only if inspected.</li>
+<li><strong>Crucially:</strong> The function body’s bytecode is <strong>completely identical</strong> whether type hints are present or absent. There is zero runtime type-check instruction inside <code>add_tax</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>At Static Check Time (<code>mypy</code> / <code>pyright</code> / <code>ty</code>):</strong></p>
+<ul>
+<li>The checker parses your <code>.py</code> files (and <code>.pyi</code> stubs from <code>typeshed</code> and <code>py.typed</code> packages) <strong>without importing or executing your code</strong>.</li>
+<li>It builds a symbol table and control-flow graph, tracks the inferred type of every variable through <code>if</code>/<code>else</code> branches, and reports any mismatch.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-static-errors-vs-runtime-behavior"><a class="header" href="#example-1-static-errors-vs-runtime-behavior">Example 1: Static Errors vs. Runtime Behavior</a></h3>
+<p>Save this as <code>demo_static_vs_runtime.py</code> and run both <code>python</code> and <code>mypy</code>:</p>
+<pre><code class="language-python">def calculate_discount(price: float, percent: int) -&gt; float:
+    return price * (1 - percent / 100)
+
+# Valid call
+print("Valid:", calculate_discount(100.0, 20))
+
+# Static type error: passing a string for `percent`
+# mypy/pyright will catch this BEFORE the code runs.
+# At runtime, Python only fails when `percent / 100` runs.
+try:
+    bad = calculate_discount(100.0, "20")  # type: ignore[arg-type]
+except TypeError as exc:
+    print("Runtime TypeError:", exc)
+</code></pre>
+<p>Notice two lessons here:</p>
+<ol>
+<li>Without <code># type: ignore[arg-type]</code>, <code>mypy</code> immediately flags <code>"20"</code> as <code>Argument 2 to "calculate_discount" has incompatible type "str"; expected "int"</code>.</li>
+<li>Python did <strong>not</strong> reject <code>"20"</code> at the function boundary—it entered the function and crashed on <code>"20" / 100</code>.</li>
+</ol>
+<h3 id="example-2-inspecting-annotations-at-runtime"><a class="header" href="#example-2-inspecting-annotations-at-runtime">Example 2: Inspecting Annotations at Runtime</a></h3>
+<pre><code class="language-python">from typing import get_type_hints
+
+class Invoice:
+    invoice_id: str
+    amount_cents: int
+
+    def mark_paid(self, reference: str) -&gt; bool:
+        return len(reference) &gt; 0
+
+print("Class __annotations__:", Invoice.__annotations__)
+print("Method __annotations__:", Invoice.mark_paid.__annotations__)
+print("Resolved hints:", get_type_hints(Invoice))
+</code></pre>
+<h3 id="example-3-forward-references-with-from-__future__-import-annotations"><a class="header" href="#example-3-forward-references-with-from-__future__-import-annotations">Example 3: Forward References with <code>from __future__ import annotations</code></a></h3>
+<pre><code class="language-python">from __future__ import annotations
+from typing import get_type_hints
+
+class TreeNode:
+    def __init__(self, value: int, left: TreeNode | None = None) -&gt; None:
+        self.value = value
+        self.left = left
+
+root = TreeNode(10, TreeNode(5))
+print("Raw __annotations__:", TreeNode.__init__.__annotations__)
+print("Resolved hints:", get_type_hints(TreeNode.__init__))
+</code></pre>
+<p>Notice that <code>TreeNode.__init__.__annotations__</code> contains <strong>strings</strong> (<code>'TreeNode | None'</code>), while <code>get_type_hints(TreeNode.__init__)</code> resolves them back to actual runtime types once <code>TreeNode</code> is defined.</p>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Thinking type hints validate user input at runtime:</strong>
+Adding <code>age: int</code> to a function does <strong>not</strong> convert <code>"25"</code> to <code>25</code> or reject <code>"abc"</code> at runtime. Always validate external data (JSON, CLI, env vars) at system boundaries with Pydantic or explicit checks.</li>
+<li><strong>Using legacy <code>typing.List</code> / <code>typing.Dict</code> / <code>typing.Optional</code> in new Python 3.10+ code:</strong>
+Modern Python uses <code>list[int]</code>, <code>dict[str, int]</code>, and <code>int | None</code> directly—no <code>typing</code> import needed.</li>
+<li><strong>Forgetting <code>py.typed</code> when publishing a library:</strong>
+If you ship a typed package without an empty <code>py.typed</code> file, downstream users’ <code>mypy</code>/<code>pyright</code> runs will ignore all your type hints.</li>
+<li><strong>Running <code>mypy</code> with zero strictness flags and assuming “0 errors” means fully typed:</strong>
+By default, <code>mypy</code> skips checking the body of any function that lacks annotations! Turn on <code>--strict</code> (or <code>disallow_untyped_defs = true</code>) for real protection.</li>
+<li><strong>Using <code>from __future__ import annotations</code> blindly with runtime frameworks:</strong>
+In Python ≤ 3.13, <code>from __future__ import annotations</code> turns annotations into strings, which can break runtime inspection inside local functions unless your framework supports it (Python 3.14’s PEP 649/749 fixes this natively).</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<p>In a production Python backend (FastAPI + SQLAlchemy + Pydantic):</p>
+<ul>
+<li><strong>Static check time (CI):</strong> <code>mypy --strict</code> or <code>pyright</code> runs on every pull request to verify that service functions, repository queries, and helper utilities agree on data shapes.</li>
+<li><strong>Runtime (Server):</strong> FastAPI and Pydantic use <code>get_type_hints()</code> (and <code>Annotated</code> metadata) at startup to build JSON schemas, OpenAPI docs, and high-speed Rust validation pipelines (<code>pydantic-core</code>, covered in Ch. 7).</li>
+<li><strong>Third-party integrations:</strong> You install <code>types-requests</code> or <code>boto3-stubs</code> (stub packages) for libraries that lack <code>py.typed</code>, and <code>typeshed</code> covers the Python standard library automatically.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept</th><th style="text-align: left">What It Means</th><th style="text-align: left">Key Command / Syntax</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Static Type Checking</strong></td><td style="text-align: left">Checking types without running code</td><td style="text-align: left"><code>mypy --strict src/</code>, <code>pyright src/</code></td></tr>
+<tr><td style="text-align: left"><strong>Dynamic Type Checking</strong></td><td style="text-align: left">Checking object capabilities at runtime</td><td style="text-align: left"><code>type(x)</code>, <code>TypeError</code> on invalid op</td></tr>
+<tr><td style="text-align: left"><strong>Gradual Typing</strong></td><td style="text-align: left">Mix typed and untyped code safely</td><td style="text-align: left">Untyped defaults to <code>Any</code></td></tr>
+<tr><td style="text-align: left"><strong>PEP 484 / 585 / 604</strong></td><td style="text-align: left">Core hints / built-in generics / <code>X | Y</code></td><td style="text-align: left"><code>list[int]</code>, <code>str | None</code></td></tr>
+<tr><td style="text-align: left"><strong>PEP 561 (<code>py.typed</code>)</strong></td><td style="text-align: left">Marker telling checkers a package is typed</td><td style="text-align: left">Empty <code>py.typed</code> file in package</td></tr>
+<tr><td style="text-align: left"><strong><code>.pyi</code> &amp; <code>typeshed</code></strong></td><td style="text-align: left">Signature-only stub files &amp; stdlib stubs</td><td style="text-align: left"><code>def f(x: int) -&gt; str: ...</code></td></tr>
+<tr><td style="text-align: left"><strong>Runtime Inspection</strong></td><td style="text-align: left">Reading hints as data in Python</td><td style="text-align: left"><code>obj.__annotations__</code>, <code>get_type_hints(obj)</code></td></tr>
+<tr><td style="text-align: left"><strong>Deferred Evaluation</strong></td><td style="text-align: left">Avoid evaluating hints until needed</td><td style="text-align: left"><code>from __future__ import annotations</code>, PEP 649/749</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Predict Runtime vs. Static Behavior:</strong> Look at the code below. What will <code>mypy --strict</code> say? What will <code>python3</code> print when you run it?</li>
+</ol>
+<pre><code class="language-python">def double_it(n: int) -&gt; int:
+    return n * 2
+
+print(double_it("ha"))
+</code></pre>
+<ol start="2">
+<li><strong>Inspect <code>__annotations__</code> vs. <code>get_type_hints</code>:</strong> Write a small script with <code>from __future__ import annotations</code> and a function <code>def make_tag(name: str, count: int) -&gt; dict[str, int]: ...</code>. Print both <code>make_tag.__annotations__</code> and <code>get_type_hints(make_tag)</code>, and observe the difference in types of the dictionary values.</li>
+<li><strong>Spot the Missing <code>py.typed</code>:</strong> You just published a library <code>fastmath</code> with complete PEP 585/604 type hints, but a colleague says <code>mypy</code> treats <code>fastmath.mean</code> as <code>Any</code> and complains <code>Cannot find implementation or library stub for module named "fastmath"</code>. What single file did you forget to include in the <code>fastmath/</code> package directory?</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 2, make sure you can answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I explain the difference between <strong>static</strong> and <strong>dynamic</strong> type checking using an everyday analogy?</li>
+<li><input disabled="" type="checkbox"> Do I understand why <strong>gradual typing</strong> lets typed and untyped Python coexist?</li>
+<li><input disabled="" type="checkbox"> Can I prove why <strong>type hints are not enforced at runtime</strong> by CPython?</li>
+<li><input disabled="" type="checkbox"> Do I know the roles of <strong>PEP 484</strong>, <strong>PEP 585</strong>, <strong>PEP 604</strong>, <strong>PEP 649/749</strong>, and <strong>PEP 695</strong>?</li>
+<li><input disabled="" type="checkbox"> Can I explain what <strong><code>mypy</code></strong>, <strong><code>pyright</code></strong>, <strong><code>ty</code></strong>, and <strong><code>pyrefly</code></strong> do, and why <strong><code>--strict</code></strong> matters?</li>
+<li><input disabled="" type="checkbox"> Do I know what <strong><code>py.typed</code> (PEP 561)</strong>, <strong><code>.pyi</code> stub files</strong>, and <strong><code>typeshed</code></strong> are for?</li>
+<li><input disabled="" type="checkbox"> Can I explain how <strong><code>__annotations__</code></strong>, <strong><code>get_type_hints()</code></strong>, and <strong>deferred annotation evaluation</strong> work?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch02-type-system-basics.html">Chapter 2: Type System Basics →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-05-type-hints-runtime-validation/index.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-05-type-hints-runtime-validation/ch02-type-system-basics.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-05-type-hints-runtime-validation/index.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-05-type-hints-runtime-validation/ch02-type-system-basics.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

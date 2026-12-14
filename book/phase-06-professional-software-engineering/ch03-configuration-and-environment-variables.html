@@ -1,0 +1,653 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 3: Configuration and Environment Variables - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-3-configuration-and-environment-variables"><a class="header" href="#chapter-3-configuration-and-environment-variables">Chapter 3: Configuration and Environment Variables</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch02-dependency-management-and-packaging.html">← Chapter 2: Dependency Management and Packaging</a> | <a href="./README.html">Phase 6 Home</a> | <a href="./ch04-logging-and-debugging.html">Chapter 4: Logging and Debugging →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Imagine writing a backend service where the database password, the server port, and the “debug mode” toggle are typed directly into your Python source code. What happens when you deploy that code from your laptop to a staging server, and then to production? You would have to edit your Python files for every single environment—and worse, anyone who reads your Git repository would immediately see your production database password!</p>
+<p><strong>Configuration</strong> is everything that is likely to vary between environments (your laptop, CI, staging, production) without changing the application’s logic.</p>
+<p>By the end of this chapter, you will understand how to:</p>
+<ul>
+<li>Choose between <strong>configuration files</strong> (<strong>TOML</strong>, <strong>YAML</strong>, <strong>JSON</strong>, <strong>INI</strong>) and read/write TOML with <strong><code>tomllib</code></strong> and <strong><code>tomli_w</code></strong>.</li>
+<li>Read <strong>environment variables</strong> safely using <strong><code>os.environ</code></strong> and <strong><code>os.getenv</code></strong>.</li>
+<li>Use <strong><code>.env</code> files</strong> and <strong><code>python-dotenv</code></strong> for local development without committing secrets.</li>
+<li>Validate and type-check configuration at startup with <strong><code>pydantic-settings</code></strong>.</li>
+<li>Apply <strong>The Twelve-Factor App</strong> principles to separate <strong>development vs. production configuration</strong>.</li>
+<li>Design <strong>configuration precedence layering</strong> (defaults → file → environment → CLI).</li>
+<li>Manage <strong>secrets</strong>, <strong>secret managers</strong>, <strong>secret scanning</strong>, and <strong>secure configuration practices</strong>.</li>
+<li>Roll out features safely with <strong>feature flags</strong>.</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong>Python dictionaries, dataclasses, and <code>pathlib.Path</code></strong> (Phases 1–2).</li>
+<li><strong>Type hints and Pydantic <code>BaseModel</code></strong> (Phase 5, Chapter 7).</li>
+<li><strong>Basic Git concepts</strong> (<code>.gitignore</code>, commits) and <strong>virtual environments</strong> (<code>uv</code> / <code>pip</code>).</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-configuration-precedence-layering-the-layered-clothing-analogy"><a class="header" href="#31-configuration-precedence-layering-the-layered-clothing-analogy">3.1 Configuration Precedence Layering (The “Layered Clothing” Analogy)</a></h3>
+<p>Think about getting dressed on a cold morning:</p>
+<ol>
+<li><strong>Base layer (Defaults):</strong> You always start with a T-shirt—sensible built-in defaults in your code (e.g., <code>port = 8000</code>, <code>timeout = 30</code>).</li>
+<li><strong>Sweater (Config file):</strong> If it’s chilly, you put on a sweater—a <code>config.toml</code> or <code>pyproject.toml</code> file overrides some defaults for your project.</li>
+<li><strong>Windbreaker (Environment variables / <code>.env</code>):</strong> If it’s windy outside, you add a windbreaker—environment variables override both defaults and config files for a specific machine (like staging vs. production).</li>
+<li><strong>Heavy coat (CLI flags):</strong> If you step into a snowstorm for one quick errand, you throw on a heavy coat—a CLI flag like <code>--port 9000</code> overrides everything else for that single run.</li>
+</ol>
+<p>The outer layer always wins! In software engineering, this is called <strong>configuration precedence layering</strong>:</p>
+<pre><code class="language-mermaid">flowchart LR
+    A["1. Code Defaults (Lowest Priority)"] --&gt; B["2. Config File (TOML / YAML)"]
+    B --&gt; C["3. Environment Variables (.env / OS)"]
+    C --&gt; D["4. CLI Arguments (Highest Priority)"]
+</code></pre>
+<hr>
+<h3 id="32-configuration-files-toml-yaml-json-ini"><a class="header" href="#32-configuration-files-toml-yaml-json-ini">3.2 Configuration Files (TOML, YAML, JSON, INI)</a></h3>
+<p>When you have structured, non-secret settings (like feature defaults, retry counts, or allowed file extensions), a <strong>configuration file</strong> keeps them tidy and readable. Here is how the four common formats compare in Python:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Format</th><th style="text-align: left">Readability</th><th style="text-align: left">Comments?</th><th style="text-align: left">Data Types</th><th style="text-align: left">Python Stdlib Support</th><th style="text-align: left">Best Used For</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>TOML</strong></td><td style="text-align: left">Very high</td><td style="text-align: left">Yes (<code>#</code>)</td><td style="text-align: left">Strings, ints, floats, bools, dates, arrays, tables</td><td style="text-align: left"><code>tomllib</code> (read-only, 3.11+)</td><td style="text-align: left">Modern Python config (<code>pyproject.toml</code>, app settings)</td></tr>
+<tr><td style="text-align: left"><strong>YAML</strong></td><td style="text-align: left">High (watch indentation!)</td><td style="text-align: left">Yes (<code>#</code>)</td><td style="text-align: left">Rich types (beware <code>on</code>/<code>off</code> -&gt; bool gotchas)</td><td style="text-align: left">None (use <code>PyYAML</code>)</td><td style="text-align: left">Kubernetes, Docker Compose, GitHub Actions</td></tr>
+<tr><td style="text-align: left"><strong>JSON</strong></td><td style="text-align: left">Medium</td><td style="text-align: left"><strong>No</strong></td><td style="text-align: left">Strings, numbers, bools, null, arrays, objects</td><td style="text-align: left"><code>json</code></td><td style="text-align: left">Machine-generated config, API payloads, VS Code</td></tr>
+<tr><td style="text-align: left"><strong>INI</strong></td><td style="text-align: left">Medium</td><td style="text-align: left">Yes (<code>#</code> / <code>;</code>)</td><td style="text-align: left"><strong>Strings only</strong> (must parse ints/bools yourself)</td><td style="text-align: left"><code>configparser</code></td><td style="text-align: left">Legacy Python tools (<code>setup.cfg</code>, <code>alembic.ini</code>)</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Rule of thumb for Python 3.13/3.14:</strong> Prefer <strong>TOML</strong> for human-edited Python configuration files because it is unambiguous, supports comments, and is built into Python’s standard library.</p>
+<hr>
+<h3 id="33-tomllib-and-toml-writing-tomli_w"><a class="header" href="#33-tomllib-and-toml-writing-tomli_w">3.3 <code>tomllib</code> and TOML Writing (<code>tomli_w</code>)</a></h3>
+<p>Since Python 3.11, <strong><code>tomllib</code></strong> is part of the standard library for <strong>reading</strong> TOML files. Note two important rules:</p>
+<ol>
+<li><code>tomllib.load(f)</code> requires the file to be opened in <strong>binary mode (<code>"rb"</code>)</strong> so <code>tomllib</code> can enforce UTF-8 decoding itself.</li>
+<li><code>tomllib</code> is <strong>read-only</strong>—the standard library intentionally excludes a TOML writer because formatting preferences (comments, key order, inline tables) vary. To <strong>write</strong> TOML programmatically, install the lightweight <strong><code>tomli-w</code></strong> package (<code>import tomli_w</code>).</li>
+</ol>
+<pre><code class="language-python">import tomllib
+from pathlib import Path
+
+# Reading from a TOML string
+toml_text = """
+[server]
+host = "127.0.0.1"
+port = 8000
+workers = 4
+
+[features]
+enable_cache = true
+"""
+config = tomllib.loads(toml_text)
+print(config["server"]["port"])  # 8000
+</code></pre>
+<p>When reading from disk, always open with <code>"rb"</code>:</p>
+<pre><code class="language-python">import tomllib
+from pathlib import Path
+
+
+def load_toml_config(path: Path) -&gt; dict[str, object]:
+    with path.open("rb") as f:
+        return tomllib.load(f)
+</code></pre>
+<p>And if your tool needs to generate a TOML file, use <code>tomli_w.dump</code> (also in binary mode <code>"wb"</code>):</p>
+<pre><code class="language-python">from pathlib import Path
+import tomli_w
+
+
+def save_toml_config(path: Path, data: dict[str, object]) -&gt; None:
+    with path.open("wb") as f:
+        tomli_w.dump(data, f)
+</code></pre>
+<hr>
+<h3 id="34-environment-variables-osenviron"><a class="header" href="#34-environment-variables-osenviron">3.4 Environment Variables (<code>os.environ</code>)</a></h3>
+<p>Think of <strong>environment variables</strong> as sticky notes stuck to the outside of the operating system process before Python even starts. Every running program can read them, and they are completely separate from your source code.</p>
+<p>In Python, <code>os.environ</code> is a mapping (similar to a <code>dict</code>) of <strong><code>str</code> keys to <code>str</code> values</strong>:</p>
+<ul>
+<li><strong><code>os.environ["DATABASE_URL"]</code></strong>: Raises <code>KeyError</code> if missing. Use this for <strong>required</strong> variables when you want the app to crash loudly at startup rather than limp along broken.</li>
+<li><strong><code>os.getenv("LOG_LEVEL", "INFO")</code></strong> (or <code>os.environ.get(...)</code>): Returns <code>"INFO"</code> if <code>LOG_LEVEL</code> is not set. Use this for <strong>optional</strong> variables with safe defaults.</li>
+</ul>
+<p><strong>Crucial detail:</strong> Every environment variable is a <strong>string</strong>! If you set <code>PORT=8000</code> or <code>DEBUG=false</code> in the shell:</p>
+<ul>
+<li><code>os.getenv("PORT")</code> returns <code>"8000"</code> (a <code>str</code>, not an <code>int</code>).</li>
+<li><code>bool(os.getenv("DEBUG"))</code> for <code>"false"</code> is <strong><code>True</code></strong> because <code>"false"</code> is a non-empty string! Always parse booleans and integers explicitly (or let <code>pydantic-settings</code> do it for you).</li>
+</ul>
+<pre><code class="language-python">import os
+
+# Required variable — fail fast if missing
+api_key = os.environ["API_KEY"]
+
+# Optional variable with explicit type conversion
+port = int(os.getenv("PORT", "8000"))
+debug = os.getenv("DEBUG", "false").lower() in {"1", "true", "yes"}
+</code></pre>
+<hr>
+<h3 id="35-env-files-and-python-dotenv"><a class="header" href="#35-env-files-and-python-dotenv">3.5 <code>.env</code> Files and <code>python-dotenv</code></a></h3>
+<p>Typing <code>export DATABASE_URL=...</code> in your terminal every morning gets old fast. A <strong><code>.env</code> file</strong> is a simple local text file (<code>KEY=VALUE</code> per line) that stores your development environment variables in one place.</p>
+<p>The <strong><code>python-dotenv</code></strong> library reads <code>.env</code> and loads those variables into <code>os.environ</code>:</p>
+<pre><code class="language-python">from dotenv import load_dotenv
+import os
+
+# Reads .env in the current directory (or parent directories)
+# By default, override=False: real OS env vars still win!
+load_dotenv()
+
+db_url = os.getenv("DATABASE_URL")
+</code></pre>
+<p><strong>Two golden rules for <code>.env</code> files:</strong></p>
+<ol>
+<li><strong>Never commit <code>.env</code> to Git!</strong> Add <code>.env</code> (and <code>.env.*</code>) to <code>.gitignore</code> on day one.</li>
+<li><strong>Do commit <code>.env.example</code></strong> with dummy placeholders (e.g., <code>DATABASE_URL=postgresql://user:pass@localhost:5432/mydb</code>) so teammates know which variables are required.</li>
+</ol>
+<hr>
+<h3 id="36-pydantic-settings-and-validation"><a class="header" href="#36-pydantic-settings-and-validation">3.6 <code>pydantic-settings</code> and Validation</a></h3>
+<p>Reading raw <code>os.getenv()</code> calls scattered across 15 files is fragile: if someone misspells <code>DATABSE_URL</code>, your app might only crash 20 minutes later when a user hits a specific endpoint.</p>
+<p><strong><code>pydantic-settings</code></strong> (built on Pydantic v2) solves this by defining <strong>one typed <code>BaseSettings</code> class</strong> that:</p>
+<ol>
+<li>Automatically reads environment variables (case-insensitively by default).</li>
+<li>Automatically loads <code>.env</code> files if configured via <code>SettingsConfigDict</code>.</li>
+<li><strong>Validates and converts types</strong> (<code>int</code>, <code>bool</code>, <code>SecretStr</code>, <code>AnyUrl</code>, <code>list[str]</code>) <strong>at startup</strong>, failing immediately with a clear error message if anything is missing or invalid.</li>
+</ol>
+<pre><code class="language-python">from pydantic import Field, SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    app_name: str = "orders-api"
+    environment: str = Field(default="development")
+    port: int = Field(default=8000, ge=1, le=65535)
+    debug: bool = False
+    database_url: SecretStr
+    allowed_origins: list[str] = ["http://localhost:3000"]
+</code></pre>
+<p>Notice <strong><code>SecretStr</code></strong>: if you accidentally <code>print(settings)</code> or log <code>settings.model_dump()</code>, Pydantic masks <code>database_url</code> as <code>SecretStr('**********')</code> instead of leaking your password into logs! To read the real value when connecting to the database, you explicitly call <code>settings.database_url.get_secret_value()</code>.</p>
+<hr>
+<h3 id="37-the-twelve-factor-app"><a class="header" href="#37-the-twelve-factor-app">3.7 The Twelve-Factor App</a></h3>
+<p><strong>The Twelve-Factor App</strong> is a classic, widely adopted methodology for building modern, cloud-ready web applications. Its <strong>Factor III (“Config”)</strong> states:</p>
+<blockquote>
+<p><strong>Store config in the environment.</strong></p>
+</blockquote>
+<p>A simple litmus test from the Twelve-Factor App: <em>Could your codebase be made open-source right this second without compromising any credentials?</em> If the answer is “no,” you still have secrets or environment-specific config hardcoded in your repository.</p>
+<p>Key Twelve-Factor takeaways:</p>
+<ul>
+<li><strong>Strict separation of config from code:</strong> The exact same code artifact (Docker image / wheel) should run in dev, staging, and production—only the environment variables change.</li>
+<li><strong>Avoid grouping config by named environments</strong> like <code>if env == "prod": ... elif env == "staging": ...</code> scattered in code. Instead, configure individual capabilities (<code>LOG_LEVEL</code>, <code>DATABASE_URL</code>, <code>CACHE_ENABLED</code>) independently.</li>
+</ul>
+<hr>
+<h3 id="38-development-vs-production-configuration"><a class="header" href="#38-development-vs-production-configuration">3.8 Development vs. Production Configuration</a></h3>
+<p>While your <em>code</em> shouldn’t branch on <code>if env == "prod"</code> everywhere, the <strong>values</strong> you supply in development vs. production are very different:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Setting</th><th style="text-align: left">Development (Laptop)</th><th style="text-align: left">Production (Cloud)</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong><code>DEBUG</code> / Reload</strong></td><td style="text-align: left"><code>True</code> (helpful tracebacks, auto-reload)</td><td style="text-align: left"><strong><code>False</code></strong> (never expose stack traces to users!)</td></tr>
+<tr><td style="text-align: left"><strong><code>LOG_LEVEL</code></strong></td><td style="text-align: left"><code>DEBUG</code> (human-readable console format)</td><td style="text-align: left"><code>INFO</code> or <code>WARNING</code> (structured JSON)</td></tr>
+<tr><td style="text-align: left"><strong><code>DATABASE_URL</code></strong></td><td style="text-align: left">Local SQLite or Docker Postgres</td><td style="text-align: left">Managed cloud Postgres with TLS (<em>encrypted transport</em>, <code>sslmode=require</code>)</td></tr>
+<tr><td style="text-align: left"><strong>Secrets source</strong></td><td style="text-align: left">Local <code>.env</code> file</td><td style="text-align: left">Cloud Secret Manager / injected runtime env vars</td></tr>
+<tr><td style="text-align: left"><strong>CORS</strong> (<em>which browser origins can call your API</em>) / <strong>Allowed Hosts</strong></td><td style="text-align: left"><code>localhost:3000</code></td><td style="text-align: left">Exact production domain (<code>https://app.example.com</code>)</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h3 id="39-secrets-secret-managers-and-secret-scanning"><a class="header" href="#39-secrets-secret-managers-and-secret-scanning">3.9 Secrets, Secret Managers, and Secret Scanning</a></h3>
+<p>A <strong>secret</strong> is any credential that grants access: database passwords, API keys, JWT (<em>JSON Web Token</em>) signing keys, TLS (<em>encrypted transport</em>) private keys, or OAuth client secrets.</p>
+<h4 id="never-commit-secrets--secret-scanning"><a class="header" href="#never-commit-secrets--secret-scanning">Never Commit Secrets + Secret Scanning</a></h4>
+<p>Once a secret is pushed to Git—even if you delete it in the next commit—it lives forever in Git history. Assume any committed secret is <strong>compromised immediately</strong> and rotate (revoke and replace) it.</p>
+<p>To catch mistakes <em>before</em> they reach your remote repository:</p>
+<ul>
+<li><strong><code>.gitignore</code>:</strong> Ignore <code>.env</code>, <code>*.pem</code>, <code>*.key</code>, <code>secrets.*</code>.</li>
+<li><strong>Local secret scanners:</strong> Run <strong><code>gitleaks</code></strong>, <strong><code>trufflehog</code></strong>, or <strong><code>detect-secrets</code></strong> as a <code>pre-commit</code> hook so Git blocks commits containing accidental API keys.</li>
+<li><strong>Platform push protection:</strong> Enable <strong>GitHub Secret Scanning / Push Protection</strong>, which rejects <code>git push</code> if it detects known token formats (AWS keys, GitHub PATs, Stripe keys).</li>
+</ul>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): Secret Managers</strong></p>
+<p>Storing production secrets in plain <code>.env</code> files on a server is risky if someone gains read access to the disk or backups. Production teams use dedicated <strong>Secret Managers</strong>:</p>
+<ul>
+<li><strong>Cloud-native:</strong> <strong>AWS Secrets Manager</strong> / Parameter Store, <strong>GCP Secret Manager</strong>, <strong>Azure Key Vault</strong>.</li>
+<li><strong>Platform-agnostic:</strong> <strong>HashiCorp Vault</strong>, <strong>Infisical</strong>, <strong>Doppler</strong>, or <strong>1Password Secrets Automation</strong>.</li>
+</ul>
+<p>Secret managers encrypt secrets at rest, audit every access (“who read <code>DB_PASS</code> and when?”), support <strong>automatic key rotation</strong>, and inject secrets into your container or app at runtime (either as environment variables or via an API SDK call at startup).</p>
+</blockquote>
+<h4 id="secure-configuration-practices"><a class="header" href="#secure-configuration-practices">Secure Configuration Practices</a></h4>
+<ol>
+<li><strong>Fail fast on missing/invalid config</strong> at startup using <code>pydantic-settings</code>.</li>
+<li><strong>Use <code>SecretStr</code></strong> so secrets are never printed in <code>repr()</code>, tracebacks, or debug dumps.</li>
+<li><strong>Least privilege:</strong> Give your app’s database user only the permissions it needs (e.g., <code>SELECT/INSERT/UPDATE</code>, not <code>DROP DATABASE</code>).</li>
+<li><strong>Never log config blindly:</strong> Redact keys matching <code>PASSWORD</code>, <code>SECRET</code>, <code>TOKEN</code>, <code>KEY</code>, <code>DSN</code> (<em>database connection URL</em>).</li>
+</ol>
+<hr>
+<h3 id="310-feature-flags"><a class="header" href="#310-feature-flags">3.10 Feature Flags</a></h3>
+<p>A <strong>feature flag</strong> (or feature toggle) is a configuration switch that lets you turn a feature on or off <strong>without deploying new code</strong>.</p>
+<p>Think of a circuit breaker panel in a house: you can flip one room’s power off without rewiring the whole house.</p>
+<p>Common uses:</p>
+<ul>
+<li><strong>Safe rollouts / dark launches:</strong> Deploy code to production with <code>ENABLE_NEW_CHECKOUT=false</code>, test it internally, then flip it to <code>true</code>.</li>
+<li><strong>Kill switches:</strong> If a new third-party integration starts timing out, flip <code>USE_AI_SEARCH=false</code> to fall back to regular search instantly.</li>
+<li><strong>Gradual / percentage rollouts:</strong> Enable a feature for 5% of users first (using tools like <strong>LaunchDarkly</strong>, <strong>Unleash</strong>, or <strong>Flagsmith</strong>).</li>
+</ul>
+<p>For simple apps, boolean settings in <code>pydantic-settings</code> are enough:</p>
+<pre><code class="language-python">from pydantic_settings import BaseSettings
+
+
+class FeatureFlags(BaseSettings):
+    enable_new_dashboard: bool = False
+    enable_beta_export: bool = False
+</code></pre>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>When a process starts on Linux/macOS/Windows, the operating system copies a block of <code>KEY=VALUE</code> strings into the process’s memory—this is the <strong>process environment</strong>. Python reads that memory block once at startup to populate <code>os.environ</code> (an <code>os._Environ</code> mapping that also syncs updates back to the C-level <code>setenv</code>/<code>unsetenv</code> calls for child processes).</p>
+<p>When <strong><code>pydantic-settings</code></strong> instantiates <code>Settings()</code>:</p>
+<ol>
+<li>It checks <strong>init keyword arguments</strong> passed directly in Python (e.g., <code>Settings(port=9000)</code>—useful in tests!).</li>
+<li>It checks <strong>OS environment variables</strong> (<code>os.environ</code>).</li>
+<li>It checks <strong><code>.env</code> files</strong> (without overwriting OS env vars).</li>
+<li>It checks <strong>secrets directories</strong> (like Docker/Kubernetes mounted <code>/run/secrets/</code>).</li>
+<li>It falls back to <strong>default values</strong> on the class fields.</li>
+</ol>
+<p>Because Pydantic validates every field through its Rust-powered <code>pydantic-core</code> validator, type mismatches (like <code>PORT=abc</code>) raise a <code>ValidationError</code> before your web server ever binds to a port.</p>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-layered-configuration-defaults--toml-file--env-vars--cli"><a class="header" href="#example-1-layered-configuration-defaults--toml-file--env-vars--cli">Example 1: Layered Configuration (Defaults → TOML File → Env Vars → CLI)</a></h3>
+<p>This complete pattern shows how a real CLI or backend service layers <code>tomllib</code>, <code>pydantic-settings</code>, and <code>argparse</code> so that CLI &gt; Env &gt; TOML &gt; Defaults:</p>
+<pre><code class="language-python">import argparse
+import os
+import tomllib
+from pathlib import Path
+from dotenv import dotenv_values
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class AppSettings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_prefix="MYAPP_",
+        env_file=".env",
+        extra="ignore",
+    )
+
+    host: str = "127.0.0.1"
+    port: int = Field(default=8000, ge=1, le=65535)
+    log_level: str = "INFO"
+
+
+def load_settings(config_path: Path | None, cli_port: int | None) -&gt; AppSettings:
+    # 1. Start with TOML file values (if provided and exists)
+    file_values: dict[str, object] = {}
+    if config_path is not None and config_path.exists():
+        with config_path.open("rb") as f:
+            raw = tomllib.load(f)
+            file_values = raw.get("server", {})
+
+    # 2. Let os.environ and .env override TOML: only pass TOML values not set in either
+    env_keys = {k.upper() for k in os.environ} | {
+        k.upper() for k in dotenv_values(".env")
+    }
+    merged: dict[str, object] = {
+        k: v
+        for k, v in file_values.items()
+        if f"MYAPP_{k.upper()}" not in env_keys
+    }
+
+    # 3. CLI flag has highest priority
+    if cli_port is not None:
+        merged["port"] = cli_port
+
+    return AppSettings(**merged)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--config", type=Path, default=Path("config.toml"))
+    parser.add_argument("--port", type=int, default=None)
+    args = parser.parse_args()
+
+    settings = load_settings(args.config, args.port)
+    print(f"Starting on {settings.host}:{settings.port} ({settings.log_level})")
+</code></pre>
+<h3 id="example-2-safe-env--secretstr--lru_cache-singleton"><a class="header" href="#example-2-safe-env--secretstr--lru_cache-singleton">Example 2: Safe <code>.env</code> + <code>SecretStr</code> + <code>lru_cache</code> Singleton</a></h3>
+<p>In FastAPI or backend apps, caching <code>get_settings()</code> with <code>@functools.lru_cache</code> avoids re-reading <code>.env</code> on every request, while <code>get_settings.cache_clear()</code> makes testing easy:</p>
+<pre><code class="language-python">from functools import lru_cache
+from pydantic import SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class ServiceConfig(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    environment: str = "development"
+    api_token: SecretStr
+    max_retries: int = 3
+
+
+@lru_cache
+def get_settings() -&gt; ServiceConfig:
+    return ServiceConfig()
+
+
+def connect_client() -&gt; str:
+    cfg = get_settings()
+    # Explicitly unwrap SecretStr only at the point of use
+    token = cfg.api_token.get_secret_value()
+    return f"Connected in {cfg.environment} with token length {len(token)}"
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Committing <code>.env</code> to Git:</strong> Once pushed, <code>git rm .env</code> is <em>not</em> enough—the secret remains in Git history. Always add <code>.env</code> to <code>.gitignore</code> <em>before</em> creating it, and rotate leaked keys immediately.</li>
+<li><strong>Checking <code>bool(os.getenv("DEBUG"))</code>:</strong> In Python, <code>bool("false")</code> is <code>True</code>! Use <code>pydantic-settings</code> or compare <code>.lower() in {"true", "1", "yes"}</code>.</li>
+<li><strong>Opening TOML files in text mode (<code>"r"</code>):</strong> <code>tomllib.load(open("config.toml"))</code> raises <code>TypeError: File must be opened in binary mode</code>. Always use <code>"rb"</code>.</li>
+<li><strong>Calling <code>load_dotenv()</code> in library code:</strong> Reusable packages should <strong>never</strong> call <code>load_dotenv()</code>—let the application entrypoint decide where configuration comes from.</li>
+<li><strong>Printing the whole settings object in logs:</strong> Plain <code>str</code> fields for passwords will leak into log files. Always wrap credentials in <code>SecretStr</code>.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<p>In production Python backends (FastAPI, Django, worker queues):</p>
+<ul>
+<li><strong>Static project/tool settings</strong> (ruff, pytest, mypy, package metadata) live in <strong><code>pyproject.toml</code></strong>.</li>
+<li><strong>Runtime environment settings</strong> (<code>DATABASE_URL</code>, <code>REDIS_URL</code>, <code>SENTRY_DSN</code>, <code>LOG_LEVEL</code>) live in a single <strong><code>config.py</code></strong> module powered by <strong><code>pydantic-settings</code></strong>.</li>
+<li><strong>Local development</strong> uses a git-ignored <strong><code>.env</code></strong> file alongside a committed <strong><code>.env.example</code></strong> template.</li>
+<li><strong>CI/CD &amp; Production</strong> inject environment variables directly via GitHub Actions Secrets, Kubernetes Secrets, or a cloud Secret Manager—no <code>.env</code> file exists on production servers.</li>
+<li><strong>Pre-commit + GitHub Push Protection</strong> block accidental secret commits automatically.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Task</th><th style="text-align: left">Tool / Pattern</th><th style="text-align: left">Example</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Read TOML (3.11+)</td><td style="text-align: left"><code>tomllib</code> (stdlib)</td><td style="text-align: left"><code>with p.open("rb") as f: data = tomllib.load(f)</code></td></tr>
+<tr><td style="text-align: left">Write TOML</td><td style="text-align: left"><code>tomli_w</code></td><td style="text-align: left"><code>with p.open("wb") as f: tomli_w.dump(data, f)</code></td></tr>
+<tr><td style="text-align: left">Read required env var</td><td style="text-align: left"><code>os.environ[...]</code></td><td style="text-align: left"><code>db = os.environ["DATABASE_URL"]</code></td></tr>
+<tr><td style="text-align: left">Read optional env var</td><td style="text-align: left"><code>os.getenv(...)</code></td><td style="text-align: left"><code>level = os.getenv("LOG_LEVEL", "INFO")</code></td></tr>
+<tr><td style="text-align: left">Load local <code>.env</code></td><td style="text-align: left"><code>python-dotenv</code></td><td style="text-align: left"><code>from dotenv import load_dotenv; load_dotenv()</code></td></tr>
+<tr><td style="text-align: left">Typed config + validation</td><td style="text-align: left"><code>pydantic-settings</code></td><td style="text-align: left"><code>class Settings(BaseSettings): ...</code></td></tr>
+<tr><td style="text-align: left">Mask secret in logs/repr</td><td style="text-align: left"><code>pydantic.SecretStr</code></td><td style="text-align: left"><code>api_key: SecretStr</code> + <code>.get_secret_value()</code></td></tr>
+<tr><td style="text-align: left">Scan repo for secrets</td><td style="text-align: left"><code>gitleaks</code> / <code>detect-secrets</code></td><td style="text-align: left">Run in <code>pre-commit</code> and CI</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>TOML Round-Trip:</strong> Write a small script that creates a dictionary of app settings (<code>name</code>, <code>port</code>, <code>tags</code>), writes it to <code>app.toml</code> using <code>tomli_w</code>, reads it back with <code>tomllib</code>, and asserts the two dictionaries are equal.</li>
+<li><strong>Validated Settings:</strong> Create a <code>Settings(BaseSettings)</code> class with <code>port: int</code> (1–65535), <code>debug: bool = False</code>, and <code>api_key: SecretStr</code>. Test it by setting <code>PORT=not_a_number</code> in your shell and confirming Pydantic fails fast with a <code>ValidationError</code>.</li>
+<li><strong>Precedence Test:</strong> Extend Exercise 2 so <code>Settings</code> reads defaults, overrides them from a <code>config.toml</code> file, and lets environment variables (<code>MYAPP_PORT=9090</code>) override the TOML file.</li>
+<li><strong><code>.env.example</code> Audit:</strong> Create a <code>.gitignore</code> that ignores <code>.env</code>, add a <code>.env.example</code> with placeholder values, and verify with <code>git status</code> that <code>.env</code> is untracked and ignored.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 4, make sure you can answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I explain why <strong>TOML</strong> is preferred over INI/JSON for human-edited Python config, and read/write it with <strong><code>tomllib</code></strong> and <strong><code>tomli_w</code></strong>?</li>
+<li><input disabled="" type="checkbox"> Do I know the difference between <code>os.environ["KEY"]</code> and <code>os.getenv("KEY", default)</code>, and why <code>bool(os.getenv("DEBUG"))</code> is a bug?</li>
+<li><input disabled="" type="checkbox"> Can I use <strong><code>.env</code></strong> + <strong><code>python-dotenv</code></strong> safely without ever committing <code>.env</code> to Git?</li>
+<li><input disabled="" type="checkbox"> Can I build a validated configuration class with <strong><code>pydantic-settings</code></strong> and <strong><code>SecretStr</code></strong>?</li>
+<li><input disabled="" type="checkbox"> Can I explain <strong>The Twelve-Factor App</strong> (Factor III) and <strong>configuration precedence layering</strong> (defaults → file → env → CLI)?</li>
+<li><input disabled="" type="checkbox"> Do I know how <strong>feature flags</strong>, <strong>secret managers</strong>, and <strong>secret scanning</strong> protect production systems?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch04-logging-and-debugging.html">Chapter 4: Logging and Debugging →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-06-professional-software-engineering/ch02-dependency-management-and-packaging.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-06-professional-software-engineering/ch04-logging-and-debugging.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-06-professional-software-engineering/ch02-dependency-management-and-packaging.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-06-professional-software-engineering/ch04-logging-and-debugging.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

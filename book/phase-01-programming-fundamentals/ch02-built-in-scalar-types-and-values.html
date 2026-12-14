@@ -1,0 +1,625 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 2: Built-in Scalar Types and Values - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-2-built-in-scalar-types-and-values"><a class="header" href="#chapter-2-built-in-scalar-types-and-values">Chapter 2: Built-in Scalar Types and Values</a></h1>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>In Chapter 1, you learned that Python attaches <strong>names</strong> (sticky notes) to <strong>objects</strong> in memory. Now it is time to look closely at the objects themselves!</p>
+<p>Before you build lists of users or databases of products, you need the fundamental building blocks—called <strong>scalar types</strong> (single, indivisible values like a number, a truth value, a piece of text, or “nothing”). In this chapter, you will discover why Python integers never overflow, why <code>0.1 + 0.2</code> surprises almost every programmer on Earth, how to handle money safely, and what Python secretly considers “empty” or “false.”</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<ul>
+<li><strong>Chapter 1:</strong> Understanding that variables are names bound to objects, what <code>type()</code> and <code>isinstance()</code> do, and the difference between <code>is</code> and <code>==</code>.</li>
+<li><strong>Prior math knowledge:</strong> Just basic arithmetic (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>) and decimals! Any specialized math terms (like imaginary numbers or scientific notation) are explained from scratch.</li>
+<li><strong>Python version:</strong> Examples target <strong>Python 3.13 / 3.14</strong>.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-int-and-arbitrary-precision-integers"><a class="header" href="#31-int-and-arbitrary-precision-integers">3.1 <code>int</code> and Arbitrary-Precision Integers</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Imagine a car’s mechanical odometer—it only has 6 digits (<code>999999</code>), so if you drive one more mile, it rolls over to <code>000000</code> (an <strong>overflow</strong>). Many programming languages (like C or Java) have fixed-size integers that overflow just like that odometer.</p>
+<p>Python’s <code>int</code> is like an <strong>expandable accordion notebook</strong>: if a number gets too big for one page, Python automatically staples another page onto it. As long as your computer has RAM, Python integers can grow to hundreds or thousands of digits without ever overflowing!</p>
+<p><strong>Technical Definition:</strong>
+The <strong><code>int</code></strong> type represents whole numbers (positive, negative, or zero) with <strong>arbitrary precision</strong>. Unlike fixed-width 32-bit or 64-bit integers in C, Python allocates memory dynamically for large integers. You can also write large integers with underscores for readability (e.g., <code>1_000_000</code>) or in binary (<code>0b1010</code>), octal (<code>0o12</code>), and hexadecimal (<code>0xFF</code>).</p>
+<hr>
+<h3 id="32-float-and-ieee-754-doubles"><a class="header" href="#32-float-and-ieee-754-doubles">3.2 <code>float</code> and IEEE 754 Doubles</a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional — skim on your first read):</strong> You only need to know that <code>float</code> represents decimals and can have tiny rounding quirks—the 64-bit IEEE 754 hardware details below are bonus context.</p>
+</blockquote>
+<p><strong>Everyday Analogy:</strong>
+Think of a standard pocket calculator display that only fits 10 digits. To show huge numbers (like the distance to the Sun) or tiny numbers (like the width of an atom), it switches to <strong>scientific notation</strong> (<code>1.496e11</code>). A <code>float</code> (short for <em>floating-point number</em>) works the same way, except inside the computer it uses <strong>base 2 (binary)</strong> instead of base 10.</p>
+<p><strong>Technical Definition:</strong>
+Python’s <strong><code>float</code></strong> represents real numbers with a decimal point (like <code>3.14</code> or <code>-0.001</code>) or exponent (<code>2.5e6</code>). On almost all modern platforms, a Python <code>float</code> is implemented as an <strong>IEEE 754 double-precision (64-bit) binary floating-point number</strong> (matching a <code>double</code> in C), giving roughly 15–17 significant decimal digits of precision.</p>
+<hr>
+<h3 id="33-floating-point-precision-problems"><a class="header" href="#33-floating-point-precision-problems">3.3 Floating-Point Precision Problems</a></h3>
+<p><strong>Everyday Analogy:</strong>
+In base 10 (everyday math), can you write the fraction $\frac{1}{3}$ as an exact finite decimal? No! You get <code>0.3333333...</code> forever, and if you chop it off at <code>0.3333</code>, then <code>0.3333 + 0.3333 + 0.3333</code> equals <code>0.9999</code>, not <code>1.0</code>.</p>
+<p>Computers count in <strong>binary (base 2)</strong>. In binary, simple decimal numbers like <code>0.1</code> ($\frac{1}{10}$) repeat forever—just like $\frac{1}{3}$ does in base 10! Because a 64-bit <code>float</code> must chop off the infinite binary digits, <code>0.1 + 0.2</code> evaluates to <code>0.30000000000000004</code> instead of <code>0.3</code>.</p>
+<p><strong>Technical Definition:</strong>
+Because IEEE 754 binary floating-point numbers store values as sums of powers of 2 ($2^{-1}, 2^{-2}, 2^{-3}, \dots$), most base-10 fractions (such as <code>0.1</code>, <code>0.2</code>, <code>0.3</code>) have <strong>no exact finite binary representation</strong>. Tiny rounding errors accumulate during arithmetic, which is why you must <strong>never</strong> use <code>float</code> for exact financial calculations (like bank balances) and should avoid direct <code>==</code> comparisons on floats.</p>
+<hr>
+<h3 id="34-decimaldecimal-and-fractionsfraction"><a class="header" href="#34-decimaldecimal-and-fractionsfraction">3.4 <code>decimal.Decimal</code> and <code>fractions.Fraction</code></a></h3>
+<p><strong>Everyday Analogy:</strong>
+If a binary float is like measuring with a ruler marked only in halves, quarters, and eighths (great for carpentry, awkward for cents), then:</p>
+<ul>
+<li><strong><code>decimal.Decimal</code></strong> is a <strong>base-10 accounting calculator</strong>: it stores <code>0.10</code> <em>exactly</em> as <code>0.10</code>, making it ideal for dollars and cents.</li>
+<li><strong><code>fractions.Fraction</code></strong> is <strong>elementary-school fraction math</strong>: it keeps <code>1/3</code> as a numerator <code>1</code> and denominator <code>3</code> forever, never rounding at all!</li>
+</ul>
+<p><strong>Technical Definition:</strong>
+Python’s <strong>standard library</strong> (the built-in toolbox that ships with Python) includes two exact numeric types:</p>
+<ul>
+<li><strong><code>decimal.Decimal</code></strong>: Arbitrary-precision <strong>base-10</strong> floating-point arithmetic. Pass strings (<code>Decimal("0.1")</code>), not floats (<code>Decimal(0.1)</code>), so you don’t import the float’s binary rounding error!</li>
+<li><strong><code>fractions.Fraction</code></strong>: Exact <strong>rational number</strong> arithmetic storing a numerator and denominator (<code>Fraction(1, 3) + Fraction(1, 6) == Fraction(1, 2)</code>).</li>
+</ul>
+<hr>
+<h3 id="35-mathisclose-and-safe-float-comparison"><a class="header" href="#35-mathisclose-and-safe-float-comparison">3.5 <code>math.isclose</code> and Safe Float Comparison</a></h3>
+<p><strong>Everyday Analogy:</strong>
+When two carpenters measure a plank and get <code>100.0000000001 cm</code> and <code>100.0 cm</code>, they don’t argue that the boards are different sizes—they check if the numbers are <strong>“close enough”</strong> within a tiny tolerance.</p>
+<p><strong>Technical Definition:</strong>
+Because <code>0.1 + 0.2 == 0.3</code> is <code>False</code>, Python provides <strong><code>math.isclose(a, b, *, rel_tol=1e-09, abs_tol=0.0)</code></strong> (from the <code>math</code> module). It returns <code>True</code> if two floats are within a relative tolerance (default <code>1e-9</code>, meaning 99.9999999% agreement) or an absolute tolerance (<code>abs_tol</code>, useful when comparing numbers near <code>0.0</code>).</p>
+<hr>
+<h3 id="36-complex-numbers"><a class="header" href="#36-complex-numbers">3.6 <code>complex</code> Numbers</a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional — skim on your first read):</strong> Complex numbers ($\sqrt{-1}$) are mainly for electrical engineering, physics, and signal processing—skip this for now if you haven’t met imaginary numbers in math yet.</p>
+</blockquote>
+<p><strong>Everyday Analogy:</strong>
+Regular numbers live on a flat horizontal number line (left for negative, right for positive). <strong>Complex numbers</strong> add a second vertical axis (up and down) so you can describe points on a 2D map—used heavily in electrical engineering, signal processing, and quantum physics.</p>
+<p><strong>Technical Definition:</strong>
+Python has built-in support for <strong><code>complex</code></strong> numbers in the form <code>a + bj</code>, where <code>a</code> is the real part (<code>float</code>), <code>b</code> is the imaginary part (<code>float</code>), and <code>j</code> represents $\sqrt{-1}$ (engineering notation). Example: <code>z = 3 + 4j</code>, with <code>z.real == 3.0</code> and <code>z.imag == 4.0</code>.</p>
+<hr>
+<h3 id="37-nan-and-inf"><a class="header" href="#37-nan-and-inf">3.7 <code>nan</code> and <code>inf</code></a></h3>
+<p><strong>Everyday Analogy:</strong>
+What happens on a calculator if a number grows bigger than the universe, or if an experiment produces “Not a Number” (like dividing zero by zero)? Instead of crashing immediately, IEEE 754 floats have two special marker values:</p>
+<ul>
+<li><strong><code>inf</code> (Infinity):</strong> Larger than any real number (<code>float("inf")</code>), or <code>-inf</code> for negative infinity.</li>
+<li><strong><code>nan</code> (Not a Number):</strong> A corrupted or undefined numeric result (<code>float("nan")</code>).</li>
+</ul>
+<p><strong>Technical Definition:</strong>
+In Python, <code>math.inf</code> (or <code>float("inf")</code>) and <code>math.nan</code> (or <code>float("nan")</code>) represent IEEE 754 special float values:</p>
+<ul>
+<li><code>inf</code> behaves as expected in comparisons (<code>math.inf &gt; 10**100</code> is <code>True</code>).</li>
+<li><strong><code>nan</code> has a famous quirk:</strong> By IEEE 754 standard, <code>nan</code> is <strong>not equal to anything—not even itself!</strong> So <code>math.nan == math.nan</code> is <code>False</code>. Always use <strong><code>math.isnan(x)</code></strong> and <strong><code>math.isinf(x)</code></strong> to test for them.</li>
+</ul>
+<hr>
+<h3 id="38-sysmaxsize-and-sysfloat_info"><a class="header" href="#38-sysmaxsize-and-sysfloat_info">3.8 <code>sys.maxsize</code> and <code>sys.float_info</code></a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional — skim on your first read):</strong> Hardware limits like <code>sys.maxsize</code> and <code>sys.float_info</code> are handy reference tools, not something you need to memorize right away.</p>
+</blockquote>
+<p><strong>Everyday Analogy:</strong>
+Every shipping container has a specification plate stamped on the door telling you its maximum load. In Python, the <code>sys</code> module lets you inspect your computer’s hardware limits.</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong><code>sys.maxsize</code></strong>: The largest positive integer supported by the platform’s native pointer size (typically $2^{63} - 1 \approx 9.22 \times 10^{18}$ on 64-bit systems). Note: <code>int</code> itself can still grow far beyond <code>sys.maxsize</code>; this constant mainly marks the maximum size of built-in containers like lists or strings on your OS.</li>
+<li><strong><code>sys.float_info</code></strong>: A structured object reporting your platform’s IEEE 754 <code>float</code> limits—such as <code>max</code> ($\approx 1.797 \times 10^{308}$), <code>min</code> ($\approx 2.225 \times 10^{-308}$), and <code>dig</code> (<code>15</code>, the guaranteed decimal digits of precision).</li>
+</ul>
+<hr>
+<h3 id="39-bool-as-a-subclass-of-int"><a class="header" href="#39-bool-as-a-subclass-of-int">3.9 <code>bool</code> as a Subclass of <code>int</code></a></h3>
+<blockquote>
+<p><strong>Beginner Gloss — Subclass:</strong> A <strong>subclass</strong> is a specialized child version of an existing type—like how a <em>Golden Retriever</em> is a specialized kind of <em>Dog</em>. Everything true of a Dog is also true of a Golden Retriever.</p>
+</blockquote>
+<p><strong>Everyday Analogy:</strong>
+Light switches have only two positions: <strong>On (<code>True</code>)</strong> and <strong>Off (<code>False</code>)</strong>. Inside computer hardware, “On” is stored as <code>1</code> and “Off” is stored as <code>0</code>. Python keeps that heritage!</p>
+<p><strong>Technical Definition:</strong>
+Python’s <strong><code>bool</code></strong> type has exactly two singleton values: <strong><code>True</code></strong> and <strong><code>False</code></strong>. Formally, <code>bool</code> is a <strong>subclass of <code>int</code></strong>, where <code>True == 1</code> and <code>False == 0</code>. That is why <code>isinstance(True, int)</code> is <code>True</code> and <code>True + True == 2</code> works (though you should avoid doing arithmetic on booleans in real code because it hurts readability!).</p>
+<hr>
+<h3 id="310-none-and-nonetype"><a class="header" href="#310-none-and-nonetype">3.10 <code>None</code> and <code>NoneType</code></a></h3>
+<p><strong>Everyday Analogy:</strong>
+Imagine a form with a box for “Middle Name.” If someone doesn’t have a middle name, leaving it blank is different from writing <code>"Unknown"</code> or <code>"0"</code>. In Python, <strong><code>None</code></strong> is the official “intentionally empty / no value yet” marker.</p>
+<p><strong>Technical Definition:</strong>
+<strong><code>None</code></strong> is the sole instance of <strong><code>NoneType</code></strong> (<code>type(None)</code>). It is a <strong>singleton</strong> (only one <code>None</code> object ever exists in a Python process) commonly returned by functions that don’t explicitly <code>return</code> a value, or used as a default placeholder for optional arguments. Always check for it with <strong><code>x is None</code></strong> or <strong><code>x is not None</code></strong>.</p>
+<hr>
+<h3 id="311-str-and-bytes-overview"><a class="header" href="#311-str-and-bytes-overview">3.11 <code>str</code> and <code>bytes</code> Overview</a></h3>
+<p><strong>Everyday Analogy:</strong></p>
+<ul>
+<li>A <strong><code>str</code> (string)</strong> is <strong>human-readable text</strong>—letters, emojis, accented characters (<code>"Hello 🌍"</code>).</li>
+<li><strong><code>bytes</code></strong> is <strong>raw computer data</strong>—a sequence of numbers from <code>0</code> to <code>255</code> (<code>b"Hello"</code>), which is what files on disk and network cables actually transmit.</li>
+</ul>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong><code>str</code></strong>: An immutable sequence of <strong>Unicode code points</strong> (text characters from every human language plus emojis). Written with quotes (<code>"text"</code>, <code>'text'</code>).</li>
+<li><strong><code>bytes</code></strong>: An immutable sequence of <strong>8-bit integers</strong> (<code>0–255</code>), written with a <code>b</code> prefix (<code>b"raw"</code>). Converting between <code>str</code> and <code>bytes</code> is done explicitly via <code>.encode("utf-8")</code> and <code>.decode("utf-8")</code>, which you will explore deeply in Chapter 5.</li>
+</ul>
+<hr>
+<h3 id="312-small-integer-caching-and-string-interning"><a class="header" href="#312-small-integer-caching-and-string-interning">3.12 Small-Integer Caching and String Interning</a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional — skim on your first read):</strong> CPython’s internal caching (<code>-5</code> to <code>256</code>) and string interning explain <em>why</em> <code>is</code> behaves weirdly on numbers—just remember the rule: always use <code>==</code> for values.</p>
+</blockquote>
+<p><strong>Everyday Analogy:</strong>
+If a busy coffee shop prints 10,000 paper cups that all say <code>"Small"</code>, it doesn’t design a brand-new logo each time—it keeps a stack of pre-printed <code>"Small"</code> cups ready to hand out. Python does the same optimization behind the scenes for common numbers and identifier-like strings!</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong>Small-integer caching (CPython):</strong> CPython pre-allocates and reuses integer objects from <strong><code>-5</code> through <code>256</code></strong> (inclusive). Every time you write <code>a = 42</code> and <code>b = 42</code>, both point to the same cached object (<code>a is b</code> is <code>True</code>), whereas <code>1000 is 1000</code> across separate statements may be <code>False</code>.</li>
+<li><strong>String interning:</strong> Python automatically <strong>interns</strong> (caches and reuses) short strings that look like valid identifiers (e.g., <code>"hello_world"</code>), so dictionary key lookups can compare memory addresses quickly. You can also request interning manually via <code>sys.intern()</code>.</li>
+</ul>
+<blockquote>
+<p><strong>Important:</strong> Caching and interning are <strong>CPython implementation details</strong>, not language guarantees. <strong>Never</strong> rely on <code>is</code> to compare integers or strings—always use <code>==</code>!</p>
+</blockquote>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph Cached["Small-Integer Cache (-5 to 256)"]
+        direction LR
+        a42["a = 42"] --&gt; obj42["Shared PyObject: int 42"]
+        b42["b = 42"] --&gt; obj42
+    end
+
+    subgraph Uncached["Outside Cache (e.g., 1000)"]
+        direction LR
+        c1000["c = 1000"] --&gt; obj1000a["PyObject A: int 1000"]
+        d1000["d = 1000"] --&gt; obj1000b["PyObject B: int 1000"]
+    end
+</code></pre>
+<hr>
+<h3 id="313-truthy-and-falsy-values"><a class="header" href="#313-truthy-and-falsy-values">3.13 Truthy and Falsy Values</a></h3>
+<p><strong>Everyday Analogy:</strong>
+When you ask a friend, <em>“Do you have any snacks?”</em> you don’t just accept <code>"Yes"</code> or <code>"No"</code>. If they hold up an empty bag, that means <strong>No (Falsy)</strong>; if they hold up a bag with 3 pretzels, that means <strong>Yes (Truthy)</strong>.</p>
+<p><strong>Technical Definition:</strong>
+In Python, <em>any</em> object can be evaluated in a boolean context (like <code>if x:</code> or <code>bool(x)</code>).</p>
+<ul>
+<li><strong>Falsy values</strong> (evaluate to <code>False</code>):
+<ul>
+<li><code>False</code> and <code>None</code></li>
+<li>Zero of any numeric type: <code>0</code>, <code>0.0</code>, <code>0j</code>, <code>Decimal(0)</code>, <code>Fraction(0, 1)</code></li>
+<li>Empty sequences and collections: <code>""</code> (empty string), <code>b""</code>, <code>[]</code> (empty list), <code>()</code> (empty tuple), <code>{}</code> (empty dict), <code>set()</code></li>
+</ul>
+</li>
+<li><strong>Truthy values:</strong> Everything else! (Non-zero numbers like <code>-5</code> or <code>0.001</code>, non-empty strings like <code>"False"</code> or <code>" "</code>, non-empty collections like <code>[0]</code>).</li>
+</ul>
+<hr>
+<h3 id="314-immutability-of-scalars"><a class="header" href="#314-immutability-of-scalars">3.14 Immutability of Scalars</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Just like a printed postcard from Chapter 1, every scalar value (<code>int</code>, <code>float</code>, <code>bool</code>, <code>complex</code>, <code>None</code>, <code>str</code>, <code>bytes</code>) is <strong>immutable</strong>. You cannot reach inside the number <code>5</code> and turn it into <code>6</code>—you can only create <code>6</code> and move your sticky note.</p>
+<p><strong>Technical Definition:</strong>
+All built-in scalar types (<code>int</code>, <code>float</code>, <code>complex</code>, <code>bool</code>, <code>NoneType</code>, <code>str</code>, <code>bytes</code>) are <strong>immutable</strong>. Once created, their value never changes, which makes them safe to share across variables (no aliasing surprises!) and eligible to be used as dictionary keys.</p>
+<hr>
+<h3 id="315-the-numeric-tower-numbers-abcs"><a class="header" href="#315-the-numeric-tower-numbers-abcs">3.15 The Numeric Tower (<code>numbers</code> ABCs)</a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional — skim on your first read):</strong> The <code>numbers</code> hierarchy is useful when writing reusable library code later—feel free to skim this on your first pass.</p>
+</blockquote>
+<blockquote>
+<p><strong>Beginner Gloss — ABC (Abstract Base Class):</strong> An <strong>ABC</strong> is like a job description or checklist—it defines what a category of objects <em>can do</em> (e.g., “can be added and multiplied”) without being a concrete object itself.</p>
+</blockquote>
+<p><strong>Everyday Analogy:</strong>
+Think of Russian nesting dolls—or mathematical sets:</p>
+<ul>
+<li>Every whole number (<code>int</code>) is also a fraction (<code>Rational</code>).</li>
+<li>Every fraction is also a real number (<code>Real</code>).</li>
+<li>Every real number is also a <code>Complex</code> number (with imaginary part <code>0</code>).</li>
+<li>Every complex number is a <code>Number</code>.</li>
+</ul>
+<p><strong>Technical Definition:</strong>
+Python’s <strong><code>numbers</code></strong> module (PEP 3141) defines a hierarchy of <strong>Abstract Base Classes (ABCs)</strong> called the <strong>numeric tower</strong>:
+<code>Number</code> $\supset$ <code>Complex</code> $\supset$ <code>Real</code> $\supset$ <code>Rational</code> $\supset$ <code>Integral</code>.
+This lets you write flexible type checks: <code>isinstance(x, numbers.Real)</code> matches <code>int</code>, <code>float</code>, and <code>Fraction</code> all at once, without listing every type manually! (Note: <code>Decimal</code> is intentionally <em>not</em> under <code>Real</code> because it does not mix automatically with binary <code>float</code>.)</p>
+<hr>
+<h3 id="316-integer-to-string-conversion-limits-security"><a class="header" href="#316-integer-to-string-conversion-limits-security">3.16 Integer-to-String Conversion Limits (Security)</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Imagine a receptionist who converts spoken numbers into written digits. If a prankster phones in and asks them to write out a 10-million-digit number, the receptionist will spend all day writing and freeze up the entire office!</p>
+<p><strong>Technical Definition:</strong>
+Converting a giant <code>int</code> to a <code>str</code> (or vice versa, <code>int("123...")</code>) takes quadratic time ($O(n^2)$ — meaning a number 10× longer takes ~100× more work) for base-10 conversion, which attackers exploited for <strong>Denial-of-Service (DoS)</strong> attacks—sending a huge JSON integer to freeze a web server.
+Starting in Python 3.11 (and active in 3.13/3.14), Python enforces a default limit of <strong>4,300 digits</strong> (<code>sys.get_int_max_str_digits() == 4300</code>) when converting between <code>int</code> and <code>str</code>. Exceeding it raises a <code>ValueError</code>. If your scientific app legitimately needs bigger strings, you can adjust it with <code>sys.set_int_max_str_digits(...)</code> or disable it with <code>0</code>.</p>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<blockquote>
+<p><strong>Deep Dive (Optional — skim on your first read):</strong> <code>PyObject</code> memory layout and 52-bit mantissa math are behind-the-scenes CPython details—great to understand later, safe to skim now.</p>
+</blockquote>
+<ol>
+<li><strong>Everything is a <code>PyObject</code>:</strong> Even a tiny scalar like <code>42</code> is a full object in CPython’s heap memory, carrying a reference count and a pointer to its type (<code>int</code>).</li>
+<li><strong>How <code>int</code> avoids overflow:</strong> CPython stores an <code>int</code> as an array of 30-bit “digits” (<code>ob_digit</code>). Small numbers use 1 slot; huge numbers simply allocate a longer array.</li>
+<li><strong>Why <code>float</code> uses 64 bits:</strong> A <code>float</code> packs three fields into 64 bits: <strong>1 sign bit</strong> ($\pm$), <strong>11 exponent bits</strong> (scale), and <strong>52 significand/mantissa bits</strong> (precision). That fixed 52-bit precision is why <code>1e16 + 1.0 == 1e16</code>—the <code>+ 1.0</code> falls off the end of the 52 bits!</li>
+<li><strong>Why <code>bool</code> is an <code>int</code>:</strong> Early Python didn’t have <code>bool</code>; programmers used <code>1</code> and <code>0</code>. When <code>bool</code> was added in Python 2.3 (PEP 285), making <code>bool</code> inherit from <code>int</code> preserved backward compatibility with existing code.</li>
+</ol>
+<pre><code class="language-mermaid">flowchart LR
+    name["Name: x"] --&gt; pyobj
+
+    subgraph pyobj["PyObject in Heap Memory (int 42)"]
+        direction TB
+        ref["ob_refcnt: 1 (reference count)"]
+        typ["ob_type: pointer to type"]
+        val["ob_digit: 42 (value payload)"]
+    end
+
+    typ --&gt; intType["Type Object: int"]
+</code></pre>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-int-float-precision-traps-decimal-and-mathisclose"><a class="header" href="#example-1-int-float-precision-traps-decimal-and-mathisclose">Example 1: <code>int</code>, <code>float</code> Precision Traps, <code>Decimal</code>, and <code>math.isclose</code></a></h3>
+<pre><code class="language-python">import math
+from decimal import Decimal
+from fractions import Fraction
+
+# 1. Arbitrary-precision integer (no overflow!)
+huge = 2 ** 200
+print("2^200:", huge)
+
+# 2. Classic float precision surprise
+print("0.1 + 0.2 =", 0.1 + 0.2)           # 0.30000000000000004
+print("Exact ==?", 0.1 + 0.2 == 0.3)      # False!
+print("isclose?", math.isclose(0.1 + 0.2, 0.3))  # True
+
+# 3. Exact math with Decimal (always pass strings!) and Fraction
+price = Decimal("19.99")
+tax = Decimal("0.08")
+print("Exact total:", price + price * tax)  # 21.5892
+
+third = Fraction(1, 3)
+print("1/3 + 1/3 + 1/3 =", third + third + third)  # 1
+</code></pre>
+<h3 id="example-2-nan-inf-sysfloat_info-and-numbers-tower"><a class="header" href="#example-2-nan-inf-sysfloat_info-and-numbers-tower">Example 2: <code>nan</code>, <code>inf</code>, <code>sys.float_info</code>, and <code>numbers</code> Tower</a></h3>
+<pre><code class="language-python">import math
+import numbers
+import sys
+
+print("Max float:", sys.float_info.max)
+print("Max size:", sys.maxsize)
+
+# Special float values
+missing = math.nan
+print("nan == nan?", missing == missing)  # False!
+print("isnan?", math.isnan(missing))      # True
+
+# Numeric tower checks
+for val in [42, 3.5, Fraction(1, 2), 2 + 3j]:
+    print(val, "is Real?", isinstance(val, numbers.Real),
+          "| is Complex?", isinstance(val, numbers.Complex))
+</code></pre>
+<p><em>(Quick preview: <code>for val in [...]:</code> repeats the indented <code>print</code> once for each item in the list — covered fully in Ch 7.)</em></p>
+<h3 id="example-3-truthiness-none-bool-and-int-string-security-limit"><a class="header" href="#example-3-truthiness-none-bool-and-int-string-security-limit">Example 3: Truthiness, <code>None</code>, <code>bool</code>, and Int-String Security Limit</a></h3>
+<pre><code class="language-python">import sys
+
+# Truthy vs Falsy
+samples = [0, 1, "", "False", [], [0], None]
+for item in samples:
+    print(f"{item!r:8} -&gt; bool: {bool(item)}")
+
+# Safe None check
+result = None
+if result is None:
+    print("No result returned yet.")
+
+# Int-to-str security limit
+print("Default max str digits:", sys.get_int_max_str_digits())  # 4300
+# str(10 ** 5000)  # Raises ValueError: Exceeds the limit (4300 digits)
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li>
+<p><strong>Passing a <code>float</code> into <code>Decimal()</code>:</strong></p>
+<pre><code class="language-python"># WRONG: Decimal(0.1) captures the ALREADY-inaccurate binary float!
+from decimal import Decimal
+print(Decimal(0.1))    # 0.1000000000000000055511151231257827021181583404541015625
+
+# RIGHT: Pass a string!
+print(Decimal("0.1"))  # 0.1
+</code></pre>
+</li>
+<li>
+<p><strong>Checking <code>x == math.nan</code> instead of <code>math.isnan(x)</code>:</strong></p>
+<pre><code class="language-python"># WRONG: Always False!
+if x == float("nan"):
+    print("Found NaN")
+
+# RIGHT:
+if math.isnan(x):
+    print("Found NaN")
+</code></pre>
+</li>
+<li>
+<p><strong>Thinking <code>"False"</code> (a non-empty string) is falsy:</strong></p>
+<pre><code class="language-python"># WRONG assumption: "False" is a 5-character string, so it is TRUTHY!
+if "False":
+    print("This WILL run!")
+</code></pre>
+</li>
+<li>
+<p><strong>Using <code>is</code> to compare integers or strings:</strong></p>
+<pre><code class="language-python"># WRONG: Works for 256, fails for 257!
+a = 256; b = 256   # a is b -&gt; True (cached)
+x = 1000; y = 1000 # x is y -&gt; May be False!
+# Always use == for values:
+print(x == y)      # True
+</code></pre>
+</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>E-Commerce &amp; Fintech:</strong> Payments, invoices, and tax calculations use <code>decimal.Decimal</code> (or integer cents, e.g., <code>1999</code> for $19.99) to prevent penny-rounding bugs.</li>
+<li><strong>Data Science &amp; ML:</strong> <code>math.nan</code> represents missing sensor readings or empty spreadsheet cells, while <code>math.isclose()</code> verifies model outputs in automated tests.</li>
+<li><strong>Web APIs &amp; Security:</strong> Python’s 4,300-digit <code>int</code>↔<code>str</code> limit protects JSON APIs from CPU-exhaustion DoS attacks when parsing untrusted payloads.</li>
+<li><strong>Optional Parameters:</strong> Backend functions use <code>def fetch_user(user_id: int, timeout: float | None = None):</code> and <code>if timeout is None:</code> to distinguish “not provided” from <code>0.0</code>. <em>(Quick preview: <code>def</code> defines a reusable function [Ch 10], and <code>float | None</code> is a union type meaning “either a <code>float</code> or <code>None</code>”.)</em></li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Type / Tool</th><th style="text-align: left">Example</th><th style="text-align: left">Mutable?</th><th style="text-align: left">Key Rule / Use Case</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong><code>int</code></strong></td><td style="text-align: left"><code>42</code>, <code>1_000_000</code></td><td style="text-align: left">No</td><td style="text-align: left">Arbitrary precision; cached <code>-5..256</code> in CPython</td></tr>
+<tr><td style="text-align: left"><strong><code>float</code></strong></td><td style="text-align: left"><code>3.14</code>, <code>1e-5</code></td><td style="text-align: left">No</td><td style="text-align: left">64-bit IEEE 754 binary; imprecise for base-10 decimals</td></tr>
+<tr><td style="text-align: left"><strong><code>Decimal</code></strong></td><td style="text-align: left"><code>Decimal("0.10")</code></td><td style="text-align: left">No</td><td style="text-align: left">Exact base-10 math (money); initialize from <code>str</code></td></tr>
+<tr><td style="text-align: left"><strong><code>Fraction</code></strong></td><td style="text-align: left"><code>Fraction(1, 3)</code></td><td style="text-align: left">No</td><td style="text-align: left">Exact rational fractions (numerator/denominator)</td></tr>
+<tr><td style="text-align: left"><strong><code>math.isclose</code></strong></td><td style="text-align: left"><code>math.isclose(a, b)</code></td><td style="text-align: left">—</td><td style="text-align: left">Safe equality check for <code>float</code> values</td></tr>
+<tr><td style="text-align: left"><strong><code>complex</code></strong></td><td style="text-align: left"><code>3 + 4j</code></td><td style="text-align: left">No</td><td style="text-align: left">Real + imaginary (<code>j</code>) numbers</td></tr>
+<tr><td style="text-align: left"><strong><code>nan</code> / <code>inf</code></strong></td><td style="text-align: left"><code>math.nan</code>, <code>math.inf</code></td><td style="text-align: left">No</td><td style="text-align: left">Test with <code>math.isnan()</code> / <code>math.isinf()</code> (<code>nan != nan</code>)</td></tr>
+<tr><td style="text-align: left"><strong><code>bool</code></strong></td><td style="text-align: left"><code>True</code>, <code>False</code></td><td style="text-align: left">No</td><td style="text-align: left">Subclass of <code>int</code> (<code>True == 1</code>, <code>False == 0</code>)</td></tr>
+<tr><td style="text-align: left"><strong><code>None</code></strong></td><td style="text-align: left"><code>None</code> (<code>NoneType</code>)</td><td style="text-align: left">No</td><td style="text-align: left">Singleton “no value”; check with <code>is None</code></td></tr>
+<tr><td style="text-align: left"><strong><code>str</code> / <code>bytes</code></strong></td><td style="text-align: left"><code>"hi"</code>, <code>b"hi"</code></td><td style="text-align: left">No</td><td style="text-align: left">Unicode text vs. raw 0–255 byte sequences</td></tr>
+<tr><td style="text-align: left"><strong>Falsy Values</strong></td><td style="text-align: left"><code>0</code>, <code>""</code>, <code>[]</code>, <code>None</code></td><td style="text-align: left">—</td><td style="text-align: left">Everything else is <strong>Truthy</strong> (<code>bool("False") == True</code>)</td></tr>
+<tr><td style="text-align: left"><strong><code>numbers</code> ABCs</strong></td><td style="text-align: left"><code>isinstance(x, Real)</code></td><td style="text-align: left">—</td><td style="text-align: left"><code>Number &gt; Complex &gt; Real &gt; Rational &gt; Integral</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Money Bug Hunt:</strong>
+Run <code>0.1 + 0.1 + 0.1 - 0.3</code> in Python, then rewrite the calculation using <code>decimal.Decimal</code> so the result is exact <code>Decimal('0.0')</code>.</li>
+<li><strong>Truthiness Detective:</strong>
+Predict <code>bool(...)</code> for each value, then verify in the Python REPL:
+<code>0</code>, <code>-1</code>, <code>0.0</code>, <code>"0"</code>, <code>""</code>, <code>" "</code>, <code>[]</code>, <code>[None]</code>, <code>None</code>.</li>
+<li><strong>NaN Trap:</strong>
+Create <code>val = float("nan")</code>. Verify why <code>val == val</code> is <code>False</code>, and write the correct check using <code>math.isnan(val)</code>.</li>
+<li><strong>Numeric Tower Check:</strong>
+Import <code>numbers</code> and check which of <code>True</code>, <code>10</code>, <code>3.14</code>, <code>Fraction(2, 5)</code>, and <code>1 + 2j</code> are instances of <code>numbers.Integral</code>, <code>numbers.Rational</code>, <code>numbers.Real</code>, and <code>numbers.Complex</code>.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving to Chapter 3, make sure you can confidently answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I explain why Python <code>int</code> never overflows, while <code>float</code> has precision limits like <code>0.1 + 0.2 != 0.3</code>?</li>
+<li><input disabled="" type="checkbox"> Do I know when to use <code>Decimal("0.1")</code>, <code>Fraction(1, 3)</code>, and <code>math.isclose()</code>?</li>
+<li><input disabled="" type="checkbox"> Can I explain why <code>math.nan == math.nan</code> is <code>False</code> and how to check for <code>nan</code> and <code>inf</code> properly?</li>
+<li><input disabled="" type="checkbox"> Do I know why <code>bool</code> is a subclass of <code>int</code>, and why <code>None</code> should always be checked with <code>is None</code>?</li>
+<li><input disabled="" type="checkbox"> Can I list Python’s falsy values and explain why <code>"False"</code> and <code>[0]</code> are truthy?</li>
+<li><input disabled="" type="checkbox"> Do I understand why CPython caches <code>-5..256</code> and limits <code>int</code>↔<code>str</code> conversions to 4,300 digits by default?</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-01-programming-fundamentals/ch01-variables-names-and-assignment.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-01-programming-fundamentals/ch03-type-conversion-and-coercion.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-01-programming-fundamentals/ch01-variables-names-and-assignment.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-01-programming-fundamentals/ch03-type-conversion-and-coercion.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

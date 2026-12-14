@@ -1,0 +1,694 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 7: The asyncio Event Loop Internals - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-7-the-asyncio-event-loop-internals"><a class="header" href="#chapter-7-the-asyncio-event-loop-internals">Chapter 7: The <code>asyncio</code> Event Loop Internals</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch06-coroutines-and-asyncio-fundamentals.html">← Chapter 6: Coroutines and <code>asyncio</code> Fundamentals</a> | <a href="./README.html">Phase 4 Home</a> | <a href="./ch08-advanced-async-patterns.html">Chapter 8: Advanced Async Patterns →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>In Chapter 6, you learned how to write <code>async def</code> functions, <code>await</code> coroutines, and run them with <code>asyncio.run()</code>. To most beginners, <code>asyncio.run()</code> feels like magic: you hand it a coroutine, and somehow dozens of network requests make progress at the same time on a <strong>single thread</strong>.</p>
+<p>In this chapter, we pull back the curtain and look directly inside the engine that makes it all work: <strong>the <code>asyncio</code> event loop</strong>.</p>
+<p>Understanding event loop internals transforms you from someone who <em>guesses</em> why async code hangs or slows down into someone who can:</p>
+<ul>
+<li>Diagnose why a single synchronous call freezes an entire FastAPI or aiohttp server.</li>
+<li>Measure <strong>event loop lag</strong> in production before users notice latency spikes.</li>
+<li>Choose between high-level <strong>Streams</strong> (<code>open_connection</code>, <code>start_server</code>) and low-level <strong>Transports &amp; Protocols</strong>.</li>
+<li>Safely bridge threads and async code with <code>call_soon_threadsafe</code> and <code>run_in_executor</code>.</li>
+<li>Use modern Python 3.11–3.14 features like <code>asyncio.Runner</code>, <code>loop_factory</code> (for <code>uvloop</code>), and <code>asyncio.eager_task_factory</code>.</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong>Coroutines, <code>await</code>, and <code>Task</code>s</strong> (<a href="./ch06-coroutines-and-asyncio-fundamentals.html">Chapter 6</a>) — how <code>async def</code> creates a coroutine object and how <code>Task</code>s schedule coroutines concurrently.</li>
+<li><strong>Generators and <code>send()</code></strong> (<a href="../phase-03-advanced-python/ch02-generators.html">Phase 3, Chapter 2</a>) — understanding that a generator pauses at <code>yield</code> and resumes when <code>.send(value)</code> is called.</li>
+<li><strong>ThreadPoolExecutor</strong> (<a href="./ch05-executors-and-concurrent-futures.html">Chapter 5</a>) — how Python offloads blocking work to worker threads.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-what-is-an-event-loop"><a class="header" href="#31-what-is-an-event-loop">3.1 What Is an Event Loop?</a></h3>
+<p><strong>Analogy:</strong> Imagine an <strong>air traffic controller</strong> at a busy single-runway airport (or a <strong>restaurant manager</strong> seating guests and checking on tables). The controller does <em>not</em> fly the planes or cook the food. Instead, they run a continuous loop:</p>
+<ol>
+<li>Check if any plane is ready to take off or land right now (<strong>ready queue</strong>).</li>
+<li>Check the clock to see if any scheduled departure time has arrived (<strong>timers</strong>).</li>
+<li>Ask the radar system which incoming planes have just entered airspace (<strong>OS I/O selector</strong>).</li>
+<li>Dispatch the next quick action, then immediately come back to the loop.</li>
+</ol>
+<p>If a pilot stops on the runway to refuel for 10 minutes (a <strong>blocking call</strong>), the entire airport gridlocks because there is only one controller and one runway.</p>
+<p><strong>Exact Definition:</strong> In Python’s <code>asyncio</code>, the <strong>event loop</strong> (<code>asyncio.AbstractEventLoop</code>, typically <code>_UnixSelectorEventLoop</code> on Linux/macOS or <code>_WindowsProactorEventLoop</code> on Windows) is a single-threaded <code>while True</code> coordinator. On every iteration—called a <strong>tick</strong>—it runs ready callbacks, moves expired timers into the ready queue, asks the operating system which sockets/pipes are ready for I/O, and repeats until stopped.</p>
+<hr>
+<h3 id="32-selector-based-loops-select-epoll-kqueue-and-iocp"><a class="header" href="#32-selector-based-loops-select-epoll-kqueue-and-iocp">3.2 Selector-Based Loops: <code>select</code>, <code>epoll</code>, <code>kqueue</code>, and IOCP</a></h3>
+<p><strong>Analogy:</strong> Suppose you are waiting for 5,000 packages at a mailroom.</p>
+<ul>
+<li><strong><code>select</code> / <code>poll</code></strong> is like walking up to the mailroom clerk and reading out a list of all 5,000 tracking numbers every single time: <em>“Is #1 here? Is #2 here? … Is #5000 here?”</em> That takes $O(N)$ work per check (linear in the total number of connections) and breaks down at scale (<code>select</code> also caps file descriptors—<code>FDs</code>, the OS integer handles for open sockets/files—at 1,024 on many systems).</li>
+<li><strong><code>epoll</code> (Linux) and <code>kqueue</code> (macOS/BSD)</strong> are like giving the clerk your phone number once. When package #3,412 arrives, the clerk texts you: <em>“Only #3,412 is ready.”</em> That is $O(1)$ (constant time) per ready event, no matter how many connections are open.</li>
+<li><strong>IOCP (Windows Proactor)</strong> goes one step further: instead of telling you <em>“the socket is ready, come read the bytes yourself”</em> (readiness notification), Windows says <em>“I already read the bytes into your buffer—here is the completed result”</em> (completion notification).</li>
+</ul>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> Selector Internals (<code>select</code> vs. <code>epoll</code> vs. <code>kqueue</code> vs. IOCP)</p>
+<p>Python’s <code>selectors</code> module wraps the OS kernel’s I/O multiplexing APIs behind <code>selectors.DefaultSelector</code>:</p>
+<ul>
+<li><strong>Linux (<code>selectors.EpollSelector</code>):</strong> Uses <code>epoll_create1</code>, <code>epoll_ctl</code>, and <code>epoll_wait</code>. The kernel maintains a red-black tree of watched file descriptors (FDs) and a ready list, so <code>epoll_wait</code> returns only active FDs in $O(\text{ready})$ time.</li>
+<li><strong>macOS / BSD (<code>selectors.KqueueSelector</code>):</strong> Uses <code>kqueue()</code> and <code>kevent()</code>, supporting sockets, pipes, signals, and filesystem events uniformly.</li>
+<li><strong>Windows (<code>asyncio.ProactorEventLoop</code> via IOCP):</strong> Uses Windows <strong>I/O Completion Ports</strong> (<code>CreateIoCompletionPort</code>, <code>GetQueuedCompletionStatus</code>). Unlike <code>SelectorEventLoop</code> (which only supports sockets well on Windows), <code>ProactorEventLoop</code> natively supports both sockets and subprocesses/pipes on Windows, and has been Python’s default on Windows since Python 3.8.</li>
+<li><strong>Fallback (<code>selectors.SelectSelector</code> / <code>PollSelector</code>):</strong> Used only on exotic platforms lacking <code>epoll</code>/<code>kqueue</code>.</li>
+</ul>
+</blockquote>
+<hr>
+<h3 id="33-the-ready-queue-and-scheduled-timers-call_soon-call_later"><a class="header" href="#33-the-ready-queue-and-scheduled-timers-call_soon-call_later">3.3 The Ready Queue and Scheduled Timers (<code>call_soon</code>, <code>call_later</code>)</a></h3>
+<p>Inside every <code>BaseEventLoop</code>, there are two core data structures:</p>
+<ol>
+<li><strong>The Ready Queue (<code>_ready</code>, a <code>collections.deque</code>):</strong> Callbacks that should run <strong>on the very next tick</strong>, in FIFO order.</li>
+<li><strong>The Scheduled Heap (<code>_scheduled</code>, a <code>heapq</code> min-heap):</strong> Callbacks scheduled for a future monotonic timestamp (<code>loop.time()</code>), sorted by earliest deadline first.</li>
+</ol>
+<pre><code class="language-python">import asyncio
+
+
+def greet(name: str) -&gt; None:
+    print(f"Hello, {name}!")
+
+
+async def main() -&gt; None:
+    loop = asyncio.get_running_loop()
+
+    # 1. Schedule on the ready queue (runs ASAP on next tick)
+    loop.call_soon(greet, "Ready Queue")
+
+    # 2. Schedule after a relative delay (seconds)
+    handle = loop.call_later(0.2, greet, "Timer (0.2s)")
+
+    # 3. Schedule at an absolute loop.time() timestamp
+    loop.call_at(loop.time() + 0.1, greet, "Absolute (0.1s)")
+
+    # You can cancel a scheduled callback before it fires:
+    # handle.cancel()
+
+    await asyncio.sleep(0.3)
+
+
+asyncio.run(main())
+</code></pre>
+<p><strong>Important detail:</strong> <code>call_later(0, fn)</code> does <em>not</em> bypass the timer heap, though it expires immediately; <code>call_soon(fn)</code> puts <code>fn</code> straight into <code>_ready</code>. Both return an <code>asyncio.Handle</code> (or <code>asyncio.TimerHandle</code>) whose <code>.cancel()</code> method marks the callback cancelled without removing it from the middle of the heap.</p>
+<hr>
+<h3 id="34-how-await-suspends-coroutine-send-future-callbacks-and-task-stepping"><a class="header" href="#34-how-await-suspends-coroutine-send-future-callbacks-and-task-stepping">3.4 How <code>await</code> Suspends: Coroutine <code>send()</code>, <code>Future</code> Callbacks, and <code>Task</code> Stepping</a></h3>
+<p><strong>Analogy:</strong> Think of a <code>Task</code> as a <strong>relay runner</strong> holding a baton (the coroutine). When the runner hits an <code>await</code> on a slow network socket, they hand a <strong>pager</strong> (a <code>Future</code>) to the event loop and step off the track. When the network bytes arrive, the event loop rings the pager (<code>future.set_result(data)</code>), which schedules the runner back onto the track.</p>
+<p>Here is the conceptual chain of events when you run <code>result = await sock_read()</code>:</p>
+<ol>
+<li>The <code>Task</code> advances the coroutine until it hits an <code>await</code> on an <code>asyncio.Future</code> (a placeholder for a pending result).</li>
+<li><code>await future</code> suspends the coroutine and hands that <code>Future</code> back to the <code>Task</code>.</li>
+<li>The <code>Task</code> attaches a wakeup callback to the <code>Future</code> and returns control—freeing the event loop to run other tasks!</li>
+<li>Later, when I/O completes, the event loop marks the <code>Future</code> done with its result (or exception).</li>
+<li>Completing the <code>Future</code> schedules its wakeup callback onto the loop’s <strong>ready queue</strong>.</li>
+<li>On the next tick, the wakeup callback resumes the <code>Task</code>, passing the result (or raising the exception) back into your coroutine right after the <code>await</code>!</li>
+</ol>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> <code>Task.__step()</code>, <code>self.__wakeup</code>, and <code>yield</code> Under the Hood (<code>__await__</code>)</p>
+<p>Under the hood, <code>Task.__step()</code> calls <code>coro.send(None)</code> to advance the coroutine until it yields a <code>Future</code>. <code>Task.__step()</code> attaches <code>future.add_done_callback(self.__wakeup)</code> and returns. When <code>future.set_result(value)</code> runs, it schedules <code>self.__wakeup</code> via <code>call_soon</code>; on the next tick, <code>self.__wakeup(future)</code> calls <code>Task.__step()</code>, which calls <code>coro.send(value)</code> (or <code>coro.throw(exc)</code> if the <code>Future</code> failed).</p>
+<p>In CPython, <code>async def</code> coroutines and generator-based coroutines share the same frame suspension machinery (<code>PyGenObject</code> / <code>PyCoroObject</code>). When you <code>await obj</code>, Python calls <code>obj.__await__()</code>, which must return an iterator. <code>Future.__await__</code> simply does:</p>
+<pre><code class="language-python">def __await__(self):
+    if not self.done():
+        self._asyncio_future_blocking = True
+        yield self  # Suspends the outer Task and hands `self` to Task.__step
+    return self.result()
+</code></pre>
+<p>Every <code>await</code> chain (<code>a()</code> → <code>b()</code> → <code>c()</code> → <code>Future</code>) passes that single <code>Future</code> straight up to the <code>Task</code> via <code>yield from</code>-like delegation in C (<code>YIELD_FROM</code> / <code>SEND</code>), with zero extra callbacks per intermediate coroutine!</p>
+</blockquote>
+<hr>
+<h3 id="35-transports-and-protocols-vs-the-streams-api"><a class="header" href="#35-transports-and-protocols-vs-the-streams-api">3.5 Transports and Protocols vs. the Streams API</a></h3>
+<p><code>asyncio</code> gives you two abstraction layers for networking:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Feature</th><th style="text-align: left">Transports &amp; Protocols (Low-Level)</th><th style="text-align: left">Streams API (High-Level)</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Style</strong></td><td style="text-align: left">Callback-based (<code>data_received</code>, <code>connection_made</code>)</td><td style="text-align: left"><code>async</code>/<code>await</code> (<code>await reader.read()</code>, <code>await writer.drain()</code>)</td></tr>
+<tr><td style="text-align: left"><strong>Performance</strong></td><td style="text-align: left">Highest throughput, zero coroutine overhead per chunk</td><td style="text-align: left">Slight coroutine overhead, still very fast</td></tr>
+<tr><td style="text-align: left"><strong>Backpressure</strong></td><td style="text-align: left">Manual (<code>pause_writing()</code>, <code>resume_writing()</code>)</td><td style="text-align: left">Built-in via <code>await writer.drain()</code></td></tr>
+<tr><td style="text-align: left"><strong>Best for</strong></td><td style="text-align: left">Custom binary protocols, proxies, framework authors (<code>aiohttp</code>, <code>uvicorn</code>)</td><td style="text-align: left">Everyday TCP clients, servers, Redis/HTTP-like clients</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>A <strong>Transport</strong> (<code>asyncio.Transport</code>) represents the <em>how</em> of sending bytes (TCP socket, UDP socket, SSL wrapper, pipe).</li>
+<li>A <strong>Protocol</strong> (<code>asyncio.Protocol</code>) is a class you write with callbacks (<code>connection_made</code>, <code>data_received</code>, <code>eof_received</code>, <code>connection_lost</code>) that the event loop invokes when events happen on the transport.</li>
+</ul>
+<hr>
+<h3 id="36-streams-open_connection-and-start_server"><a class="header" href="#36-streams-open_connection-and-start_server">3.6 Streams: <code>open_connection</code> and <code>start_server</code></a></h3>
+<p>For 95% of application code, <strong>Streams</strong> (<code>StreamReader</code> and <code>StreamWriter</code>) are far cleaner than Transports &amp; Protocols because you can read and write using <code>await</code> instead of callbacks.</p>
+<pre><code class="language-python">import asyncio
+
+
+async def handle_client(
+    reader: asyncio.StreamReader,
+    writer: asyncio.StreamWriter,
+) -&gt; None:
+    addr = writer.get_extra_info("peername")
+    try:
+        while data := await reader.readline():
+            writer.write(data)          # Buffers bytes synchronously
+            await writer.drain()        # Waits if buffer exceeds high-water mark
+    finally:
+        writer.close()
+        await writer.wait_closed()
+        print(f"Closed connection from {addr}")
+
+
+async def main() -&gt; None:
+    server = await asyncio.start_server(handle_client, "127.0.0.1", 8888)
+
+    # Client connecting to our echo server
+    reader, writer = await asyncio.open_connection("127.0.0.1", 8888)
+    writer.write(b"ping\n")
+    await writer.drain()
+    reply = await reader.readline()
+    print("Client received:", reply.decode().strip())
+
+    writer.close()
+    await writer.wait_closed()
+    server.close()
+    await server.wait_closed()
+
+
+asyncio.run(main())
+</code></pre>
+<p>Notice <code>writer.write()</code> is <strong>not</strong> <code>async</code>—it copies bytes into a buffer and returns immediately. Always follow it with <code>await writer.drain()</code> so your server pauses writing if a slow client cannot keep up (backpressure!).</p>
+<hr>
+<h3 id="37-the-loop-thread-and-thread-safety-call_soon_threadsafe"><a class="header" href="#37-the-loop-thread-and-thread-safety-call_soon_threadsafe">3.7 The Loop Thread and Thread Safety (<code>call_soon_threadsafe</code>)</a></h3>
+<p><strong>Rule:</strong> An <code>asyncio</code> event loop is <strong>not thread-safe</strong>. Every <code>Task</code>, <code>Future</code>, <code>Queue</code>, and <code>Lock</code> inside <code>asyncio</code> assumes it is only touched from the <strong>single OS thread running the loop</strong>.</p>
+<p>If a background worker thread (e.g., from <code>threading.Thread</code> or a C library callback) needs to wake up the event loop or set a <code>Future</code>’s result, calling <code>loop.call_soon(...)</code> or <code>future.set_result(...)</code> directly from that other thread causes race conditions and missed wakeups.</p>
+<p>Instead, use <strong><code>loop.call_soon_threadsafe(callback, *args)</code></strong> (or <code>asyncio.run_coroutine_threadsafe(coro, loop)</code>):</p>
+<ol>
+<li><code>call_soon_threadsafe</code> acquires a tiny internal lock, appends the callback to <code>_ready</code>, and <strong>writes a byte to an internal self-pipe / <code>socketpair</code></strong> (a tiny OS pipe or local socket pair whose readable end is registered with the loop’s selector).</li>
+<li>That byte wakes up the OS selector (<code>epoll_wait</code> / <code>kqueue</code>) even if the loop thread is fast asleep waiting on I/O!</li>
+</ol>
+<pre><code class="language-python">import asyncio
+import threading
+
+
+def background_worker(loop: asyncio.AbstractEventLoop, event: asyncio.Event) -&gt; None:
+    # Pretend we did blocking work in another thread...
+    loop.call_soon_threadsafe(event.set)
+
+
+async def main() -&gt; None:
+    loop = asyncio.get_running_loop()
+    done = asyncio.Event()
+
+    t = threading.Thread(target=background_worker, args=(loop, done))
+    t.start()
+
+    await done.wait()
+    print("Woken up safely from background thread!")
+    t.join()
+
+
+asyncio.run(main())
+</code></pre>
+<hr>
+<h3 id="38-blocking-the-event-loop-and-slow-callback-warnings"><a class="header" href="#38-blocking-the-event-loop-and-slow-callback-warnings">3.8 Blocking the Event Loop and Slow-Callback Warnings</a></h3>
+<p>Because one thread runs everything, <strong>any synchronous callback or coroutine step that takes too long blocks the entire loop</strong>—no timers fire, no sockets are read, and health-checks time out.</p>
+<p>Python has a built-in detector for this: <strong>Debug Mode</strong>.</p>
+<ul>
+<li>Enable it via <code>asyncio.run(main(), debug=True)</code> or environment variable <code>PYTHONASYNCIODEBUG=1</code>.</li>
+<li>By default, any callback or task step taking longer than <strong><code>0.1</code> seconds (100 ms)</strong> logs a warning:
+<code>Executing &lt;Task ...&gt; took 0.251 seconds</code>.</li>
+<li>You can tighten this threshold in production or staging:</li>
+</ul>
+<pre><code class="language-python">loop = asyncio.get_running_loop()
+loop.slow_callback_duration = 0.05  # Warn if any step exceeds 50 ms
+</code></pre>
+<hr>
+<h3 id="39-measuring-event-loop-lag"><a class="header" href="#39-measuring-event-loop-lag">3.9 Measuring Event Loop Lag</a></h3>
+<p><strong>Event loop lag</strong> is the difference between <em>when a callback was supposed to run</em> and <em>when it actually ran</em>. In production FastAPI/aiohttp services, loop lag is the #1 vital sign of CPU starvation or accidental blocking I/O.</p>
+<pre><code class="language-python">import asyncio
+import time
+
+
+async def monitor_loop_lag(interval: float = 1.0) -&gt; None:
+    """Measure how long the event loop takes beyond the expected sleep interval."""
+    while True:
+        start = time.perf_counter()
+        await asyncio.sleep(interval)
+        lag_ms = (time.perf_counter() - start - interval) * 1000
+        if lag_ms &gt; 20.0:
+            print(f"[WARN] Event loop lag: {lag_ms:.2f} ms")
+</code></pre>
+<p>If <code>lag_ms</code> spikes to 200 ms, something on the event loop thread (a <code>requests.get()</code>, <code>time.sleep()</code>, heavy JSON parsing, or regex backtracking) held the thread hostage for ~200 ms.</p>
+<hr>
+<h3 id="310-uvloop-and-event-loop-policies"><a class="header" href="#310-uvloop-and-event-loop-policies">3.10 <code>uvloop</code> and Event Loop Policies</a></h3>
+<p><strong><code>uvloop</code></strong> is a drop-in replacement for Python’s default pure-Python event loop, written in <strong>Cython</strong> (a Python-to-C compiler) on top of <strong>libuv</strong> (the C library powering Node.js). It typically makes <code>asyncio</code> networking <strong>2×–4× faster</strong>.</p>
+<p>In older Python code, you switched loops using <code>asyncio.set_event_loop_policy(uvloop.EventLoopPolicy())</code>.
+<strong>Modern Python (3.12–3.14):</strong> Event loop policies are deprecated in Python 3.14. Instead, pass <code>loop_factory</code> directly to <code>asyncio.run()</code> or <code>asyncio.Runner()</code>:</p>
+<pre><code class="language-python">import asyncio
+import uvloop  # pip install uvloop (Linux/macOS; use winloop on Windows)
+
+asyncio.run(main(), loop_factory=uvloop.new_event_loop)
+</code></pre>
+<hr>
+<h3 id="311-the-default-executor-for-blocking-calls"><a class="header" href="#311-the-default-executor-for-blocking-calls">3.11 The Default Executor for Blocking Calls</a></h3>
+<p>When you <em>must</em> call a blocking function (like <code>sqlite3</code>, <code>PIL.Image</code>, or a sync SDK) inside async code, you offload it to a thread pool so the event loop stays free:</p>
+<pre><code class="language-python">import asyncio
+import time
+
+
+def blocking_io(seconds: float) -&gt; str:
+    time.sleep(seconds)
+    return "done"
+
+
+async def main() -&gt; None:
+    # Modern, cleanest API (Python 3.9+):
+    result = await asyncio.to_thread(blocking_io, 0.2)
+
+    # Lower-level equivalent using the loop's default ThreadPoolExecutor:
+    loop = asyncio.get_running_loop()
+    result2 = await loop.run_in_executor(None, blocking_io, 0.2)
+    print(result, result2)
+
+
+asyncio.run(main())
+</code></pre>
+<p><strong>Important sizing detail:</strong> Passing <code>None</code> to <code>run_in_executor</code> (or calling <code>asyncio.to_thread</code>) uses the loop’s <strong>default <code>ThreadPoolExecutor</code></strong>, whose max workers is <code>min(32, (os.process_cpu_count() or 1) + 4)</code> on Python 3.13+ (or <code>os.cpu_count()</code> on earlier versions). If you have high-concurrency blocking calls, create a dedicated <code>ThreadPoolExecutor(max_workers=64)</code> and pass it explicitly—or call <code>loop.set_default_executor(custom_pool)</code>.</p>
+<hr>
+<h3 id="312-asynciorunner-and-multiple-loops"><a class="header" href="#312-asynciorunner-and-multiple-loops">3.12 <code>asyncio.Runner</code> and Multiple Loops</a></h3>
+<p>Every <code>asyncio.run(coro)</code> call <strong>creates a brand-new event loop, runs the coroutine, closes the default executor, and destroys the loop</strong>. If you call <code>asyncio.run()</code> 100 times in a CLI tool or test suite, you pay that setup/teardown cost 100 times and lose any loop-bound state between calls.</p>
+<p><strong><code>asyncio.Runner</code> (Python 3.11+)</strong> lets you keep <strong>one persistent event loop</strong> across multiple synchronous-to-async calls:</p>
+<pre><code class="language-python">import asyncio
+
+
+async def fetch_step(n: int) -&gt; int:
+    await asyncio.sleep(0.05)
+    return n * 2
+
+
+with asyncio.Runner() as runner:
+    a = runner.run(fetch_step(10))
+    b = runner.run(fetch_step(20))
+    print(a + b)  # 60, both ran on the SAME loop!
+</code></pre>
+<p><strong>Multiple loops:</strong> You can have <strong>at most one running event loop per OS thread</strong>, but different threads can each run their own independent event loop (e.g., via <code>asyncio.Runner</code> in each thread). Never share <code>asyncio</code> objects (<code>Queue</code>, <code>Lock</code>, <code>Task</code>) across different loops.</p>
+<hr>
+<h3 id="313-eager-task-execution-asyncioeager_task_factory"><a class="header" href="#313-eager-task-execution-asyncioeager_task_factory">3.13 Eager Task Execution (<code>asyncio.eager_task_factory</code>)</a></h3>
+<p>Normally, <code>asyncio.create_task(coro)</code> puts the new <code>Task</code> on the <strong>ready queue</strong> and does <em>not</em> start running <code>coro</code> until the current task yields.</p>
+<p>Often, a coroutine hits a cache and returns immediately <em>without ever awaiting I/O</em>. Creating a <code>Task</code>, queuing it, and context-switching later is wasted work.</p>
+<p><strong>Python 3.12+</strong> introduced <strong><code>asyncio.eager_task_factory</code></strong>: when you call <code>create_task(coro)</code>, it runs <code>coro</code> <strong>synchronously right away</strong> up to its first blocking <code>await</code> (or completion!). If <code>coro</code> finishes without suspending, it never even touches the ready queue.</p>
+<pre><code class="language-python">import asyncio
+
+
+async def cached_lookup(key: str) -&gt; str:
+    return f"cached:{key}"  # No await! Finishes immediately.
+
+
+async def main() -&gt; None:
+    loop = asyncio.get_running_loop()
+    loop.set_task_factory(asyncio.eager_task_factory)
+
+    task = asyncio.create_task(cached_lookup("user:1"))
+    print("Already done immediately?", task.done())  # True!
+    print(await task)
+
+
+asyncio.run(main())
+</code></pre>
+<hr>
+<h3 id="314-comparison-with-the-nodejs-and-libuv-event-loop"><a class="header" href="#314-comparison-with-the-nodejs-and-libuv-event-loop">3.14 Comparison with the Node.js and <code>libuv</code> Event Loop</a></h3>
+<p>If you have used JavaScript / Node.js, here is how Python’s <code>asyncio</code> compares:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Aspect</th><th style="text-align: left">Python <code>asyncio</code></th><th style="text-align: left">Node.js (<code>libuv</code>)</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Loop lifecycle</strong></td><td style="text-align: left">Explicit (<code>asyncio.run()</code> / <code>Runner</code>)</td><td style="text-align: left">Implicit (starts automatically on script launch)</td></tr>
+<tr><td style="text-align: left"><strong>Loop phases</strong></td><td style="text-align: left">1 unified tick: ready queue + expired timers + selector I/O</td><td style="text-align: left">6 distinct phases (<code>timers</code> → <code>pending</code> → <code>idle</code> → <code>poll</code> → <code>check</code> → <code>close</code>), plus <code>nextTick</code> / microtask queues</td></tr>
+<tr><td style="text-align: left"><strong>Async syntax</strong></td><td style="text-align: left"><code>async</code>/<code>await</code> + explicit <code>Task</code>s</td><td style="text-align: left"><code>async</code>/<code>await</code> + <code>Promise</code>s (always eager on creation!)</td></tr>
+<tr><td style="text-align: left"><strong>Default task start</strong></td><td style="text-align: left">Lazy (scheduled on ready queue unless <code>eager_task_factory</code>)</td><td style="text-align: left">Eager (executor function in <code>new Promise(...)</code> runs immediately)</td></tr>
+<tr><td style="text-align: left"><strong>Thread pool</strong></td><td style="text-align: left"><code>ThreadPoolExecutor</code> (<code>to_thread</code> / <code>run_in_executor</code>)</td><td style="text-align: left"><code>libuv</code> thread pool (<code>UV_THREADPOOL_SIZE</code>, default 4) for <code>fs</code>, DNS, crypto</td></tr>
+<tr><td style="text-align: left"><strong>C acceleration</strong></td><td style="text-align: left">Optional (<code>uvloop</code> wraps <code>libuv</code>)</td><td style="text-align: left">Built-in (<code>libuv</code> is the default)</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="4-visual-architecture-one-tick-of-the-asyncio-event-loop"><a class="header" href="#4-visual-architecture-one-tick-of-the-asyncio-event-loop">4. Visual Architecture: One Tick of the <code>asyncio</code> Event Loop</a></h2>
+<pre><code class="language-mermaid">flowchart TD
+    Start["Start of Loop Tick"] --&gt; MoveTimers["Move expired timers from Timer Heap to Ready Queue"]
+    MoveTimers --&gt; RunReady["Run all callbacks currently in Ready Queue (FIFO)"]
+    RunReady --&gt; CheckReady{"Are there new callbacks or stopping?"}
+    CheckReady -- "Yes" --&gt; PollZero["Selector poll with timeout = 0 (non-blocking)"]
+    CheckReady -- "No" --&gt; CalcTimeout["Compute timeout = next timer deadline (or None)"]
+    CalcTimeout --&gt; PollWait["OS Selector blocks until I/O ready or timeout (epoll / kqueue / IOCP)"]
+    PollZero --&gt; EnqueueIO["Enqueue I/O callbacks into Ready Queue"]
+    PollWait --&gt; EnqueueIO
+    EnqueueIO --&gt; Start
+</code></pre>
+<hr>
+<h2 id="5-real-world-backend-example-thread-safe-bridge--loop-lag-monitor--uvloop"><a class="header" href="#5-real-world-backend-example-thread-safe-bridge--loop-lag-monitor--uvloop">5. Real-World Backend Example: Thread-Safe Bridge + Loop Lag Monitor + <code>uvloop</code></a></h2>
+<p>In production AI or web backends, you often run an async server (<code>FastAPI</code>/<code>uvicorn</code> or <code>aiohttp</code>), monitor loop lag, and occasionally receive callbacks from synchronous C/thread libraries.</p>
+<pre><code class="language-python">import asyncio
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+
+def legacy_cpu_or_sync_sdk(payload: str) -&gt; str:
+    """Simulates a blocking third-party SDK call."""
+    time.sleep(0.05)
+    return payload.upper()
+
+
+async def lag_watchdog(threshold_ms: float = 25.0) -&gt; None:
+    """Continuously samples event loop lag."""
+    interval = 0.5
+    while True:
+        t0 = time.perf_counter()
+        await asyncio.sleep(interval)
+        lag_ms = (time.perf_counter() - t0 - interval) * 1000
+        if lag_ms &gt; threshold_ms:
+            print(f"[ALERT] Event loop lag spiked to {lag_ms:.1f} ms")
+
+
+async def main() -&gt; None:
+    loop = asyncio.get_running_loop()
+    loop.set_task_factory(asyncio.eager_task_factory)
+    loop.slow_callback_duration = 0.05
+
+    watchdog = asyncio.create_task(lag_watchdog())
+    try:
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            results = await asyncio.gather(
+                loop.run_in_executor(pool, legacy_cpu_or_sync_sdk, "alpha"),
+                loop.run_in_executor(pool, legacy_cpu_or_sync_sdk, "beta"),
+            )
+            print("Offloaded results:", results)
+    finally:
+        watchdog.cancel()
+        await asyncio.gather(watchdog, return_exceptions=True)
+
+
+if __name__ == "__main__":
+    # On Linux/macOS with uvloop installed:
+    # import uvloop; asyncio.run(main(), loop_factory=uvloop.new_event_loop)
+    asyncio.run(main())
+</code></pre>
+<hr>
+<h2 id="6-common-pitfalls--anti-patterns"><a class="header" href="#6-common-pitfalls--anti-patterns">6. Common Pitfalls &amp; Anti-Patterns</a></h2>
+<ul>
+<li><strong>Calling <code>loop.call_soon</code> from another thread:</strong> Always use <code>loop.call_soon_threadsafe(...)</code> or <code>asyncio.run_coroutine_threadsafe(...)</code>. Calling <code>call_soon</code> across threads will fail to wake a sleeping selector.</li>
+<li><strong>Forgetting <code>await writer.drain()</code> on streams:</strong> Writing in a tight loop without <code>drain()</code> buffers gigabytes in RAM if the peer reads slowly.</li>
+<li><strong>Calling <code>asyncio.run()</code> inside an already-running loop:</strong> Raises <code>RuntimeError: asyncio.run() cannot be called from a running event loop</code>. Use <code>await</code> directly, or offload to a worker thread if integrating sync code.</li>
+<li><strong>Sharing <code>asyncio</code> primitives across loops:</strong> An <code>asyncio.Queue</code> or <code>asyncio.Lock</code> created on Loop A cannot be awaited on Loop B (raises <code>RuntimeError: ... is bound to a different event loop</code>).</li>
+<li><strong>Ignoring slow-callback warnings:</strong> Turning off <code>PYTHONASYNCIODEBUG</code> without fixing the blocking call hides latency spikes that will hit all concurrent users under load.</li>
+</ul>
+<hr>
+<h2 id="7-quick-cheat-sheet"><a class="header" href="#7-quick-cheat-sheet">7. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept / API</th><th style="text-align: left">Purpose</th><th style="text-align: left">Key Rule</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>loop.call_soon(fn, *args)</code></td><td style="text-align: left">Run <code>fn</code> on next tick (ready queue)</td><td style="text-align: left">Same thread only</td></tr>
+<tr><td style="text-align: left"><code>loop.call_later(delay, fn, *args)</code></td><td style="text-align: left">Run <code>fn</code> after <code>delay</code> seconds</td><td style="text-align: left">Uses <code>loop.time()</code> monotonic clock</td></tr>
+<tr><td style="text-align: left"><code>loop.call_soon_threadsafe(fn, *args)</code></td><td style="text-align: left">Schedule <code>fn</code> from another thread</td><td style="text-align: left">Wakes selector via self-pipe</td></tr>
+<tr><td style="text-align: left"><code>asyncio.open_connection</code> / <code>start_server</code></td><td style="text-align: left">High-level TCP streams</td><td style="text-align: left">Always pair <code>writer.write()</code> with <code>await writer.drain()</code></td></tr>
+<tr><td style="text-align: left"><code>asyncio.to_thread(fn, *args)</code></td><td style="text-align: left">Offload blocking call to thread pool</td><td style="text-align: left">Python 3.9+; uses default <code>ThreadPoolExecutor</code></td></tr>
+<tr><td style="text-align: left"><code>asyncio.Runner(loop_factory=...)</code></td><td style="text-align: left">Reuse one loop across multiple <code>.run()</code> calls</td><td style="text-align: left">Python 3.11+ (including <code>loop_factory</code>); <code>asyncio.run(loop_factory=...)</code> in 3.12+</td></tr>
+<tr><td style="text-align: left"><code>asyncio.eager_task_factory</code></td><td style="text-align: left">Run new <code>Task</code>s immediately until first suspend</td><td style="text-align: left">Python 3.12+; reduces overhead for fast paths</td></tr>
+<tr><td style="text-align: left"><code>PYTHONASYNCIODEBUG=1</code></td><td style="text-align: left">Detect slow callbacks &amp; unawaited coroutines</td><td style="text-align: left">Default threshold: <code>0.1s</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="8-practice-exercises"><a class="header" href="#8-practice-exercises">8. Practice Exercises</a></h2>
+<ol>
+<li><strong>Ready Queue vs. Timers:</strong> Write a script using <code>loop.call_soon</code>, <code>loop.call_later(0, ...)</code>, and <code>loop.call_at(loop.time() + 0.05, ...)</code> and predict the exact print order before running it.</li>
+<li><strong>Thread-to-Loop Bridge:</strong> Spawn a <code>threading.Thread</code> that pushes 5 numbers into an <code>asyncio.Queue</code> using <code>loop.call_soon_threadsafe(queue.put_nowait, n)</code> and <code>None</code> as a sentinel, while an async consumer prints them.</li>
+<li><strong>Lag Detector Test:</strong> Run <code>lag_watchdog()</code> alongside a task that calls <code>time.sleep(0.3)</code> directly, then fix it using <code>asyncio.to_thread(time.sleep, 0.3)</code> and observe the lag drop to ~0 ms.</li>
+<li><strong>TCP Line Echo:</strong> Extend the <code>start_server</code> example so it counts how many lines each client sent and replies <code>"BYE &lt;count&gt;\n"</code> when the client sends <code>"QUIT\n"</code>.</li>
+</ol>
+<hr>
+<h2 id="9-mastery-checkpoint"><a class="header" href="#9-mastery-checkpoint">9. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 8, make sure you can answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I explain what happens in one tick of the <code>asyncio</code> event loop (ready queue, timer heap, OS selector)?</li>
+<li><input disabled="" type="checkbox"> Do I know why <code>epoll</code> / <code>kqueue</code> / IOCP scale to tens of thousands of connections while <code>select</code> does not?</li>
+<li><input disabled="" type="checkbox"> Can I trace how <code>await future</code> suspends a <code>Task</code> via <code>send()</code>, attaches <code>add_done_callback</code>, and resumes on <code>set_result()</code>?</li>
+<li><input disabled="" type="checkbox"> Do I know when to use Streams (<code>open_connection</code>, <code>start_server</code>) vs. Transports &amp; Protocols?</li>
+<li><input disabled="" type="checkbox"> Can I safely wake an event loop from another thread using <code>call_soon_threadsafe</code>?</li>
+<li><input disabled="" type="checkbox"> Can I detect blocking calls using <code>PYTHONASYNCIODEBUG=1</code>, <code>slow_callback_duration</code>, and a loop lag monitor?</li>
+<li><input disabled="" type="checkbox"> Do I know how to configure <code>uvloop</code> with <code>loop_factory</code>, reuse loops with <code>asyncio.Runner</code>, and enable <code>asyncio.eager_task_factory</code>?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch08-advanced-async-patterns.html">Chapter 8: Advanced Async Patterns →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-04-concurrency-parallelism-asyncio/ch06-coroutines-and-asyncio-fundamentals.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-04-concurrency-parallelism-asyncio/ch08-advanced-async-patterns.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-04-concurrency-parallelism-asyncio/ch06-coroutines-and-asyncio-fundamentals.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-04-concurrency-parallelism-asyncio/ch08-advanced-async-patterns.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

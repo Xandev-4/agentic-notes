@@ -1,0 +1,855 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 2: OOP Principles in Python - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-2-oop-principles-in-python"><a class="header" href="#chapter-2-oop-principles-in-python">Chapter 2: OOP Principles in Python</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch01-oop-fundamentals.html">← Chapter 1: OOP Fundamentals</a> | <a href="./README.html">Phase 2 Home</a> | <a href="./ch03-the-python-data-model.html">Chapter 3: The Python Data Model →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>In Chapter 1, you learned how to build individual classes—your blueprints for objects. Now imagine you are designing an entire software system: an e-commerce platform with <code>User</code>, <code>AdminUser</code>, <code>GuestUser</code>, <code>CreditCardPayment</code>, <code>PayPalPayment</code>, and <code>ShoppingCart</code>. If you copy-paste shared logic into every class, your codebase becomes a fragile tangle.</p>
+<p>This chapter covers the <strong>core principles of Object-Oriented Programming</strong> and how Python puts its own idiomatic spin on them. While languages like Java or C++ enforce rigid interfaces and strict access modifiers, Python favors <strong>flexibility, trust, and duck typing</strong>—backed up by powerful tools like <code>super()</code>, C3 Method Resolution Order (MRO), <code>abc.ABC</code>, <code>typing.Protocol</code>, and composition.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong>OOP Fundamentals</strong> (<a href="./ch01-oop-fundamentals.html">Chapter 1</a>) — classes, instances, <code>self</code>, <code>__init__</code>, <code>@property</code>, <code>_protected</code> / <code>__mangled</code> naming, and <code>__repr__</code>.</li>
+<li><strong>Functions and arguments</strong> (<a href="../phase-01-programming-fundamentals/ch10-functions.html">Phase 1, Chapter 10</a>) — <code>*args</code> and <code>**kwargs</code> forwarding.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-encapsulation"><a class="header" href="#31-encapsulation">3.1 Encapsulation</a></h3>
+<p><strong>Everyday Analogy:</strong> Think of a <strong>coffee machine</strong>. Inside, there’s a high-pressure boiler, a water pump, and heating coils. You don’t manually wire the heating coil to make an espresso—you press the <strong>“Brew”</strong> button on the outside. The machine <strong>encapsulates</strong> its messy internal parts behind a safe, simple control panel.</p>
+<p><strong>Technical Definition:</strong>
+<strong>Encapsulation</strong> is bundling an object’s data (state) and the methods that manipulate it together, while hiding internal implementation details behind a clean public interface.</p>
+<ul>
+<li>In Python, we use <code>@property</code> (for validation) and <code>_protected</code> naming conventions rather than strict <code>private</code> keywords.</li>
+<li>Benefits: Prevents callers from putting an object into an invalid state and lets you change internal storage later without breaking callers.</li>
+</ul>
+<pre><code class="language-python">class Thermostat:
+    def __init__(self, target_c: float = 21.0) -&gt; None:
+        self._target_c = target_c  # Internal state
+
+    @property
+    def target_c(self) -&gt; float:
+        return self._target_c
+
+    def set_temperature(self, value: float) -&gt; None:
+        if not 10.0 &lt;= value &lt;= 32.0:
+            raise ValueError("Safe thermostat range is 10°C to 32°C")
+        self._target_c = value
+</code></pre>
+<hr>
+<h3 id="32-abstraction"><a class="header" href="#32-abstraction">3.2 Abstraction</a></h3>
+<p><strong>Everyday Analogy:</strong> Think of a <strong>TV remote control</strong>. You press the <strong>Volume Up</strong> button and the TV gets louder. You don’t need to know whether the TV uses infrared LEDs, Bluetooth, or internal DSP chips—the remote <strong>abstracts away</strong> the complexity and exposes only <em>what</em> it does, not <em>how</em>.</p>
+<p><strong>Technical Definition:</strong>
+<strong>Abstraction</strong> means exposing only essential, high-level operations to the user while hiding complex underlying mechanics.</p>
+<ul>
+<li>Encapsulation is <em>hiding the internal state/wiring</em>; Abstraction is <em>providing a simplified conceptual model</em> (e.g., <code>payment_gateway.charge(amount)</code> instead of 40 lines of HTTP signing and TLS retries).</li>
+</ul>
+<hr>
+<h3 id="33-inheritance-and-super"><a class="header" href="#33-inheritance-and-super">3.3 Inheritance and <code>super()</code></a></h3>
+<p><strong>Everyday Analogy:</strong> In a <strong>family tree</strong>, a child inherits traits from a parent—like eye color or last name—without having to re-invent them, while also developing their own unique skills.</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong>Inheritance</strong> allows a <strong>child class</strong> (subclass) to reuse and extend attributes and methods from a <strong>parent class</strong> (base/superclass) using <code>class Child(Parent):</code>.</li>
+<li><strong><code>super()</code></strong> returns a temporary proxy object that delegates method calls to the next class in the <strong>Method Resolution Order (MRO)</strong>—usually the parent class—so you don’t hardcode <code>Parent.__init__(self, ...)</code> by name.</li>
+<li>Check relationships with <code>issubclass(Child, Parent)</code> and <code>isinstance(obj, Parent)</code>.</li>
+</ul>
+<pre><code class="language-python">class Animal:
+    def __init__(self, name: str) -&gt; None:
+        self.name = name
+
+    def speak(self) -&gt; str:
+        return "..."
+
+class Dog(Animal):
+    def __init__(self, name: str, breed: str) -&gt; None:
+        super().__init__(name)  # Delegates name setup to Animal.__init__
+        self.breed = breed
+
+    def bark(self) -&gt; str:
+        return f"{self.name} says Woof!"
+
+rex = Dog("Rex", "Labrador")
+print(rex.bark())                  # Rex says Woof!
+print(isinstance(rex, Animal))     # True
+print(issubclass(Dog, Animal))     # True
+</code></pre>
+<hr>
+<h3 id="34-method-overriding"><a class="header" href="#34-method-overriding">3.4 Method Overriding</a></h3>
+<p><strong>Everyday Analogy:</strong> A general <strong>“Employee”</strong> handbook says <code>calculate_bonus()</code> returns 5% of salary. For a <strong>“SalesManager”</strong>, the company overrides that rule with a specialized formula that includes commission.</p>
+<p><strong>Technical Definition:</strong>
+<strong>Method overriding</strong> occurs when a subclass defines a method with the <strong>exact same name</strong> as a method in its parent class, replacing (or extending via <code>super()</code>) the parent’s behavior.</p>
+<pre><code class="language-python">class Notification:
+    def send(self, message: str) -&gt; str:
+        return f"[Generic] {message}"
+
+class EmailNotification(Notification):
+    def send(self, message: str) -&gt; str:
+        base = super().send(message)  # Optionally reuse parent logic
+        return f"EMAIL -&gt; {base}"
+
+n = EmailNotification()
+print(n.send("Welcome!"))  # EMAIL -&gt; [Generic] Welcome!
+</code></pre>
+<hr>
+<h3 id="35-polymorphism-and-duck-typing"><a class="header" href="#35-polymorphism-and-duck-typing">3.5 Polymorphism and Duck Typing</a></h3>
+<p><strong>Everyday Analogy:</strong> Think of a <strong>universal power outlet</strong> or a <strong>Play button</strong>. Whether you plug in a lamp, a toaster, or a laptop charger, the outlet works the same way. Or as the famous saying goes:</p>
+<blockquote>
+<p><em>“If it walks like a duck and quacks like a duck, then it must be a duck.”</em></p>
+</blockquote>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong>Polymorphism</strong> (“many forms”) means different classes can be used interchangeably through the same interface (e.g., calling <code>.area()</code> on <code>Circle</code>, <code>Rectangle</code>, or <code>Triangle</code>).</li>
+<li><strong>Duck Typing</strong> is Python’s dynamic style of polymorphism: Python doesn’t care <em>what class</em> an object inherits from—it only cares whether the object <strong>has the required method or attribute</strong> at runtime.</li>
+</ul>
+<pre><code class="language-python">class FileLogger:
+    def write(self, msg: str) -&gt; None:
+        print(f"Writing to file: {msg}")
+
+class MemoryLogger:
+    def __init__(self) -&gt; None:
+        self.logs: list[str] = []
+
+    def write(self, msg: str) -&gt; None:
+        self.logs.append(msg)
+
+def process_order(logger) -&gt; None:
+    # Works with ANY object that has a .write(msg) method!
+    logger.write("Order #101 processed")
+
+process_order(FileLogger())
+process_order(MemoryLogger())
+</code></pre>
+<hr>
+<h3 id="36-multiple-inheritance"><a class="header" href="#36-multiple-inheritance">3.6 Multiple Inheritance</a></h3>
+<p><strong>Everyday Analogy:</strong> A <strong>smartphone</strong> is both a <strong>Phone</strong> (can make calls) and a <strong>Camera</strong> (can take photos). It inherits capabilities from <em>two</em> parents at once.</p>
+<p><strong>Technical Definition:</strong>
+Python supports <strong>multiple inheritance</strong>, where a class lists more than one parent: <code>class SmartPhone(Phone, Camera):</code>.
+While powerful, multiple inheritance introduces a classic question when two parents share a common ancestor (the <strong>Diamond Problem</strong>): <em>If both <code>B</code> and <code>C</code> inherit from <code>A</code>, and <code>D</code> inherits from <code>(B, C)</code>, which <code>greet()</code> method does <code>D().greet()</code> call?</em></p>
+<hr>
+<h3 id="37-the-method-resolution-order-mro-and-c3-linearization"><a class="header" href="#37-the-method-resolution-order-mro-and-c3-linearization">3.7 The Method Resolution Order (MRO) and C3 Linearization</a></h3>
+<p><strong>Everyday Analogy:</strong> Imagine asking your parents for permission. You check Mom (<code>B</code>) first, then Dad (<code>C</code>), and only if neither has an answer do you ask Grandparent (<code>A</code>)—never asking Grandparent <em>before</em> Dad has had a chance!</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong>Method Resolution Order (MRO)</strong> is the exact, deterministic list of classes Python searches when looking up a method or attribute. You can inspect it anytime with <code>MyClass.__mro__</code> or <code>MyClass.mro()</code>.</li>
+<li>Python uses the <strong>C3 Linearization</strong> algorithm to compute the MRO. C3 guarantees two crucial rules:
+<ol>
+<li><strong>Local precedence:</strong> Subclasses always appear before their parents, and parents appear in the order listed (<code>class D(B, C)</code> checks <code>B</code> before <code>C</code>).</li>
+<li><strong>Monotonicity:</strong> If class <code>X</code> precedes <code>Y</code> in one class’s MRO, <code>X</code> will never suddenly appear <em>after</em> <code>Y</code> in a subclass’s MRO (if an inheritance hierarchy violates this, Python raises <code>TypeError: Cannot create a consistent method resolution order</code>).</li>
+</ol>
+</li>
+</ul>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong>
+How does C3 linearization compute <code>L[D]</code> for <code>class D(B, C)</code>?
+<code>L[D] = [D] + merge(L[B], L[C], [B, C])</code>
+In the <code>merge</code> step, Python picks the <strong>first head</strong> of a list that does <strong>not</strong> appear in the <em>tail</em> (any position after index 0) of any other list, removes it from all lists, and repeats.
+For the diamond <code>A</code> (root), <code>B(A)</code>, <code>C(A)</code>, <code>D(B, C)</code>:</p>
+<ul>
+<li><code>L[A] = [A, object]</code></li>
+<li><code>L[B] = [B, A, object]</code></li>
+<li><code>L[C] = [C, A, object]</code></li>
+<li><code>L[D] = [D] + merge([B, A, object], [C, A, object], [B, C])</code>
+<ul>
+<li><code>B</code> is not in any tail → pick <code>B</code></li>
+<li><code>A</code> <em>is</em> in the tail of <code>[C, A, object]</code> → skip <code>A</code>, check next list: <code>C</code> is not in any tail → pick <code>C</code></li>
+<li>Now <code>A</code> is safe → pick <code>A</code>, then <code>object</code>.</li>
+</ul>
+</li>
+<li>Final MRO: <strong><code>[D, B, C, A, object]</code></strong>!</li>
+</ul>
+</blockquote>
+<hr>
+<h3 id="38-cooperative-multiple-inheritance"><a class="header" href="#38-cooperative-multiple-inheritance">3.8 Cooperative Multiple Inheritance</a></h3>
+<p><strong>Everyday Analogy:</strong> Imagine a <strong>relay race</strong> where every runner passes the baton to the next runner in line (<code>super()</code>). If one runner drops the baton (hardcodes <code>Parent.method(self)</code> or forgets <code>super()</code>), the rest of the team never gets to run!</p>
+<p><strong>Technical Definition:</strong>
+In <strong>cooperative multiple inheritance</strong>, every class in the hierarchy calls <code>super().method(...)</code> (often forwarding <code>*args, **kwargs</code>). Because <code>super()</code> follows the <strong>MRO</strong>—not just a single hardcoded parent—each class in the diamond runs <strong>exactly once</strong> in MRO order.</p>
+<pre><code class="language-python">class Base:
+    def setup(self) -&gt; None:
+        print("Base.setup")
+
+class Left(Base):
+    def setup(self) -&gt; None:
+        print("Left.setup")
+        super().setup()
+
+class Right(Base):
+    def setup(self) -&gt; None:
+        print("Right.setup")
+        super().setup()
+
+class Child(Left, Right):
+    def setup(self) -&gt; None:
+        print("Child.setup")
+        super().setup()
+
+Child().setup()
+# Output (follows MRO: Child -&gt; Left -&gt; Right -&gt; Base):
+# Child.setup
+# Left.setup
+# Right.setup
+# Base.setup
+</code></pre>
+<hr>
+<h3 id="39-mixins"><a class="header" href="#39-mixins">3.9 Mixins</a></h3>
+<p><strong>Everyday Analogy:</strong> Think of <strong>ice cream toppings</strong> (sprinkles, hot fudge, whipped cream). You don’t have a standalone bowl of “sprinkles” as a meal—you <em>mix them in</em> to add a specific capability to an existing flavor.</p>
+<p><strong>Technical Definition:</strong>
+A <strong>Mixin</strong> is a small, focused class designed <strong>only</strong> to be combined via multiple inheritance to add a single reusable capability (e.g., <code>JsonSerializableMixin</code>, <code>TimestampMixin</code>, <code>LoggingMixin</code>).</p>
+<ul>
+<li>Mixins are <strong>not</strong> meant to be instantiated on their own.</li>
+<li>By convention, their names end with <code>Mixin</code> and they are placed <strong>to the left</strong> of the main base class: <code>class User(JsonMixin, BaseModel):</code>.</li>
+</ul>
+<pre><code class="language-python">import json
+
+class JsonMixin:
+    def to_json(self) -&gt; str:
+        return json.dumps(self.__dict__)
+
+class BaseModel:
+    pass
+
+class Product(JsonMixin, BaseModel):
+    def __init__(self, name: str, price: float) -&gt; None:
+        self.name = name
+        self.price = price
+
+p = Product("Keyboard", 79.99)
+print(p.to_json())  # {"name": "Keyboard", "price": 79.99}
+</code></pre>
+<hr>
+<h3 id="310-abstract-base-classes-abcabc-abstractmethod"><a class="header" href="#310-abstract-base-classes-abcabc-abstractmethod">3.10 Abstract Base Classes (<code>abc.ABC</code>, <code>abstractmethod</code>)</a></h3>
+<p><strong>Everyday Analogy:</strong> A <strong>franchise contract</strong> from a coffee chain says: <em>“Every store MUST have a <code>brew_coffee()</code> counter and a <code>process_payment()</code> register. You cannot open a store until you implement both!”</em></p>
+<p><strong>Technical Definition:</strong>
+An <strong>Abstract Base Class (ABC)</strong> defines a formal contract that subclasses <strong>must</strong> fulfill.</p>
+<ul>
+<li>Inherit from <code>abc.ABC</code> and decorate required methods with <code>@abstractmethod</code>.</li>
+<li>You <strong>cannot instantiate</strong> an ABC directly (or any subclass that forgets to implement all <code>@abstractmethod</code>s)—Python raises <code>TypeError</code> at instantiation time.</li>
+</ul>
+<pre><code class="language-python">from abc import ABC, abstractmethod
+
+class PaymentProcessor(ABC):
+    @abstractmethod
+    def charge(self, amount: float) -&gt; bool:
+        """Process a payment and return True on success."""
+        ...  # Ellipsis: a valid empty-body placeholder just like pass
+
+class StripeProcessor(PaymentProcessor):
+    def charge(self, amount: float) -&gt; bool:
+        print(f"Charging ${amount:.2f} via Stripe")
+        return True
+
+# PaymentProcessor()  # TypeError: Can't instantiate abstract class PaymentProcessor
+s = StripeProcessor()
+s.charge(29.99)
+</code></pre>
+<hr>
+<h3 id="311-protocols-and-structural-subtyping-introduction"><a class="header" href="#311-protocols-and-structural-subtyping-introduction">3.11 Protocols and Structural Subtyping Introduction</a></h3>
+<p><strong>Everyday Analogy:</strong></p>
+<ul>
+<li><strong>ABC (Nominal Subtyping)</strong> is like a <strong>club membership card</strong>: you only get in if you explicitly signed up (<code>class Foo(MyABC):</code>).</li>
+<li><strong>Protocol (Structural Subtyping)</strong> is like a <strong>dress code</strong>: <em>“We don’t care which club you belong to—if you’re wearing a suit and tie (have <code>.read()</code> and <code>.close()</code>), you’re in!”</em></li>
+</ul>
+<p><strong>Technical Definition:</strong>
+<code>typing.Protocol</code> (Python 3.8+) brings <strong>static duck typing</strong> to type checkers (like <code>mypy</code> and <code>pyright</code>).</p>
+<ul>
+<li>Any class that implements the methods/attributes listed in a <code>Protocol</code> automatically satisfies it—<strong>without needing to inherit from it</strong>!</li>
+<li>Add <code>@runtime_checkable</code> if you also want <code>isinstance(obj, MyProtocol)</code> to work at runtime (checks method presence, not signatures).</li>
+</ul>
+<pre><code class="language-python">from typing import Protocol
+
+class Printable(Protocol):
+    def render(self) -&gt; str: ...  # Ellipsis: valid empty-body placeholder just like pass
+
+class Invoice:  # Notice: does NOT inherit from Printable!
+    def render(self) -&gt; str:
+        return "Invoice #42: $100.00"
+
+def print_document(doc: Printable) -&gt; None:
+    print(doc.render())
+
+print_document(Invoice())  # Type-checks cleanly AND runs!
+</code></pre>
+<hr>
+<h3 id="312-composition-vs-inheritance"><a class="header" href="#312-composition-vs-inheritance">3.12 Composition vs. Inheritance</a></h3>
+<p><strong>Everyday Analogy:</strong></p>
+<ul>
+<li><strong>Inheritance (“is-a”):</strong> A <code>SportsCar</code> <strong>is a</strong> <code>Car</code>.</li>
+<li><strong>Composition (“has-a”):</strong> A <code>Car</code> <strong>has an</strong> <code>Engine</code>, <strong>has</strong> <code>Wheels</code>, and <strong>has a</strong> <code>Transmission</code>. You can swap out a <code>GasEngine</code> for an <code>ElectricEngine</code> without rewriting the <code>Car</code>!</li>
+</ul>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong>Inheritance</strong> creates tight coupling: changes in a parent class can unexpectedly break subclasses (the <em>fragile base class</em> problem).</li>
+<li><strong>Composition</strong> builds complex objects by storing instances of other helper classes as attributes and delegating work to them.</li>
+<li><strong>Golden rule of OOP design:</strong> <em>“Favor composition over inheritance.”</em> Use inheritance for true “is-a” specializations; use composition for “has-a” capabilities and swappable strategies.</li>
+</ul>
+<pre><code class="language-python">class Engine:
+    def start(self) -&gt; str:
+        return "Engine purring..."
+
+class Car:
+    def __init__(self, engine: Engine) -&gt; None:
+        self.engine = engine  # Composition: Car HAS-A Engine
+
+    def drive(self) -&gt; str:
+        return f"{self.engine.start()} Moving forward!"
+
+my_car = Car(Engine())
+print(my_car.drive())
+</code></pre>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph Inh["Inheritance ('is-a')"]
+        ECar["ElectricCar"] --&gt;|"is-a (inherits from)"| BaseCar["Car"]
+    end
+
+    subgraph Comp["Composition ('has-a')"]
+        CompCar["Car"] --&gt;|"has-a"| Eng["Engine"]
+        CompCar --&gt;|"has-a"| Bat["Battery"]
+    end
+</code></pre>
+<hr>
+<h3 id="313-aggregation-and-association"><a class="header" href="#313-aggregation-and-association">3.13 Aggregation and Association</a></h3>
+<p><strong>Everyday Analogy:</strong> Think about relationships between objects and their lifetimes:</p>
+<ul>
+<li><strong>Association (“uses-a”):</strong> A <code>Doctor</code> treats a <code>Patient</code>. Both exist completely independently; neither owns the other.</li>
+<li><strong>Aggregation (“has-a”, weak ownership):</strong> A <code>Playlist</code> contains <code>Song</code>s. If you delete the <code>Playlist</code>, the <code>Song</code>s still exist in your music library.</li>
+<li><strong>Composition (“owns-a”, strong ownership):</strong> A <code>House</code> contains <code>Room</code>s. If you demolish the <code>House</code>, the <code>Room</code>s cease to exist too.</li>
+</ul>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong>Association:</strong> A general link where one object interacts with or references another (e.g., passing an object to a method).</li>
+<li><strong>Aggregation:</strong> A “has-a” relationship where the contained objects are created <em>outside</em> the container and can outlive it (e.g., <code>Team(players=[p1, p2])</code>).</li>
+<li><strong>Composition:</strong> A strict “part-of” relationship where the container creates and exclusively owns the lifetime of its parts.</li>
+</ul>
+<hr>
+<h3 id="314-operator-overloading-through-dunder-methods-in-practice"><a class="header" href="#314-operator-overloading-through-dunder-methods-in-practice">3.14 Operator Overloading Through Dunder Methods in Practice</a></h3>
+<p><strong>Everyday Analogy:</strong> When you write <code>a + b</code> for numbers, Python adds them; for strings, it joins them. <strong>Operator overloading</strong> lets <em>your</em> custom classes (like <code>Money</code>, <code>Vector</code>, or <code>Matrix</code>) use <code>+</code>, <code>-</code>, <code>==</code>, <code>&lt;</code>, and <code>len()</code> naturally too!</p>
+<p><strong>Technical Definition:</strong>
+Python maps built-in operators to special <strong>dunder (double-underscore)</strong> methods:</p>
+<ul>
+<li><code>+</code> → <code>__add__(self, other)</code></li>
+<li><code>==</code> → <code>__eq__(self, other)</code></li>
+<li><code>&lt;</code> → <code>__lt__(self, other)</code></li>
+<li><code>len(obj)</code> → <code>__len__(self)</code></li>
+<li>If your <code>__add__</code> doesn’t recognize the type of <code>other</code>, return <strong><code>NotImplemented</code></strong> (not <code>raise TypeError</code>) so Python can try <code>other.__radd__(self)</code>! <em>(Note: <code>NotImplemented</code> is a special <strong>return value</strong> for unsupported operations, whereas <code>NotImplementedError</code> is an <strong>exception</strong> you <code>raise</code>.)</em></li>
+</ul>
+<pre><code class="language-python">class Money:
+    def __init__(self, amount: int, currency: str = "USD") -&gt; None:
+        self.amount = amount  # Stored in cents!
+        self.currency = currency
+
+    def __add__(self, other: object) -&gt; "Money":
+        if not isinstance(other, Money):
+            return NotImplemented
+        if self.currency != other.currency:
+            raise ValueError("Cannot add different currencies")
+        return Money(self.amount + other.amount, self.currency)
+
+    def __eq__(self, other: object) -&gt; bool:
+        if not isinstance(other, Money):
+            return NotImplemented
+        return self.amount == other.amount and self.currency == other.currency
+
+    def __repr__(self) -&gt; str:
+        return f"Money({self.amount / 100:.2f} {self.currency})"
+
+m1 = Money(500)
+m2 = Money(250)
+print(m1 + m2)        # Money(7.50 USD)
+print(m1 == Money(500))  # True
+</code></pre>
+<hr>
+<h3 id="315-liskov-substitution-awareness-lsp"><a class="header" href="#315-liskov-substitution-awareness-lsp">3.15 Liskov Substitution Awareness (LSP)</a></h3>
+<p><strong>Everyday Analogy:</strong> If a recipe calls for <strong>“a Bird that can fly”</strong>, and you hand it a <strong>Penguin</strong> (which technically <em>is a</em> Bird, but crashes with <code>NotImplementedError("Penguins can't fly!")</code> when <code>.fly()</code> is called), your substitution broke the kitchen! <em>(Remember: <code>NotImplementedError</code> is an <strong>exception</strong> you <code>raise</code>, unlike <code>NotImplemented</code>, which is a special <strong>return value</strong>.)</em></p>
+<p><strong>Technical Definition:</strong>
+The <strong>Liskov Substitution Principle (LSP)</strong>—the “L” in SOLID—states:</p>
+<blockquote>
+<p><em>If <code>S</code> is a subtype of <code>T</code>, you should be able to replace any <code>T</code> with an <code>S</code> without breaking the program’s correctness or expectations.</em></p>
+</blockquote>
+<ul>
+<li>Classic Python violation: <code>Square(Rectangle)</code> where setting <code>square.width = 5</code> secretly mutates <code>height</code> too, breaking code that expects <code>rect.width</code> and <code>rect.height</code> to be independent.</li>
+<li><strong>Rule of thumb:</strong> Never strengthen preconditions or weaken postconditions (don’t be pickier about inputs or deliver less than the parent promised), or raise unexpected exceptions in an overridden method.</li>
+</ul>
+<hr>
+<h3 id="316-interfaces-by-convention"><a class="header" href="#316-interfaces-by-convention">3.16 Interfaces by Convention</a></h3>
+<p><strong>Everyday Analogy:</strong> Before formal <code>ABC</code>s or <code>Protocol</code>s existed in Python, developers agreed on simple <strong>handshake rules</strong>: <em>“If you want your object to work with <code>for</code> loops, give it <code>__iter__</code> and <code>__next__</code>. If you want it to be file-like, give it <code>.read()</code> and <code>.close()</code>.”</em></p>
+<p><strong>Technical Definition:</strong>
+<strong>Interfaces by convention</strong> (informal interfaces) are undocumented or docstring-documented expectations that a class implements certain methods without inheriting from a shared base class or <code>Protocol</code>.</p>
+<ul>
+<li>Much of Python’s standard library (<code>json</code>, <code>pickle</code>, file-like objects with <code>.read()</code>/<code>.write()</code>) relies on informal interfaces.</li>
+<li>In modern Python (3.13/3.14), <code>typing.Protocol</code> formalizes these informal interfaces so static type checkers can verify them automatically.</li>
+</ul>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>When <code>D</code> inherits from <code>B</code> and <code>C</code>, and both inherit from <code>A</code> (the Diamond Problem), C3 Linearization flattens the graph into a single linear search path:</p>
+<pre><code class="language-mermaid">flowchart TD
+    D["Class D (Child)"] --&gt;|"inherits from"| B["Class B (Left)"]
+    D --&gt;|"inherits from"| C["Class C (Right)"]
+    B --&gt;|"inherits from"| A["Class A (Base)"]
+    C --&gt;|"inherits from"| A
+    A --&gt;|"inherits from"| OBJ["object (Root)"]
+
+    MRO["Lookup Order (C3 MRO): D -&gt; B -&gt; C -&gt; A -&gt; object"]
+</code></pre>
+<p>Notice why <code>D -&gt; B -&gt; C -&gt; A -&gt; object</code> is so clever:</p>
+<ol>
+<li><code>B</code> is checked before <code>C</code> (left-to-right order).</li>
+<li><code>A</code> is <strong>not</strong> checked immediately after <code>B</code>—<code>C</code> gets its turn first, so <code>A</code> only runs <strong>once</strong> at the end!</li>
+<li>Every <code>super()</code> call inside <code>D</code>, <code>B</code>, or <code>C</code> simply steps one node forward along that exact MRO list.</li>
+</ol>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<p>Let’s bring <strong>ABC</strong>, <strong>Protocol</strong>, <strong>Composition</strong>, <strong>Mixins</strong>, and <strong>LSP</strong> together in a clean <strong>Notification Service</strong>.</p>
+<pre><code class="language-python">from abc import ABC, abstractmethod
+from typing import Protocol
+
+
+class TimestampMixin:
+    def format_with_tag(self, text: str) -&gt; str:
+        return f"[2026-12-11] {text}"
+
+
+class Transport(Protocol):
+    """Structural interface: any object with .deliver(recipient, body) works."""
+    def deliver(self, recipient: str, body: str) -&gt; None: ...  # Placeholder body (same as pass)
+
+
+class ConsoleTransport:  # No inheritance from Transport!
+    def deliver(self, recipient: str, body: str) -&gt; None:
+        print(f"To {recipient}: {body}")
+
+
+class Notifier(ABC):
+    def __init__(self, transport: Transport) -&gt; None:
+        self.transport = transport  # Composition: Notifier HAS-A Transport
+
+    @abstractmethod
+    def format_message(self, text: str) -&gt; str: ...
+
+    def notify(self, recipient: str, text: str) -&gt; None:
+        formatted = self.format_message(text)
+        self.transport.deliver(recipient, formatted)
+
+
+class AlertNotifier(TimestampMixin, Notifier):
+    def format_message(self, text: str) -&gt; str:
+        return self.format_with_tag(f"ALERT: {text}")
+
+
+# Usage:
+notifier = AlertNotifier(transport=ConsoleTransport())
+notifier.notify("ops@example.com", "CPU usage above 90%")
+# Output: To ops@example.com: [2026-12-11] ALERT: CPU usage above 90%
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li>
+<p><strong>Calling <code>Parent.__init__(self)</code> instead of <code>super().__init__()</code>:</strong>
+Hardcoding the parent name breaks cooperative multiple inheritance and can cause <code>Base.__init__</code> to run twice in a diamond. Always use <code>super()</code>.</p>
+</li>
+<li>
+<p><strong>Overusing inheritance when composition is cleaner:</strong>
+Making <code>class ShoppingCart(list):</code> inherits <em>every</em> list method (<code>sort</code>, <code>reverse</code>, <code>clear</code>) whether you want it or not. Instead, make <code>ShoppingCart</code> <strong>have</strong> a <code>self._items: list[Item] = []</code> (composition).</p>
+</li>
+<li>
+<p><strong>Returning <code>False</code> (or raising <code>TypeError</code>) instead of <code>NotImplemented</code> in <code>__add__</code> / <code>__eq__</code>:</strong></p>
+<pre><code class="language-python">def __eq__(self, other):
+    if not isinstance(other, Money):
+        return False  # Slightly rude—prevents other.__eq__ from running!
+</code></pre>
+<p><strong>Fix:</strong> Return <code>NotImplemented</code> (the special <strong>return value</strong>, <em>not</em> the <code>NotImplementedError</code> <strong>exception</strong>) when <code>other</code> is an unknown type; Python automatically falls back to <code>other</code>’s reflected method or <code>False</code> for <code>==</code>.</p>
+</li>
+<li>
+<p><strong>Violating Liskov Substitution in subclasses:</strong>
+If a parent method returns <code>list[str]</code>, don’t override it to return <code>None</code> or raise <code>NotImplementedError</code>.</p>
+</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>Django Class-Based Views (CBVs):</strong> Heavily use Mixins (<code>LoginRequiredMixin</code>, <code>PermissionRequiredMixin</code>) + C3 MRO (<code>class ProfileView(LoginRequiredMixin, DetailView):</code>).</li>
+<li><strong>FastAPI / Pydantic / Typing:</strong> Uses <code>Protocol</code> for dependency injection and testing mocks without forcing test doubles to inherit from production base classes.</li>
+<li><strong>Scientific &amp; Financial Python (<code>numpy</code>, <code>decimal</code>, <code>pathlib</code>):</strong> Operator overloading (<code>Path("src") / "main.py"</code>, <code>vector_a + vector_b</code>) makes domain code read like natural math.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Principle / Tool</th><th style="text-align: left">Key Idea</th><th style="text-align: left">Python Idiom / Syntax</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Encapsulation</td><td style="text-align: left">Hide state behind clean methods</td><td style="text-align: left"><code>_attr</code> + <code>@property</code></td></tr>
+<tr><td style="text-align: left">Abstraction</td><td style="text-align: left">Expose <em>what</em>, hide <em>how</em></td><td style="text-align: left">Clean public methods / <code>ABC</code></td></tr>
+<tr><td style="text-align: left">Inheritance</td><td style="text-align: left">“Is-a” reuse &amp; extension</td><td style="text-align: left"><code>class Dog(Animal):</code> + <code>super()</code></td></tr>
+<tr><td style="text-align: left">Method Overriding</td><td style="text-align: left">Replace/extend parent method</td><td style="text-align: left">Redefine method in child</td></tr>
+<tr><td style="text-align: left">Duck Typing</td><td style="text-align: left">Care about behavior, not class</td><td style="text-align: left">Call <code>obj.method()</code> directly</td></tr>
+<tr><td style="text-align: left">MRO / C3</td><td style="text-align: left">Deterministic lookup order</td><td style="text-align: left"><code>Cls.__mro__</code> / <code>Cls.mro()</code></td></tr>
+<tr><td style="text-align: left">Mixin</td><td style="text-align: left">Small reusable capability</td><td style="text-align: left"><code>class User(JsonMixin, Base):</code></td></tr>
+<tr><td style="text-align: left">ABC</td><td style="text-align: left">Enforce contract at instantiation</td><td style="text-align: left"><code>class Base(ABC): @abstractmethod</code></td></tr>
+<tr><td style="text-align: left">Protocol</td><td style="text-align: left">Structural subtyping (static duck typing)</td><td style="text-align: left"><code>class Reader(Protocol):</code></td></tr>
+<tr><td style="text-align: left">Composition</td><td style="text-align: left">“Has-a” delegation (preferred!)</td><td style="text-align: left"><code>self.engine = Engine()</code></td></tr>
+<tr><td style="text-align: left">Operator Overloading</td><td style="text-align: left">Custom <code>+</code>, <code>==</code>, <code>&lt;</code></td><td style="text-align: left"><code>__add__</code>, <code>__eq__</code>, <code>NotImplemented</code></td></tr>
+<tr><td style="text-align: left">Liskov Substitution</td><td style="text-align: left">Subclass safely replaces parent</td><td style="text-align: left">Preserve behavior &amp; contracts</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<h3 id="exercise-1-composition--protocol-swappable-discount-engine"><a class="header" href="#exercise-1-composition--protocol-swappable-discount-engine">Exercise 1: Composition + <code>Protocol</code> (Swappable Discount Engine)</a></h3>
+<p>Create a <code>DiscountStrategy(Protocol)</code> with a method <code>apply(self, total: float) -&gt; float</code>.
+Implement two classes without inheriting from <code>DiscountStrategy</code>:</p>
+<ul>
+<li><code>NoDiscount</code> (returns <code>total</code> unchanged).</li>
+<li><code>PercentageDiscount(percent: float)</code> (returns <code>total * (1 - percent / 100)</code>).
+Then create a <code>Cart</code> class that takes a <code>DiscountStrategy</code> via composition and has a <code>checkout(subtotal: float) -&gt; float</code> method.</li>
+</ul>
+<details>
+<summary>Show Solution</summary>
+<pre><code class="language-python">from typing import Protocol
+
+
+class DiscountStrategy(Protocol):
+    def apply(self, total: float) -&gt; float: ...
+
+
+class NoDiscount:
+    def apply(self, total: float) -&gt; float:
+        return total
+
+
+class PercentageDiscount:
+    def __init__(self, percent: float) -&gt; None:
+        if not 0 &lt;= percent &lt;= 100:
+            raise ValueError("Percent must be between 0 and 100")
+        self.percent = percent
+
+    def apply(self, total: float) -&gt; float:
+        return round(total * (1 - self.percent / 100), 2)
+
+
+class Cart:
+    def __init__(self, discount: DiscountStrategy) -&gt; None:
+        self.discount = discount
+
+    def checkout(self, subtotal: float) -&gt; float:
+        return self.discount.apply(subtotal)
+
+
+print(Cart(NoDiscount()).checkout(100.0))             # 100.0
+print(Cart(PercentageDiscount(20)).checkout(100.0))   # 80.0
+</code></pre>
+</details>
+<h3 id="exercise-2-diamond-mro--operator-overloading"><a class="header" href="#exercise-2-diamond-mro--operator-overloading">Exercise 2: Diamond MRO &amp; Operator Overloading</a></h3>
+<ol>
+<li>Create a diamond hierarchy <code>A -&gt; B(A), C(A) -&gt; D(B, C)</code> where each class defines <code>ping(self) -&gt; list[str]</code> using <code>super().ping()</code> to append its class name. Print <code>D().ping()</code> and <code>D.mro()</code>.</li>
+<li>Create a <code>Vector2D(x, y)</code> class supporting <code>+</code> (<code>__add__</code>) and <code>==</code> (<code>__eq__</code>), returning <code>NotImplemented</code> for non-<code>Vector2D</code> operands.</li>
+</ol>
+<details>
+<summary>Show Solution</summary>
+<pre><code class="language-python">class A:
+    def ping(self) -&gt; list[str]:
+        return ["A"]
+
+class B(A):
+    def ping(self) -&gt; list[str]:
+        return ["B"] + super().ping()
+
+class C(A):
+    def ping(self) -&gt; list[str]:
+        return ["C"] + super().ping()
+
+class D(B, C):
+    def ping(self) -&gt; list[str]:
+        return ["D"] + super().ping()
+
+print(D().ping())  # ['D', 'B', 'C', 'A']
+
+
+class Vector2D:
+    def __init__(self, x: float, y: float) -&gt; None:
+        self.x = x
+        self.y = y
+
+    def __add__(self, other: object) -&gt; "Vector2D":
+        if not isinstance(other, Vector2D):
+            return NotImplemented
+        return Vector2D(self.x + other.x, self.y + other.y)
+
+    def __eq__(self, other: object) -&gt; bool:
+        if not isinstance(other, Vector2D):
+            return NotImplemented
+        return self.x == other.x and self.y == other.y
+
+    def __repr__(self) -&gt; str:
+        return f"Vector2D({self.x}, {self.y})"
+
+print(Vector2D(1, 2) + Vector2D(3, 4))  # Vector2D(4, 6)
+</code></pre>
+</details>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving to Chapter 3, verify you can answer these without looking back:</p>
+<ol>
+<li>How do <strong>encapsulation</strong> and <strong>abstraction</strong> differ, and how does Python implement encapsulation without <code>private</code> keywords?</li>
+<li>Why is <code>super()</code> essential in multiple inheritance, and how does C3 Linearization order a diamond <code>D(B, C)</code>?</li>
+<li>What is the difference between an <code>abc.ABC</code> (nominal subtyping) and a <code>typing.Protocol</code> (structural subtyping)?</li>
+<li>Why should you usually <strong>favor composition over inheritance</strong>?</li>
+<li>What is the difference between <strong>association</strong>, <strong>aggregation</strong>, and <strong>composition</strong>?</li>
+<li>Why should <code>__add__</code> and <code>__eq__</code> return <code>NotImplemented</code> instead of raising <code>TypeError</code> for unknown types?</li>
+</ol>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch03-the-python-data-model.html">Chapter 3: The Python Data Model →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-02-objects-data-model-internals/ch01-oop-fundamentals.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-02-objects-data-model-internals/ch03-the-python-data-model.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-02-objects-data-model-internals/ch01-oop-fundamentals.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-02-objects-data-model-internals/ch03-the-python-data-model.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

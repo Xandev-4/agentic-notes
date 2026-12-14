@@ -1,0 +1,640 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 2: Essential ML Concepts - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-2-essential-ml-concepts"><a class="header" href="#chapter-2-essential-ml-concepts">Chapter 2: Essential ML Concepts</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch01-ai-landscape.html">← Chapter 1: AI Landscape</a> | <a href="./README.html">Phase 12 Home</a> | <a href="./ch03-numpy-neural-networks-and-math-for-llms.html">Chapter 3: NumPy, Neural Networks and Math for LLMs →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Even if you never train a 70-billion-parameter LLM from scratch, <strong>every</strong> AI engineering problem you will face in production—prompting, fine-tuning, evaluating RAG pipelines, choosing thresholds for classifiers, or debugging why an AI model behaves strangely—rests on the core vocabulary of Machine Learning.</p>
+<p>When someone says <em>“Our model has high recall but low precision,”</em> <em>“We accidentally had data leakage in our eval set,”</em> or <em>“The training loss dropped, but validation loss spiked,”</em> you need to know instantly what broke and how to fix it.</p>
+<p>This chapter builds your complete ML intuition from first principles, using everyday analogies first, clean math second, and a complete end-to-end <code>scikit-learn</code> pipeline at the end.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<ul>
+<li><a href="./ch01-ai-landscape.html">Chapter 1: The AI Landscape</a>.</li>
+<li>Basic Python (<code>numpy</code> / <code>scikit-learn</code> installed if you want to run the code examples).</li>
+<li>High-school algebra intuition (e.g., plotting a line $y = mx + b$).</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-training-vs-inference"><a class="header" href="#31-training-vs-inference">3.1 Training vs. Inference</a></h3>
+<ul>
+<li><strong>Everyday Analogy:</strong>
+<ul>
+<li><strong>Training</strong> is <strong>studying for an exam</strong>: you read textbooks, do practice problems, check the answer key, notice where you were wrong, and update your understanding. It is slow, repetitive, and expensive.</li>
+<li><strong>Inference</strong> is <strong>taking the exam</strong> (or using your knowledge at work): no answer key is given, you do not change your brain anymore—you just read the question and output an answer as fast as possible.</li>
+</ul>
+</li>
+<li><strong>Technical Definition:</strong>
+<ul>
+<li><strong>Training:</strong> The iterative process of feeding data into a model, measuring its prediction error (loss), and updating its internal parameters so future predictions are more accurate.</li>
+<li><strong>Inference:</strong> Running a trained (frozen) model on new, unseen inputs to produce predictions or generated tokens.</li>
+</ul>
+</li>
+<li><strong>Backend Engineering Difference:</strong> Training is an offline batch job (GPUs running for hours or weeks). Inference is your live FastAPI endpoint (optimized for low latency, throughput, and cost per request).</li>
+</ul>
+<h3 id="32-supervised-vs-unsupervised-vs-self-supervised-learning"><a class="header" href="#32-supervised-vs-unsupervised-vs-self-supervised-learning">3.2 Supervised vs. Unsupervised vs. Self-Supervised Learning</a></h3>
+<ul>
+<li><strong>Supervised Learning (Learning with a Teacher / Answer Key):</strong>
+<ul>
+<li><em>Analogy:</em> Flashcards with the question on the front and the exact answer on the back.</li>
+<li><em>Definition:</em> Every training example has an input $X$ and a human-labeled target $y$.</li>
+<li><em>Examples:</em> Spam detection (<code>email -&gt; spam/ham</code>), house price prediction (<code>features -&gt; $price</code>), medical diagnosis (<code>scan -&gt; benign/malignant</code>).</li>
+</ul>
+</li>
+<li><strong>Unsupervised Learning (Finding Structure with No Answer Key):</strong>
+<ul>
+<li><em>Analogy:</em> Dumping 1,000 unlabeled LEGO bricks on a table and sorting them into piles by shape and color without anyone telling you the category names.</li>
+<li><em>Definition:</em> The model receives only inputs $X$ (no labels $y$) and discovers hidden structure, clusters, or compressed representations.</li>
+<li><em>Examples:</em> Customer segmentation (<code>K-Means</code>), anomaly detection, topic clustering.</li>
+</ul>
+</li>
+<li><strong>Self-Supervised Learning (How LLMs Are Actually Trained!):</strong>
+<ul>
+<li><em>Analogy:</em> Taking a book, covering every 5th word with sticky notes, and quizzing yourself: <em>“Given the words before the sticky note, what is the hidden word?”</em> You don’t need a human to label the book—the book <em>itself</em> provides infinite quiz questions!</li>
+<li><em>Definition:</em> A clever form of supervised learning where the <strong>labels are automatically generated from the raw unlabeled data itself</strong>.</li>
+<li><em>Why It Changed AI:</em> Humans could never manually label 15 trillion tokens of internet text. By masking/predicting the next token (<code>"The cat sat on the ___" -&gt; "mat"</code>), LLMs train on the entire internet using self-supervision!</li>
+</ul>
+</li>
+</ul>
+<h3 id="33-model-parameters"><a class="header" href="#33-model-parameters">3.3 Model Parameters</a></h3>
+<ul>
+<li><strong>Everyday Analogy:</strong> Think of a giant mixing board in a recording studio with thousands (or billions) of knobs. When the knobs are set randomly, the music sounds like static. Training is the process of turning those knobs until the song sounds crisp.</li>
+<li><strong>Technical Definition:</strong> <strong>Model parameters</strong> are the internal numerical variables that a model <em>learns automatically from data</em> during training and stores permanently in its model file (weights/biases).</li>
+<li><strong>Scale:</strong> A linear regression model might have 5 parameters. GPT-3 has <strong>175 billion</strong> parameters. When you download an “8B model” from Hugging Face, you are literally downloading 8 billion learned floating-point numbers.</li>
+</ul>
+<h3 id="34-weights-and-biases-y--wx--b"><a class="header" href="#34-weights-and-biases-y--wx--b">3.4 Weights and Biases ($y = wx + b$)</a></h3>
+<ul>
+<li><strong>Everyday Analogy:</strong> Suppose you are predicting how much a taxi ride costs:
+<ul>
+<li>Distance traveled ($x$) is multiplied by the <strong>rate per mile</strong> ($w$, the <strong>weight</strong>).</li>
+<li>Even if you travel 0 miles, there is a <strong>base flag-drop fee</strong> ($b$, the <strong>bias</strong>).</li>
+<li>Total fare: $y = w \cdot x + b$.</li>
+</ul>
+</li>
+<li><strong>Technical Definition:</strong>
+<ul>
+<li><strong>Weight ($w$):</strong> Controls <em>how much</em> an input feature matters (its slope/importance). Positive weight = feature pushes prediction up; negative weight = pushes prediction down; near-zero weight = feature is ignored.</li>
+<li><strong>Bias ($b$):</strong> An offset added regardless of the input, allowing the model to shift its baseline prediction up or down.</li>
+</ul>
+</li>
+<li><strong>Multiple Inputs:</strong> With many features ($x_1, x_2, \dots, x_n$), the formula is simply a weighted sum plus bias:
+$$y = w_1 x_1 + w_2 x_2 + \dots + w_n x_n + b$$
+Neural networks and LLMs are built by stacking millions of these exact weighted sums (plus non-linear activations)!</li>
+</ul>
+<h3 id="35-training-validation-and-test-datasets"><a class="header" href="#35-training-validation-and-test-datasets">3.5 Training, Validation, and Test Datasets</a></h3>
+<ul>
+<li><strong>Everyday Analogy:</strong>
+<ul>
+<li><strong>Training set:</strong> Practice problems you study from.</li>
+<li><strong>Validation set:</strong> Mock practice exams you take <em>while studying</em> to decide which chapters to review or which study strategy works best.</li>
+<li><strong>Test set:</strong> The <strong>final sealed exam</strong> you take <em>once</em> at the very end to measure your true ability.</li>
+</ul>
+</li>
+<li><strong>Technical Definition:</strong>
+<ul>
+<li><strong>Training Set (~70–80%):</strong> Used to update model parameters (weights and biases).</li>
+<li><strong>Validation Set (~10–15%):</strong> Used during development to tune <strong>hyperparameters</strong>, compare models, and decide when to stop training.</li>
+<li><strong>Test Set (~10–15%):</strong> Held out completely untouched until the very end to give an unbiased estimate of real-world performance.</li>
+</ul>
+</li>
+<li><strong>Why You NEVER Tune on the Test Set:</strong> If you tweak your model or prompt 50 times until your test score hits 95%, you haven’t made the model smarter—you have <em>overfit your decisions to the test set</em>. Your real-world production accuracy will be much lower than your reported test score.</li>
+</ul>
+<h3 id="36-loss-functions-mse--cross-entropy-intuitively"><a class="header" href="#36-loss-functions-mse--cross-entropy-intuitively">3.6 Loss Functions (MSE &amp; Cross-Entropy Intuitively)</a></h3>
+<ul>
+<li><strong>Everyday Analogy:</strong> A <strong>loss function</strong> is a harsh golf score—<strong>lower is better</strong> (<code>0</code> means a hole-in-one / zero error). It turns “how wrong was the model?” into a single number so the model knows whether a change made it better or worse.</li>
+<li><strong>Technical Definition:</strong> A mathematical function $L(\hat{y}, y)$ that measures the distance between the model’s prediction ($\hat{y}$) and the true answer ($y$).</li>
+<li><strong>Two Essential Loss Functions:</strong>
+<ol>
+<li><strong>Mean Squared Error (MSE)</strong> — used for <strong>regression</strong> (predicting continuous numbers like house prices):
+$$\text{MSE} = \frac{1}{N} \sum_{i=1}^{N} (\hat{y}_i - y_i)^2$$
+<em>Why squared?</em> Errors are always positive (missing by <code>-$10</code> and <code>+$10</code> don’t cancel out), and big errors are punished much harder than small errors (<code>10^2 = 100</code> vs <code>2^2 = 4</code>).</li>
+<li><strong>Cross-Entropy Loss (Log Loss)</strong> — used for <strong>classification</strong> and <strong>LLM next-token prediction</strong>:
+$$\text{Cross-Entropy} = -\log(p_{\text{true_class}})$$
+<em>Intuition:</em> Here $\log$ is the natural logarithm ($\ln$). If the true next word is <code>"cat"</code> and the model predicted <code>"cat"</code> with probability <code>0.95</code>, loss is tiny (<code>-log(0.95) ≈ 0.05</code>). If it was arrogantly wrong and gave <code>"cat"</code> probability <code>0.01</code>, the loss explodes (<code>-log(0.01) ≈ 4.61</code>)! This forces the model to put high probability on the right answer.</li>
+</ol>
+</li>
+</ul>
+<h3 id="37-gradient-descent-walking-down-a-foggy-mountain"><a class="header" href="#37-gradient-descent-walking-down-a-foggy-mountain">3.7 Gradient Descent (Walking Down a Foggy Mountain)</a></h3>
+<ul>
+<li><strong>Everyday Analogy:</strong> Imagine you are standing blindfolded in thick fog on a hilly mountain, trying to reach the lowest valley (minimum loss). You can’t see the whole map, so what do you do? You feel the slope under your feet: if the ground slopes downward to your right, you take a step to the right. Repeat until the ground is flat!</li>
+<li><strong>Technical Definition:</strong> <strong>Gradient descent</strong> is the optimization algorithm that minimizes the loss function by iteratively nudging each parameter in the opposite direction of its gradient (slope):
+$$w_{\text{new}} = w_{\text{old}} - \eta \cdot \frac{\partial L}{\partial w}$$
+where $\eta$ (eta) is the <strong>learning rate</strong> (step size) and $\frac{\partial L}{\partial w}$ is the gradient of the loss with respect to $w$ (derived via calculus—covered gently in Chapter 3).</li>
+<li><strong>The Learning Rate ($\eta$) Trade-off:</strong>
+<ul>
+<li><strong>Too small:</strong> Safe, but you take microscopic baby steps and training takes forever (or gets stuck).</li>
+<li><strong>Too large:</strong> You take giant leaps, overshoot the valley, and bounce wildly—loss explodes to <code>NaN</code>!</li>
+<li><strong>Just right:</strong> Smooth, steady descent into a low-loss valley.</li>
+</ul>
+</li>
+</ul>
+<h3 id="38-overfitting-and-underfitting"><a class="header" href="#38-overfitting-and-underfitting">3.8 Overfitting and Underfitting</a></h3>
+<ul>
+<li><strong>Everyday Analogy:</strong>
+<ul>
+<li><strong>Underfitting:</strong> A student who barely studied and guesses <code>"C"</code> for every multiple-choice question. Fails both practice problems <em>and</em> the final exam.</li>
+<li><strong>Overfitting:</strong> A student who memorized the exact wording and page numbers of 100 flashcards without understanding the concepts. Scores <strong>100% on the training flashcards</strong>, but <strong>fails the final exam</strong> whenever a question is phrased slightly differently.</li>
+<li><strong>Good Fit:</strong> Understands the underlying principles—scores well on both practice and unseen exam questions.</li>
+</ul>
+</li>
+<li><strong>Technical Signals:</strong>
+<ul>
+<li><strong>Underfitting (High Bias):</strong> High training loss <em>and</em> high validation loss. (Model is too simple, or hasn’t trained long enough.)</li>
+<li><strong>Overfitting (High Variance):</strong> Very low training loss, <strong>high/rising validation loss</strong>. (Model memorized noise/quirks of the training set.)</li>
+</ul>
+</li>
+</ul>
+<h3 id="39-generalization-and-regularization--dropout-awareness"><a class="header" href="#39-generalization-and-regularization--dropout-awareness">3.9 Generalization (and Regularization / Dropout Awareness)</a></h3>
+<ul>
+<li><strong>Everyday Analogy:</strong> Generalization is being able to drive safely in a brand-new city you’ve never visited, because you actually learned <em>how to drive</em>, not just memorized the turns from your house to the grocery store.</li>
+<li><strong>Technical Definition:</strong> <strong>Generalization</strong> is a model’s ability to perform accurately on <strong>unseen data</strong> drawn from the same distribution as the training data.</li>
+<li><strong>How Engineers Prevent Overfitting (Regularization):</strong>
+<ul>
+<li><strong>More / Better Data:</strong> Harder to memorize 1,000,000 examples than 100.</li>
+<li><strong>L2 Regularization (Weight Decay):</strong> Adds a small penalty for huge weights, encouraging simpler, smoother models.</li>
+<li><strong>Dropout (in Neural Networks):</strong> Randomly turns off (zeroes out) e.g. 10–20% of neurons during each training step so the network cannot rely on any single memorized pathway—forcing redundant, generalizable representations.</li>
+<li><strong>Early Stopping:</strong> Stop training the moment validation loss stops improving.</li>
+</ul>
+</li>
+</ul>
+<h3 id="310-evaluation-metrics-accuracy-precision-recall-f1"><a class="header" href="#310-evaluation-metrics-accuracy-precision-recall-f1">3.10 Evaluation Metrics (Accuracy, Precision, Recall, F1)</a></h3>
+<p>Why isn’t <strong>Accuracy</strong> enough? Suppose you build a fraud detector where <strong>99% of transactions are legitimate</strong> and <strong>1% are fraud</strong>. A dumb model that <em>always</em> predicts <code>"Not Fraud"</code> achieves <strong>99% accuracy</strong>—and catches <strong>0% of fraudsters</strong>!</p>
+<p>Let’s define the 4 outcomes of a binary classifier (e.g. predicting <code>Spam</code> = Positive, <code>Not Spam</code> = Negative):</p>
+<ul>
+<li><strong>True Positive (TP):</strong> Predicted Spam, actually Spam.</li>
+<li><strong>False Positive (FP):</strong> Predicted Spam, actually Not Spam (<em>False Alarm</em> — important email sent to spam!).</li>
+<li><strong>True Negative (TN):</strong> Predicted Not Spam, actually Not Spam.</li>
+<li><strong>False Negative (FN):</strong> Predicted Not Spam, actually Spam (<em>Missed Detection</em> — spam slips into inbox!).</li>
+</ul>
+<p>From these 4 numbers come the essential metrics:</p>
+<ul>
+<li><strong>Accuracy:</strong> $\frac{\text{TP} + \text{TN}}{\text{Total}}$ — <em>“Overall, how often was I right?”</em> (Misleading on imbalanced datasets!)</li>
+<li><strong>Precision:</strong> $\frac{\text{TP}}{\text{TP} + \text{FP}}$ — <em>“When I flagged something as Positive, how often was I actually right?”</em> (Matters when <strong>False Positives are costly</strong>, e.g. blocking a legitimate customer’s credit card.)</li>
+<li><strong>Recall:</strong> $\frac{\text{TP}}{\text{TP} + \text{FN}}$ — <em>“Out of all actual Positives, how many did I catch?”</em> (Matters when <strong>False Negatives are costly</strong>, e.g. cancer screening or fraud detection.)</li>
+<li><strong>F1 Score:</strong> $2 \cdot \frac{\text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}}$ — The harmonic mean of Precision and Recall. You only get a high F1 if <em>both</em> precision and recall are high.</li>
+</ul>
+<h3 id="311-data-leakage"><a class="header" href="#311-data-leakage">3.11 Data Leakage</a></h3>
+<ul>
+<li><strong>Everyday Analogy:</strong> Accidentally leaving the final exam’s answer key inside the student’s study binder. The student gets 99% on the mock test, you celebrate, and then in production they fail miserably.</li>
+<li><strong>Technical Definition:</strong> <strong>Data leakage</strong> happens when information from outside the training dataset (especially from the validation/test set, or future timestamps) accidentally leaks into the training process.</li>
+<li><strong>Classic Python Bug:</strong> Running <code>StandardScaler().fit_transform(X)</code> (<em>scales every feature to mean 0 and standard deviation 1</em>) on the <em>entire</em> dataset <em>before</em> calling <code>train_test_split()</code>. Now the training data’s scaling knows the mean and variance of the test set! <strong>Always split first, then <code>.fit()</code> only on <code>X_train</code>!</strong></li>
+</ul>
+<h3 id="312-hyperparameters"><a class="header" href="#312-hyperparameters">3.12 Hyperparameters</a></h3>
+<ul>
+<li><strong>Parameters vs. Hyperparameters:</strong>
+<ul>
+<li><strong>Parameters</strong> (weights $w$, biases $b$): Learned <em>automatically</em> by the model during <code>.fit()</code>.</li>
+<li><strong>Hyperparameters:</strong> Knobs set <em>by the engineer before training starts</em> to control how training behaves.</li>
+</ul>
+</li>
+<li><strong>Common Hyperparameters:</strong>
+<ul>
+<li>Learning rate ($\eta$)</li>
+<li>Number of epochs (how many passes over the training data)</li>
+<li>Batch size (how many examples per gradient step)</li>
+<li>Regularization strength (<code>C</code> in <code>LogisticRegression</code> — smaller <code>C</code> = stronger regularization; or dropout rate)</li>
+<li>Model architecture choices (tree depth, number of layers, hidden size)</li>
+</ul>
+</li>
+<li><strong>LLM Parallel:</strong> In LLM inference, <code>temperature</code>, <code>top_p</code>, and <code>max_tokens</code> act like inference-time hyperparameters!</li>
+</ul>
+<hr>
+<h2 id="4-visual--mental-model"><a class="header" href="#4-visual--mental-model">4. Visual / Mental Model</a></h2>
+<h3 id="train--validation--test-split--leakage-free-workflow"><a class="header" href="#train--validation--test-split--leakage-free-workflow">Train / Validation / Test Split &amp; Leakage-Free Workflow</a></h3>
+<pre><code class="language-mermaid">flowchart LR
+    Raw["Raw Dataset (100%)"] --&gt; Split["Split FIRST (Prevents Data Leakage!)"]
+    Split --&gt; Train["Training Set (70-80%)"]
+    Split --&gt; Val["Validation Set (10-15%)"]
+    Split --&gt; Test["Test Set (10-15% - LOCKED)"]
+
+    Train --&gt; Fit["Fit Scaler &amp; Model Parameters"]
+    Fit --&gt; EvalVal["Evaluate on Validation Set"]
+    EvalVal -- "Tune Hyperparameters" --&gt; Fit
+    EvalVal -- "Final Model Selected" --&gt; FinalTest["Evaluate ONCE on Test Set"]
+</code></pre>
+<h3 id="the-gradient-descent-training-loop"><a class="header" href="#the-gradient-descent-training-loop">The Gradient Descent Training Loop</a></h3>
+<pre><code class="language-mermaid">flowchart TD
+    Start["Initialize Weights (w, b) Randomly"] --&gt; Forward["1. Forward Pass: Compute Predictions (y_hat = w*x + b)"]
+    Forward --&gt; Loss["2. Compute Loss: How wrong is y_hat vs true y?"]
+    Loss --&gt; Grad["3. Compute Gradient: Which slope goes downhill?"]
+    Grad --&gt; Update["4. Update Weights: w = w - learning_rate * gradient"]
+    Update --&gt; Check{"Validation Loss Still Improving?"}
+    Check -- "Yes" --&gt; Forward
+    Check -- "No (Early Stop)" --&gt; Done["Freeze Model for Inference"]
+</code></pre>
+<hr>
+<h2 id="5-complete-code-examples"><a class="header" href="#5-complete-code-examples">5. Complete Code Examples</a></h2>
+<h3 id="example-1-end-to-end-scikit-learn-pipeline-no-data-leakage"><a class="header" href="#example-1-end-to-end-scikit-learn-pipeline-no-data-leakage">Example 1: End-to-End <code>scikit-learn</code> Pipeline (No Data Leakage!)</a></h3>
+<p>We’ll generate a realistic <strong>imbalanced</strong> fraud-like dataset (95% legitimate, 5% fraud), split it <em>first</em>, build a <code>Pipeline</code> with <code>StandardScaler</code> + <code>LogisticRegression</code>, and inspect the <code>classification_report</code> to see why Accuracy alone would fool you.</p>
+<pre><code class="language-python">import numpy as np
+from sklearn.datasets import make_classification
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+
+
+def run_fraud_classifier_demo() -&gt; None:
+    """Train and evaluate a leakage-free scikit-learn classification pipeline."""
+    # 1. Create a synthetic imbalanced dataset (95% class 0 = legit, 5% class 1 = fraud)
+    X, y = make_classification(
+        n_samples=2000,
+        n_features=6,
+        n_informative=4,
+        n_redundant=1,
+        weights=[0.95, 0.05],
+        random_state=42,
+    )
+
+    # 2. Split FIRST into train (80%) and test (20%) using stratify=y to keep 95/5 ratio
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.20, stratify=y, random_state=42
+    )
+
+    # 3. Build a Pipeline so StandardScaler ONLY fits on X_train (zero data leakage!)
+    # class_weight="balanced" tells LogisticRegression to pay extra attention to rare fraud
+    pipeline = Pipeline([
+        ("scaler", StandardScaler()),
+        ("model", LogisticRegression(class_weight="balanced", C=1.0, random_state=42)),  # smaller C = stronger regularization
+    ])
+
+    # 4. Training (studying for the exam)
+    pipeline.fit(X_train, y_train)
+
+    # 5. Inference on unseen test set (taking the exam)
+    y_pred = pipeline.predict(X_test)
+
+    # 6. Compare naive Accuracy vs. Precision / Recall / F1
+    always_legit_accuracy = accuracy_score(y_test, np.zeros_like(y_test))
+    model_accuracy = accuracy_score(y_test, y_pred)
+
+    print(f"Dummy 'Always Legit' Accuracy : {always_legit_accuracy:.3f}")
+    print(f"Our Model Accuracy            : {model_accuracy:.3f}\n")
+    print("Confusion Matrix [[TN, FP], [FN, TP]]:")
+    print(confusion_matrix(y_test, y_pred))
+    print("\nDetailed Classification Report:")
+    print(classification_report(y_test, y_pred, target_names=["Legit (0)", "Fraud (1)"]))
+
+    # 7. Inspect learned parameters (weights &amp; bias)
+    model = pipeline.named_steps["model"]
+    print("Learned Weights (w):", np.round(model.coef_[0], 3))
+    print("Learned Bias (b)   :", round(float(model.intercept_[0]), 3))
+
+
+if __name__ == "__main__":
+    run_fraud_classifier_demo()
+</code></pre>
+<h3 id="example-2-gradient-descent-from-scratch-in-25-lines-of-python"><a class="header" href="#example-2-gradient-descent-from-scratch-in-25-lines-of-python">Example 2: Gradient Descent from Scratch in 25 Lines of Python</a></h3>
+<p>Let’s watch gradient descent learn <code>y = 3*x + 2</code> from scratch, seeing the loss shrink step by step!</p>
+<pre><code class="language-python">def gradient_descent_line_fit() -&gt; None:
+    """Fit y = w*x + b to noisy data using pure Python gradient descent."""
+    # True relationship: y = 3*x + 2
+    xs = [1.0, 2.0, 3.0, 4.0, 5.0]
+    ys = [5.0, 8.0, 11.0, 14.0, 17.0]
+
+    # Start with terrible random guesses
+    w, b = 0.0, 0.0
+    learning_rate = 0.05  # Hyperparameter: step size
+    n = len(xs)
+
+    for epoch in range(1, 201):
+        # 1. Forward pass: predictions
+        preds = [w * x + b for x in xs]
+
+        # 2. Compute Mean Squared Error (MSE) loss
+        loss = sum((y_hat - y) ** 2 for y_hat, y in zip(preds, ys)) / n
+
+        # 3. Compute gradients (slope of loss wrt w and b; derived via calculus—covered gently in Chapter 3)
+        dw = (2.0 / n) * sum((y_hat - y) * x for y_hat, y, x in zip(preds, ys, xs))
+        db = (2.0 / n) * sum((y_hat - y) for y_hat, y in zip(preds, ys))
+
+        # 4. Update parameters downhill
+        w -= learning_rate * dw
+        b -= learning_rate * db
+
+        if epoch in (1, 10, 50, 100, 200):
+            print(f"Epoch {epoch:3d} | loss={loss:8.4f} | w={w:.3f}, b={b:.3f}")
+
+
+if __name__ == "__main__":
+    gradient_descent_line_fit()
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Data leakage before <code>train_test_split</code>:</strong> Calling <code>scaler.fit_transform(X)</code> on the full dataset before splitting. Always put preprocessing inside a <code>scikit-learn</code> <code>Pipeline</code> and split first!</li>
+<li><strong>Trusting accuracy on imbalanced data:</strong> Reporting “98% accuracy!” on a dataset where 98% of rows are negative. Always check <code>precision</code>, <code>recall</code>, <code>F1</code>, and the confusion matrix.</li>
+<li><strong>Tuning hyperparameters on the test set:</strong> Repeatedly tweaking <code>C</code>, features, or prompts while watching the test score. Use a validation set (or cross-validation) for tuning, and touch the test set once at the end.</li>
+<li><strong>Setting learning rate too high:</strong> Watching training loss bounce up or turn into <code>NaN</code> because the step size overshoots the valley.</li>
+<li><strong>Confusing parameters with hyperparameters:</strong> Thinking the model learns the learning rate or <code>max_depth</code>. Parameters are learned by <code>.fit()</code>; hyperparameters are chosen by you.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<p>Every concept in this chapter maps directly to LLM &amp; RAG engineering:</p>
+<ul>
+<li><strong>Self-Supervised Learning:</strong> How base LLMs (Llama 3, GPT) learn language from trillions of unlabeled tokens.</li>
+<li><strong>Cross-Entropy Loss:</strong> Literally the training objective of every next-token LLM.</li>
+<li><strong>Precision vs. Recall:</strong> In RAG retrieval, <strong>Recall</strong> asks <em>“Did our vector search retrieve the chunk containing the answer?”</em> while <strong>Precision</strong> asks <em>“Were the retrieved chunks actually relevant, or noisy?”</em></li>
+<li><strong>Data Leakage &amp; Eval Sets:</strong> Keeping a golden evaluation dataset completely separate from your prompt-engineering scratchpad prevents fooling yourself before shipping to users.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept</th><th style="text-align: left">Plain-English Summary</th><th style="text-align: left">Watch Out For</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Training vs. Inference</strong></td><td style="text-align: left">Studying (updating weights) vs. Exam (frozen weights)</td><td style="text-align: left">Don’t benchmark inference speed using training code</td></tr>
+<tr><td style="text-align: left"><strong>Self-Supervised</strong></td><td style="text-align: left">Data creates its own labels (e.g. next-token prediction)</td><td style="text-align: left">Needs massive compute + clean data</td></tr>
+<tr><td style="text-align: left"><strong>Weights &amp; Biases</strong></td><td style="text-align: left">Feature importance ($w$) + baseline offset ($b$)</td><td style="text-align: left">Unscaled features distort weight magnitudes</td></tr>
+<tr><td style="text-align: left"><strong>Train / Val / Test</strong></td><td style="text-align: left">Study / Mock Exam / Final Sealed Exam</td><td style="text-align: left">Never tune hyperparameters on the Test set</td></tr>
+<tr><td style="text-align: left"><strong>MSE / Cross-Entropy</strong></td><td style="text-align: left">Error score for numbers (MSE) vs. probabilities (CE)</td><td style="text-align: left">Lower loss = better fit</td></tr>
+<tr><td style="text-align: left"><strong>Gradient Descent</strong></td><td style="text-align: left">Step downhill opposite the slope, scaled by learning rate</td><td style="text-align: left">Too high $\eta$ diverges; too low $\eta$ crawls</td></tr>
+<tr><td style="text-align: left"><strong>Overfitting</strong></td><td style="text-align: left">Memorized training data; fails on unseen validation data</td><td style="text-align: left">Watch for rising validation loss</td></tr>
+<tr><td style="text-align: left"><strong>Precision / Recall / F1</strong></td><td style="text-align: left">Quality of positives / Coverage of positives / Harmonic mean</td><td style="text-align: left">Accuracy lies on imbalanced datasets</td></tr>
+<tr><td style="text-align: left"><strong>Data Leakage</strong></td><td style="text-align: left">Test/future info sneaks into training</td><td style="text-align: left">Always split <em>before</em> scaling/imputing</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Break &amp; Fix Data Leakage:</strong> Modify Example 1 to intentionally call <code>StandardScaler().fit_transform(X)</code> <em>before</em> <code>train_test_split</code>, then reflect on why that’s invalid in production (where new single requests arrive one at a time).</li>
+<li><strong>Learning Rate Experiment:</strong> In Example 2 (<code>gradient_descent_line_fit</code>), try <code>learning_rate = 0.001</code> and <code>learning_rate = 0.2</code>. Observe how slow convergence looks vs. divergence!</li>
+<li><strong>Metric Selection:</strong> Suppose you are building:
+<ul>
+<li>(a) A spam filter for a CEO’s inbox.</li>
+<li>(b) A cancer screening pre-filter.
+Which metric—<strong>Precision</strong> or <strong>Recall</strong>—matters more in each case, and why?</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving to Chapter 3, make sure you can answer these without peeking:</p>
+<ul>
+<li><input disabled="" type="checkbox"> What is the difference between <strong>training</strong> and <strong>inference</strong>?</li>
+<li><input disabled="" type="checkbox"> How does <strong>self-supervised learning</strong> allow LLMs to train on trillions of unlabeled tokens?</li>
+<li><input disabled="" type="checkbox"> Why do we need <strong>three</strong> splits (train, validation, test) instead of two?</li>
+<li><input disabled="" type="checkbox"> Explain <strong>gradient descent</strong> and <strong>learning rate</strong> using the foggy mountain analogy.</li>
+<li><input disabled="" type="checkbox"> Why can <strong>99% accuracy</strong> be completely useless, and when do you prioritize <strong>Precision</strong> vs. <strong>Recall</strong>?</li>
+<li><input disabled="" type="checkbox"> What is <strong>data leakage</strong>, and how does <code>sklearn.pipeline.Pipeline</code> help prevent it?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch03-numpy-neural-networks-and-math-for-llms.html">Chapter 3: NumPy, Neural Networks and Math for LLMs →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-12-ai-foundations-llm-architecture/ch01-ai-landscape.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-12-ai-foundations-llm-architecture/ch03-numpy-neural-networks-and-math-for-llms.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-12-ai-foundations-llm-architecture/ch01-ai-landscape.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-12-ai-foundations-llm-architecture/ch03-numpy-neural-networks-and-math-for-llms.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

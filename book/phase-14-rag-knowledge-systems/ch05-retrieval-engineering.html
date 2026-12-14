@@ -1,0 +1,653 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 5: Retrieval Engineering - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-5-retrieval-engineering"><a class="header" href="#chapter-5-retrieval-engineering">Chapter 5: Retrieval Engineering</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch04-vector-databases.html">← Chapter 4: Vector Databases</a> | <a href="./README.html">Phase 14 Home</a> | <a href="./ch06-rag-pipeline.html">Chapter 6: RAG Pipeline →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Storing vectors in <code>pgvector</code> or Qdrant is only half the battle. If you simply embed the user’s raw message and grab <code>top_k = 5</code> chunks, your RAG system will quickly hit frustrating failure modes:</p>
+<ul>
+<li>A user asks <em>“What is the refund window for <code>ERR_402</code>?”</em> and dense embeddings miss the exact error code <code>ERR_402</code>.</li>
+<li>A user asks <em>“What’s the weather in Tokyo?”</em> against an HR policy handbook, and <code>top_k = 5</code> still forces 5 irrelevant HR chunks into the LLM prompt!</li>
+<li>A user asks a follow-up <em>“How long does it take?”</em> and the retriever has no idea what <em>“it”</em> refers to.</li>
+</ul>
+<p><strong>Retrieval engineering</strong> is the discipline of turning a messy user query into high-precision, high-recall context. In this chapter, you will combine <strong>dense retrieval</strong>, <strong>BM25 keyword search</strong>, <strong>Reciprocal Rank Fusion (RRF)</strong>, <strong>cross-encoder reranking</strong>, <strong>similarity thresholds</strong>, <strong>query rewriting</strong>, and <strong>HyDE</strong> (<em>Hypothetical Document Embeddings</em>) inside a clean FastAPI service.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, you should be comfortable with:</p>
+<ul>
+<li><strong>Chapter 2 &amp; Chapter 4:</strong> Dense embeddings, cosine similarity, and <code>pgvector</code> / vector indexes.</li>
+<li><strong>FastAPI &amp; Pydantic:</strong> Async endpoints, request validation, and dependency injection.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="1-query-embeddings-top-k-and-similarity-thresholds"><a class="header" href="#1-query-embeddings-top-k-and-similarity-thresholds">1. Query Embeddings, Top-<code>k</code>, and Similarity Thresholds</a></h3>
+<ul>
+<li><strong>Query embedding:</strong> Converting the user’s question into a vector using the <strong>exact same embedding model</strong> used during ingestion.</li>
+<li><strong>Top-<code>k</code> retrieval:</strong> Fetching the <code>k</code> highest-scoring chunks (e.g., <code>k = 20</code> or <code>k = 50</code> for Stage 1 retrieval, then narrowing to <code>top_n = 5</code> for the LLM).</li>
+<li><strong>Similarity thresholds:</strong> A minimum score cutoff (e.g., <code>similarity &gt;= 0.35</code>). Without a threshold, <code>top_k</code> <em>always</em> returns <code>k</code> chunks—even if none of them are relevant!</li>
+</ul>
+<p><strong>Everyday Analogy:</strong> Asking a librarian for the 5 best books on quantum physics in a cookbook store. Without a threshold, they hand you 5 cookbooks anyway. A threshold lets them say: <em>“Nothing here clears the bar.”</em></p>
+<h3 id="2-metadata-filters"><a class="header" href="#2-metadata-filters">2. Metadata Filters</a></h3>
+<p>Narrowing the search space using structured attributes (<code>tenant_id</code>, <code>doc_type == "policy"</code>, <code>updated_at &gt;= "2025-01-01"</code>) <em>before</em> or <em>during</em> index traversal so you never retrieve stale, unauthorized, or wrong-category chunks.</p>
+<h3 id="3-keyword-search-bm25-vs-dense-retrieval"><a class="header" href="#3-keyword-search-bm25-vs-dense-retrieval">3. Keyword Search (BM25) vs. Dense Retrieval</a></h3>
+<ul>
+<li><strong>Dense retrieval:</strong> Matches <strong>meaning and synonyms</strong> (<em>“terminate employment”</em> matches <em>“fire an employee”</em>), even when zero words overlap. Weak at exact SKUs, error codes (<code>ERR_402</code>), or rare proper nouns.</li>
+<li><strong>Keyword search (BM25):</strong> Scores exact term frequency (<code>TF</code>) penalized by document length and boosted by rarity (<code>IDF</code>, <em>Inverse Document Frequency — boosts rare words</em>). Implemented in Python via <code>rank_bm25</code>, in PostgreSQL via <code>tsvector</code> (<em>PostgreSQL’s preprocessed full-text search column type</em>) / <code>ts_rank_cd</code> (<em>PostgreSQL’s keyword relevance scorer</em>), or in OpenSearch/Elasticsearch. Weak at synonyms.</li>
+<li><strong>Hybrid retrieval:</strong> Running <strong>both</strong> BM25 and dense search in parallel and merging their results so you get both semantic understanding and exact-match precision.</li>
+</ul>
+<p><strong>Everyday Analogy:</strong> Dense search is a friend who understands what you <em>mean</em> even when you forget the exact word. BM25 is <code>Ctrl+F</code> that never misses an exact serial number. Hybrid search uses both.</p>
+<h3 id="4-reciprocal-rank-fusion-rrf"><a class="header" href="#4-reciprocal-rank-fusion-rrf">4. Reciprocal Rank Fusion (RRF)</a></h3>
+<ul>
+<li><strong>Everyday Analogy:</strong> Imagine two judges—one grading on creativity (0–100) and one on grammar (1–10). Adding their raw scores lets the 0–100 judge dominate. Instead, you merge their <strong>top-10 ranked lists</strong> by giving points for 1st place, 2nd place, 3rd place—so a candidate ranked high by <em>both</em> judges wins.</li>
+</ul>
+<p>Why can’t we just add <code>bm25_score + cosine_similarity</code>? Because BM25 scores can range from <code>0</code> to <code>40+</code>, while cosine similarity lives between <code>-1</code> and <code>1</code>—BM25 would completely dominate!</p>
+<p><strong>Reciprocal Rank Fusion (RRF)</strong> ignores raw scores and fuses lists using only each document’s <strong>rank</strong> (<code>1, 2, 3...</code>):
+$$\text{RRF}(d) = \sum_{r \in \text{retrievers}} \frac{1}{k + \text{rank}_r(d)}$$
+with standard constant <code>k = 60</code>. A chunk ranked <code>#1</code> in dense and <code>#3</code> in BM25 beats a chunk ranked <code>#1</code> in only one list.</p>
+<h3 id="5-reranking-bi-encoder-vs-cross-encoder"><a class="header" href="#5-reranking-bi-encoder-vs-cross-encoder">5. Reranking (Bi-Encoder vs. Cross-Encoder)</a></h3>
+<ul>
+<li><strong>Everyday Analogy:</strong> A <strong>bi-encoder</strong> is like screening 1,000 resumes by keyword/summary in 10 seconds to pick the top 20. A <strong>cross-encoder</strong> is like interviewing those 20 finalists in depth—way too slow for 1,000 people, but far more accurate on the shortlist.</li>
+<li><strong>Bi-encoder (Fast Stage 1):</strong> Encodes query and document <em>separately</em> into vectors. Pre-computable and millisecond-fast over millions of chunks, but the query and chunk never “see” each other token-by-token.</li>
+<li><strong>Cross-encoder (Accurate Stage 2):</strong> Feeds <code>[query + chunk]</code> <em>together</em> into a transformer (e.g., <code>BAAI/bge-reranker-base</code> or hosted <strong>Cohere Rerank</strong>). Every query token attends to every document token, yielding much higher accuracy—but it’s too slow to run on 1,000,000 chunks, so we run it only on the top 20–50 candidates!</li>
+</ul>
+<h3 id="6-query-rewriting-query-expansion-and-hyde"><a class="header" href="#6-query-rewriting-query-expansion-and-hyde">6. Query Rewriting, Query Expansion, and HyDE</a></h3>
+<ul>
+<li><strong>Everyday Analogy (HyDE):</strong> If you want to find a cookbook recipe, searching for <em>“What goes well with salmon?”</em> looks nothing like a recipe page. Instead, you sketch a fake 2-sentence recipe (<em>“Pan-seared salmon with lemon, dill, and garlic…”</em>) and search for real recipes that look like your sketch.</li>
+<li><strong>Query rewriting:</strong> Using a fast LLM call to resolve pronouns (<em>“How long does it take?”</em> → <em>“How long does a wire transfer refund take?”</em>) and strip conversational fluff (<em>“Hey, sorry to bother you, quick question…”</em>).</li>
+<li><strong>Query expansion:</strong> Generating 2–3 alternative phrasings or sub-queries to boost recall.</li>
+<li><strong>HyDE (Hypothetical Document Embeddings):</strong> Asking an LLM to write a short, <em>hypothetical</em> answer to the user’s question, and embedding <strong>that hypothetical answer</strong> instead of the short question. Why? Because questions (<em>“Why did my pod crash?”</em>) look structurally different from documentation answers (<em>“OOMKilled occurs when container memory exceeds limits…”</em>)—embedding a hypothetical answer puts your query vector right into the “answer neighborhood” of vector space!</li>
+</ul>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<h3 id="the-hybrid-search--rrf--rerank-funnel"><a class="header" href="#the-hybrid-search--rrf--rerank-funnel">The Hybrid Search + RRF + Rerank Funnel</a></h3>
+<pre><code class="language-mermaid">flowchart TD
+    Q["User Query"] --&gt; QR["Query Rewriter / HyDE"]
+    QR --&gt; D["Dense Search (pgvector Top-25)"]
+    QR --&gt; B["BM25 / tsvector Search (Top-25)"]
+    D --&gt; RRF["Reciprocal Rank Fusion (k=60)"]
+    B --&gt; RRF
+    RRF --&gt; TH["Threshold Filter + Top-20 Candidates"]
+    TH --&gt; CE["Cross-Encoder Reranker (bge-reranker / Cohere)"]
+    CE --&gt; OUT["Final Top-5 Chunks to LLM"]
+</code></pre>
+<h3 id="bi-encoder-vs-cross-encoder-architecture"><a class="header" href="#bi-encoder-vs-cross-encoder-architecture">Bi-Encoder vs. Cross-Encoder Architecture</a></h3>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph Bi["Stage 1: Bi-Encoder (Fast, Pre-Indexed)"]
+        BQ["Query"] --&gt; BE1["Encoder"] --&gt; BV["Query Vector"]
+        BD["Chunk"] --&gt; BE2["Encoder (Offline)"] --&gt; DV["Stored Vector"]
+        BV --&gt; COS["Cosine Similarity (Microseconds)"]
+        DV --&gt; COS
+    end
+
+    subgraph Cross["Stage 2: Cross-Encoder (Accurate, Top-N Only)"]
+        CQ["Query"] --&gt; CAT["Concatenate: [CLS] Query [SEP] Chunk [SEP]"]
+        CD["Chunk"] --&gt; CAT
+        CAT --&gt; TR["Full Cross-Attention Transformer"]
+        TR --&gt; SC["Relevance Score (0.0 to 1.0)"]
+    end
+</code></pre>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong>
+<strong>PostgreSQL Native Hybrid Search (<code>tsvector</code> + <code>pgvector</code>):</strong>
+You don’t necessarily need OpenSearch for BM25-style keyword search if you are already on PostgreSQL. You can add a generated <code>TSVECTOR</code> column with a <code>GIN</code> index to <code>DocumentChunk</code>:</p>
+<pre><code class="language-sql">ALTER TABLE document_chunks
+ADD COLUMN tsv tsvector GENERATED ALWAYS AS (to_tsvector('english', content)) STORED;
+CREATE INDEX ix_chunks_tsv ON document_chunks USING GIN (tsv);
+</code></pre>
+<p>Then query with <code>websearch_to_tsquery('english', :query)</code> and <code>ts_rank_cd(tsv, ...)</code> in one SQL CTE (<em>Common Table Expression — a named temporary query block using <code>WITH</code></em>), and fuse it with <code>pgvector</code> cosine distance using RRF directly in SQL or Python!</p>
+</blockquote>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-reciprocal-rank-fusion-rrf_fuse--rank_bm25--dense-hybrid-retriever"><a class="header" href="#example-1-reciprocal-rank-fusion-rrf_fuse--rank_bm25--dense-hybrid-retriever">Example 1: Reciprocal Rank Fusion (<code>rrf_fuse</code>) + <code>rank_bm25</code> + Dense Hybrid Retriever</a></h3>
+<p>This self-contained example demonstrates:</p>
+<ol>
+<li>Tokenizing and scoring chunks with <code>rank_bm25</code> (<code>BM25Okapi</code>).</li>
+<li>Scoring dense similarity with NumPy cosine similarity (standing in for <code>pgvector</code>).</li>
+<li>Fusing both ranked lists with <code>rrf_fuse(..., k=60)</code> and applying a minimum threshold.</li>
+</ol>
+<p>Install dependencies:</p>
+<pre><code class="language-bash">pip install rank-bm25 numpy fastapi pydantic
+</code></pre>
+<pre><code class="language-python">import re
+from dataclasses import dataclass
+from typing import Sequence
+
+import numpy as np
+from rank_bm25 import BM25Okapi
+
+
+@dataclass(frozen=True)
+class ChunkRecord:
+    chunk_id: str
+    content: str
+    tenant_id: str
+    embedding: list[float]
+
+
+@dataclass(frozen=True)
+class RetrievedChunk:
+    chunk_id: str
+    content: str
+    rrf_score: float
+    dense_rank: int | None
+    bm25_rank: int | None
+
+
+def _tokenize(text: str) -&gt; list[str]:
+    """Simple alphanumeric tokenizer preserving error codes like err_402."""
+    return re.findall(r"[a-z0-9_]+", text.lower())
+
+
+def rrf_fuse(
+    ranked_lists: Sequence[Sequence[str]],
+    k: int = 60,
+    weights: Sequence[float] | None = None,
+) -&gt; dict[str, float]:
+    """Combine multiple ranked ID lists using Reciprocal Rank Fusion: 1 / (k + rank)."""
+    if weights is None:
+        weights = [1.0] * len(ranked_lists)
+    if len(weights) != len(ranked_lists):
+        raise ValueError("weights length must match ranked_lists length.")
+
+    scores: dict[str, float] = {}
+    for weight, doc_ids in zip(weights, ranked_lists):
+        for rank_idx, doc_id in enumerate(doc_ids, start=1):
+            scores[doc_id] = scores.get(doc_id, 0.0) + weight * (1.0 / (k + rank_idx))
+    return scores
+
+
+class HybridRetriever:
+    """In-memory hybrid retriever combining BM25 and dense cosine similarity."""
+
+    def __init__(self, chunks: list[ChunkRecord]) -&gt; None:
+        if not chunks:
+            raise ValueError("chunks cannot be empty")
+        self.chunks = {c.chunk_id: c for c in chunks}
+        self._ordered_ids = [c.chunk_id for c in chunks]
+        tokenized_corpus = [_tokenize(c.content) for c in chunks]
+        self._bm25 = BM25Okapi(tokenized_corpus)
+
+        # Normalize embeddings once for fast cosine similarity via dot product
+        matrix = np.array([c.embedding for c in chunks], dtype=np.float32)
+        # Compute each row's Euclidean length (axis=1) and clamp to 1e-12 to prevent division by zero
+        norms = np.linalg.norm(matrix, axis=1, keepdims=True)
+        self._norm_matrix = np.divide(matrix, np.maximum(norms, 1e-12))
+
+    def search(
+        self,
+        query_text: str,
+        query_embedding: list[float],
+        tenant_id: str,
+        candidate_k: int = 20,
+        top_k: int = 5,
+        min_dense_similarity: float = 0.25,
+    ) -&gt; list[RetrievedChunk]:
+        # 1. Dense ranking (filtered by tenant_id + similarity threshold)
+        q_vec = np.array(query_embedding, dtype=np.float32)
+        q_norm = q_vec / max(float(np.linalg.norm(q_vec)), 1e-12)
+        # Matrix-vector dot product computes cosine similarity against all chunks at once
+        dense_sims = self._norm_matrix @ q_norm
+
+        dense_candidates: list[tuple[str, float]] = []
+        for idx, cid in enumerate(self._ordered_ids):
+            if self.chunks[cid].tenant_id != tenant_id:
+                continue
+            sim = float(dense_sims[idx])
+            if sim &gt;= min_dense_similarity:
+                dense_candidates.append((cid, sim))
+        dense_candidates.sort(key=lambda item: item[1], reverse=True)
+        dense_ranked_ids = [cid for cid, _ in dense_candidates[:candidate_k]]
+
+        # 2. BM25 keyword ranking (filtered by tenant_id + score &gt; 0)
+        bm25_scores = self._bm25.get_scores(_tokenize(query_text))
+        bm25_candidates: list[tuple[str, float]] = []
+        for idx, cid in enumerate(self._ordered_ids):
+            if self.chunks[cid].tenant_id != tenant_id:
+                continue
+            score = float(bm25_scores[idx])
+            if score &gt; 0.0:
+                bm25_candidates.append((cid, score))
+        bm25_candidates.sort(key=lambda item: item[1], reverse=True)
+        bm25_ranked_ids = [cid for cid, _ in bm25_candidates[:candidate_k]]
+
+        # 3. Reciprocal Rank Fusion
+        fused = rrf_fuse([dense_ranked_ids, bm25_ranked_ids], k=60)
+        dense_rank_map = {cid: i for i, cid in enumerate(dense_ranked_ids, start=1)}
+        bm25_rank_map = {cid: i for i, cid in enumerate(bm25_ranked_ids, start=1)}
+
+        sorted_ids = sorted(fused.keys(), key=lambda cid: fused[cid], reverse=True)[:top_k]
+        return [
+            RetrievedChunk(
+                chunk_id=cid,
+                content=self.chunks[cid].content,
+                rrf_score=round(fused[cid], 6),
+                dense_rank=dense_rank_map.get(cid),
+                bm25_rank=bm25_rank_map.get(cid),
+            )
+            for cid in sorted_ids
+        ]
+</code></pre>
+<hr>
+<h3 id="example-2-query-rewriting--hyde-prompt-helpers"><a class="header" href="#example-2-query-rewriting--hyde-prompt-helpers">Example 2: Query Rewriting &amp; HyDE Prompt Helpers</a></h3>
+<p>Before calling <code>retriever.search(...)</code>, you can optionally rewrite conversational queries or generate a hypothetical document for HyDE using an async LLM client:</p>
+<pre><code class="language-python">from typing import Protocol
+
+
+# Structural interface (duck typing): any async client with .complete() satisfies this
+class AsyncChatClient(Protocol):
+    async def complete(self, system_prompt: str, user_prompt: str) -&gt; str: ...
+
+
+REWRITE_SYSTEM_PROMPT = (
+    "You rewrite user messages into standalone search queries. "
+    "Resolve pronouns using the conversation history, remove greetings/fluff, "
+    "and preserve exact error codes, IDs, or product names. "
+    "Return ONLY the rewritten search query."
+)
+
+HYDE_SYSTEM_PROMPT = (
+    "Write a concise, factual 2-3 sentence documentation excerpt that directly "
+    "answers the user's question. Do not add disclaimers or greetings."
+)
+
+
+async def rewrite_query(
+    llm: AsyncChatClient,
+    latest_message: str,
+    recent_history: list[str],
+) -&gt; str:
+    """Resolve pronouns and strip chat fluff into a standalone search query."""
+    history_block = "\n".join(recent_history[-4:]) if recent_history else "None"
+    user_prompt = (
+        f"Recent conversation:\n{history_block}\n\n"
+        f"Latest message: {latest_message}"
+    )
+    rewritten = await llm.complete(REWRITE_SYSTEM_PROMPT, user_prompt)
+    return rewritten.strip() or latest_message
+
+
+async def build_hyde_passage(llm: AsyncChatClient, standalone_query: str) -&gt; str:
+    """Generate a hypothetical answer passage to embed for dense retrieval."""
+    passage = await llm.complete(HYDE_SYSTEM_PROMPT, standalone_query)
+    return passage.strip() or standalone_query
+</code></pre>
+<hr>
+<h3 id="example-3-cross-encoder-reranking-interface"><a class="header" href="#example-3-cross-encoder-reranking-interface">Example 3: Cross-Encoder Reranking Interface</a></h3>
+<p>After RRF produces the top 20 candidates, a cross-encoder reranker scores <code>(query, chunk)</code> pairs jointly:</p>
+<pre><code class="language-python">def rerank_with_cross_encoder(
+    query: str,
+    candidates: list[RetrievedChunk],
+    top_n: int = 5,
+    model_name: str = "BAAI/bge-reranker-base",
+) -&gt; list[tuple[RetrievedChunk, float]]:
+    """Score (query, chunk) pairs using a local SentenceTransformers CrossEncoder."""
+    if not candidates:
+        return []
+
+    from sentence_transformers import CrossEncoder
+
+    reranker = CrossEncoder(model_name)
+    pairs = [(query, c.content) for c in candidates]
+    scores = reranker.predict(pairs)
+
+    ranked = sorted(
+        zip(candidates, [float(s) for s in scores]),
+        key=lambda item: item[1],
+        reverse=True,
+    )
+    return ranked[:top_n]
+</code></pre>
+<p><em>(In production FastAPI, instantiate <code>CrossEncoder</code> once in the app <code>lifespan</code>—never inside the request handler—or call a hosted API like Cohere Rerank via <code>httpx.AsyncClient</code>.)</em></p>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Adding raw BM25 and cosine scores directly:</strong>
+BM25 is unbounded (<code>0</code> to <code>30+</code>), while cosine similarity is bounded (<code>-1</code> to <code>1</code>). Raw addition lets BM25 drown out semantic matches. Always use <strong>RRF</strong> (or min-max/z-score normalization).</li>
+<li><strong>Omitting a similarity threshold:</strong>
+If you don’t filter out low-similarity chunks, an off-topic question like <em>“Who won the World Cup?”</em> still injects 5 random company chunks into your LLM prompt, increasing hallucinations.</li>
+<li><strong>Running a cross-encoder on the entire database:</strong>
+Cross-encoders require a full transformer forward pass <em>per candidate chunk</em>. Running one on 10,000 chunks takes tens of seconds. Always use <strong>two-stage retrieval</strong>: fast bi-encoder/BM25 (<code>top_k = 20–50</code>) → cross-encoder (<code>top_n = 5</code>).</li>
+<li><strong>Using HyDE for exact-identifier lookups:</strong>
+If a user searches <code>ERR_402</code> or a specific invoice number, HyDE might hallucinate generic text that dilutes the exact keyword. Use HyDE for <strong>conceptual dense queries</strong>, and keep the <strong>original/rewritten query</strong> for BM25!</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage-in-fastapi-backends"><a class="header" href="#7-real-world-usage-in-fastapi-backends">7. Real-World Usage in FastAPI Backends</a></h2>
+<p>Here is a complete FastAPI search endpoint combining hybrid retrieval (with RRF and similarity thresholding) and clean Pydantic schemas:</p>
+<pre><code class="language-python">from fastapi import APIRouter, Depends
+from pydantic import BaseModel, Field
+
+router = APIRouter(prefix="/retrieval", tags=["retrieval"])
+
+
+class HybridSearchRequest(BaseModel):
+    query: str = Field(..., min_length=1, max_length=1000)
+    tenant_id: str = Field(..., min_length=1, max_length=64)
+    top_k: int = Field(default=5, ge=1, le=20)
+    min_similarity: float = Field(default=0.25, ge=0.0, le=1.0)
+
+
+class HybridSearchItem(BaseModel):
+    chunk_id: str
+    content: str
+    rrf_score: float
+    dense_rank: int | None
+    bm25_rank: int | None
+
+
+async def get_hybrid_retriever() -&gt; HybridRetriever:
+    """Placeholder dependency — return app-scoped retriever initialized at startup."""
+    raise NotImplementedError("Wire your HybridRetriever dependency here.")
+
+
+async def embed_query(text: str) -&gt; list[float]:
+    """Placeholder dependency — call your embedding model/API here."""
+    raise NotImplementedError("Wire your embedding function here.")
+
+
+@router.post("/hybrid", response_model=list[HybridSearchItem])
+async def hybrid_search(
+    payload: HybridSearchRequest,
+    retriever: HybridRetriever = Depends(get_hybrid_retriever),
+) -&gt; list[HybridSearchItem]:
+    query_vec = await embed_query(payload.query)
+    results = retriever.search(
+        query_text=payload.query,
+        query_embedding=query_vec,
+        tenant_id=payload.tenant_id,
+        top_k=payload.top_k,
+        min_dense_similarity=payload.min_similarity,
+    )
+    return [
+        HybridSearchItem(
+            chunk_id=r.chunk_id,
+            content=r.content,
+            rrf_score=r.rrf_score,
+            dense_rank=r.dense_rank,
+            bm25_rank=r.bm25_rank,
+        )
+        for r in results
+    ]
+</code></pre>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<ul>
+<li><strong>Two-Stage Retrieval:</strong> Stage 1 (Dense + BM25, <code>k = 20–50</code>) → RRF (<code>k = 60</code>) → Stage 2 (Cross-Encoder Reranker, <code>top_n = 5</code>).</li>
+<li><strong>RRF Formula:</strong> <code>score += 1 / (60 + rank)</code> (1-indexed rank; scale-invariant across retrievers).</li>
+<li><strong>BM25 Options:</strong> <code>rank_bm25</code> (in-memory Python), PostgreSQL <code>tsvector</code> + <code>ts_rank_cd</code> (SQL), OpenSearch/Elasticsearch (dedicated search engine).</li>
+<li><strong>Noise Control:</strong> Apply metadata filters (<code>tenant_id</code>, <code>status</code>) + a minimum similarity threshold (<code>min_dense_similarity</code>).</li>
+<li><strong>Query Transforms:</strong>
+<ul>
+<li><em>Query Rewriting:</em> Fixes pronouns and removes chat fluff.</li>
+<li><em>HyDE:</em> Embeds a hypothetical answer for conceptual questions (keep raw query for BM25).</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>RRF Weight Tuning:</strong> Modify <code>HybridRetriever.search()</code> to pass <code>weights=[1.5, 1.0]</code> (favoring dense) vs. <code>[1.0, 1.5]</code> (favoring BM25) into <code>rrf_fuse()</code>. Test on both a conceptual query (<em>“how do I get my money back?”</em>) and an exact-code query (<em>“ERR_402”</em>) to see how ranks shift.</li>
+<li><strong>Threshold Guardrail:</strong> Test <code>HybridRetriever.search()</code> with <code>min_dense_similarity = 0.7</code> on an unrelated query. Verify that <code>search()</code> returns <code>[]</code> instead of forcing irrelevant chunks.</li>
+<li><strong>Cross-Encoder Latency Benchmark:</strong> Measure the latency of <code>rerank_with_cross_encoder()</code> on <code>5</code> candidates vs. <code>50</code> candidates to observe why cross-encoders belong strictly in Stage 2.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving to Chapter 6, make sure you can answer:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Why does <code>top_k</code> retrieval without a similarity threshold cause hallucinations on out-of-domain queries?</li>
+<li><input disabled="" type="checkbox"> What types of queries does BM25 catch that dense embeddings miss, and vice versa?</li>
+<li><input disabled="" type="checkbox"> How does Reciprocal Rank Fusion (<code>1 / (k + rank)</code>) solve the score-scaling problem between BM25 and cosine similarity?</li>
+<li><input disabled="" type="checkbox"> What is the speed vs. accuracy trade-off between a bi-encoder and a cross-encoder reranker?</li>
+<li><input disabled="" type="checkbox"> When should you apply query rewriting vs. HyDE?</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-14-rag-knowledge-systems/ch04-vector-databases.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-14-rag-knowledge-systems/ch06-rag-pipeline.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-14-rag-knowledge-systems/ch04-vector-databases.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-14-rag-knowledge-systems/ch06-rag-pipeline.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

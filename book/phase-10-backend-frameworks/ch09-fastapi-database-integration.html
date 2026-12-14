@@ -1,0 +1,716 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 9: FastAPI Database Integration - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-9-fastapi-database-integration"><a class="header" href="#chapter-9-fastapi-database-integration">Chapter 9: FastAPI Database Integration</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch08-fastapi-background-tasks-and-patterns.html">← Chapter 8: FastAPI Background Tasks &amp; Production Patterns</a> | <a href="./README.html">Phase 10 Home</a> | <a href="./ch10-fastapi-and-starlette-internals.html">Chapter 10: FastAPI &amp; Starlette Internals →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>FastAPI intentionally does <strong>not</strong> ship with a built-in ORM—which is a superpower. You can pair it cleanly with <strong>Async SQLAlchemy 2.0</strong> for relational databases (PostgreSQL), <strong>Beanie</strong> for MongoDB, and <strong>Redis</strong> for high-speed caching, all wired together with FastAPI’s <code>Depends</code> system.</p>
+<p>In this chapter, you’ll learn how to structure database access with the <strong>Repository</strong>, <strong>Service</strong>, and <strong>Unit of Work</strong> patterns, manage <strong>AsyncEngine</strong> connection pools and per-request <code>AsyncSession</code> transactions, run <strong>Alembic</strong> migrations, implement <strong>keyset/cursor pagination</strong> and <strong>soft deletes</strong>, eliminate <strong>N+1 queries</strong>, write <strong>rollback test fixtures</strong>, integrate <strong>Beanie</strong> (MongoDB) in <code>lifespan</code>, and add <strong>Redis caching</strong> in FastAPI handlers.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<ul>
+<li><a href="./ch03-dependency-injection-middleware-and-lifecycle.html">Chapter 3: Dependency Injection, Middleware and Lifecycle</a> — <code>yield</code> dependencies (<code>Depends(get_db)</code>) and <code>lifespan</code>.</li>
+<li><a href="./ch04-validation-and-serialization.html">Chapter 4: Validation and Serialization</a> — Pydantic v2 schemas (<code>from_attributes=True</code>).</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="1-the-repository-pattern"><a class="header" href="#1-the-repository-pattern">1. The Repository Pattern</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> A repository is a librarian: your business logic asks <em>“Give me the active user with email X”</em> without knowing whether the librarian ran a SQL <code>SELECT</code>, checked a MongoDB collection, or read a file.</li>
+<li><strong>Technical meaning:</strong> A class (e.g., <code>UserRepository</code>) that wraps all SQLAlchemy/Beanie queries for one aggregate/table. Routers and services never write raw <code>select(User)</code> statements directly.</li>
+</ul>
+<h3 id="2-the-service-layer"><a class="header" href="#2-the-service-layer">2. The Service Layer</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> If the router is the waiter taking the order and the repository is the pantry fetching ingredients, the <strong>service layer</strong> is the chef following the recipe (business rules).</li>
+<li><strong>Technical meaning:</strong> Plain Python functions or classes (<code>OrderService</code>) that coordinate business rules, call repositories, raise domain exceptions, and stay independent of HTTP (<code>Request</code>, <code>HTTPException</code>).</li>
+</ul>
+<h3 id="3-connection-and-session-lifecycle"><a class="header" href="#3-connection-and-session-lifecycle">3. Connection and Session Lifecycle</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> A <strong>connection pool</strong> is a fleet of company cars parked in the garage (<code>AsyncEngine</code>). A <strong>session</strong> (<code>AsyncSession</code>) is checking out one car for a single errand and returning it clean when you’re done.</li>
+<li><strong>Technical meaning:</strong> Creating a TCP connection to Postgres is expensive. <code>create_async_engine</code> maintains a reusable pool of connections for the whole app’s lifetime (disposed on shutdown in <code>lifespan</code>), while each HTTP request borrows a lightweight <code>AsyncSession</code> and closes it at the end of the request.</li>
+</ul>
+<h3 id="4-a-session-per-request-via-dependsget_db"><a class="header" href="#4-a-session-per-request-via-dependsget_db">4. A Session per Request via <code>Depends(get_db)</code></a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> Every customer who walks in gets their own clean notepad for their order, and the notepad is shredded when they leave so two customers’ orders never mix.</li>
+<li><strong>Technical meaning:</strong> An <code>async def get_db() -&gt; AsyncIterator[AsyncSession]:</code> generator dependency yields a fresh <code>AsyncSession</code> for that single request and guarantees <code>await session.close()</code> in the <code>finally:</code> (or <code>async with</code>) block.</li>
+</ul>
+<h3 id="5-transactions-per-request-commit-vs-rollback"><a class="header" href="#5-transactions-per-request-commit-vs-rollback">5. Transactions per Request (<code>commit()</code> vs <code>rollback()</code>)</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> Editing a document and clicking <strong>Save</strong> (<code>commit</code>) at the end—or <strong>Undo All</strong> (<code>rollback</code>) if anything goes wrong halfway through.</li>
+<li><strong>Technical meaning:</strong> Either wrap the request in <code>async with session.begin():</code> or commit on success and <code>await session.rollback()</code> on any exception. Never leave half-written changes (e.g., money deducted from Account A without being added to Account B).</li>
+</ul>
+<h3 id="6-async-sqlalchemy-20-asyncengine-async_sessionmakerexpire_on_commitfalse"><a class="header" href="#6-async-sqlalchemy-20-asyncengine-async_sessionmakerexpire_on_commitfalse">6. Async SQLAlchemy 2.0 (<code>AsyncEngine</code>, <code>async_sessionmaker(expire_on_commit=False)</code>)</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> In async Python, if an object silently tries to knock on the database door <em>after</em> you’ve already committed, it crashes because hidden sync I/O isn’t allowed in <code>async def</code>.</li>
+<li><strong>Technical meaning:</strong>
+<ul>
+<li>Use <code>create_async_engine("postgresql+asyncpg://...")</code> and <code>async_sessionmaker(engine, expire_on_commit=False)</code>.</li>
+<li><strong><code>expire_on_commit=False</code> is mandatory in async FastAPI!</strong> Without it, accessing <code>user.id</code> or <code>user.email</code> after <code>await session.commit()</code> triggers a lazy reload, raising <code>MissingGreenlet</code> (<em>SQLAlchemy’s error when hidden synchronous DB I/O is triggered inside <code>async def</code></em>).</li>
+</ul>
+</li>
+</ul>
+<h3 id="7-alembic-migrations-in-fastapi-workflows"><a class="header" href="#7-alembic-migrations-in-fastapi-workflows">7. Alembic Migrations in FastAPI Workflows</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> Git commits, but for your database tables and columns.</li>
+<li><strong>Technical meaning:</strong> Use <code>alembic init -t async alembic</code> so <code>alembic/env.py</code> runs with <code>AsyncEngine</code>. Update your SQLAlchemy models, run <code>alembic revision --autogenerate -m "add orders"</code>, inspect the generated script, and apply with <code>alembic upgrade head</code> in CI/CD before starting Uvicorn.</li>
+</ul>
+<h3 id="8-database-pagination-keyset--cursor-vs-offset"><a class="header" href="#8-database-pagination-keyset--cursor-vs-offset">8. Database Pagination (Keyset &amp; Cursor vs. <code>OFFSET</code>)</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> <code>OFFSET 100000</code> is like counting 100,000 pages from page 1 every time you open a book. <strong>Keyset pagination</strong> is using a bookmark: <em>“Start right after item #100,000.”</em></li>
+<li><strong>Technical meaning:</strong> <code>OFFSET</code> slows down linearly as tables grow and skips/duplicates rows when new rows are inserted. Keyset pagination uses <code>WHERE (created_at, id) &lt; (:cursor_ts, :cursor_id) ORDER BY created_at DESC, id DESC LIMIT :limit</code>, giving constant $O(1)$ index lookups. Encode <code>(created_at, id)</code> in a base64 opaque <strong>cursor</strong> token for clients.</li>
+</ul>
+<h3 id="9-soft-deletes-deleted_at--partial-unique-indexes"><a class="header" href="#9-soft-deletes-deleted_at--partial-unique-indexes">9. Soft Deletes (<code>deleted_at</code> + Partial Unique Indexes)</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> Moving a file to the Trash instead of shredding it—with one catch: if you delete <code>alice@example.com</code>, Alice should still be able to sign up again with <code>alice@example.com</code>!</li>
+<li><strong>Technical meaning:</strong> Add <code>deleted_at: Mapped[datetime | None]</code>. Filter active queries with <code>.where(User.deleted_at.is_(None))</code>. To allow re-registration of deleted emails in PostgreSQL, create a <strong>partial unique index</strong>: <code>Index("uq_active_user_email", "email", unique=True, postgresql_where=text("deleted_at IS NULL"))</code>.</li>
+</ul>
+<h3 id="10-unit-of-work-uow"><a class="header" href="#10-unit-of-work-uow">10. Unit of Work (UoW)</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> A shopping cart that holds changes across multiple aisles (Users, Orders, AuditLogs) and checks them all out together at one register.</li>
+<li><strong>Technical meaning:</strong> A <code>UnitOfWork</code> context manager holds one <code>AsyncSession</code> and exposes repositories (<code>uow.users</code>, <code>uow.orders</code>) sharing that same session. Calling <code>await uow.commit()</code> commits all repository changes atomically; an exception rolls them all back.</li>
+</ul>
+<h3 id="11-database-testing-with-rollback-fixtures"><a class="header" href="#11-database-testing-with-rollback-fixtures">11. Database Testing with Rollback Fixtures</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> Practicing on a whiteboard you wipe clean after every single test, so Test 2 never sees Test 1’s leftover doodles.</li>
+<li><strong>Technical meaning:</strong> In <code>pytest</code>, open an outer connection + transaction per test, bind the <code>AsyncSession</code> to it (with <code>join_transaction_mode="create_savepoint"</code>—see Chapter 11 for the full <code>SAVEPOINT</code> explanation), override <code>app.dependency_overrides[get_db]</code>, and <strong>roll back the outer transaction</strong> when the test finishes—keeping tests fast and isolated.</li>
+</ul>
+<h3 id="12-avoiding-n1-queries-selectinload-joinedload-lazyraise"><a class="header" href="#12-avoiding-n1-queries-selectinload-joinedload-lazyraise">12. Avoiding N+1 Queries (<code>selectinload</code>, <code>joinedload</code>, <code>lazy="raise"</code>)</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> Buying 50 items one-by-one in 50 separate trips to the store instead of bringing 1 shopping list.</li>
+<li><strong>Technical meaning:</strong> Fetching 50 <code>Author</code> rows and accessing <code>author.books</code> in a loop fires 1 query for authors + 50 queries for books.
+<ul>
+<li><strong><code>selectinload(Author.books)</code>:</strong> Fires 2 fast queries (<code>SELECT authors...</code> then <code>SELECT books WHERE author_id IN (...)</code>). Best for 1-to-many collections.</li>
+<li><strong><code>joinedload(Book.author)</code>:</strong> Uses a SQL <code>LEFT OUTER JOIN</code> in 1 query. Best for many-to-1 / 1-to-1.</li>
+<li><strong><code>lazy="raise"</code>:</strong> Set on relationships in async models so any accidental lazy load immediately raises an error during development instead of silently failing or causing N+1s!</li>
+</ul>
+</li>
+</ul>
+<h3 id="13-mongodb-with-beanie-init_beanie-in-lifespan"><a class="header" href="#13-mongodb-with-beanie-init_beanie-in-lifespan">13. MongoDB with Beanie (<code>init_beanie</code> in <code>lifespan</code>)</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> Pydantic models that live directly inside MongoDB collections.</li>
+<li><strong>Technical meaning:</strong> Beanie combines <code>motor</code> / <code>pymongo</code> async driver with Pydantic v2 <code>Document</code> classes. Initialize it once at startup inside FastAPI’s <code>lifespan</code> with <code>await init_beanie(database=client.mydb, document_models=[...])</code>.</li>
+</ul>
+<h3 id="14-redis-caching-in-fastapi-handlers"><a class="header" href="#14-redis-caching-in-fastapi-handlers">14. Redis Caching in FastAPI Handlers</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> Keeping your most-used phone numbers on a sticky note on your monitor instead of looking them up in the phone book every time.</li>
+<li><strong>Technical meaning:</strong> Use the <strong>cache-aside</strong> pattern via <code>Depends(get_redis)</code>: check <code>await redis.get(key)</code> first; on a miss, query Postgres, store JSON with a TTL (<code>await redis.set(key, data, ex=60)</code>), and return it. Invalidate (<code>await redis.delete(key)</code>) when the record is updated.</li>
+</ul>
+<h3 id="15-connection-pool-sizing-pool_size-max_overflow-pool_pre_ping"><a class="header" href="#15-connection-pool-sizing-pool_size-max_overflow-pool_pre_ping">15. Connection Pool Sizing (<code>pool_size</code>, <code>max_overflow</code>, <code>pool_pre_ping</code>)</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> <code>pool_size</code> is the number of permanent parking spots; <code>max_overflow</code> is extra temporary spots during rush hour; <code>pool_pre_ping</code> is checking that a car’s engine actually starts before handing over the keys.</li>
+<li><strong>Technical meaning:</strong>
+<ul>
+<li><code>pool_size=10, max_overflow=20</code> per Uvicorn worker (remember: <code>4 workers × 30 max = 120</code> Postgres connections—size against Postgres <code>max_connections</code>!).</li>
+<li><code>pool_pre_ping=True</code> tests stale connections (e.g., after a DB restart or idle firewall drop) before use, preventing random <code>ConnectionDoesNotExistError</code>s.</li>
+<li><code>pool_recycle=1800</code> refreshes connections every 30 minutes.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>Here is how a clean FastAPI request flows through the Router, Service, Repository/Unit of Work, <code>AsyncSession</code>, and <code>AsyncEngine</code> connection pool:</p>
+<pre><code class="language-mermaid">flowchart LR
+    Req["HTTP Request"] --&gt; Router["FastAPI Router"]
+    Router --&gt;|"Depends(get_uow)"| UoW["UnitOfWork (AsyncSession)"]
+    Router --&gt; Service["Service Layer"]
+    Service --&gt; Repo["Repository"]
+    Repo --&gt;|"SQLAlchemy 2.0 select()"| UoW
+    UoW --&gt;|"Checkout / Return"| Pool["AsyncEngine Pool (pool_size + max_overflow)"]
+    Pool --&gt;|"asyncpg"| PG["PostgreSQL"]
+</code></pre>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong>
+Why does <code>Depends(get_db)</code> work so cleanly with <code>AsyncSession</code>? FastAPI’s dependency resolver wraps <code>yield</code> dependencies in an <code>AsyncExitStack</code> for the duration of the request. Even if your route handler raises an <code>HTTPException</code> or <code>ValueError</code>, FastAPI guarantees the code after <code>yield</code> runs, rolling back any uncommitted transaction and returning the connection to <code>AsyncEngine</code>’s pool.</p>
+</blockquote>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-async-sqlalchemy-20-engine-models-lazyraise-soft-delete--get_db"><a class="header" href="#example-1-async-sqlalchemy-20-engine-models-lazyraise-soft-delete--get_db">Example 1: Async SQLAlchemy 2.0 Engine, Models (<code>lazy="raise"</code>, Soft Delete) &amp; <code>get_db</code></a></h3>
+<pre><code class="language-python">from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+from datetime import datetime
+from typing import Annotated
+
+from fastapi import Depends, FastAPI
+from sqlalchemy import DateTime, ForeignKey, Index, String, select, text
+from sqlalchemy.ext.asyncio import (
+    AsyncSession,
+    async_sessionmaker,
+    create_async_engine,
+)
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship, selectinload
+
+DATABASE_URL = "postgresql+asyncpg://postgres:postgres@localhost:5432/appdb"
+
+engine = create_async_engine(
+    DATABASE_URL,
+    pool_size=10,
+    max_overflow=20,
+    pool_pre_ping=True,
+    pool_recycle=1800,
+)
+
+AsyncSessionLocal = async_sessionmaker(
+    bind=engine,
+    class_=AsyncSession,
+    expire_on_commit=False,  # Mandatory for async FastAPI!
+)
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+class User(Base):
+    __tablename__ = "users"
+    __table_args__ = (
+        # Partial unique index: deleted emails can be re-registered
+        Index(
+            "uq_active_user_email",
+            "email",
+            unique=True,
+            postgresql_where=text("deleted_at IS NULL"),
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    email: Mapped[str] = mapped_column(String(255))
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
+    orders: Mapped[list["Order"]] = relationship(
+        back_populates="user",
+        lazy="raise",  # Prevent accidental N+1 / MissingGreenlet
+    )
+
+
+class Order(Base):
+    __tablename__ = "orders"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    total_cents: Mapped[int]
+    user: Mapped[User] = relationship(back_populates="orders", lazy="raise")
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    yield
+    await engine.dispose()
+
+
+app = FastAPI(lifespan=lifespan)
+
+
+async def get_db() -&gt; AsyncIterator[AsyncSession]:
+    async with AsyncSessionLocal() as session:
+        try:
+            yield session
+            await session.commit()
+        except Exception:
+            await session.rollback()
+            raise
+
+
+@app.get("/users/{user_id}")
+async def read_user_with_orders(
+    user_id: int,
+    db: Annotated[AsyncSession, Depends(get_db)],
+) -&gt; dict:
+    stmt = (
+        select(User)
+        .options(selectinload(User.orders))  # Explicit eager load (2 queries, no N+1)
+        .where(User.id == user_id, User.deleted_at.is_(None))
+    )
+    user = await db.scalar(stmt)
+    if not user:
+        return {"error": "Not found"}
+    return {
+        "id": user.id,
+        "email": user.email,
+        "order_ids": [o.id for o in user.orders],
+    }
+</code></pre>
+<h3 id="example-2-repository--service--unit-of-work--keyset-cursor-pagination"><a class="header" href="#example-2-repository--service--unit-of-work--keyset-cursor-pagination">Example 2: Repository + Service + Unit of Work + Keyset Cursor Pagination</a></h3>
+<pre><code class="language-python">import base64
+import json
+from datetime import datetime
+from typing import Self
+
+from fastapi import APIRouter, Depends, HTTPException, Query
+from pydantic import BaseModel
+from sqlalchemy import and_, desc, or_, select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+
+class OrderOut(BaseModel):
+    id: int
+    total_cents: int
+    model_config = {"from_attributes": True}
+
+
+class OrderRepository:
+    def __init__(self, session: AsyncSession) -&gt; None:
+        self.session = session
+
+    async def list_keyset(
+        self,
+        limit: int,
+        cursor_id: int | None = None,
+    ) -&gt; list:
+        # Assume Order model from Example 1
+        stmt = select(Order).order_by(desc(Order.id)).limit(limit + 1)
+        if cursor_id is not None:
+            stmt = stmt.where(Order.id &lt; cursor_id)
+        result = await self.session.scalars(stmt)
+        return list(result.all())
+
+
+class UnitOfWork:
+    def __init__(self, session_factory) -&gt; None:
+        self._session_factory = session_factory
+        self.session: AsyncSession | None = None
+        self.orders: OrderRepository
+
+    async def __aenter__(self) -&gt; Self:
+        self.session = self._session_factory()
+        self.orders = OrderRepository(self.session)
+        return self
+
+    async def __aexit__(self, exc_type, exc, tb) -&gt; None:
+        assert self.session is not None
+        if exc_type is not None:
+            await self.session.rollback()
+        await self.session.close()
+
+    async def commit(self) -&gt; None:
+        assert self.session is not None
+        await self.session.commit()
+
+
+def encode_cursor(last_id: int) -&gt; str:
+    raw = json.dumps({"id": last_id}).encode()
+    return base64.urlsafe_b64encode(raw).decode()
+
+
+def decode_cursor(cursor: str) -&gt; int:
+    try:
+        data = json.loads(base64.urlsafe_b64decode(cursor.encode()).decode())
+        return int(data["id"])
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail="Invalid pagination cursor") from exc
+
+
+class OrderService:
+    def __init__(self, uow: UnitOfWork) -&gt; None:
+        self.uow = uow
+
+    async def get_page(self, limit: int, cursor: str | None) -&gt; dict:
+        cursor_id = decode_cursor(cursor) if cursor else None
+        async with self.uow as uow:
+            rows = await uow.orders.list_keyset(limit=limit, cursor_id=cursor_id)
+            has_more = len(rows) &gt; limit
+            items = rows[:limit]
+            next_cursor = encode_cursor(items[-1].id) if has_more and items else None
+            return {
+                "items": [OrderOut.model_validate(item) for item in items],
+                "next_cursor": next_cursor,
+            }
+</code></pre>
+<h3 id="example-3-database-testing-with-rollback-fixtures-pytest"><a class="header" href="#example-3-database-testing-with-rollback-fixtures-pytest">Example 3: Database Testing with Rollback Fixtures (<code>pytest</code>)</a></h3>
+<pre><code class="language-python">import pytest
+from httpx import ASGITransport, AsyncClient
+from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
+
+
+@pytest.fixture
+async def db_session():
+    engine = create_async_engine("postgresql+asyncpg://postgres:postgres@localhost:5432/testdb")
+    async with engine.connect() as conn:
+        outer_tx = await conn.begin()
+        session = AsyncSession(
+            bind=conn,
+            expire_on_commit=False,
+            join_transaction_mode="create_savepoint",
+        )
+        try:
+            yield session
+        finally:
+            await session.close()
+            await outer_tx.rollback()
+    await engine.dispose()
+
+
+@pytest.fixture
+async def client(app, db_session: AsyncSession):
+    async def override_get_db():
+        yield db_session
+
+    app.dependency_overrides[get_db] = override_get_db
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as ac:
+        yield ac
+    app.dependency_overrides.clear()
+</code></pre>
+<h3 id="example-4-mongodb-with-beanie-init_beanie-in-lifespan--redis-cache-aside"><a class="header" href="#example-4-mongodb-with-beanie-init_beanie-in-lifespan--redis-cache-aside">Example 4: MongoDB with Beanie (<code>init_beanie</code> in <code>lifespan</code>) + Redis Cache-Aside</a></h3>
+<pre><code class="language-python">import json
+from contextlib import asynccontextmanager
+from typing import Annotated
+
+from beanie import Document, init_beanie
+from fastapi import Depends, FastAPI, Request
+from pymongo import AsyncMongoClient
+import redis.asyncio as redis
+
+
+class Article(Document):
+    slug: str
+    title: str
+
+    class Settings:
+        name = "articles"
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    mongo_client = AsyncMongoClient("mongodb://localhost:27017")
+    await init_beanie(database=mongo_client["blog_db"], document_models=[Article])
+    app.state.redis = redis.from_url("redis://localhost:6379/0", decode_responses=True)
+    try:
+        yield
+    finally:
+        await app.state.redis.aclose()
+        await mongo_client.close()
+
+
+app = FastAPI(lifespan=lifespan)
+
+
+def get_redis(request: Request) -&gt; redis.Redis:
+    return request.app.state.redis
+
+
+@app.get("/articles/{slug}")
+async def get_article(
+    slug: str,
+    r: Annotated[redis.Redis, Depends(get_redis)],
+) -&gt; dict:
+    cache_key = f"article:{slug}"
+    cached = await r.get(cache_key)
+    if cached:
+        return json.loads(cached)
+
+    article = await Article.find_one(Article.slug == slug)
+    if not article:
+        return {"error": "Not found"}
+
+    data = {"slug": article.slug, "title": article.title}
+    await r.set(cache_key, json.dumps(data), ex=120)
+    return data
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Forgetting <code>expire_on_commit=False</code> on <code>async_sessionmaker</code>:</strong> Accessing any ORM attribute after <code>await session.commit()</code> triggers an implicit synchronous reload and crashes with <code>sqlalchemy.exc.MissingGreenlet</code>.</li>
+<li><strong>Leaving <code>lazy="select"</code> (default) on SQLAlchemy relationships in async apps:</strong> Accessing <code>user.orders</code> silently fires N+1 queries in sync code or crashes in async code. Set <code>lazy="raise"</code> and explicitly load with <code>selectinload</code> or <code>joinedload</code>.</li>
+<li><strong>Oversizing <code>pool_size</code> across multiple Uvicorn workers:</strong> Setting <code>pool_size=50</code> with 8 Uvicorn workers requests up to 400 Postgres connections, quickly hitting Postgres’s <code>max_connections</code> limit (<code>100</code> by default).</li>
+<li><strong>Using <code>OFFSET</code> pagination on large, active tables:</strong> <code>OFFSET 50000</code> scans and discards 50,000 rows on every request. Use keyset/cursor pagination (<code>WHERE id &lt; last_id</code>) instead.</li>
+<li><strong>Using a plain <code>UNIQUE</code> constraint with soft deletes:</strong> If <code>email</code> has a standard <code>UNIQUE</code> index, a soft-deleted user (<code>deleted_at IS NOT NULL</code>) permanently blocks anyone from reusing that email. Use a partial unique index (<code>WHERE deleted_at IS NULL</code>).</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>PostgreSQL + FastAPI:</strong> <code>AsyncEngine</code> (<code>asyncpg</code>) + <code>async_sessionmaker(expire_on_commit=False)</code> + <code>Depends(get_db)</code> + Alembic async migrations in CI/CD + <code>selectinload</code> with <code>lazy="raise"</code>.</li>
+<li><strong>High-Read Endpoints:</strong> Cache-aside in Redis (<code>EX 60</code>) in front of Postgres or Beanie, invalidating keys on <code>PATCH</code>/<code>DELETE</code>.</li>
+<li><strong>Fast Integration Tests:</strong> <code>pytest</code> + <code>AsyncClient(ASGITransport(app=app))</code> + <code>join_transaction_mode="create_savepoint"</code> rollback fixtures so 200 DB tests finish in seconds.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept</th><th style="text-align: left">FastAPI / Library Tool</th><th style="text-align: left">Key Rule</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Async SQLAlchemy</td><td style="text-align: left"><code>create_async_engine</code> + <code>async_sessionmaker</code></td><td style="text-align: left">Always set <code>expire_on_commit=False</code></td></tr>
+<tr><td style="text-align: left">Session per request</td><td style="text-align: left"><code>async def get_db()</code> with <code>yield</code></td><td style="text-align: left">Commit on success, <code>rollback()</code> on error</td></tr>
+<tr><td style="text-align: left">Clean layering</td><td style="text-align: left">Router -&gt; Service -&gt; Repository / UoW</td><td style="text-align: left">Keep SQL out of routers</td></tr>
+<tr><td style="text-align: left">Migrations</td><td style="text-align: left"><code>alembic init -t async alembic</code></td><td style="text-align: left">Run <code>alembic upgrade head</code> before deploy</td></tr>
+<tr><td style="text-align: left">Pagination</td><td style="text-align: left">Keyset + base64 cursor</td><td style="text-align: left"><code>WHERE id &lt; cursor_id ORDER BY id DESC</code></td></tr>
+<tr><td style="text-align: left">Soft deletes</td><td style="text-align: left"><code>deleted_at</code> + partial unique index</td><td style="text-align: left"><code>postgresql_where=text("deleted_at IS NULL")</code></td></tr>
+<tr><td style="text-align: left">N+1 prevention</td><td style="text-align: left"><code>selectinload</code> / <code>joinedload</code> + <code>lazy="raise"</code></td><td style="text-align: left">Never rely on implicit lazy loading</td></tr>
+<tr><td style="text-align: left">Pool sizing</td><td style="text-align: left"><code>pool_size</code>, <code>max_overflow</code>, <code>pool_pre_ping=True</code></td><td style="text-align: left">Multiply by worker count!</td></tr>
+<tr><td style="text-align: left">MongoDB</td><td style="text-align: left"><code>beanie</code> (<code>init_beanie</code> in <code>lifespan</code>)</td><td style="text-align: left">Async Pydantic <code>Document</code> models</td></tr>
+<tr><td style="text-align: left">Caching</td><td style="text-align: left"><code>redis.asyncio</code> cache-aside (<code>get</code> / <code>set(..., ex=...)</code>)</td><td style="text-align: left">Invalidate on writes</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Alembic Async Setup:</strong> Initialize <code>alembic init -t async alembic</code>, point <code>env.py</code> to your <code>Base.metadata</code>, and generate an initial migration for <code>User</code> and <code>Order</code>.</li>
+<li><strong>Soft Delete + Partial Index:</strong> Add a <code>DELETE /users/{user_id}</code> endpoint that sets <code>deleted_at = datetime.now(UTC)</code> instead of deleting the row, then test creating a new user with the same email.</li>
+<li><strong>Cache Invalidation:</strong> Add a <code>PATCH /articles/{slug}</code> endpoint to Example 4 that updates MongoDB via Beanie and calls <code>await r.delete(f"article:{slug}")</code>.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<ul>
+<li><input disabled="" type="checkbox"> Can I explain the roles of the Repository, Service, and Unit of Work layers in a FastAPI app?</li>
+<li><input disabled="" type="checkbox"> Do I know why <code>expire_on_commit=False</code> and <code>lazy="raise"</code> are essential with Async SQLAlchemy 2.0?</li>
+<li><input disabled="" type="checkbox"> Can I write a <code>Depends(get_db)</code> generator that commits on success and rolls back on exceptions?</li>
+<li><input disabled="" type="checkbox"> Can I explain keyset/cursor pagination and why it outperforms <code>OFFSET</code> at scale?</li>
+<li><input disabled="" type="checkbox"> Do I know how soft deletes work with PostgreSQL partial unique indexes?</li>
+<li><input disabled="" type="checkbox"> Can I size <code>pool_size</code> and <code>max_overflow</code> across multiple Uvicorn workers and enable <code>pool_pre_ping=True</code>?</li>
+<li><input disabled="" type="checkbox"> Can I initialize Beanie in <code>lifespan</code>, cache queries in Redis, and write rollback-isolated <code>pytest</code> DB fixtures?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch10-fastapi-and-starlette-internals.html">Chapter 10: FastAPI &amp; Starlette Internals →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-10-backend-frameworks/ch08-fastapi-background-tasks-and-patterns.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-10-backend-frameworks/ch10-fastapi-and-starlette-internals.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-10-backend-frameworks/ch08-fastapi-background-tasks-and-patterns.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-10-backend-frameworks/ch10-fastapi-and-starlette-internals.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

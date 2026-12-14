@@ -1,0 +1,656 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 10: MongoDB (with FastAPI) - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-10-mongodb-with-fastapi"><a class="header" href="#chapter-10-mongodb-with-fastapi">Chapter 10: MongoDB (with FastAPI)</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch09-python-and-postgresql.html">← Chapter 9: Python and PostgreSQL</a> | <a href="./README.html">Phase 9 Home</a> | <a href="./ch11-redis-fundamentals.html">Chapter 11: Redis Fundamentals →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Relational databases like PostgreSQL organize data into strict tables and rows linked by foreign keys. That works brilliantly for structured, interconnected business data—but what if you are storing product catalogs where a laptop has RAM/CPU fields, a t-shirt has size/color fields, and a book has ISBN/page-count fields? Or IoT sensor payloads and user activity feeds where the shape of the data evolves rapidly?</p>
+<p><strong>MongoDB</strong> is the world’s most popular <strong>document database</strong>. Instead of splitting one entity across five normalized tables and joining them back together on every read, MongoDB stores an entire entity as a self-contained JSON-like document.</p>
+<p>In this chapter, you will learn:</p>
+<ul>
+<li><strong>The Document Model &amp; BSON:</strong> why MongoDB uses Binary JSON under the hood (<code>ObjectId</code>, <code>Date</code>, <code>Decimal128</code>).</li>
+<li><strong>Collections, documents, CRUD, and query operators</strong> (<code>$eq</code>, <code>$gt</code>, <code>$in</code>, <code>$and</code>, <code>$or</code>, <code>$set</code>, <code>$inc</code>, <code>$push</code>).</li>
+<li><strong>Indexes:</strong> single-field, compound (ESR rule), text, and <strong>TTL</strong> indexes for auto-expiring data.</li>
+<li><strong>Aggregation pipeline:</strong> <code>$match</code>, <code>$group</code>, <code>$sort</code>, <code>$lookup</code>, and <code>$project</code>.</li>
+<li><strong>Schema design (Embedding vs. Referencing):</strong> the <strong>16 MB document limit</strong> and the <strong>unbounded array trap</strong>.</li>
+<li><strong>Transactions, Replica Sets, and Sharding:</strong> multi-document ACID transactions, failover, and horizontal scaling.</li>
+<li><strong>Atlas Search &amp; Vector Search</strong> awareness for full-text and AI/RAG embeddings.</li>
+<li><strong>PyMongo (<code>MongoClient</code> &amp; native <code>AsyncMongoClient</code>):</strong> noting that <strong>Motor is legacy/deprecated</strong>.</li>
+<li><strong>ODMs &amp; Pydantic integration:</strong> Beanie (async) and MongoEngine (sync).</li>
+<li><strong>MongoDB vs. PostgreSQL:</strong> how to choose the right tool for your backend.</li>
+<li><strong>Using MongoDB with FastAPI:</strong> <code>lifespan</code> initializing <code>AsyncMongoClient</code> / Beanie <code>init_beanie</code> and <code>Depends(get_db)</code>.</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, you should understand:</p>
+<ul>
+<li>Relational modeling and normalization vs. denormalization (<a href="./ch05-database-design.html">Chapter 5</a>).</li>
+<li>Indexing basics like B-trees (<a href="./ch07-indexing-and-query-execution.html">Chapter 7</a>) and ACID transactions (<a href="./ch08-transactions-and-concurrency.html">Chapter 8</a>).</li>
+<li>Python <code>async</code>/<code>await</code>, Pydantic <code>BaseModel</code>, and FastAPI <code>lifespan</code> + <code>Depends</code>.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-the-document-model"><a class="header" href="#31-the-document-model">3.1 The Document Model</a></h3>
+<p><strong>Analogy:</strong> A relational database is like a <strong>filing cabinet with strict spreadsheets</strong>—one sheet for Customers, one for Orders, one for Order Items, and you staple them together with IDs whenever you read. A document database is like a <strong>folder per customer</strong>: everything about that customer’s order (items, shipping address, timestamps) lives inside one self-contained sheet of paper.</p>
+<ul>
+<li><strong>Database -&gt; Collection -&gt; Document</strong> maps roughly to PostgreSQL’s <strong>Database -&gt; Table -&gt; Row</strong>.</li>
+<li>Documents are <strong>schema-flexible</strong>: two documents in the same <code>products</code> collection can have different fields without running <code>ALTER TABLE</code>. (In production, you still enforce structure in Python with Pydantic or MongoDB JSON Schema validation!)</li>
+</ul>
+<h3 id="32-bson-binary-json"><a class="header" href="#32-bson-binary-json">3.2 BSON (Binary JSON)</a></h3>
+<p>You write queries in JSON/Python <code>dict</code>s, but MongoDB stores and transmits <strong>BSON (Binary JSON)</strong>. Why not plain text JSON?</p>
+<ol>
+<li><strong>Richer data types:</strong> Plain JSON only has strings, numbers, booleans, arrays, objects, and <code>null</code>. BSON adds native <strong><code>ObjectId</code></strong>, <strong><code>Date</code> (UTC datetime)</strong>, <strong><code>int32</code> / <code>int64</code></strong>, <strong><code>Decimal128</code></strong> (exact money math), and <strong><code>BinData</code></strong> (raw bytes).</li>
+<li><strong>Faster traversal:</strong> BSON prefixes every sub-document and field with its byte length, so MongoDB can jump straight to the 5th field without parsing the first 4 fields character-by-character.</li>
+</ol>
+<h3 id="33-collections-documents-and-_id"><a class="header" href="#33-collections-documents-and-_id">3.3 Collections, Documents, and <code>_id</code></a></h3>
+<p>Every document in a collection <strong>must</strong> have a unique <code>_id</code> field (created automatically if you omit it). By default, <code>_id</code> is a 12-byte <strong><code>ObjectId</code></strong> containing:</p>
+<ul>
+<li><strong>4 bytes:</strong> Unix timestamp (seconds)—so <code>_id</code>s are roughly sorted by creation time!</li>
+<li><strong>5 bytes:</strong> Random value unique to the machine/process.</li>
+<li><strong>3 bytes:</strong> Incrementing counter.</li>
+</ul>
+<p>Because clients/drivers generate <code>ObjectId</code>s locally without asking a central sequence, MongoDB scales horizontally across servers easily.</p>
+<h3 id="34-crud-operations"><a class="header" href="#34-crud-operations">3.4 CRUD Operations</a></h3>
+<p>In PyMongo, every collection exposes clean CRUD methods:</p>
+<ul>
+<li><strong><code>insert_one(doc)</code> / <code>insert_many(docs)</code>:</strong> Creates one or more documents and returns <code>inserted_id</code> / <code>inserted_ids</code>.</li>
+<li><strong><code>find_one(filter)</code> / <code>find(filter)</code>:</strong> <code>find_one</code> returns a single <code>dict</code> or <code>None</code>; <code>find</code> returns a lazy <strong>cursor</strong> that streams matching documents in batches.</li>
+<li><strong><code>update_one(filter, update)</code> / <code>update_many(...)</code>:</strong> Modifies matching documents using atomic update operators like <code>$set</code> (never pass a raw dict without <code>$set</code>, or you will overwrite/fail!).</li>
+<li><strong><code>delete_one(filter)</code> / <code>delete_many(filter)</code>:</strong> Deletes matching documents.</li>
+</ul>
+<h3 id="35-query-and-update-operators"><a class="header" href="#35-query-and-update-operators">3.5 Query and Update Operators</a></h3>
+<p>MongoDB operators always start with <code>$</code>:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Category</th><th style="text-align: left">Operator</th><th style="text-align: left">Meaning</th><th style="text-align: left">Example</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Comparison</strong></td><td style="text-align: left"><code>$eq</code>, <code>$gt</code>, <code>$lt</code>, <code>$in</code></td><td style="text-align: left">Equal, greater than, less than, in list</td><td style="text-align: left"><code>{"age": {"$gt": 18}, "role": {"$in": ["admin", "editor"]}}</code></td></tr>
+<tr><td style="text-align: left"><strong>Logical</strong></td><td style="text-align: left"><code>$and</code>, <code>$or</code></td><td style="text-align: left">Combine conditions (fields in a dict are implicitly <code>$and</code>)</td><td style="text-align: left"><code>{"$or": [{"status": "urgent"}, {"priority": {"$gt": 3}}]}</code></td></tr>
+<tr><td style="text-align: left"><strong>Update</strong></td><td style="text-align: left"><code>$set</code></td><td style="text-align: left">Set/replace specific fields without touching others</td><td style="text-align: left"><code>{"$set": {"is_done": True}}</code></td></tr>
+<tr><td style="text-align: left"><strong>Update</strong></td><td style="text-align: left"><code>$inc</code></td><td style="text-align: left">Atomically increment/decrement a number</td><td style="text-align: left"><code>{"$inc": {"views": 1}}</code></td></tr>
+<tr><td style="text-align: left"><strong>Update</strong></td><td style="text-align: left"><code>$push</code> / <code>$pull</code></td><td style="text-align: left">Append to or remove from an array field</td><td style="text-align: left"><code>{"$push": {"tags": "python"}}</code></td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="36-indexes-single-compound-text-ttl"><a class="header" href="#36-indexes-single-compound-text-ttl">3.6 Indexes (Single, Compound, Text, TTL)</a></h3>
+<p>Just like PostgreSQL, MongoDB uses <strong>B-tree indexes</strong>; without an index, MongoDB performs a slow <strong>Collection Scan (<code>COLLSCAN</code>)</strong>.</p>
+<ul>
+<li><strong>Single-field index:</strong> <code>await col.create_index("email", unique=True)</code></li>
+<li><strong>Compound index (ESR Rule):</strong> Order fields as <strong>E</strong>quality -&gt; <strong>S</strong>ort -&gt; <strong>R</strong>ange (e.g., <code>[("owner_id", 1), ("created_at", -1), ("priority", 1)]</code>).
+Putting <strong>Sort</strong> before <strong>Range</strong> lets MongoDB read matching documents already in sorted order from the index; if <strong>Range</strong> comes first, the range splits the sort order and forces an expensive in-memory sort.
+<em>Bad (E -&gt; R -&gt; S):</em> <code>[("owner_id", 1), ("priority", 1), ("created_at", -1)]</code> for <code>find({"owner_id": "u1", "priority": {"$gt": 2}}).sort("created_at", -1)</code> -&gt; triggers in-memory <code>SORT</code>. <em>Good (E -&gt; S -&gt; R):</em> <code>[("owner_id", 1), ("created_at", -1), ("priority", 1)]</code> -&gt; index-backed sort!</li>
+<li><strong>Text index:</strong> Tokenizes words for keyword search (<code>[("title", "text"), ("body", "text")]</code>).</li>
+<li><strong>TTL (Time-To-Live) index:</strong> Automatically deletes documents after a set number of seconds! Perfect for <strong>sessions, OTP codes, password-reset tokens, and temporary logs</strong>:
+<code>await col.create_index("expires_at", expireAfterSeconds=0)</code> (deletes when <code>expires_at</code> passes).</li>
+</ul>
+<h3 id="37-aggregation-pipeline"><a class="header" href="#37-aggregation-pipeline">3.7 Aggregation Pipeline</a></h3>
+<p><strong>Analogy:</strong> A factory assembly line. Raw documents enter Stage 1 (filter), move on a conveyor belt to Stage 2 (group and sum), and exit Stage 3 (sort and reshape).</p>
+<p>The <strong>Aggregation Pipeline</strong> (<code>col.aggregate([...])</code>) processes documents through an ordered list of stages:</p>
+<ul>
+<li><strong><code>$match</code>:</strong> Filters documents early (put this <strong>first</strong> so it uses indexes!).</li>
+<li><strong><code>$group</code>:</strong> Groups by a key (like SQL <code>GROUP BY</code>) and computes <code>$sum</code>, <code>$avg</code>, <code>$count</code>.</li>
+<li><strong><code>$sort</code>:</strong> Orders results (<code>1</code> ascending, <code>-1</code> descending).</li>
+<li><strong><code>$lookup</code>:</strong> Performs a <code>LEFT OUTER JOIN</code> to another collection.</li>
+<li><strong><code>$project</code>:</strong> Selects, renames, or computes output fields.</li>
+</ul>
+<h3 id="38-schema-design-embedding-vs-referencing"><a class="header" href="#38-schema-design-embedding-vs-referencing">3.8 Schema Design: Embedding vs. Referencing</a></h3>
+<p>The #1 design question in MongoDB is: <strong>Should I embed related data inside the same document, or store it in a separate collection and reference its <code>_id</code>?</strong></p>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph Embed["Embedding (1:Few, Read Together)"]
+        E1["Order Doc: _id, total, items: [item1, item2]"]
+    end
+    subgraph Ref["Referencing (1:Many / Unbounded)"]
+        R1["User Doc: _id=u1, name=Alice"]
+        R2["Post Doc: _id=p1, author_id=u1"]
+        R3["Post Doc: _id=p2, author_id=u1"]
+        R1 --- R2
+        R1 --- R3
+    end
+</code></pre>
+<ul>
+<li><strong>Embed</strong> when data is <strong>1-to-1</strong> or <strong>1-to-few</strong> and always read together (e.g., an Order and its 3 line items, or a User’s shipping addresses). One disk read fetches everything!</li>
+<li><strong>Reference</strong> when data is <strong>1-to-many (unbounded)</strong> or <strong>many-to-many</strong> (e.g., a celebrity User with 10 million Followers, or a Product with 50,000 Reviews).</li>
+</ul>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> <strong>Two Hard Traps to Avoid!</strong></p>
+<ol>
+<li><strong>16 MB Document Limit:</strong> Every MongoDB document is capped at <strong>16 MB</strong>.</li>
+<li><strong>The Unbounded Array Trap:</strong> If you embed comments or log events into an array inside a <code>Post</code> document, the array grows forever, triggers expensive document relocations on disk, and eventually crashes when it hits 16 MB. Always reference (or bucket) unbounded children!</li>
+</ol>
+</blockquote>
+<h3 id="39-replica-sets--multi-document-acid-transactions"><a class="header" href="#39-replica-sets--multi-document-acid-transactions">3.9 Replica Sets &amp; Multi-Document ACID Transactions</a></h3>
+<p>A standalone MongoDB server is a single point of failure. In production, MongoDB runs as a <strong>Replica Set</strong> (usually 3 nodes):</p>
+<ul>
+<li><strong>Primary:</strong> Receives all writes and records them in the <strong>oplog</strong> (operations log).</li>
+<li><strong>Secondaries (2+):</strong> Continuously replicate the oplog from the Primary.</li>
+<li><strong>Automatic Failover:</strong> If the Primary crashes, the Secondaries hold an election and promote a new Primary in seconds.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart LR
+    App["FastAPI App (AsyncMongoClient)"] --&gt;|"Writes &amp; Reads"| P["Primary Node (Writes + Oplog)"]
+    P --&gt;|"Replicates Oplog"| S1["Secondary Node 1"]
+    P --&gt;|"Replicates Oplog"| S2["Secondary Node 2"]
+</code></pre>
+<p><strong>Transactions:</strong> Single-document writes in MongoDB have always been atomic. Since MongoDB 4.0, <strong>multi-document ACID transactions</strong> (<code>await client.start_session()</code> -&gt; <code>async with await session.start_transaction():</code>) work across multiple documents and collections—<strong>but they require a Replica Set</strong> (even in local dev, run a 1-node replica set if you need transactions!).</p>
+<h3 id="310-sharding-introduction"><a class="header" href="#310-sharding-introduction">3.10 Sharding Introduction</a></h3>
+<p>When a single Replica Set’s disk, RAM, or write throughput hits its limit, MongoDB scales horizontally via <strong>Sharding</strong>:</p>
+<ul>
+<li>Data is split across multiple independent Replica Sets (<strong>Shards</strong>) based on a <strong>Shard Key</strong> (e.g., <code>tenant_id</code> or hashed <code>user_id</code>).</li>
+<li>Your app connects to <strong><code>mongos</code> (Query Routers)</strong>, which consult <strong>Config Servers</strong> to route queries to the right shard(s).</li>
+<li><strong>Choosing a bad shard key</strong> (like a monotonically increasing—always-increasing, like timestamps—<code>created_at</code> field) sends 100% of new writes to a single “hot” shard!</li>
+</ul>
+<h3 id="311-atlas-search--vector-search-awareness"><a class="header" href="#311-atlas-search--vector-search-awareness">3.11 Atlas Search &amp; Vector Search Awareness</a></h3>
+<p>On MongoDB Atlas (managed cloud), you get two built-in search engines without running Elasticsearch or Pinecone separately:</p>
+<ul>
+<li><strong>Atlas Search (<code>$search</code>):</strong> Apache Lucene-powered full-text search with fuzzy matching, autocomplete, and relevance scoring.</li>
+<li><strong>Atlas Vector Search (<code>$vectorSearch</code>):</strong> Stores AI embedding vectors right inside your documents for <strong>RAG (Retrieval-Augmented Generation)</strong> and semantic similarity search.</li>
+</ul>
+<h3 id="312-pymongo-sync-mongoclient--native-async-asyncmongoclient"><a class="header" href="#312-pymongo-sync-mongoclient--native-async-asyncmongoclient">3.12 PyMongo: Sync (<code>MongoClient</code>) &amp; Native Async (<code>AsyncMongoClient</code>)</a></h3>
+<blockquote>
+<p><strong>Important Update:</strong> For years, Python developers used <code>motor</code> for async MongoDB. <strong>Motor is now legacy/deprecated!</strong> PyMongo 4.9+ includes <strong>native async support</strong> via <strong><code>AsyncMongoClient</code></strong> directly inside the official <code>pymongo</code> package (<code>pip install pymongo</code>).</p>
+</blockquote>
+<ul>
+<li><strong>Sync:</strong> <code>from pymongo import MongoClient</code> -&gt; <code>client = MongoClient(uri)</code></li>
+<li><strong>Async (FastAPI):</strong> <code>from pymongo import AsyncMongoClient</code> -&gt; <code>client = AsyncMongoClient(uri)</code> (manages an async connection pool automatically!).</li>
+</ul>
+<h3 id="313-odms-and-pydantic-integration-beanie--mongoengine"><a class="header" href="#313-odms-and-pydantic-integration-beanie--mongoengine">3.13 ODMs and Pydantic Integration (Beanie &amp; MongoEngine)</a></h3>
+<ul>
+<li><strong>Beanie (Recommended for FastAPI):</strong> Async ODM built directly on <strong>Pydantic v2</strong> and PyMongo. Your document class <em>is</em> a Pydantic model (<code>class Task(Document): title: str</code>), giving you validation, IDE autocomplete, and clean async queries (<code>await Task.find(Task.is_done == False).to_list()</code>).</li>
+<li><strong>MongoEngine:</strong> Older synchronous ODM inspired by Django ORM; avoid in new async FastAPI services.</li>
+</ul>
+<h3 id="314-choosing-mongodb-vs-postgresql"><a class="header" href="#314-choosing-mongodb-vs-postgresql">3.14 Choosing MongoDB vs. PostgreSQL</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Criteria</th><th style="text-align: left">Choose <strong>PostgreSQL</strong></th><th style="text-align: left">Choose <strong>MongoDB</strong></th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Data Structure</strong></td><td style="text-align: left">Relational, strict schema, many joins (banking, ERP, orders, auth)</td><td style="text-align: left">Polymorphic/evolving shapes, self-contained trees (catalogs, CMS, IoT)</td></tr>
+<tr><td style="text-align: left"><strong>Transactions</strong></td><td style="text-align: left">Default strength across many tables</td><td style="text-align: left">Supported on replica sets, best when kept rare via embedding</td></tr>
+<tr><td style="text-align: left"><strong>Flexible JSON</strong></td><td style="text-align: left">Has <code>JSONB</code> + GIN indexes (great for occasional flexible fields!)</td><td style="text-align: left">Native end-to-end document model + horizontal sharding</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Rule of thumb:</strong> Default to <strong>PostgreSQL</strong> for most business backends. Choose <strong>MongoDB</strong> when your domain is genuinely document-centric, polymorphic, or needs effortless horizontal sharding.</p>
+<hr>
+<h2 id="4-how-it-works-under-the-hood-fastapi--mongodb"><a class="header" href="#4-how-it-works-under-the-hood-fastapi--mongodb">4. How It Works Under the Hood: FastAPI + MongoDB</a></h2>
+<p>Just like SQLAlchemy’s <code>AsyncEngine</code>, <strong><code>AsyncMongoClient</code></strong> maintains an internal connection pool. You must:</p>
+<ol>
+<li>Create <strong>one</strong> <code>AsyncMongoClient</code> (and optionally call <code>init_beanie(...)</code>) inside FastAPI’s <strong><code>lifespan</code></strong> at startup, storing it on <code>app.state</code>.</li>
+<li>Close it cleanly on shutdown with <code>await client.close()</code>.</li>
+<li>Inject the <code>AsyncDatabase</code> via <code>Depends(get_db)</code> in your routes.</li>
+</ol>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-sync-pymongo-crud-operators--aggregation"><a class="header" href="#example-1-sync-pymongo-crud-operators--aggregation">Example 1: Sync PyMongo CRUD, Operators &amp; Aggregation</a></h3>
+<pre><code class="language-python">from datetime import datetime, timedelta, timezone
+from pymongo import MongoClient
+
+client = MongoClient("mongodb://localhost:27017")
+db = client["appdb"]
+tasks = db["tasks"]
+
+# 1. Create + TTL Index (auto-delete expired tokens)
+db["tokens"].create_index("expires_at", expireAfterSeconds=0)
+db["tokens"].insert_one({
+    "user_id": "u1",
+    "expires_at": datetime.now(timezone.utc) + timedelta(minutes=15),
+})
+
+# 2. CRUD &amp; Operators ($set, $inc, $push, $in)
+res = tasks.insert_one({"title": "Learn MongoDB", "priority": 2, "tags": ["db"], "done": False})
+tasks.update_one(
+    {"_id": res.inserted_id},
+    {"$set": {"done": True}, "$inc": {"priority": 1}, "$push": {"tags": "python"}},
+)
+
+# 3. Aggregation Pipeline ($match -&gt; $group -&gt; $sort)
+pipeline = [
+    {"$match": {"done": True}},
+    {"$group": {"_id": "$priority", "total": {"$sum": 1}}},
+    {"$sort": {"_id": -1}},
+]
+summary = list(tasks.aggregate(pipeline))
+client.close()
+</code></pre>
+<h3 id="example-2-complete-runnable-fastapi--native-asyncmongoclient-crud"><a class="header" href="#example-2-complete-runnable-fastapi--native-asyncmongoclient-crud">Example 2: Complete Runnable FastAPI + Native <code>AsyncMongoClient</code> CRUD</a></h3>
+<blockquote>
+<p><strong>FastAPI Preview:</strong> You’ll learn FastAPI in depth in Phase 10; for now, notice how <code>lifespan</code> opens <strong>one</strong> <code>AsyncMongoClient</code> connection pool on startup and closes it on shutdown, while <code>Depends(get_db)</code> injects the database handle into each route.</p>
+</blockquote>
+<p>Save as <code>mongo_app.py</code> and run with <code>uvicorn mongo_app:app --reload</code>:</p>
+<pre><code class="language-python">from collections.abc import AsyncGenerator
+from contextlib import asynccontextmanager
+from typing import Annotated
+
+from bson import ObjectId
+from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request, status
+from pydantic import BaseModel, Field
+from pymongo import AsyncMongoClient
+from pymongo.asynchronous.database import AsyncDatabase
+
+MONGO_URI = "mongodb://localhost:27017"
+
+
+class TaskCreate(BaseModel):
+    title: str = Field(min_length=1, max_length=200)
+    tags: list[str] = Field(default_factory=list)
+    is_done: bool = False
+
+
+class TaskOut(TaskCreate):
+    id: str
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -&gt; AsyncGenerator[None, None]:
+    # Create ONE AsyncMongoClient pool at startup
+    client = AsyncMongoClient(MONGO_URI, maxPoolSize=50)
+    app.state.mongo_client = client
+    app.state.mongo_db = client["appdb"]
+    # Ensure indexes exist
+    await app.state.mongo_db["tasks"].create_index("title")
+    yield
+    await client.close()
+
+
+def get_db(request: Request) -&gt; AsyncDatabase:
+    return request.app.state.mongo_db
+
+
+MongoDB = Annotated[AsyncDatabase, Depends(get_db)]
+router = APIRouter(prefix="/tasks", tags=["tasks"])
+
+
+def _serialize(doc: dict) -&gt; TaskOut:
+    return TaskOut(
+        id=str(doc["_id"]),
+        title=doc["title"],
+        tags=doc.get("tags", []),
+        is_done=doc.get("is_done", False),
+    )
+
+
+@router.post("", response_model=TaskOut, status_code=status.HTTP_201_CREATED)
+async def create_task(payload: TaskCreate, db: MongoDB) -&gt; TaskOut:
+    doc = payload.model_dump()
+    result = await db["tasks"].insert_one(doc)
+    doc["_id"] = result.inserted_id
+    return _serialize(doc)
+
+
+@router.get("", response_model=list[TaskOut])
+async def list_tasks(db: MongoDB, limit: int = 20) -&gt; list[TaskOut]:
+    cursor = db["tasks"].find().limit(limit)
+    docs = await cursor.to_list(length=limit)
+    return [_serialize(d) for d in docs]
+
+
+@router.get("/{task_id}", response_model=TaskOut)
+async def get_task(task_id: str, db: MongoDB) -&gt; TaskOut:
+    if not ObjectId.is_valid(task_id):
+        raise HTTPException(status_code=400, detail="Invalid ObjectId")
+    doc = await db["tasks"].find_one({"_id": ObjectId(task_id)})
+    if doc is None:
+        raise HTTPException(status_code=404, detail="Task not found")
+    return _serialize(doc)
+
+
+@router.delete("/{task_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_task(task_id: str, db: MongoDB) -&gt; None:
+    if not ObjectId.is_valid(task_id):
+        raise HTTPException(status_code=400, detail="Invalid ObjectId")
+    res = await db["tasks"].delete_one({"_id": ObjectId(task_id)})
+    if res.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Task not found")
+
+
+app = FastAPI(title="MongoDB FastAPI", lifespan=lifespan)
+app.include_router(router)
+</code></pre>
+<h3 id="example-3-fastapi--beanie-odm-init_beanie-in-lifespan"><a class="header" href="#example-3-fastapi--beanie-odm-init_beanie-in-lifespan">Example 3: FastAPI + Beanie ODM (<code>init_beanie</code> in <code>lifespan</code>)</a></h3>
+<pre><code class="language-python">from contextlib import asynccontextmanager
+from beanie import Document, init_beanie
+from fastapi import FastAPI
+from pydantic import BaseModel
+from pymongo import AsyncMongoClient
+
+
+class ProductCreate(BaseModel):
+    name: str
+    price_cents: int
+    tags: list[str] = []
+
+
+class Product(Document):
+    name: str
+    price_cents: int
+    tags: list[str] = []
+
+    class Settings:
+        name = "products"
+
+
+@asynccontextmanager
+async def beanie_lifespan(app: FastAPI):
+    client = AsyncMongoClient("mongodb://localhost:27017")
+    await init_beanie(database=client["appdb"], document_models=[Product])
+    yield
+    await client.close()
+
+
+beanie_app = FastAPI(lifespan=beanie_lifespan)
+
+
+@beanie_app.post("/products")
+async def create_product(payload: ProductCreate) -&gt; Product:
+    product = Product(**payload.model_dump())
+    await product.insert()
+    return product
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Using <code>motor</code> in new projects:</strong> Motor is legacy/deprecated now that PyMongo ships native <code>AsyncMongoClient</code>.</li>
+<li><strong>Creating <code>AsyncMongoClient()</code> inside a route or <code>get_db()</code>:</strong> Always create one client in <code>lifespan</code> so connection pooling works.</li>
+<li><strong>Unbounded embedded arrays:</strong> Putting <code>comments: [...]</code> or <code>logs: [...]</code> inside a single document until it hits the <strong>16 MB limit</strong>.</li>
+<li><strong>Updating without <code>$set</code>:</strong> Passing <code>{"title": "New"}</code> instead of <code>{"$set": {"title": "New"}}</code> raises an error in <code>update_one</code>.</li>
+<li><strong>Passing raw string IDs to <code>_id</code>:</strong> <code>_id</code> is an <code>ObjectId(...)</code>, not a plain string—always validate with <code>ObjectId.is_valid(id_str)</code> and wrap with <code>ObjectId(id_str)</code>.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>User/Event Profiles &amp; CMS:</strong> Storing polymorphic content blocks or third-party webhook payloads where schemas change weekly.</li>
+<li><strong>TTL-backed Ephemeral Stores:</strong> Storing verification tokens or audit logs with <code>expireAfterSeconds</code> so MongoDB cleans them up automatically.</li>
+<li><strong>AI / RAG Backends:</strong> Storing chunked text + vector embeddings side-by-side in Atlas Vector Search.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept</th><th style="text-align: left">Key Rule / Command</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Data Format</strong></td><td style="text-align: left">BSON (<code>ObjectId</code>, <code>Date</code>, <code>Decimal128</code>); <strong>16 MB max</strong> per document</td></tr>
+<tr><td style="text-align: left"><strong>Async Driver</strong></td><td style="text-align: left"><code>from pymongo import AsyncMongoClient</code> (replaces legacy Motor)</td></tr>
+<tr><td style="text-align: left"><strong>Operators</strong></td><td style="text-align: left">Query: <code>$eq</code>, <code>$gt</code>, <code>$in</code>, <code>$and</code>, <code>$or</code> — Update: <code>$set</code>, <code>$inc</code>, <code>$push</code></td></tr>
+<tr><td style="text-align: left"><strong>Index Rule</strong></td><td style="text-align: left">Compound indexes follow <strong>ESR</strong> (Equality -&gt; Sort -&gt; Range); <strong>TTL</strong> auto-deletes</td></tr>
+<tr><td style="text-align: left"><strong>Aggregation</strong></td><td style="text-align: left"><code>$match</code> (first!) -&gt; <code>$group</code> -&gt; <code>$sort</code> -&gt; <code>$lookup</code> -&gt; <code>$project</code></td></tr>
+<tr><td style="text-align: left"><strong>Schema Design</strong></td><td style="text-align: left">Embed 1:few read together; Reference 1:many/unbounded</td></tr>
+<tr><td style="text-align: left"><strong>FastAPI</strong></td><td style="text-align: left"><code>lifespan</code> creates <code>AsyncMongoClient</code> / <code>init_beanie</code>; <code>Depends(get_db)</code> injects DB</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>TTL Index:</strong> Create a <code>sessions</code> collection with a TTL index on <code>expires_at</code> (<code>expireAfterSeconds=0</code>) and insert a document that expires 30 seconds in the future.</li>
+<li><strong>Aggregation Pipeline:</strong> Write a pipeline on <code>tasks</code> that filters <code>is_done: True</code>, unwinds <code>tags</code> (<code>$unwind</code>), groups by tag to count how many done tasks each tag has, and sorts descending.</li>
+<li><strong>Schema Refactor:</strong> You have a <code>BlogPost</code> document with an embedded <code>comments</code> array. Explain why this fails at 100,000 comments and refactor it into a <code>posts</code> + <code>comments</code> referenced design.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving to Chapter 11, make sure you can answer:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Why does MongoDB use BSON instead of plain JSON, and what is the maximum document size?</li>
+<li><input disabled="" type="checkbox"> When should you embed vs. reference, and what is the unbounded array trap?</li>
+<li><input disabled="" type="checkbox"> Why is <code>AsyncMongoClient</code> preferred over <code>motor</code> in modern Python/FastAPI?</li>
+<li><input disabled="" type="checkbox"> What does the <strong>ESR rule</strong> stand for when designing compound indexes?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch11-redis-fundamentals.html">Chapter 11: Redis Fundamentals →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-09-sql-database-engineering/ch09-python-and-postgresql.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-09-sql-database-engineering/ch11-redis-fundamentals.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-09-sql-database-engineering/ch09-python-and-postgresql.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-09-sql-database-engineering/ch11-redis-fundamentals.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

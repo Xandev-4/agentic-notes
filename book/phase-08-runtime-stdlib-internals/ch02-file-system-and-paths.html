@@ -1,0 +1,701 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 2: File System and Paths - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-2-file-system-and-paths"><a class="header" href="#chapter-2-file-system-and-paths">Chapter 2: File System and Paths</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch01-python-runtime-architecture.html">← Chapter 1: Python Runtime Architecture</a> | <a href="./README.html">Phase 8 Home</a> | <a href="./ch03-bytes-encodings-and-binary-data.html">Chapter 3: Bytes, Encodings and Binary Data →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Every backend service eventually touches the disk: reading configuration files, saving uploaded user avatars, writing rotating logs, streaming multi-gigabyte exports, or watching source files during local development.</p>
+<p>On the surface, <code>open("data.txt")</code> looks effortless. In real-world backends, however, naive file code causes subtle production bugs:</p>
+<ul>
+<li><strong>Corrupted JSON/config files</strong> when a server crashes mid-write.</li>
+<li><strong>Unicode crashes (<code>UnicodeDecodeError</code>)</strong> on Windows because <code>open()</code> defaulted to <code>cp1252</code> instead of <code>utf-8</code>.</li>
+<li><strong>Out-of-memory (OOM) kills</strong> when a handler calls <code>.read()</code> on a 4 GB file.</li>
+<li><strong>Blocked <code>asyncio</code> event loops</strong> in FastAPI when synchronous disk reads stall hundreds of concurrent requests.</li>
+<li><strong>Broken paths</strong> when code glues strings with <code>"\\"</code> or <code>"/"</code> instead of using <code>pathlib.Path</code>.</li>
+</ul>
+<p>By the end of this chapter, you will clearly understand:</p>
+<ul>
+<li><strong>How <code>open()</code> works</strong> (modes, <code>encoding="utf-8"</code>, and <code>newline=</code>).</li>
+<li><strong>Modern path handling</strong> with <code>pathlib.Path</code> vs. <code>os</code>, <code>os.path</code>, <code>shutil</code>, <code>glob</code>, <code>fnmatch</code>, and <code>os.scandir</code>.</li>
+<li><strong>Reading, writing, and chunked streaming</strong> for small and huge files (iteration and <code>mmap</code>).</li>
+<li><strong>OS-level file primitives:</strong> file descriptors, <code>os.open</code>, <code>stat</code> metadata, permissions, and <code>umask</code>.</li>
+<li><strong>Safe writes &amp; temp storage:</strong> <code>tempfile</code> and <strong>atomic writes</strong> with <code>os.replace()</code>.</li>
+<li><strong>Directory walking</strong> (<code>os.walk</code>, <code>Path.rglob</code>), <strong>file watching</strong> (<code>watchfiles</code> in Uvicorn <code>--reload</code>, <code>watchdog</code>), <strong>file locking</strong>, <strong><code>aiofiles</code></strong> (and why <code>asyncio</code> file I/O uses threads), and <strong>cross-platform pitfalls</strong>.</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong>Context managers (<code>with</code> statements) and exception handling</strong> (Phase 1 &amp; Phase 2).</li>
+<li><strong>Basic <code>asyncio</code> concepts (<code>async def</code>, <code>await</code>, event loop vs. thread pool)</strong> (Phase 4).</li>
+<li>All core examples use Python 3.13/3.14’s standard library (<code>pathlib</code>, <code>os</code>, <code>shutil</code>, <code>glob</code>, <code>fnmatch</code>, <code>stat</code>, <code>tempfile</code>, <code>mmap</code>). Optional third-party libraries mentioned for FastAPI/Uvicorn workflows: <code>watchfiles</code> and <code>aiofiles</code> (<code>pip install watchfiles aiofiles</code>).</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-open-modes-encoding-and-newline"><a class="header" href="#31-open-modes-encoding-and-newline">3.1 <code>open()</code>, Modes, <code>encoding=</code>, and <code>newline=</code></a></h3>
+<p><strong>Everyday Analogy: Opening a Notebook with the Right Pen and Language</strong>
+Before writing in a notebook, you decide: am I only reading it (<code>"r"</code>), starting a fresh page (<code>"w"</code>), or adding notes to the end (<code>"a"</code>)? Are we writing human text in UTF-8, or pasting raw binary stickers (<code>"rb"</code> / <code>"wb"</code>)?</p>
+<p><strong>Exact Definition:</strong>
+Python’s built-in <code>open(file, mode="r", buffering=-1, encoding=None, errors=None, newline=None)</code> returns a file object wrapped around an OS file handle.</p>
+<ul>
+<li><strong>Modes (combine access + text/binary):</strong>
+<ul>
+<li><code>"r"</code> (read, default; fails with <code>FileNotFoundError</code> if missing).</li>
+<li><code>"w"</code> (write; creates file or <strong>truncates existing contents to zero bytes</strong>).</li>
+<li><code>"a"</code> (append; creates file or writes at the end).</li>
+<li><code>"x"</code> (exclusive create; fails with <code>FileExistsError</code> if it already exists).</li>
+<li><code>"+"</code> (read + write, e.g., <code>"r+"</code>, <code>"w+"</code>).</li>
+<li><code>"t"</code> (text mode, default — decodes bytes to <code>str</code>) vs. <code>"b"</code> (binary mode — returns raw <code>bytes</code>, e.g., <code>"rb"</code>, <code>"wb"</code>).</li>
+</ul>
+</li>
+<li><strong><code>encoding=</code> (Text Mode Only):</strong>
+<ul>
+<li><strong>Always pass <code>encoding="utf-8"</code> explicitly in text mode.</strong> If omitted, Python uses the OS locale encoding (often <code>cp1252</code> on Windows, which crashes on emojis or non-ASCII characters). In Python 3.10+, <code>EncodingWarning</code> (<code>-X warn_default_encoding</code>) helps catch omitted encodings; <code>-X utf8</code> forces UTF-8 everywhere.</li>
+</ul>
+</li>
+<li><strong><code>newline=</code> (Text Mode Only):</strong>
+<ul>
+<li>By default (<code>newline=None</code>), Python uses <strong>universal newlines</strong>: on read, <code>\r\n</code>, <code>\r</code>, and <code>\n</code> are all translated to <code>\n</code>; on write, <code>\n</code> is translated to <code>os.linesep</code> (<code>\r\n</code> on Windows, <code>\n</code> on Linux/macOS).</li>
+<li>Pass <code>newline=""</code> when using Python’s <code>csv</code> module so <code>csv</code> handles <code>\r\n</code> and embedded newlines itself without double-blank-line bugs on Windows. Pass <code>newline="\n"</code> to force Unix line endings on all OSes.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="32-the-pathlibpath-api"><a class="header" href="#32-the-pathlibpath-api">3.2 The <code>pathlib.Path</code> API</a></h3>
+<p><strong>Everyday Analogy: A Smart GPS Address Object vs. Scribbled Directions on Paper</strong>
+With raw strings (<code>"data/" + user_id + "/profile.json"</code>), you have to worry about double slashes, missing slashes, and Windows backslashes. <code>pathlib.Path</code> is a smart address object that already knows how paths work on your OS.</p>
+<p><strong>Exact Definition:</strong>
+<code>pathlib.Path</code> (standard library, significantly enhanced in Python 3.12–3.14) represents filesystem paths as <strong>immutable objects</strong> rather than plain strings:</p>
+<ul>
+<li><strong>Joining paths cleanly with <code>/</code>:</strong> <code>base = Path("uploads") / user_id / "avatar.png"</code></li>
+<li><strong>Inspecting parts:</strong> <code>.name</code> (<code>"avatar.png"</code>), <code>.stem</code> (<code>"avatar"</code>), <code>.suffix</code> (<code>".png"</code>), <code>.parent</code>, <code>.parts</code>, <code>.resolve()</code> (resolves symlinks and relative <code>..</code>).</li>
+<li><strong>Checking &amp; creating:</strong> <code>.exists()</code>, <code>.is_file()</code>, <code>.is_dir()</code>, <code>.mkdir(parents=True, exist_ok=True)</code>, <code>.unlink(missing_ok=True)</code>.</li>
+<li><strong>Quick I/O shortcuts for small files:</strong> <code>.read_text(encoding="utf-8")</code>, <code>.write_text("...", encoding="utf-8")</code>, <code>.read_bytes()</code>, <code>.write_bytes(b"...")</code>.</li>
+<li><strong>Opening directly:</strong> <code>with path.open("r", encoding="utf-8") as f:</code>.</li>
+</ul>
+<hr>
+<h3 id="33-os-ospath-shutil-glob-fnmatch-and-osscandir"><a class="header" href="#33-os-ospath-shutil-glob-fnmatch-and-osscandir">3.3 <code>os</code>, <code>os.path</code>, <code>shutil</code>, <code>glob</code>, <code>fnmatch</code>, and <code>os.scandir</code></a></h3>
+<p>While <code>pathlib.Path</code> is the modern default for path manipulation, Python’s filesystem toolbox includes specialized standard-library modules:</p>
+<ul>
+<li><strong><code>os</code>:</strong> Low-level OS operations (<code>os.getcwd()</code>, <code>os.listdir()</code>, <code>os.replace()</code>, <code>os.remove()</code>, <code>os.chmod()</code>, <code>os.stat()</code>, <code>os.open()</code>).</li>
+<li><strong><code>os.path</code>:</strong> The older string-based path helper (<code>os.path.join()</code>, <code>os.path.dirname()</code>, <code>os.path.exists()</code>). Prefer <code>pathlib.Path</code> in new code, though you will still see <code>os.path</code> in older codebases.</li>
+<li><strong><code>shutil</code> (Shell Utilities):</strong> High-level file/tree operations that <code>Path</code> does not do alone: <code>shutil.copy2()</code> (copies file + metadata), <code>shutil.move()</code>, <code>shutil.rmtree()</code> (recursively deletes a directory tree), and <code>shutil.disk_usage()</code>.</li>
+<li><strong><code>glob</code>:</strong> Unix-style wildcard matching on disk (<code>glob.glob("logs/*.log")</code>, <code>Path("logs").glob("**/*.log")</code>).</li>
+<li><strong><code>fnmatch</code>:</strong> Pure in-memory wildcard matching against strings (<code>fnmatch.fnmatch("app.pyc", "*.pyc")</code>) without touching the disk.</li>
+<li><strong><code>os.scandir()</code>:</strong> High-performance directory iterator. Unlike <code>os.listdir()</code> (which returns only name strings and forces a separate <code>stat()</code> syscall per file), <code>os.scandir()</code> yields <code>DirEntry</code> objects that already cache file type (<code>entry.is_file()</code>, <code>entry.is_dir()</code>) from the OS directory listing—making it <strong>much faster</strong> on large directories.</li>
+</ul>
+<hr>
+<h3 id="34-reading-and-writing-files-chunked-reads"><a class="header" href="#34-reading-and-writing-files-chunked-reads">3.4 Reading and Writing Files; Chunked Reads</a></h3>
+<p><strong>Everyday Analogy: Drinking from a Glass vs. Drinking from a Firehose</strong>
+A 5 KB config file fits easily in a glass (<code>path.read_text()</code>). A 5 GB video or CSV export is a firehose—if you try to swallow it all at once into RAM, your server crashes. You read it one cup (chunk) at a time.</p>
+<p><strong>Exact Definition:</strong></p>
+<ul>
+<li><strong>Small files:</strong> <code>Path("config.json").read_text(encoding="utf-8")</code> or <code>f.read()</code>.</li>
+<li><strong>Line-by-line text streaming:</strong> <code>for line in f:</code> reads lazily using internal buffering (very memory-efficient).</li>
+<li><strong>Fixed-size chunked binary reads:</strong> Loop with <code>chunk = f.read(65536)</code> (64 KB) until <code>chunk</code> is <code>b""</code> (or use <code>iter(lambda: f.read(65536), b"")</code>). Ideal for computing SHA-256 hashes or streaming uploads/downloads in FastAPI <code>StreamingResponse</code>.</li>
+</ul>
+<hr>
+<h3 id="35-file-descriptors-and-osopen"><a class="header" href="#35-file-descriptors-and-osopen">3.5 File Descriptors and <code>os.open</code></a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> You will rarely call <code>os.open()</code> directly in application code, but understanding <strong>file descriptors</strong> explains <code>OSError: [Errno 24] Too many open files</code> in production servers!</p>
+</blockquote>
+<p><strong>Everyday Analogy: A Coat-Check Claim Ticket</strong>
+When you hand your coat to the OS kernel, the kernel puts it on a rack and hands you back a small integer ticket—say, <code>7</code>. Every time you want to read or write that file, you show ticket <code>7</code>.</p>
+<p><strong>Exact Definition:</strong>
+A <strong>file descriptor (FD)</strong> is a non-negative integer (<code>int</code>) assigned by the OS kernel to track an open file, socket, or pipe in a process:</p>
+<ul>
+<li>Every process starts with three standard FDs: <code>0</code> (<code>stdin</code>), <code>1</code> (<code>stdout</code>), <code>2</code> (<code>stderr</code>).</li>
+<li>Python’s built-in <code>open()</code> calls the OS (<code>os.open()</code> under the hood), obtains an integer FD (<code>f.fileno()</code>), and wraps it in a buffered <code>io</code> object.</li>
+<li><strong><code>os.open(path, flags, mode=0o777)</code></strong> is the raw POSIX wrapper (e.g., <code>os.O_RDONLY</code>, <code>os.O_WRONLY | os.O_CREAT | os.O_EXCL</code>). Unlike <code>open()</code>, it returns a raw <code>int</code> FD, has <strong>no Python buffering</strong>, and must be closed with <code>os.close(fd)</code> (or wrapped with <code>os.fdopen(fd)</code>).</li>
+<li><strong>Resource limits:</strong> Each process has an OS limit on open FDs (<code>ulimit -n</code>). Forgetting <code>with open(...)</code> leaks FDs until your server hits <code>Too many open files</code> and can no longer open files <em>or</em> accept network sockets!</li>
+</ul>
+<hr>
+<h3 id="36-stat-and-metadata"><a class="header" href="#36-stat-and-metadata">3.6 <code>stat</code> and Metadata</a></h3>
+<p><strong>Everyday Analogy: Reading the Shipping Label Without Opening the Box</strong>
+You can check a package’s weight, arrival time, and fragility label without slicing open the tape.</p>
+<p><strong>Exact Definition:</strong>
+<code>os.stat(path)</code> or <code>Path(path).stat()</code> queries the OS <strong>inode</strong> (the filesystem’s internal metadata record for a file) without reading its contents, returning an <code>os.stat_result</code>:</p>
+<ul>
+<li><code>st_size</code>: Size in bytes.</li>
+<li><code>st_mtime</code>: Last modification time (Unix timestamp in seconds; <code>st_mtime_ns</code> for nanoseconds).</li>
+<li><code>st_ctime</code>: Metadata change time on Unix / creation time on Windows (<code>st_birthtime</code> on macOS/Python 3.12+ where supported).</li>
+<li><code>st_mode</code>: File type + permission bits (inspect with the <code>stat</code> module, e.g., <code>stat.S_ISREG(st.st_mode)</code>, <code>stat.S_IMODE(st.st_mode)</code>).</li>
+<li>Use <code>Path.lstat()</code> / <code>os.lstat()</code> to inspect a <strong>symlink itself</strong> rather than the target it points to.</li>
+</ul>
+<hr>
+<h3 id="37-directory-walking-oswalk-pathrglob"><a class="header" href="#37-directory-walking-oswalk-pathrglob">3.7 Directory Walking (<code>os.walk</code>, <code>Path.rglob</code>)</a></h3>
+<p><strong>Everyday Analogy: Exploring Every Room on Every Floor of a Building</strong>
+Instead of manually opening each door and keeping a notebook of hallways, you use a systematic floor-by-floor tour guide.</p>
+<p><strong>Exact Definition:</strong></p>
+<ul>
+<li><strong><code>os.walk(top)</code></strong> (and Python 3.12+’s <strong><code>Path.walk()</code></strong>): Recursively yields <code>(dirpath, dirnames, filenames)</code> tuples top-down (or bottom-up). You can mutate <code>dirnames[:]</code> in place to <strong>prune</strong> directories you want to skip (like <code>.git</code>, <code>node_modules</code>, or <code>.venv</code>), saving huge amounts of time.</li>
+<li><strong><code>Path.rglob(pattern)</code></strong> (e.g., <code>Path("src").rglob("*.py")</code>): Clean, readable recursive generator equivalent to <code>glob("**/*.py")</code>. Best when you want simple pattern matching without pruning subdirectories.</li>
+</ul>
+<hr>
+<h3 id="38-permissions-and-umask"><a class="header" href="#38-permissions-and-umask">3.8 Permissions and <code>umask</code></a></h3>
+<p><strong>Everyday Analogy: Default Locks on Newly Built Doors</strong>
+When a builder installs a new door, the building’s policy (<code>umask</code>) decides which keys are <strong>removed</strong> by default—for instance, “never give strangers write access.”</p>
+<p><strong>Exact Definition:</strong>
+On POSIX systems (Linux/macOS), file permissions use 3 octal digits for <strong>User (owner)</strong>, <strong>Group</strong>, and <strong>Others</strong> (<code>r=4</code>, <code>w=2</code>, <code>x=1</code>):</p>
+<ul>
+<li><code>0o755</code> (<code>rwxr-xr-x</code>): Standard for directories and executable scripts.</li>
+<li><code>0o644</code> (<code>rw-r--r--</code>): Standard for regular files.</li>
+<li><code>0o600</code> (<code>rw-------</code>): Private files (API keys, SSH keys, TLS private keys).</li>
+<li><strong><code>umask</code> (User File-Creation Mask):</strong> A bitmask of permissions <strong>subtracted</strong> from <code>0o666</code> (for files) or <code>0o777</code> (for directories) whenever a process creates a new file. With a typical <code>umask</code> of <code>0o022</code>, <code>0o666 &amp; ~0o022 = 0o644</code> (in plain English: start with <code>rw-rw-rw-</code> and remove <code>w</code> for group/others, leaving <code>rw-r--r--</code>) and <code>0o777 &amp; ~0o022 = 0o755</code>.</li>
+<li>Python’s <code>os.chmod(path, 0o600)</code> or <code>Path.chmod(0o600)</code> sets permissions explicitly. (Windows has a different ACL model; <code>chmod</code> only toggles the read-only flag there.)</li>
+</ul>
+<hr>
+<h3 id="39-atomic-writes-osreplace-tempfile"><a class="header" href="#39-atomic-writes-osreplace-tempfile">3.9 Atomic Writes (<code>os.replace</code>, <code>tempfile</code>)</a></h3>
+<p><strong>Everyday Analogy: Replacing a Billboard Poster Overnight</strong>
+If you peel off half of a billboard and glue half of the new poster while cars are driving by, drivers see a garbled mess. Instead, you assemble the new poster on a spare board off-site, then swap the entire board in one instant click.</p>
+<p><strong>Exact Definition:</strong>
+If your backend writes directly to <code>config.json</code> with <code>open("config.json", "w")</code>, <code>"w"</code> <strong>truncates the file to 0 bytes immediately</strong>. If power fails, the process is killed (<code>SIGKILL</code>), or another reader reads mid-write, they see an empty or half-written corrupted file!</p>
+<p>An <strong>atomic write</strong> prevents this in three steps:</p>
+<ol>
+<li>Create a temporary file <strong>in the same directory</strong> as the target (using <code>tempfile.NamedTemporaryFile(dir=target.parent, delete=False)</code>). <em>Same directory</em> is critical so both files live on the same filesystem/mount.</li>
+<li>Write all data, <code>f.flush()</code>, and <code>os.fsync(f.fileno())</code> so bytes are physically on disk.</li>
+<li>Call <strong><code>os.replace(temp_path, target_path)</code></strong>. On POSIX (and modern Windows), <code>os.replace()</code> atomically swaps the directory entry—readers see <strong>either</strong> the complete old file <strong>or</strong> the complete new file, never a half-written file. (Unlike <code>os.rename()</code>, <code>os.replace()</code> overwrites an existing target cleanly on both Linux and Windows.)</li>
+</ol>
+<pre><code class="language-mermaid">flowchart LR
+    Target["Existing target: config.json (v1)"]
+    Tmp["1. Create temp file in SAME dir (.tmp_xyz)"] --&gt;|"2. Write v2 + flush() + os.fsync()"| Ready["Temp file complete on disk"]
+    Ready --&gt;|"3. os.replace(tmp, target)"| Swapped["Atomic Swap: config.json is now complete v2"]
+    Target -.-&gt;|"Readers always see complete v1 or complete v2"| Swapped
+</code></pre>
+<hr>
+<h3 id="310-temporary-files-and-directories"><a class="header" href="#310-temporary-files-and-directories">3.10 Temporary Files and Directories</a></h3>
+<p><strong>Everyday Analogy: Scratch Paper That Cleans Itself Up</strong>
+Instead of inventing <code>"temp123.txt"</code> in the current folder (which collides when two requests run at once and leaves junk behind), you grab a guaranteed-unique scratch pad that shreds itself when you are done.</p>
+<p><strong>Exact Definition:</strong>
+Never hardcode <code>/tmp/my_file.txt</code> (security risk + race conditions). Always use <strong><code>tempfile</code></strong>:</p>
+<ul>
+<li><code>tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", delete=True)</code>: Creates a uniquely named file with <code>0o600</code> permissions (private to your user) and deletes it on close.</li>
+<li><code>tempfile.TemporaryDirectory()</code>: Context manager creating a unique temp folder and recursively deleting it on exit—ideal for unit tests (alongside <code>pytest</code>’s <code>tmp_path</code> fixture) or extracting uploaded <code>.zip</code> archives safely.</li>
+<li><code>tempfile.gettempdir()</code>: Returns the OS temp directory (<code>/tmp</code> on Linux, <code>%TEMP%</code> on Windows).</li>
+</ul>
+<hr>
+<h3 id="311-handling-large-files-iteration-and-mmap"><a class="header" href="#311-handling-large-files-iteration-and-mmap">3.11 Handling Large Files (Iteration and <code>mmap</code>)</a></h3>
+<p>When processing files larger than available RAM (logs, datasets, ML weights):</p>
+<ol>
+<li><strong>Streaming Iteration:</strong> Iterate line-by-line (<code>for line in f:</code>) or in fixed binary chunks (<code>f.read(65536)</code>). Memory usage stays constant (a few kilobytes) regardless of whether the file is 10 MB or 100 GB.</li>
+<li><strong>Memory-Mapped Files (<code>mmap</code>):</strong> Think of <code>mmap</code> like reading a massive reference book in a library without photocopying the whole thing onto your desk—you open the index, and the librarian fetches only the exact page you point to. Calling <code>mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ)</code> asks the OS kernel to map the file directly into your process’s <strong>virtual address space</strong> (the private range of memory addresses the OS gives your process, backed lazily by RAM or disk pages).
+<ul>
+<li>You can slice and search (<code>mm.find(b"ERROR")</code>) as if it were a <code>bytes</code> buffer <strong>without loading the entire file into RAM upfront</strong>—the OS pages chunks in and out lazily.</li>
+<li>Great for fast random-access lookups or searching multi-gigabyte read-only files.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 id="312-file-watching-watchfiles-watchdog"><a class="header" href="#312-file-watching-watchfiles-watchdog">3.12 File Watching (<code>watchfiles</code>, <code>watchdog</code>)</a></h3>
+<p><strong>Everyday Analogy: Security Motion Sensors vs. Walking the Hallway Every Second</strong>
+Instead of checking every room every second (“Did anything change? Did anything change?”), modern OSes provide kernel motion sensors (<code>inotify</code> on Linux, <code>FSEvents</code> on macOS, <code>ReadDirectoryChangesW</code> on Windows) that notify your program the instant a file is saved.</p>
+<p><strong>Exact Definition:</strong></p>
+<ul>
+<li><strong><code>watchfiles</code>:</strong> A fast, modern file-watching library written in <strong>Rust (via PyO3)</strong> wrapping the Rust <code>notify</code> crate.
+<ul>
+<li><strong>FastAPI / Uvicorn Connection:</strong> When you run <code>uvicorn main:app --reload</code>, Uvicorn uses <strong><code>watchfiles</code></strong> to detect <code>.py</code> edits with minimal CPU usage and cleanly restart the server worker.</li>
+</ul>
+</li>
+<li><strong><code>watchdog</code>:</strong> A mature pure-Python/C cross-platform file-watching library with an event-handler class API (<code>FileSystemEventHandler</code>), widely used in CLI tools and desktop automation.</li>
+</ul>
+<hr>
+<h3 id="313-file-locking-awareness"><a class="header" href="#313-file-locking-awareness">3.13 File Locking Awareness</a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> Multiple processes writing to the same file (like a SQLite database or a shared PID/lock file) need coordination.</p>
+</blockquote>
+<ul>
+<li><strong>Advisory Locks (<code>fcntl.flock</code> on POSIX, <code>msvcrt.locking</code> on Windows):</strong> Processes voluntarily check/acquire a lock before writing. Because the API differs between Linux/macOS and Windows, cross-platform libraries like <strong><code>filelock</code></strong> wrap both behind one clean context manager (<code>with FileLock("job.lock"):</code>).</li>
+<li><strong>Important Caveat:</strong> On Linux, <code>flock</code> is <em>advisory</em>—another program that ignores locks can still write to the file. For concurrent backend state, prefer a real database (PostgreSQL / SQLite in WAL [<em>Write-Ahead Logging</em>] mode) or Redis over flat-file locking.</li>
+</ul>
+<hr>
+<h3 id="314-aiofiles-and-why-file-io-in-asyncio-uses-threads"><a class="header" href="#314-aiofiles-and-why-file-io-in-asyncio-uses-threads">3.14 <code>aiofiles</code> and Why File I/O in <code>asyncio</code> Uses Threads</a></h3>
+<p><strong>Everyday Analogy: Sending a Runner to the Filing Cabinet</strong>
+Your <code>asyncio</code> event loop is an air-traffic controller handling thousands of network sockets at once—it must never leave the control tower. Disk drives and OS filesystems do not have universal, simple non-blocking readiness APIs like network sockets do. So when an async FastAPI endpoint needs to read a file, it hands the job to a <strong>worker thread</strong> (<code>aiofiles</code> / <code>anyio.to_thread.run_sync</code>), keeps handling other HTTP requests, and wakes up when the thread returns the data.</p>
+<p><strong>Exact Definition:</strong></p>
+<ul>
+<li>Regular <code>open()</code> and <code>f.read()</code> are <strong>blocking</strong> syscalls. Calling them directly inside <code>async def</code> freezes the entire <code>asyncio</code> event loop for all concurrent users until the disk responds.</li>
+<li><strong><code>aiofiles</code></strong> provides an <code>async with aiofiles.open(...) as f:</code> API (<code>await f.read()</code>, <code>await f.write()</code>). Under the hood, it offloads each blocking file operation to <code>loop.run_in_executor(...)</code> (a <code>ThreadPoolExecutor</code> thread—where blocking I/O releases the GIL!).</li>
+<li><strong>FastAPI / Starlette Note:</strong> FastAPI’s <code>UploadFile</code> (<code>await file.read()</code>) and <code>anyio.Path</code> use this exact same thread-pool bridge pattern internally.</li>
+</ul>
+<pre><code class="language-mermaid">sequenceDiagram
+    participant Client as "HTTP Clients"
+    participant Loop as "Asyncio Event Loop (Main Thread)"
+    participant Pool as "ThreadPoolExecutor (Worker Thread)"
+    participant Disk as "OS Kernel &amp; Disk"
+
+    Client-&gt;&gt;Loop: "GET /download (Request 1)"
+    Loop-&gt;&gt;Pool: "Offload aiofiles.open() + read() to worker thread"
+    Note over Loop: "Loop stays FREE! Handles Request 2, 3, 4..."
+    Pool-&gt;&gt;Disk: "Blocking read() (releases GIL)"
+    Disk--&gt;&gt;Pool: "Returns bytes"
+    Pool--&gt;&gt;Loop: "Wakes Future with bytes"
+    Loop--&gt;&gt;Client: "Sends HTTP Response 1"
+</code></pre>
+<hr>
+<h3 id="315-cross-platform-pitfalls"><a class="header" href="#315-cross-platform-pitfalls">3.15 Cross-Platform Pitfalls</a></h3>
+<ol>
+<li><strong>Path separators (<code>/</code> vs. <code>\</code>):</strong> Never hardcode <code>"folder\\file.txt"</code> or <code>"folder/file.txt".split("/")</code>. Use <code>pathlib.Path</code>.</li>
+<li><strong>Case sensitivity:</strong> Linux (<code>ext4</code>) is <strong>case-sensitive</strong> (<code>User.py</code> ≠ <code>user.py</code>); Windows (<code>NTFS</code>) and macOS (<code>APFS</code> default) are <strong>case-insensitive</strong> (<code>User.py</code> == <code>user.py</code>). Code that works on macOS/Windows often fails with <code>FileNotFoundError</code> in Linux Docker containers!</li>
+<li><strong>Default encoding:</strong> Windows Python often defaults to <code>cp1252</code>, while Linux/macOS default to <code>utf-8</code>. Always pass <code>encoding="utf-8"</code>.</li>
+<li><strong>Line endings (<code>\r\n</code> vs. <code>\n</code>):</strong> Windows uses <code>\r\n</code>, Unix uses <code>\n</code>. Use <code>newline=""</code> for <code>csv</code> and <code>newline="\n"</code> if generating Unix config/shell scripts.</li>
+<li><strong>Open-file deletion/replacement:</strong> On Linux, you can <code>unlink()</code> an open file; on Windows, deleting or replacing a file still held open by another handle raises <code>PermissionError</code>. Always close files (<code>with</code> blocks) before deleting or replacing.</li>
+</ol>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>When a FastAPI endpoint saves an uploaded file safely using an atomic write:</p>
+<ol>
+<li><strong>Path Resolution:</strong> <code>pathlib.Path</code> normalizes the destination directory (e.g., <code>Path("uploads") / f"{file_id}.bin"</code>), ensuring no raw string concatenation bugs.</li>
+<li><strong>Threadpool Offload:</strong> Because the endpoint is <code>async def</code>, writing chunks via <code>aiofiles</code> or <code>anyio.to_thread.run_sync</code> runs the blocking <code>write()</code> syscalls on a worker thread, keeping the <code>asyncio</code> event loop responsive.</li>
+<li><strong>Temp File + Kernel FD:</strong> <code>tempfile.NamedTemporaryFile</code> calls <code>os.open()</code> with <code>O_CREAT | O_EXCL | O_RDWR</code> and <code>0o600</code> permissions in the <strong>same directory</strong>, receiving a unique integer file descriptor.</li>
+<li><strong>Flush &amp; Sync:</strong> After streaming 64 KB chunks, <code>flush()</code> pushes Python’s <code>io.BufferedWriter</code> buffer to the OS kernel page cache, and <code>os.fsync(fd)</code> asks the kernel to flush dirty pages to physical storage.</li>
+<li><strong>Atomic Swap:</strong> <code>os.replace(tmp_path, final_path)</code> issues a single kernel <code>rename()</code> syscall, atomically pointing <code>final_path</code> to the new inode.</li>
+</ol>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="51-modern-pathlibpath-osscandir-and-stat-metadata"><a class="header" href="#51-modern-pathlibpath-osscandir-and-stat-metadata">5.1 Modern <code>pathlib.Path</code>, <code>os.scandir</code>, and <code>stat</code> Metadata</a></h3>
+<pre><code class="language-python">import os
+import stat
+from pathlib import Path
+
+
+def inspect_directory(target_dir: Path) -&gt; None:
+    print(f"Scanning directory: {target_dir.resolve()}")
+
+    # os.scandir() avoids extra stat() calls just to check is_file / is_dir
+    with os.scandir(target_dir) as entries:
+        for entry in entries:
+            kind = "DIR " if entry.is_dir(follow_symlinks=False) else "FILE"
+            info = entry.stat(follow_symlinks=False)
+            perms = stat.filemode(info.st_mode)
+            print(f"  [{kind}] {perms} {info.st_size:&gt;8} bytes  {entry.name}")
+
+
+if __name__ == "__main__":
+    inspect_directory(Path("."))
+</code></pre>
+<h3 id="52-atomic-file-write-with-tempfile-and-osreplace"><a class="header" href="#52-atomic-file-write-with-tempfile-and-osreplace">5.2 Atomic File Write with <code>tempfile</code> and <code>os.replace</code></a></h3>
+<pre><code class="language-python">import json
+import os
+import tempfile
+from pathlib import Path
+
+
+def atomic_write_json(target: Path, payload: dict[str, object]) -&gt; None:
+    target.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path: Path | None = None
+
+    try:
+        # Create temp file in the SAME directory so os.replace() is on the same filesystem
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            dir=target.parent,
+            prefix=f".{target.name}.",
+            suffix=".tmp",
+            delete=False,
+        ) as tmp_file:
+            tmp_path = Path(tmp_file.name)
+            json.dump(payload, tmp_file, indent=2)
+            tmp_file.write("\n")
+            tmp_file.flush()
+            os.fsync(tmp_file.fileno())
+
+        os.replace(tmp_path, target)
+    except Exception:
+        if tmp_path is not None:
+            tmp_path.unlink(missing_ok=True)
+        raise
+
+
+if __name__ == "__main__":
+    with tempfile.TemporaryDirectory() as sandbox:
+        cfg = Path(sandbox) / "settings.json"
+        atomic_write_json(cfg, {"env": "production", "workers": 4})
+        print("Written atomically:", cfg.read_text(encoding="utf-8").strip())
+</code></pre>
+<h3 id="53-chunked-streaming--memory-mapped-mmap-search-for-large-files"><a class="header" href="#53-chunked-streaming--memory-mapped-mmap-search-for-large-files">5.3 Chunked Streaming &amp; Memory-Mapped (<code>mmap</code>) Search for Large Files</a></h3>
+<pre><code class="language-python">import hashlib
+import mmap
+import tempfile
+from pathlib import Path
+
+
+def sha256_chunked(path: Path, chunk_size: int = 65536) -&gt; str:
+    digest = hashlib.sha256()
+    with path.open("rb") as f:
+        while chunk := f.read(chunk_size):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def search_with_mmap(path: Path, needle: bytes) -&gt; int:
+    with path.open("rb") as f:
+        if path.stat().st_size == 0:
+            return -1
+        with mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as mm:
+            return mm.find(needle)
+
+
+if __name__ == "__main__":
+    with tempfile.TemporaryDirectory() as sandbox:
+        sample = Path(sandbox) / "large.log"
+        sample.write_bytes(b"INFO boot\n" * 1000 + b"ERROR disk full\n")
+        print("SHA-256:", sha256_chunked(sample)[:16] + "...")
+        print("Offset of ERROR:", search_with_mmap(sample, b"ERROR"))
+</code></pre>
+<h3 id="54-directory-pruning-with-oswalk-and-wildcards-with-fnmatch"><a class="header" href="#54-directory-pruning-with-oswalk-and-wildcards-with-fnmatch">5.4 Directory Pruning with <code>os.walk</code> and Wildcards with <code>fnmatch</code></a></h3>
+<pre><code class="language-python">import fnmatch
+import os
+from pathlib import Path
+
+
+def find_python_files(root: Path, skip_dirs: set[str]) -&gt; list[Path]:
+    matches: list[Path] = []
+    for dirpath, dirnames, filenames in os.walk(root):
+        # Prune in-place so os.walk does not descend into ignored directories
+        dirnames[:] = [d for d in dirnames if d not in skip_dirs]
+        for name in filenames:
+            if fnmatch.fnmatch(name, "*.py"):
+                matches.append(Path(dirpath) / name)
+    return matches
+
+
+if __name__ == "__main__":
+    found = find_python_files(Path("."), skip_dirs={".git", ".venv", "__pycache__"})
+    print(f"Found {len(found)} Python files")
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li>
+<p><strong>Forgetting <code>encoding="utf-8"</code> in <code>open()</code>:</strong></p>
+<ul>
+<li><strong>Symptom:</strong> Code works on your Linux/macOS laptop, then crashes with <code>UnicodeDecodeError: 'charmap' codec can't decode byte...</code> on a Windows machine.</li>
+<li><strong>Fix:</strong> Always pass <code>encoding="utf-8"</code> to <code>open()</code>, <code>Path.read_text()</code>, and <code>Path.write_text()</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Writing <code>open(path, "w")</code> directly to live config/state files:</strong></p>
+<ul>
+<li><strong>Symptom:</strong> A crash or concurrent read leaves a 0-byte or half-written corrupted JSON file.</li>
+<li><strong>Fix:</strong> Write to a <code>tempfile.NamedTemporaryFile</code> in the same directory, <code>flush()</code> + <code>os.fsync()</code>, and swap with <code>os.replace()</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Calling blocking <code>open().read()</code> inside an <code>async def</code> FastAPI route:</strong></p>
+<ul>
+<li><strong>Symptom:</strong> Downloading or hashing a large file freezes all other concurrent API requests until the disk read finishes.</li>
+<li><strong>Fix:</strong> Use <code>aiofiles.open(...)</code> or <code>await anyio.to_thread.run_sync(...)</code> so disk I/O runs on a worker thread.</li>
+</ul>
+</li>
+<li>
+<p><strong>Using <code>os.path.join()</code> or string <code>+</code> with user-supplied filenames (Path Traversal!):</strong></p>
+<ul>
+<li><strong>Symptom:</strong> A user uploads <code>../../etc/passwd</code> and <code>Path("uploads") / filename</code> escapes the <code>uploads</code> directory!</li>
+<li><strong>Fix:</strong> Strip directory components with <code>Path(user_filename).name</code> and verify <code>resolved_target.is_relative_to(base_dir.resolve())</code>.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>Uvicorn <code>--reload</code> (<code>watchfiles</code>):</strong> In FastAPI development, <code>watchfiles</code> uses Rust’s OS-native file-watching events (<code>inotify</code> / <code>FSEvents</code> / <code>ReadDirectoryChangesW</code>) to restart Uvicorn workers instantly when you save a file.</li>
+<li><strong>FastAPI File Uploads &amp; Downloads:</strong> <code>UploadFile</code> streams large uploads to a <code>SpooledTemporaryFile</code> (RAM first, then disk above a threshold) via async threadpool helpers, and <code>StreamingResponse</code> yields 64 KB chunks without spiking container memory.</li>
+<li><strong>Safe Deployments &amp; Caches:</strong> Package managers (<code>pip</code>, <code>uv</code>) and artifact caches use <code>tempfile</code> + <code>os.replace()</code> so interrupted downloads never corrupt the local cache.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Tool / Concept</th><th style="text-align: left">Use It When…</th><th style="text-align: left">Key Detail</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong><code>open(..., encoding="utf-8")</code></strong></td><td style="text-align: left">Reading/writing text or binary files</td><td style="text-align: left">Always specify <code>encoding="utf-8"</code> for text; <code>newline=""</code> for <code>csv</code></td></tr>
+<tr><td style="text-align: left"><strong><code>pathlib.Path</code></strong></td><td style="text-align: left">Any path construction or inspection</td><td style="text-align: left">Use <code>/</code> to join; <code>.resolve()</code>, <code>.mkdir(parents=True, exist_ok=True)</code></td></tr>
+<tr><td style="text-align: left"><strong><code>os.scandir()</code></strong></td><td style="text-align: left">Listing large directories fast</td><td style="text-align: left">Yields <code>DirEntry</code> with cached <code>is_file()</code> / <code>is_dir()</code></td></tr>
+<tr><td style="text-align: left"><strong><code>shutil</code></strong></td><td style="text-align: left">Copying/moving/deleting trees</td><td style="text-align: left"><code>copy2()</code>, <code>move()</code>, <code>rmtree()</code>, <code>disk_usage()</code></td></tr>
+<tr><td style="text-align: left"><strong><code>os.walk()</code> / <code>Path.rglob()</code></strong></td><td style="text-align: left">Recursive directory traversal</td><td style="text-align: left"><code>os.walk</code> lets you prune <code>dirnames[:]</code> in place</td></tr>
+<tr><td style="text-align: left"><strong><code>os.stat()</code> / <code>Path.stat()</code></strong></td><td style="text-align: left">File size, mtime, permissions</td><td style="text-align: left">Use <code>lstat()</code> to inspect symlinks without following</td></tr>
+<tr><td style="text-align: left"><strong><code>tempfile</code> + <code>os.replace()</code></strong></td><td style="text-align: left">Crash-safe atomic file updates</td><td style="text-align: left">Temp file MUST be in the <strong>same directory</strong> as target</td></tr>
+<tr><td style="text-align: left"><strong><code>mmap</code></strong></td><td style="text-align: left">Searching/reading huge files fast</td><td style="text-align: left">Maps file pages lazily into virtual memory</td></tr>
+<tr><td style="text-align: left"><strong><code>watchfiles</code> / <code>watchdog</code></strong></td><td style="text-align: left">Reacting to file edits</td><td style="text-align: left">Uvicorn <code>--reload</code> uses Rust-backed <code>watchfiles</code></td></tr>
+<tr><td style="text-align: left"><strong><code>aiofiles</code></strong></td><td style="text-align: left">Async file I/O in <code>asyncio</code> / FastAPI</td><td style="text-align: left">Bridges blocking disk I/O to a <code>ThreadPoolExecutor</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Safe Config Updater:</strong> Write a function <code>update_counter(path: Path) -&gt; int</code> that reads a JSON counter (defaulting to <code>0</code> if missing), increments it, and saves it atomically using <code>tempfile</code> + <code>os.replace()</code>.</li>
+<li><strong>Duplicate Finder by Size + Chunked Hash:</strong> Walk a directory with <code>os.scandir()</code> / <code>os.walk()</code>, group files by <code>st_size</code> first (fast!), and only compute <code>sha256_chunked()</code> on files that share the same size to find exact duplicates.</li>
+<li><strong>Path Traversal Guard:</strong> Write <code>safe_resolve(base_dir: Path, user_input: str) -&gt; Path</code> that raises <code>ValueError</code> if <code>user_input</code> attempts to escape <code>base_dir</code> (e.g., <code>"../../secret.txt"</code> or <code>"/etc/passwd"</code>).</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 3, make sure you can answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Do I always pass <code>encoding="utf-8"</code> (and <code>newline=""</code> for <code>csv</code>) when opening text files?</li>
+<li><input disabled="" type="checkbox"> Can I use <code>pathlib.Path</code> for joining, inspecting parts, creating directories, and checking <code>is_relative_to()</code>?</li>
+<li><input disabled="" type="checkbox"> Do I know when to use <code>os.scandir()</code>, <code>os.walk()</code>, <code>Path.rglob()</code>, <code>fnmatch</code>, and <code>shutil</code>?</li>
+<li><input disabled="" type="checkbox"> Can I explain what a <strong>file descriptor</strong> is and why leaking FDs crashes servers?</li>
+<li><input disabled="" type="checkbox"> Can I implement an <strong>atomic write</strong> with <code>tempfile.NamedTemporaryFile</code> (same directory) + <code>os.fsync()</code> + <code>os.replace()</code>?</li>
+<li><input disabled="" type="checkbox"> Do I know how to process multi-gigabyte files with <strong>chunked reads</strong> or <strong><code>mmap</code></strong> without exhausting RAM?</li>
+<li><input disabled="" type="checkbox"> Can I explain why <strong><code>aiofiles</code></strong> uses a <strong>thread pool</strong> under the hood in <code>asyncio</code> and what <strong><code>watchfiles</code></strong> powers in Uvicorn?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch03-bytes-encodings-and-binary-data.html">Chapter 3: Bytes, Encodings and Binary Data →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-08-runtime-stdlib-internals/ch01-python-runtime-architecture.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-08-runtime-stdlib-internals/ch03-bytes-encodings-and-binary-data.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-08-runtime-stdlib-internals/ch01-python-runtime-architecture.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-08-runtime-stdlib-internals/ch03-bytes-encodings-and-binary-data.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

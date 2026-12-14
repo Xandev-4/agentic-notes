@@ -1,0 +1,656 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 4: Understanding the Python Interpreter - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-4-understanding-the-python-interpreter"><a class="header" href="#chapter-4-understanding-the-python-interpreter">Chapter 4: Understanding the Python Interpreter</a></h1>
+<blockquote>
+<p><strong>Phase 0 — Python Environment and Development Foundations</strong>
+<strong>Goal:</strong> Pull back the curtain on what CPython actually does when you run <code>python script.py</code>—from raw text and UTF-8 encoding, through tokens, the PEG parser, AST, bytecode, <code>.pyc</code> caches, and the stack-machine evaluation loop, all the way to reading tracebacks like a pro.</p>
+<p><strong>Deep Dive (Skim for Now, Master Later):</strong> This chapter peeks behind the scenes of how Python runs your code. If you’re a complete beginner, you do <strong>not</strong> need to memorize ASTs, bytecode instructions, or C frames on Day 1—skim for the big picture now and revisit this chapter whenever you want a deeper mental model!</p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Many people think of Python as an “interpreter that reads your code line by line and runs it directly.” That is a helpful mental shortcut, but it isn’t quite what happens under the hood!</p>
+<p>Think of a professional restaurant kitchen. When you hand a handwritten recipe (<code>script.py</code>) to the head chef (CPython), the chef doesn’t blindly follow each word one at a time without reading ahead. First, the recipe is checked for spelling and grammar (parsing). Then it is translated into fast, standardized kitchen shorthand cards (bytecode) so the line cooks can execute it rapidly without re-reading English sentences.</p>
+<p>Understanding this pipeline isn’t just trivia. It explains <strong>why <code>SyntaxError</code> happens before any line runs</strong>, <strong>what <code>.pyc</code> files in <code>__pycache__</code> are</strong>, <strong>why tracebacks look the way they do</strong>, and <strong>how Python 3.11+ got dramatically faster</strong>.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, you should have:</p>
+<ul>
+<li>Completed <a href="./ch02-interpreters-implementations-runtimes.html">Chapter 2: Interpreters, Implementations and Runtimes</a> (knowing CPython is the standard Python implementation written in C).</li>
+<li>Completed <a href="./ch03-installing-and-configuring-python.html">Chapter 3: Installing and Configuring Python</a> (knowing how to run <code>python file.py</code>, <code>python -m</code>, and <code>python -c</code>).</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-what-happens-when-you-run-python-scriptpy"><a class="header" href="#31-what-happens-when-you-run-python-scriptpy">3.1 What Happens When You Run <code>python script.py</code>?</a></h3>
+<p><strong>Everyday Analogy:</strong>
+When you put a blueprint into a 3D printer, the printer doesn’t immediately squirt plastic. It first reads the file, checks that the model is valid, slices it into machine instructions, and <em>then</em> moves the nozzle to build the object.</p>
+<p><strong>Technical Pipeline:</strong>
+When you run <code>python script.py</code>, CPython executes a multi-stage pipeline <strong>automatically and invisibly</strong>:</p>
+<ol>
+<li><strong>Read &amp; Decode:</strong> Reads <code>script.py</code> from disk and decodes the bytes into text (UTF-8 by default).</li>
+<li><strong>Tokenize (Lexing):</strong> Breaks the text into meaningful chunks called <em>tokens</em> (names, numbers, operators, indentation).</li>
+<li><strong>Parse (PEG Parser):</strong> Checks grammar rules and builds an <strong>Abstract Syntax Tree (AST)</strong>.</li>
+<li><strong>Compile:</strong> Translates the AST into <strong>bytecode</strong> stored inside <strong>code objects</strong> (and caches them as <code>.pyc</code> files for imported modules).</li>
+<li><strong>Execute (VM Loop):</strong> The CPython Virtual Machine runs the bytecode instructions one by one on a <strong>stack machine</strong>, creating objects on the <strong>heap</strong> and tracking function calls on the <strong>call stack</strong>.</li>
+</ol>
+<p><em>(Notice: Steps 1–4 happen <strong>before</strong> line 1 of your program executes!)</em></p>
+<pre><code class="language-mermaid">flowchart LR
+    S["Source (UTF-8)"] --&gt; T["Tokenizer"]
+    T --&gt; P["PEG Parser"]
+    P --&gt; A["AST"]
+    A --&gt; B["Bytecode"]
+    B --&gt; V["CPython Eval Loop"]
+</code></pre>
+<hr>
+<h3 id="32-source-code-encoding-and-utf-8-by-default"><a class="header" href="#32-source-code-encoding-and-utf-8-by-default">3.2 Source Code, Encoding, and UTF-8 by Default</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Computers only store numbers (bytes <code>0</code>–<code>255</code>). An <strong>encoding</strong> is the agreed-upon dictionary that says “number 65 means <code>'A'</code>” or “these 4 bytes mean <code>'🐍'</code>.” If two people use different dictionaries, text turns into gibberish (<code>mojibake</code>—garbled characters like <code>Ã©</code> instead of <code>é</code>).</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li>In Python 3, source files (<code>.py</code>) are decoded as <strong>UTF-8 by default</strong> (PEP 3120).</li>
+<li>That means you can freely use international characters and emojis in strings and comments (and Unicode letters in variable names).</li>
+<li>Only if a file uses a legacy encoding (like <strong>Latin-1</strong>, an older 1-byte encoding for Western European characters) would you ever see a special comment at the very top, such as <code># -*- coding: latin-1 -*-</code> (PEP 263). In modern Python, always save all <code>.py</code> files as UTF-8.</li>
+</ul>
+<hr>
+<h3 id="33-tokenization-and-the-peg-parser-pep-617"><a class="header" href="#33-tokenization-and-the-peg-parser-pep-617">3.3 Tokenization and the PEG Parser (PEP 617)</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Before you can diagram a sentence in English class, you first split the raw characters into individual words and punctuation marks (<code>The</code>, <code>cat</code>, <code>sat</code>, <code>.</code>). Then you check whether the grammar makes sense.</p>
+<p><strong>Technical Definition:</strong></p>
+<ol>
+<li><strong>Tokenization (Lexing):</strong> The tokenizer scans your source text and groups characters into <strong>tokens</strong>—for example, <code>NAME</code> (<code>total</code>), <code>OP</code> (<code>=</code>), <code>NUMBER</code> (<code>42</code>), <code>NEWLINE</code>, and special <code>INDENT</code> / <code>DEDENT</code> tokens that represent Python’s whitespace indentation! You can inspect this yourself using the built-in <code>tokenize</code> module.</li>
+<li><strong>The PEG Parser (PEP 617):</strong>
+<ul>
+<li>Starting in <strong>Python 3.9</strong>, CPython replaced its old <strong>LL(1) parser</strong> (a classic top-down parser that could only peek 1 token ahead) with a <strong>PEG (Parsing Expression Grammar) parser</strong>.</li>
+<li>Unlike the older parser, the PEG parser can look ahead as far as needed (with memoization so it stays fast).</li>
+<li><strong>Real benefits for beginners:</strong> PEG enabled cleaner syntax (like parenthesized multi-line <code>with</code> statements and modern <code>match</code>/<code>case</code>) and <strong>much clearer <code>SyntaxError</code> messages</strong> in Python 3.10+ (pointing at the exact unclosed bracket or missing colon!).</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 id="34-abstract-syntax-tree-introduction-the-ast-module"><a class="header" href="#34-abstract-syntax-tree-introduction-the-ast-module">3.4 Abstract Syntax Tree Introduction (the <code>ast</code> Module)</a></h3>
+<p><strong>Everyday Analogy:</strong>
+When you read <code>2 + 3 * 4</code>, your brain doesn’t just see five symbols in a flat line—you mentally group <code>3 * 4</code> as a sub-tree that happens before adding <code>2</code>. That hierarchical tree is an AST.</p>
+<p><strong>Technical Definition:</strong>
+An <strong>Abstract Syntax Tree (AST)</strong> is a tree data structure representing the exact grammatical structure of your Python code, stripped of irrelevant details like extra spaces or comments.</p>
+<ul>
+<li>Every node in the tree represents a construct: <code>Module</code>, <code>FunctionDef</code>, <code>Assign</code>, <code>BinOp</code> (binary operation), <code>Call</code>, <code>Constant</code>, etc.</li>
+<li>Python’s standard library includes the <code>ast</code> module so you can inspect (or even safely analyze) Python code as a tree. Linters like Ruff and tools like <code>pytest</code> rely heavily on ASTs!</li>
+</ul>
+<hr>
+<h3 id="35-compilation-to-bytecode-and-code-objects"><a class="header" href="#35-compilation-to-bytecode-and-code-objects">3.5 Compilation to Bytecode and Code Objects</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Reading a full-sentence recipe (“Take the variable <code>x</code>, add <code>1</code> to it, and save it back”) is slow to do repeatedly. Instead, the kitchen writes a compact shorthand card: <code>LOAD x | LOAD 1 | ADD | STORE x</code>.</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li>Python compiles the AST into <strong>bytecode</strong>: a sequence of compact, low-level instructions designed specifically for the CPython Virtual Machine (not raw CPU machine code like x86 or ARM).</li>
+<li>The compiled result is stored in a <strong>code object</strong> (<code>types.CodeType</code>), accessible via <code>func.__code__</code> on any Python function!</li>
+<li>A code object holds:
+<ul>
+<li><code>co_code</code>: the raw bytecode bytes.</li>
+<li><code>co_consts</code>: constants used in the function (numbers, strings, <code>None</code>).</li>
+<li><code>co_varnames</code>: local variable names.</li>
+<li><code>co_names</code>: global/attribute names referenced.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="36-pyc-files-and-__pycache__"><a class="header" href="#36-pyc-files-and-__pycache__">3.6 <code>.pyc</code> Files and <code>__pycache__</code></a></h3>
+<p><strong>Everyday Analogy:</strong>
+If you already translated a 50-page manual into shorthand yesterday, you wouldn’t re-translate it from scratch today unless someone edited the original manual! You’d keep the shorthand in a folder for quick reuse.</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li>When you <strong>import</strong> a module (e.g., <code>import helpers</code>), CPython saves the compiled bytecode to disk inside a <code>__pycache__/</code> directory as a <code>.pyc</code> file (e.g., <code>helpers.cpython-313.pyc</code>).</li>
+<li>Notice the tag (<code>cpython-313</code>): different Python versions have different bytecode formats, so they never clash in <code>__pycache__/</code>.</li>
+<li>Next time you run your program, Python checks the <code>.pyc</code> header (source timestamp or <strong>hash</strong>—a short digital fingerprint computed from the file’s contents). If <code>helpers.py</code> hasn’t changed, Python <strong>skips tokenizing, parsing, and compiling</strong> and loads the bytecode straight into memory—making startup much faster!</li>
+<li><em>Note:</em> <code>.pyc</code> files only speed up <strong>startup/import time</strong>, not how fast your loops run once started. Also, the top-level script you run directly (<code>python script.py</code>) is normally <em>not</em> cached as a <code>.pyc</code> file.</li>
+</ul>
+<hr>
+<h3 id="37-the-dis-module-and-reading-bytecode"><a class="header" href="#37-the-dis-module-and-reading-bytecode">3.7 The <code>dis</code> Module and Reading Bytecode</a></h3>
+<p><strong>Everyday Analogy:</strong>
+<code>dis</code> (short for <strong>disassembler</strong>) is like an X-ray machine for Python functions—it lets you see the exact bytecode instructions inside a compiled code object in human-readable form.</p>
+<p><strong>Technical Definition:</strong>
+Python’s built-in <code>dis</code> module (<code>import dis</code>) translates raw <code>co_code</code> bytes into readable instruction names and arguments:</p>
+<ul>
+<li><code>LOAD_FAST</code>: Push a local variable onto the stack.</li>
+<li><code>LOAD_CONST</code>: Push a constant onto the stack.</li>
+<li><code>BINARY_OP</code>: Pop two values, perform <code>+</code>, <code>-</code>, <code>*</code>, etc., and push the result.</li>
+<li><code>RETURN_VALUE</code>: Pop the top value and return it from the function.</li>
+</ul>
+<hr>
+<h3 id="38-the-cpython-evaluation-loop-and-the-stack-machine-model"><a class="header" href="#38-the-cpython-evaluation-loop-and-the-stack-machine-model">3.8 The CPython Evaluation Loop and the Stack-Machine Model</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Imagine a spring-loaded stack of cafeteria trays (Last-In, First-Out). To add <code>2 + 3</code>:</p>
+<ol>
+<li>Put tray <code>2</code> on the stack.</li>
+<li>Put tray <code>3</code> on top of it.</li>
+<li>The “ADD” worker takes the top two trays (<code>3</code> and <code>2</code>), adds them, and puts a new tray <code>5</code> back on top!</li>
+</ol>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li>CPython is a <strong>stack-based virtual machine</strong> (unlike CPU registers). Almost every instruction either pushes values onto an <strong>operand stack</strong> or pops values off it.</li>
+<li>The <strong>evaluation loop</strong> (historically <code>_PyEval_EvalFrameDefault</code> in CPython’s <code>Python/ceval.c</code>) is essentially a giant C loop that fetches the next bytecode instruction, dispatches to its C handler, updates the stack, and repeats until <code>RETURN_VALUE</code> or an exception occurs.</li>
+</ul>
+<hr>
+<h3 id="39-the-specializing-adaptive-interpreter-pep-659-introduction"><a class="header" href="#39-the-specializing-adaptive-interpreter-pep-659-introduction">3.9 The Specializing Adaptive Interpreter (PEP 659) Introduction</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Suppose a tollbooth worker notices that 99% of cars passing through Lane 1 are standard passenger cars paying by card. Instead of asking every single car <em>“Are you a truck? Bus? Motorcycle? Paying cash? Card?”</em> from scratch, the worker switches Lane 1 to a fast <strong>“Passenger Car + Card” express lane</strong>—while keeping a quick check in case a truck unexpectedly shows up!</p>
+<p><strong>Technical Definition:</strong>
+Introduced in <strong>Python 3.11</strong> (PEP 659), CPython’s bytecode is now <strong>adaptive</strong>:</p>
+<ul>
+<li>When a bytecode instruction (like <code>BINARY_OP +</code> or <code>LOAD_ATTR</code>) runs repeatedly (“warms up”), CPython inspects the actual types it sees at runtime.</li>
+<li>It <strong>specializes</strong> the generic instruction in place into a type-specific fast version—for example, <code>BINARY_OP_ADD_INT</code> (for two <code>int</code>s) or <code>LOAD_ATTR_INSTANCE_VALUE</code>.</li>
+<li>Each specialized instruction has a tiny <strong>guard</strong> check. If a <code>str</code> suddenly appears where an <code>int</code> used to be, it safely falls back (“deoptimizes”) to the generic instruction without ever giving the wrong answer!</li>
+<li>This is a major reason Python 3.11+ is 10–60% faster than Python 3.10.</li>
+</ul>
+<hr>
+<h3 id="310-experimental-jit-introduction"><a class="header" href="#310-experimental-jit-introduction">3.10 Experimental JIT Introduction</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Bytecode shorthand is faster than reading English, but a native CPU still needs CPython’s evaluation loop to read each shorthand card. A <strong>JIT (Just-In-Time) compiler</strong> takes the hottest, most-repeated shorthand cards and translates them directly into the CPU’s native machine language on the fly!</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li>Starting in <strong>Python 3.13</strong> (PEP 744), CPython introduced an <strong>experimental copy-and-patch JIT compiler</strong>.</li>
+<li>It is <strong>disabled by default</strong> in standard builds (unless built with <code>--enable-experimental-jit</code> and enabled via <code>PYTHON_JIT=1</code>).</li>
+<li>Right now, it’s a foundation for future Python releases (3.14, 3.15+) rather than a huge speed boost today, whereas PyPy has had a mature tracing JIT for years.</li>
+</ul>
+<hr>
+<h3 id="311-call-stack-frames-and-the-heap-introduction"><a class="header" href="#311-call-stack-frames-and-the-heap-introduction">3.11 Call Stack, Frames, and the Heap Introduction</a></h3>
+<p><strong>Everyday Analogy:</strong></p>
+<ul>
+<li><strong>The Heap</strong> is a giant warehouse where every Python object (integers, strings, lists, dictionaries, functions) is stored in memory.</li>
+<li><strong>The Call Stack</strong> is a stack of clipboards on your desk. Every time you call a function, you place a new clipboard (<strong>Frame</strong>) on top holding that function’s local variables and where to return when done. When the function returns, its clipboard is removed!</li>
+</ul>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong>Heap:</strong> All Python objects live on CPython’s private heap (managed by CPython’s memory allocator + reference counting + cyclic garbage collector). Variables don’t “contain” objects—they hold <strong>references</strong> (pointers) to objects on the heap.</li>
+<li><strong>Frame (<code>_PyInterpreterFrame</code> / <code>PyFrameObject</code>):</strong> Every active function call has a frame containing its local variables, operand stack, instruction pointer (which line/bytecode is running), and a link to the caller’s frame. In CPython 3.11+, the VM executes directly on lightweight internal <code>_PyInterpreterFrame</code> structs for speed and only creates full Python <code>PyFrameObject</code> wrappers lazily when code inspects them (such as via <code>sys._getframe()</code> or when building a traceback).</li>
+<li><strong>Call Stack:</strong> The chain of active frames from <code>&lt;module&gt;</code> down to the currently executing function. If a function calls itself infinitely without stopping, the call stack hits Python’s recursion limit (<code>sys.getrecursionlimit()</code>, default <code>1000</code>) and raises <code>RecursionError</code>!</li>
+</ul>
+<hr>
+<h3 id="312-syntax-errors-vs-runtime-errors-vs-exceptions"><a class="header" href="#312-syntax-errors-vs-runtime-errors-vs-exceptions">3.12 Syntax Errors vs Runtime Errors vs Exceptions</a></h3>
+<p><strong>Everyday Analogy:</strong></p>
+<ul>
+<li><strong>Syntax Error:</strong> Writing <code>"For loop x in 5:"</code>—it isn’t valid grammar, so the chef refuses to even start cooking.</li>
+<li><strong>Runtime Error / Exception:</strong> Writing <code>"10 / 0"</code> or <code>"int('hello')"</code>—the grammar is 100% valid, so the chef starts cooking, and only hits a problem <em>while executing</em> that specific step!</li>
+</ul>
+<p><strong>Technical Distinction:</strong></p>
+<ol>
+<li><strong><code>SyntaxError</code> (and <code>IndentationError</code>):</strong>
+<ul>
+<li>Caught during <strong>parsing</strong> (Step 3), <em>before</em> any code in that file runs.</li>
+<li>Example: missing colon <code>:</code>, mismatched parentheses <code>(</code>, or inconsistent indentation.</li>
+</ul>
+</li>
+<li><strong>Exceptions (Runtime Errors):</strong>
+<ul>
+<li>Occur <strong>during execution</strong> (Step 5) when an operation fails—like <code>ZeroDivisionError</code>, <code>TypeError</code>, <code>KeyError</code>, or <code>FileNotFoundError</code>.</li>
+<li>Unlike <code>SyntaxError</code>, exceptions can be caught and handled gracefully using <code>try ... except</code> blocks!</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 id="313-reading-tracebacks-line-by-line"><a class="header" href="#313-reading-tracebacks-line-by-line">3.13 Reading Tracebacks Line by Line</a></h3>
+<p><strong>Everyday Analogy:</strong>
+When a relay race drops the baton, a traceback is the instant replay showing who passed to whom, and which runner actually tripped at the end.</p>
+<p><strong>Technical Anatomy of a Python Traceback:</strong>
+Python prints tracebacks <strong>top-to-bottom from oldest call to newest (most recent call last)</strong>:</p>
+<pre><code class="language-text">Traceback (most recent call last):
+  File "app.py", line 10, in &lt;module&gt;
+    process_order(0)
+    ~~~~~~~~~~~~~^^^
+  File "app.py", line 6, in process_order
+    return calculate_unit_price(100, count)
+  File "app.py", line 2, in calculate_unit_price
+    return total / count
+           ~~~~~~^~~~~~~
+ZeroDivisionError: division by zero
+</code></pre>
+<p>How to read it in 3 steps:</p>
+<ol>
+<li><strong>Start at the VERY BOTTOM</strong> (<code>ZeroDivisionError: division by zero</code>): That tells you <em>what</em> went wrong (<code>ExceptionType: message</code>).</li>
+<li><strong>Look at the last frame right above it</strong> (<code>File "app.py", line 2, in calculate_unit_price</code>): That tells you <em>where</em> the crash happened—with <code>^^^</code> carets (added in Python 3.11+) pinpointing the exact sub-expression!</li>
+<li><strong>Walk upward</strong> through the earlier frames (<code>process_order</code> → <code>&lt;module&gt;</code>) to trace <em>how</em> the bad value (<code>count = 0</code>) got there.</li>
+</ol>
+<hr>
+<h3 id="314-inspecting-the-interpreter-with--x-options-and-sys-introspection"><a class="header" href="#314-inspecting-the-interpreter-with--x-options-and-sys-introspection">3.14 Inspecting the Interpreter with <code>-X</code> Options and <code>sys</code> Introspection</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Just as a car has a diagnostic OBD-II port so mechanics can read live engine stats, CPython provides <code>-X</code> flags and the <code>sys</code> module to inspect the interpreter’s internal state.</p>
+<p><strong>Useful Introspection Tools:</strong></p>
+<ul>
+<li><strong><code>-X</code> implementation-specific options:</strong>
+<ul>
+<li><code>python3 -X dev</code>: Enables Python Development Mode (extra runtime checks and warnings).</li>
+<li><code>python3 -X importtime</code>: Profiles module import times.</li>
+<li><code>python3 -X showrefcount</code> (debug builds) / <code>-X utf8</code> (forces UTF-8 mode on Windows).</li>
+</ul>
+</li>
+<li><strong><code>sys</code> module introspection:</strong>
+<ul>
+<li><code>sys.executable</code>: Path to the running Python binary.</li>
+<li><code>sys.version_info</code>: Structured Python version tuple.</li>
+<li><code>sys.path</code>: List of directories Python searches when importing modules.</li>
+<li><code>sys.modules</code>: Dictionary of all modules already loaded in memory.</li>
+<li><code>sys.getsizeof(obj)</code>: Memory size (in bytes) of a single Python object on the heap.</li>
+<li><code>sys.getrecursionlimit()</code>: Maximum call stack depth (default <code>1000</code>).</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>Here is the complete end-to-end architecture of CPython executing <code>script.py</code>:</p>
+<pre><code>  script.py (UTF-8 text)
+         │
+         ▼
+  [1. Tokenizer] ──────► Tokens (NAME, OP, NUMBER, INDENT...)
+         │
+         ▼
+  [2. PEG Parser] ─────► SyntaxError? (Stops before any line runs!)
+         │
+         ▼
+  [3. AST] ────────────► Abstract Syntax Tree (ast.Module)
+         │
+         ▼
+  [4. Compiler] ───────► Code Object + Bytecode (cached in __pycache__/*.pyc)
+         │
+         ▼
+  [5. CPython VM Loop] ► Stack Machine + PEP 659 Adaptive Specialization
+         │                  │
+         │                  ├── Call Stack (Frames per function call)
+         │                  └── Heap (All Python objects)
+         ▼
+  Output / Exception (Traceback walking the Call Stack)
+</code></pre>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-seeing-tokens-and-the-ast-yourself"><a class="header" href="#example-1-seeing-tokens-and-the-ast-yourself">Example 1: Seeing Tokens and the AST Yourself</a></h3>
+<p>Run this script (or paste into the REPL) to inspect how Python sees <code>x = 2 + 3 * 4</code>:</p>
+<pre><code class="language-python">import ast
+import io
+import tokenize
+
+source = "x = 2 + 3 * 4"
+
+print("=== 1. TOKENS ===")
+for tok in tokenize.generate_tokens(io.StringIO(source).readline):
+    if tok.string:
+        print(f"{tokenize.tok_name[tok.type]:&lt;10} {tok.string!r}")
+
+print("\n=== 2. AST ===")
+tree = ast.parse(source)
+print(ast.dump(tree, indent=2))
+</code></pre>
+<p>Notice how in the AST output, <code>BinOp(op=Mult())</code> (3 * 4) is nested <em>inside</em> <code>BinOp(op=Add())</code>—proving Python understands order of operations before running a single instruction! <em>(In the <code>print(f"...:&lt;10 ...")</code> line above, <code>:&lt;10</code> is an <strong>f-string</strong> formatting specifier that left-aligns the token name in a 10-character-wide column so the output lines up neatly.)</em></p>
+<h3 id="example-2-disassembling-bytecode-with-dis"><a class="header" href="#example-2-disassembling-bytecode-with-dis">Example 2: Disassembling Bytecode with <code>dis</code></a></h3>
+<pre><code class="language-python">import dis
+
+def add_tax(price: float, rate: float) -&gt; float:
+    return price + price * rate
+
+dis.dis(add_tax)
+</code></pre>
+<p>Sample output (instruction names and offsets vary slightly across Python 3.11/3.12/3.13/3.14—for example, in Python 3.13+, CPython fuses consecutive <code>LOAD_FAST</code> instructions into <code>LOAD_FAST_LOAD_FAST</code>):</p>
+<pre><code class="language-text">  4           RESUME                   0
+              LOAD_FAST                0 (price)
+              LOAD_FAST                0 (price)
+              LOAD_FAST                1 (rate)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+</code></pre>
+<p>Read it like the cafeteria tray stack:</p>
+<ol>
+<li>Push <code>price</code>.</li>
+<li>Push <code>price</code>, push <code>rate</code>, multiply (<code>*</code>) → leaves <code>price * rate</code> on top.</li>
+<li>Add (<code>+</code>) the top two items (<code>price</code> and <code>price * rate</code>).</li>
+<li>Return the result!</li>
+</ol>
+<h3 id="example-3-inspecting-the-call-stack--sys-introspection"><a class="header" href="#example-3-inspecting-the-call-stack--sys-introspection">Example 3: Inspecting the Call Stack &amp; <code>sys</code> Introspection</a></h3>
+<pre><code class="language-python">import sys
+
+def inner():
+    frame = sys._getframe(0)
+    caller = frame.f_back
+    print("Current function:", frame.f_code.co_name)
+    print("Called by:", caller.f_code.co_name)
+    print("Caller's local 'secret':", caller.f_locals.get("secret"))
+
+def outer():
+    secret = 42
+    inner()
+
+outer()
+print("Recursion limit:", sys.getrecursionlimit())
+print("Loaded modules count:", len(sys.modules))
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Thinking <code>SyntaxError</code> is caught by <code>try ... except</code> in the same file:</strong>
+<ul>
+<li><em>Problem:</em> Wrapping <code>if True print("hi")</code> in <code>try: ... except SyntaxError:</code> fails because the parser rejects the whole file <em>before</em> <code>try</code> ever executes!</li>
+<li><em>Fix:</em> Fix syntax errors before running; <code>try/except SyntaxError</code> only catches syntax errors in dynamically parsed code like <code>eval()</code>, <code>exec()</code>, or <code>import</code>.</li>
+</ul>
+</li>
+<li><strong>Reading tracebacks from the top down:</strong>
+<ul>
+<li><em>Problem:</em> Panicking at the first file listed (<code>File "main.py", line 1</code>) when the real bug is 6 frames down.</li>
+<li><em>Fix:</em> Always read the <strong>bottom line first</strong> (the exception type and message), then the frame right above it.</li>
+</ul>
+</li>
+<li><strong>Committing <code>__pycache__/</code> and <code>.pyc</code> files to Git (version control):</strong>
+<ul>
+<li><em>Problem:</em> <code>.pyc</code> files are machine- and Python-version-specific binary caches that bloat repositories and cause merge conflicts.</li>
+<li><em>Fix:</em> Always include <code>__pycache__/</code> and <code>*.pyc</code> in your <code>.gitignore</code> file (the configuration file that tells Git which files to ignore and never track).</li>
+</ul>
+</li>
+<li><strong>Assuming <code>.pyc</code> files make loops run faster:</strong>
+<ul>
+<li><em>Problem:</em> Expecting compiling to <code>.pyc</code> to speed up CPU-heavy math.</li>
+<li><em>Fix:</em> <code>.pyc</code> only skips parsing/compiling during <code>import</code> (startup). Runtime speed comes from better algorithms, built-in C functions, or Python 3.11+ adaptive specialization.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>Debugging Production Crashes:</strong> Backend engineers read multi-frame tracebacks in logs every day—starting at the bottom exception, checking the carets (<code>^^^</code>), and tracing arguments up the call stack.</li>
+<li><strong>Linters &amp; Static Analysis:</strong> Tools like <strong>Ruff</strong>, <strong>mypy</strong>, and <strong>Bandit</strong> parse your code using tokens and ASTs (never executing it!) to catch bugs, unused imports, and security issues in milliseconds.</li>
+<li><strong>Performance Tuning:</strong> Library authors use <code>dis.dis()</code> to check whether a hot function creates unnecessary temporary objects or extra bytecode instructions, and rely on Python 3.11+ PEP 659 specialization for faster attribute lookups and arithmetic.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept / Tool</th><th style="text-align: left">What It Is / Does</th><th style="text-align: left">Key Command or Module</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Source Encoding</td><td style="text-align: left">Default encoding for <code>.py</code> files</td><td style="text-align: left">UTF-8 by default (PEP 3120)</td></tr>
+<tr><td style="text-align: left">Tokenizer</td><td style="text-align: left">Splits source text into <code>NAME</code>, <code>OP</code>, <code>INDENT</code>, etc.</td><td style="text-align: left"><code>import tokenize</code></td></tr>
+<tr><td style="text-align: left">PEG Parser</td><td style="text-align: left">Grammar checker with arbitrary lookahead (Python 3.9+)</td><td style="text-align: left">PEP 617</td></tr>
+<tr><td style="text-align: left">AST</td><td style="text-align: left">Tree representation of code structure</td><td style="text-align: left"><code>import ast; ast.parse(code)</code></td></tr>
+<tr><td style="text-align: left">Code Object</td><td style="text-align: left">Compiled function metadata + bytecode</td><td style="text-align: left"><code>func.__code__</code></td></tr>
+<tr><td style="text-align: left">Bytecode Cache</td><td style="text-align: left">Pre-compiled module bytecode on disk</td><td style="text-align: left"><code>__pycache__/*.cpython-313.pyc</code></td></tr>
+<tr><td style="text-align: left">Disassembler</td><td style="text-align: left">Prints human-readable bytecode instructions</td><td style="text-align: left"><code>import dis; dis.dis(func)</code></td></tr>
+<tr><td style="text-align: left">Stack Machine</td><td style="text-align: left">CPython VM pushes/pops values on an operand stack</td><td style="text-align: left"><code>Python/ceval.c</code></td></tr>
+<tr><td style="text-align: left">Adaptive Interpreter</td><td style="text-align: left">Specializes hot bytecode by runtime types (Python 3.11+)</td><td style="text-align: left">PEP 659</td></tr>
+<tr><td style="text-align: left">Experimental JIT</td><td style="text-align: left">Optional copy-and-patch native JIT (Python 3.13+)</td><td style="text-align: left">PEP 744 (<code>PYTHON_JIT=1</code>)</td></tr>
+<tr><td style="text-align: left">Call Stack &amp; Heap</td><td style="text-align: left">Frames track function calls; Heap stores all objects</td><td style="text-align: left"><code>sys._getframe()</code>, <code>sys.getsizeof()</code></td></tr>
+<tr><td style="text-align: left"><code>SyntaxError</code> vs Exception</td><td style="text-align: left">Parse-time grammar failure vs runtime execution failure</td><td style="text-align: left"><code>try ... except</code> catches runtime exceptions</td></tr>
+<tr><td style="text-align: left">Traceback Reading</td><td style="text-align: left">Oldest call at top → <strong>crash &amp; exception at bottom</strong></td><td style="text-align: left">Read bottom-up!</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Syntax Error vs Runtime Error:</strong>
+Create a tiny script with <code>print(1 / 0)</code> on line 1 and <code>if True print("oops")</code> on line 2. Run it. Does Python print <code>ZeroDivisionError</code> or <code>SyntaxError</code>? Why?</li>
+<li><strong>Spot <code>__pycache__</code>:</strong>
+Create two files in the same folder: <code>math_utils.py</code> (with <code>def double(n): return n * 2</code>) and <code>main.py</code> (<code>import math_utils; print(math_utils.double(5))</code>). Run <code>python3 main.py</code>, then check your folder—which file got a <code>.pyc</code> inside <code>__pycache__/</code> and which didn’t?</li>
+<li><strong>Bytecode Explorer:</strong>
+Write two functions in the REPL: <code>def f(x): return x + x</code> and <code>def g(x): return x * 2</code>. Run <code>dis.dis(f)</code> and <code>dis.dis(g)</code> and compare the instructions.</li>
+<li><strong>Traceback Detective:</strong>
+Write a 3-function chain (<code>a()</code> calls <code>b()</code>, <code>b()</code> calls <code>c()</code>, <code>c()</code> tries <code>int("abc")</code>). Run it and point to: (a) the exception type, (b) the exact line where it crashed, and (c) the line where it started.</li>
+<li><strong>Memory Introspection:</strong>
+Use <code>sys.getsizeof()</code> in the REPL to compare the heap size (in bytes) of <code>0</code>, <code>"hello"</code>, <code>[]</code>, and <code>[1, 2, 3, 4, 5]</code>.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to <a href="./ch05-terminal-fundamentals.html">Chapter 5: Terminal Fundamentals</a>, make sure you can confidently answer <strong>yes</strong> to every question below:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I trace the 5 stages CPython runs when I execute <code>python script.py</code>?</li>
+<li><input disabled="" type="checkbox"> Do I know what tokens, the PEG parser, and an Abstract Syntax Tree (<code>ast</code>) are?</li>
+<li><input disabled="" type="checkbox"> Can I explain what bytecode is, how <code>dis.dis()</code> shows it, and how CPython’s stack machine executes it?</li>
+<li><input disabled="" type="checkbox"> Do I know what <code>__pycache__</code> and <code>.pyc</code> files are for (and why they shouldn’t be committed to Git)?</li>
+<li><input disabled="" type="checkbox"> Can I explain the difference between a <code>SyntaxError</code> and a runtime exception, and read a multi-line traceback from the bottom up?</li>
+<li><input disabled="" type="checkbox"> Do I have a high-level understanding of PEP 659 (adaptive specialization), the experimental JIT, the call stack (frames), and the heap?</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-00-environment-foundations/ch03-installing-and-configuring-python.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-00-environment-foundations/ch05-terminal-fundamentals.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-00-environment-foundations/ch03-installing-and-configuring-python.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-00-environment-foundations/ch05-terminal-fundamentals.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

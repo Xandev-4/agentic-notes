@@ -1,0 +1,616 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 1: RAG Fundamentals - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-1-rag-fundamentals"><a class="header" href="#chapter-1-rag-fundamentals">Chapter 1: RAG Fundamentals</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./README.html">← Phase 14 Home</a> | <a href="./ch02-embedding-models.html">Chapter 2: Embedding Models →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Large Language Models (LLMs) are remarkably fluent, yet out of the box they are frozen in time and blind to your company’s private data. If you ask a base LLM <em>“What is our refund policy for enterprise annual plans?”</em> or <em>“Which server incident happened two hours ago?”</em>, it either refuses to answer or—worse—confidently invents a plausible-sounding lie.</p>
+<p><strong>Retrieval-Augmented Generation (RAG)</strong> solves this problem by giving the LLM an <strong>open-book exam</strong> instead of forcing it to rely on memorization. Before the model generates an answer, your backend searches an external knowledge base for the most relevant snippets, injects those snippets into the prompt, and instructs the LLM to answer <em>only</em> from the provided evidence and cite its sources.</p>
+<p>In this chapter, you will learn what RAG is, why it exists, how its two-phase architecture (Offline Ingestion + Online Query) works, when to choose RAG versus fine-tuning, where RAG breaks down, and how to build a minimal in-memory RAG pipeline and FastAPI <code>/ask</code> endpoint.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, you should be comfortable with:</p>
+<ul>
+<li><strong>Python 3.11+</strong>: Type hints, dataclasses/Pydantic models, <code>math</code>, and basic string manipulation.</li>
+<li><strong>FastAPI &amp; Pydantic</strong> (covered in Phase 6): Defining <code>POST</code> endpoints, request/response schemas, and <code>Depends(...)</code>.</li>
+<li><strong>LLM API Basics</strong> (covered in Phase 13): System vs. user messages, context windows, temperature, and structured outputs.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="1-what-is-rag"><a class="header" href="#1-what-is-rag">1. What Is RAG?</a></h3>
+<ul>
+<li><strong>Everyday Analogy:</strong> Imagine taking a closed-book exam versus an open-book exam. Without RAG, an LLM takes a closed-book exam—it can only rely on what it memorized during training. With RAG, you hand the LLM the exact textbook pages it needs right before asking the question.</li>
+<li><strong>In Software Terms:</strong> RAG is a pattern where your application <strong>retrieves</strong> relevant external documents at query time and <strong>augments</strong> the LLM prompt with those documents before <strong>generating</strong> the final answer.</li>
+</ul>
+<h3 id="2-why-rag-exists--llm-knowledge-limitations"><a class="header" href="#2-why-rag-exists--llm-knowledge-limitations">2. Why RAG Exists &amp; LLM Knowledge Limitations</a></h3>
+<p>Even the largest frontier LLMs suffer from three fundamental knowledge limitations:</p>
+<ol>
+<li><strong>Static Knowledge Cutoff:</strong> An LLM’s parametric memory (its trained weights) is frozen on the date training ended. It knows nothing about events, APIs, or regulations released afterward.</li>
+<li><strong>No Access to Private Data:</strong> Your internal runbooks, customer tickets, HR policies, SQL rows, and user-uploaded PDFs were never in the public training dataset.</li>
+<li><strong>Hallucinations:</strong> When an LLM lacks the true answer, next-token prediction still tries to produce fluent, statistically likely text. Without grounding evidence, it can fabricate dates, policy numbers, or code signatures with total confidence.</li>
+</ol>
+<h3 id="3-external-knowledge"><a class="header" href="#3-external-knowledge">3. External Knowledge</a></h3>
+<ul>
+<li><strong>Everyday Analogy:</strong> Instead of trying to memorize every receipt in a shoebox, you keep a filing cabinet organized by topic and pull out only the folders you need when someone asks a question.</li>
+<li><strong>In Software Terms:</strong> External knowledge lives <em>outside</em> the model’s weights—in vector databases, PostgreSQL tables, search engines, or object storage. Because it is external, you can add, update, delete, or restrict access to facts in seconds without retraining the model.</li>
+</ul>
+<h3 id="4-retrieval-and-generation-the-two-stage-pipeline"><a class="header" href="#4-retrieval-and-generation-the-two-stage-pipeline">4. Retrieval and Generation (The Two-Stage Pipeline)</a></h3>
+<p>Every RAG query executes two distinct stages in sequence:</p>
+<ol>
+<li><strong>Stage 1 — Retrieval:</strong> Convert the user’s question into a search query, search the external knowledge base, and return the top-$k$ (e.g., top 3 or 5) most relevant text chunks (along with their source IDs and metadata).</li>
+<li><strong>Stage 2 — Generation:</strong> Stuff those retrieved chunks into the LLM’s system/user prompt, instruct the model to ground its answer strictly in the provided context, and return both the answer and the cited source IDs.</li>
+</ol>
+<h3 id="5-rag-architecture-offline-ingestion--online-query"><a class="header" href="#5-rag-architecture-offline-ingestion--online-query">5. RAG Architecture (Offline Ingestion + Online Query)</a></h3>
+<p>A production RAG system is split into two independent pipelines:</p>
+<ul>
+<li><strong>Offline Ingestion Pipeline:</strong> Runs asynchronously (on upload, on a schedule, or via a background worker). It loads raw documents (PDFs, Markdown, HTML, DB rows), extracts and cleans text, splits text into chunks, computes embeddings, and stores chunks + vectors + metadata in a searchable index.</li>
+<li><strong>Online Query Pipeline:</strong> Runs synchronously on every user request (<code>POST /ask</code>). It embeds or analyzes the user’s question, searches the index, optionally reranks results, builds the grounded prompt, calls the LLM, and returns the answer with citations.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph Offline["Offline Ingestion Pipeline"]
+        D["Raw Docs (PDF, MD, DB)"] --&gt; E["Extract and Clean"]
+        E --&gt; C["Chunk Text"]
+        C --&gt; M1["Embedding Model"]
+        M1 --&gt; VDB[("Vector + Metadata Index")]
+    end
+
+    subgraph Online["Online Query Pipeline"]
+        Q["User Question"] --&gt; M2["Embed or Analyze Query"]
+        M2 --&gt; R["Retrieve Top-K Chunks"]
+        VDB --&gt; R
+        R --&gt; P["Assemble Grounded Prompt"]
+        P --&gt; LLM["LLM Generation"]
+        LLM --&gt; A["Answer + Source IDs"]
+    end
+</code></pre>
+<h3 id="6-rag-vs-fine-tuning"><a class="header" href="#6-rag-vs-fine-tuning">6. RAG vs. Fine-Tuning</a></h3>
+<p>Beginners often ask: <em>“Should I fine-tune an LLM on my company docs or use RAG?”</em> They solve completely different problems:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Dimension</th><th style="text-align: left">RAG</th><th style="text-align: left">Fine-Tuning</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Best For</strong></td><td style="text-align: left">Facts, freshness, citations, private data</td><td style="text-align: left">Style, tone, domain formatting, specialized reasoning</td></tr>
+<tr><td style="text-align: left"><strong>Data Freshness</strong></td><td style="text-align: left">Instant (update/delete index in seconds)</td><td style="text-align: left">Slow &amp; expensive (requires re-training)</td></tr>
+<tr><td style="text-align: left"><strong>Permissions / ACLs (<em>Access Control Lists</em>)</strong></td><td style="text-align: left">Easy (filter retrieved chunks by <code>tenant_id</code> / <code>role</code>)</td><td style="text-align: left">Impossible (weights cannot hide facts per user)</td></tr>
+<tr><td style="text-align: left"><strong>Hallucination Control</strong></td><td style="text-align: left">High (grounded in retrieved context + citations)</td><td style="text-align: left">Low (model still relies on parametric memory)</td></tr>
+<tr><td style="text-align: left"><strong>Cost Profile</strong></td><td style="text-align: left">Per-query retrieval + slightly longer prompts</td><td style="text-align: left">Upfront GPU training + custom model hosting</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>When to Combine Them:</strong> Use <strong>fine-tuning</strong> to teach the model <em>how</em> to speak (e.g., concise legal-brief tone, strict custom JSON schema, medical terminology) and <strong>RAG</strong> to supply <em>what</em> facts to speak about (the latest case law, patient chart, or product catalog).</li>
+</ul>
+<pre><code class="language-mermaid">flowchart TD
+    Start["Need LLM to handle domain task"] --&gt; Q1{"Does the task require fresh, private, or citable facts?"}
+    Q1 --&gt;|Yes| Q2{"Does it also need a strict custom style, tone, or format?"}
+    Q1 --&gt;|No| Q3{"Is prompt engineering enough for style/format?"}
+    Q2 --&gt;|Yes| Both["Combine Fine-Tuning + RAG"]
+    Q2 --&gt;|No| UseRAG["Use RAG"]
+    Q3 --&gt;|Yes| Prompt["Use Prompt Engineering Only"]
+    Q3 --&gt;|No| UseFT["Use Fine-Tuning"]
+</code></pre>
+<h3 id="7-rag-limitations"><a class="header" href="#7-rag-limitations">7. RAG Limitations</a></h3>
+<p>RAG is powerful, not magic. Know its four main failure modes:</p>
+<ol>
+<li><strong>Retrieval Failures:</strong> If the retriever misses the right chunk (vocabulary mismatch, bad chunking, poor top-$k$), the LLM never sees the answer. <em>“You cannot generate what you did not retrieve.”</em></li>
+<li><strong>Stale Index:</strong> If your source database updates a price or policy but your ingestion pipeline hasn’t re-indexed it, RAG will confidently serve outdated facts.</li>
+<li><strong>Multi-Hop &amp; Aggregation Limits:</strong> Standard top-$k$ RAG struggles with questions like <em>“Count all contracts signed in Q3”</em> or <em>“Compare clause 4 across 50 PDFs”</em>, because top-$k$ only fetches a handful of snippets rather than scanning the entire dataset.</li>
+<li><strong>“Garbage In, Garbage Out”:</strong> If ingested PDFs have garbled OCR (<em>Optical Character Recognition</em>), broken tables, or conflicting duplicate drafts, the LLM will faithfully echo that garbage.</li>
+</ol>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>When <code>POST /ask</code> hits your FastAPI server, the RAG runtime performs four concrete steps:</p>
+<ol>
+<li><strong>Query Representation:</strong> The user’s question (<code>"How many days for a refund?"</code>) is converted into a searchable representation—either a dense vector embedding (Chapter 2), a lexical/BM25 (<em>classic keyword-ranking</em>) query, or both.</li>
+<li><strong>Similarity Scoring &amp; Filtering:</strong> The retriever compares the query against stored chunks (applying any tenant/permission filters first) and selects the top-$k$ chunks with the highest relevance scores.</li>
+<li><strong>Context Assembly:</strong> Your backend formats those chunks into a deterministic prompt block with explicit source identifiers (e.g., <code>[doc_1#c0] ...</code>), keeping total tokens within the LLM’s context budget.</li>
+<li><strong>Grounded Generation:</strong> The LLM receives a strict system instruction: <em>“Answer using ONLY the provided context. Cite source IDs like <code>[doc_1#c0]</code>. If the context does not contain the answer, say you do not know.”</em></li>
+</ol>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong>
+Notice that RAG shifts the bottleneck from <strong>parametric capacity</strong> (how much the LLM memorized) to <strong>information retrieval quality</strong> (precision—how many retrieved chunks are relevant—and recall—how many relevant chunks were found—of the top-$k$ chunks). If your retriever achieves 95% recall in the top 5 chunks, even a smaller, cheaper LLM can produce accurate, cited answers. Conversely, if retrieval recall is 40%, upgrading to the most expensive frontier LLM will not fix the missing facts.</p>
+</blockquote>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-minimal-in-memory-rag-pipeline-from-scratch"><a class="header" href="#example-1-minimal-in-memory-rag-pipeline-from-scratch">Example 1: Minimal In-Memory RAG Pipeline from Scratch</a></h3>
+<p>This self-contained script implements both stages of RAG—<strong>Offline Ingestion</strong> (indexing documents into token-frequency vectors) and <strong>Online Query</strong> (cosine similarity retrieval + grounded prompt assembly + mock/pluggable generation)—using only Python’s standard library.</p>
+<pre><code class="language-python">from dataclasses import dataclass
+import math
+import re
+from typing import Callable
+
+
+@dataclass(frozen=True)
+class DocumentChunk:
+    chunk_id: str
+    source: str
+    text: str
+
+
+@dataclass(frozen=True)
+class RetrievedChunk:
+    chunk: DocumentChunk
+    score: float
+
+
+def tokenize(text: str) -&gt; list[str]:
+    """Lowercase alphanumeric tokenization for lightweight lexical matching."""
+    return re.findall(r"[a-z0-9]+", text.lower())
+
+
+def term_frequency_vector(text: str) -&gt; dict[str, float]:
+    """Build a normalized term-frequency vector in pure Python."""
+    tokens = tokenize(text)
+    if not tokens:
+        return {}
+    counts: dict[str, float] = {}
+    for token in tokens:
+        counts[token] = counts.get(token, 0.0) + 1.0
+    # Euclidean length (L2 norm) so we can scale the vector to unit length 1.0
+    norm = math.sqrt(sum(v * v for v in counts.values()))
+    return {k: v / norm for k, v in counts.items()}
+
+
+def cosine_similarity(vec_a: dict[str, float], vec_b: dict[str, float]) -&gt; float:
+    """Compute cosine similarity between two sparse L2-normalized vectors."""
+    # Iterate over the shorter sparse dict so lookups stay fast
+    if len(vec_a) &gt; len(vec_b):
+        vec_a, vec_b = vec_b, vec_a
+    return sum(val * vec_b.get(key, 0.0) for key, val in vec_a.items())
+
+
+class InMemoryRAG:
+    """Minimal two-stage RAG pipeline (Offline Ingestion + Online Query)."""
+
+    def __init__(self, llm_fn: Callable[[str, str], str]) -&gt; None:
+        self._llm_fn = llm_fn
+        self._index: list[tuple[DocumentChunk, dict[str, float]]] = []
+
+    def ingest(self, chunks: list[DocumentChunk]) -&gt; None:
+        """Offline stage: vectorize and store chunks in memory."""
+        for chunk in chunks:
+            vec = term_frequency_vector(chunk.text)
+            self._index.append((chunk, vec))
+
+    def retrieve(self, query: str, top_k: int = 2) -&gt; list[RetrievedChunk]:
+        """Online stage 1: score all chunks and return top-k matches."""
+        query_vec = term_frequency_vector(query)
+        scored = [
+            RetrievedChunk(chunk=chunk, score=cosine_similarity(query_vec, vec))
+            for chunk, vec in self._index
+        ]
+        scored.sort(key=lambda item: item.score, reverse=True)
+        return [item for item in scored[:top_k] if item.score &gt; 0.0]
+
+    def ask(self, question: str, top_k: int = 2) -&gt; dict[str, object]:
+        """Online stage 2: assemble grounded prompt and generate answer."""
+        matches = self.retrieve(question, top_k=top_k)
+        if not matches:
+            return {
+                "answer": "I do not have enough information in the knowledge base to answer that.",
+                "source_ids": [],
+            }
+
+        context_lines = [
+            f"[{m.chunk.chunk_id}] (source: {m.chunk.source}): {m.chunk.text}"
+            for m in matches
+        ]
+        system_prompt = (
+            "You are a factual assistant. Answer ONLY using the provided context. "
+            "Cite source IDs in brackets like [doc-1#0]. If unsure, say you do not know."
+        )
+        user_prompt = f"Context:\n" + "\n".join(context_lines) + f"\n\nQuestion: {question}"
+        answer = self._llm_fn(system_prompt, user_prompt)
+        return {
+            "answer": answer,
+            "source_ids": [m.chunk.chunk_id for m in matches],
+        }
+
+
+def simple_extractive_llm(_system_prompt: str, user_prompt: str) -&gt; str:
+    """Deterministic local stand-in for an LLM call."""
+    # Extract the top retrieved line as a deterministic mock answer (no API call needed)
+    context_block = user_prompt.split("\n\nQuestion:")[0].replace("Context:\n", "")
+    first_line = context_block.splitlines()[0]
+    return f"Based on the retrieved policy: {first_line}"
+
+
+if __name__ == "__main__":
+    rag = InMemoryRAG(llm_fn=simple_extractive_llm)
+    rag.ingest([
+        DocumentChunk("refund#0", "billing_policy.md", "Annual enterprise plans are eligible for a full refund within 30 days."),
+        DocumentChunk("sla#0", "sla_terms.md", "Production API uptime SLA is 99.95% measured monthly."),
+        DocumentChunk("auth#0", "security.md", "All API keys expire after 90 days and must be rotated."),
+    ])
+
+    result = rag.ask("What is the refund window for enterprise plans?")
+    print(result)
+</code></pre>
+<h3 id="example-2-fastapi-ask-endpoint-returning-grounded-answer--source-ids"><a class="header" href="#example-2-fastapi-ask-endpoint-returning-grounded-answer--source-ids">Example 2: FastAPI <code>/ask</code> Endpoint Returning Grounded Answer + Source IDs</a></h3>
+<p>In a real FastAPI backend, you wire the RAG service as a dependency, validate inputs/outputs with Pydantic, and return structured citations so the frontend can render clickable source badges.</p>
+<pre><code class="language-python">from fastapi import Depends, FastAPI, HTTPException
+from pydantic import BaseModel, Field
+
+
+class AskRequest(BaseModel):
+    question: str = Field(..., min_length=3, max_length=500)
+    top_k: int = Field(default=3, ge=1, le=10)
+
+
+class SourceReference(BaseModel):
+    chunk_id: str
+    source: str
+    score: float
+
+
+class AskResponse(BaseModel):
+    answer: str
+    source_ids: list[str]
+    sources: list[SourceReference]
+
+
+class KnowledgeService:
+    """In-memory service stand-in for a vector-backed RAG engine."""
+
+    def __init__(self) -&gt; None:
+        self._docs = [
+            ("refund#0", "billing_policy.md", "Annual enterprise plans have a 30-day refund window."),
+            ("sla#0", "sla_terms.md", "Production API uptime SLA is 99.95% per calendar month."),
+            ("support#0", "support_guide.md", "Priority P1 incidents receive a 15-minute initial response."),
+        ]
+
+    def answer_question(self, question: str, top_k: int) -&gt; AskResponse:
+        q_terms = set(question.lower().split())
+        scored: list[tuple[str, str, str, float]] = []
+        for chunk_id, source, text in self._docs:
+            d_terms = set(text.lower().replace(".", "").split())
+            # Count shared words between the query and this document
+            overlap = len(q_terms &amp; d_terms)
+            if overlap &gt; 0:
+                score = round(overlap / max(len(q_terms), 1), 3)
+                scored.append((chunk_id, source, text, score))
+
+        scored.sort(key=lambda item: item[3], reverse=True)
+        top_matches = scored[:top_k]
+
+        if not top_matches:
+            return AskResponse(
+                answer="I could not find relevant information in the knowledge base.",
+                source_ids=[],
+                sources=[],
+            )
+
+        best_id, _best_src, best_text, _best_score = top_matches[0]
+        return AskResponse(
+            answer=f"{best_text} [{best_id}]",
+            source_ids=[item[0] for item in top_matches],
+            sources=[
+                SourceReference(chunk_id=item[0], source=item[1], score=item[3])
+                for item in top_matches
+            ],
+        )
+
+
+app = FastAPI(title="Phase 14 RAG API")
+_knowledge_service = KnowledgeService()
+
+
+def get_knowledge_service() -&gt; KnowledgeService:
+    return _knowledge_service
+
+
+@app.post("/ask", response_model=AskResponse)
+def ask_endpoint(
+    payload: AskRequest,
+    service: KnowledgeService = Depends(get_knowledge_service),
+) -&gt; AskResponse:
+    if not payload.question.strip():
+        raise HTTPException(status_code=400, detail="Question cannot be blank.")
+    return service.answer_question(payload.question, payload.top_k)
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Treating RAG as Fine-Tuning:</strong> Trying to fine-tune an LLM on daily-changing product docs or per-user private records. Fine-tuning bakes data into static weights and cannot enforce per-user permissions.</li>
+<li><strong>Skipping the “Say I Don’t Know” Fallback:</strong> If retrieval returns 0 relevant chunks (or low scores) and you still ask the LLM to answer, it will fall back to guessing from parametric memory.</li>
+<li><strong>Not Returning Source IDs:</strong> Returning only a raw text string makes it impossible for users or automated tests to verify whether the answer actually came from your knowledge base.</li>
+<li><strong>Dumping Entire Documents into the Prompt:</strong> Passing 50-page PDFs instead of focused chunks blows up token cost, latency, and “lost-in-the-middle” attention degradation (LLMs tend to overlook facts buried in the middle of very long prompts).</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage-in-fastapi-backends"><a class="header" href="#7-real-world-usage-in-fastapi-backends">7. Real-World Usage in FastAPI Backends</a></h2>
+<p>In production FastAPI applications:</p>
+<ul>
+<li><strong>Ingestion runs out-of-band</strong> (e.g., an async worker triggered by <code>POST /documents</code> or a cron job) so user requests never wait for PDF parsing or embedding generation.</li>
+<li><strong><code>POST /ask</code> stays fast and stateless</strong>: it validates the user’s <code>tenant_id</code> from auth middleware, runs retrieval filtered to that tenant, calls the LLM with a strict timeout, and logs <code>(question, retrieved_chunk_ids, answer, latency_ms)</code> for evaluation (Chapter 8).</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept</th><th style="text-align: left">Key Takeaway</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>RAG</strong></td><td style="text-align: left">Retrieve external facts at query time + augment prompt + generate grounded answer</td></tr>
+<tr><td style="text-align: left"><strong>LLM Limits</strong></td><td style="text-align: left">Static cutoff, no private data, hallucinations without evidence</td></tr>
+<tr><td style="text-align: left"><strong>Offline Ingestion</strong></td><td style="text-align: left">Load → clean → chunk → embed → store in index</td></tr>
+<tr><td style="text-align: left"><strong>Online Query</strong></td><td style="text-align: left">Embed query → retrieve top-$k$ → assemble prompt → LLM → answer + citations</td></tr>
+<tr><td style="text-align: left"><strong>RAG vs. Fine-Tuning</strong></td><td style="text-align: left">RAG = facts/freshness/ACLs; Fine-tuning = style/tone/format</td></tr>
+<tr><td style="text-align: left"><strong>Main Failure Modes</strong></td><td style="text-align: left">Missed retrieval, stale index, multi-hop/aggregation limits, garbage in/out</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Extend <code>InMemoryRAG</code>:</strong> Add a <code>min_score: float = 0.15</code> threshold to <code>retrieve()</code> so weak matches are filtered out instead of polluting the prompt.</li>
+<li><strong>Add Tenant Filtering:</strong> Add a <code>tenant_id: str</code> field to <code>DocumentChunk</code> and <code>AskRequest</code>, and update <code>retrieve()</code> so a query from <code>tenant_a</code> can never retrieve chunks belonging to <code>tenant_b</code>.</li>
+<li><strong>Test <code>/ask</code> with <code>TestClient</code>:</strong> Write a <code>pytest</code> test using <code>fastapi.testclient.TestClient</code> that asserts <code>/ask</code> returns <code>source_ids</code> for a known question and an empty <code>source_ids</code> list for an out-of-scope question like <code>"Who won the 1998 World Cup?"</code>.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>You are ready for Chapter 2 when you can answer:</p>
+<ul>
+<li><input disabled="" type="checkbox"> What three LLM limitations does RAG directly solve?</li>
+<li><input disabled="" type="checkbox"> What happens during <strong>Offline Ingestion</strong> versus <strong>Online Query</strong>?</li>
+<li><input disabled="" type="checkbox"> Why is fine-tuning the wrong tool for enforcing per-user document permissions?</li>
+<li><input disabled="" type="checkbox"> Name three reasons a RAG system can still give a wrong answer even with a frontier LLM.</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./README.html">← Phase 14 Home</a> | <a href="./ch02-embedding-models.html">Chapter 2: Embedding Models →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-14-rag-knowledge-systems/index.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-14-rag-knowledge-systems/ch02-embedding-models.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-14-rag-knowledge-systems/index.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-14-rag-knowledge-systems/ch02-embedding-models.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

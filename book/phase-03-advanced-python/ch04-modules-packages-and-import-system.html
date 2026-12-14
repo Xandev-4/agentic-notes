@@ -1,0 +1,633 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 4: Modules, Packages and the Import System - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-4-modules-packages-and-the-import-system"><a class="header" href="#chapter-4-modules-packages-and-the-import-system">Chapter 4: Modules, Packages and the Import System</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch03-comprehensions-unpacking-and-idioms.html">← Chapter 3: Comprehensions, Unpacking and Pythonic Idioms</a> | <a href="./README.html">Phase 3 Home</a> | <a href="./ch05-functional-patterns-and-context-managers.html">Chapter 5: Functional Patterns and Context Managers →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Imagine trying to run a restaurant where every single recipe, supplier phone number, tax rule, and seating chart is written on <strong>one giant 10,000-line scroll</strong>. Finding anything takes forever, two chefs editing different sections overwrite each other, and you can’t reuse the soup recipe in a second restaurant without copy-pasting it.</p>
+<p>In Python, <strong>modules</strong> and <strong>packages</strong> are how we organize code into clean, reusable files and folders—and Python’s <strong>import system</strong> is the librarian that finds, loads, caches, and connects them.</p>
+<p>Understanding how <code>import</code> actually works under the hood (<code>sys.modules</code>, <code>sys.path</code>, <code>sys.meta_path</code>, <code>importlib</code>) turns mysterious errors like <code>ModuleNotFoundError</code>, <code>ImportError: attempted relative import with no known parent package</code>, and circular import crashes into problems you can diagnose and fix in seconds.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong>Namespaces &amp; Scope</strong> (<a href="../phase-02-objects-data-model-internals/ch04-namespaces-scope-and-name-binding.html">Phase 2, Chapter 4</a>) — global vs local namespaces and <code>TYPE_CHECKING</code>.</li>
+<li><strong>Virtual Environments &amp; Project Setup</strong> (<a href="../phase-00-environment-foundations/README.html">Phase 0</a>) — how <code>venv</code> and <code>pip</code> install packages.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-why-modules-exist"><a class="header" href="#31-why-modules-exist">3.1 Why Modules Exist</a></h3>
+<p><strong>Everyday Analogy:</strong> A <strong>module</strong> is like a <strong>chapter in a textbook</strong> or a <strong>drawer in a toolbox</strong>: it groups related tools together, keeps names from colliding (your <code>models.User</code> won’t clash with <code>auth.User</code>), and lets multiple programs share the same code without copy-pasting.</p>
+<p><strong>Technical Definition:</strong> Any <code>.py</code> file is a Python <strong>module</strong>. Every module has its own isolated <strong>global namespace</strong> (<code>module.__dict__</code>), so top-level variables and functions in <code>a.py</code> never collide with those in <code>b.py</code>.</p>
+<hr>
+<h3 id="32-import-from--import-and-aliases"><a class="header" href="#32-import-from--import-and-aliases">3.2 <code>import</code>, <code>from ... import</code>, and Aliases</a></h3>
+<p><strong>Everyday Analogy:</strong></p>
+<ul>
+<li><code>import math</code> is like <strong>putting the whole <code>math</code> toolbox on your workbench</strong> and reaching in with <code>math.sqrt(16)</code>.</li>
+<li><code>from math import sqrt</code> is like <strong>taking only the <code>sqrt</code> wrench out of the drawer</strong> and putting it directly on your desk.</li>
+<li><code>import numpy as np</code> is giving the toolbox a <strong>short nickname</strong> so you don’t type <code>numpy.</code> 200 times.</li>
+</ul>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><code>import pkg.mod</code> binds the top-level name <code>pkg</code> in your current namespace.</li>
+<li><code>from pkg.mod import func</code> executes/loads <code>pkg.mod</code>, then binds <code>func</code> directly in your current namespace.</li>
+<li><code>import ... as alias</code> binds the imported object under <code>alias</code>.</li>
+</ul>
+<blockquote>
+<p><strong>Avoid <code>from module import *</code> in application code:</strong> Wildcard imports dump unknown names into your namespace, hide where symbols came from, and confuse linters/IDEs. (The only common exception is inside a package’s <code>__init__.py</code> when <code>__all__</code> is explicitly defined.)</p>
+</blockquote>
+<hr>
+<h3 id="33-modules-as-objects-__name__-__file__-__spec__"><a class="header" href="#33-modules-as-objects-__name__-__file__-__spec__">3.3 Modules as Objects: <code>__name__</code>, <code>__file__</code>, <code>__spec__</code></a></h3>
+<p><strong>Everyday Analogy:</strong> In Python, a module isn’t just text in a file—once imported, it becomes a <strong>live object in memory</strong>, complete with an ID badge (<code>__name__</code>), a home address (<code>__file__</code>), and a birth certificate (<code>__spec__</code>).</p>
+<p><strong>Technical Definition:</strong> Every imported module is an instance of <code>types.ModuleType</code>. Key attributes include:</p>
+<ul>
+<li><code>__name__</code>: The fully qualified module name (e.g., <code>"myapp.services.auth"</code>), or <code>"__main__"</code> if the file was executed directly as the top-level script.</li>
+<li><code>__file__</code>: The filesystem path to the <code>.py</code> file (may be <code>None</code> for built-in C modules like <code>sys</code> or namespace packages).</li>
+<li><code>__spec__</code>: A <code>ModuleSpec</code> object (PEP 451) containing the module’s name, loader, origin, and submodule search locations.</li>
+</ul>
+<pre><code class="language-python">import json
+
+print(type(json))        # &lt;class 'module'&gt;
+print(json.__name__)     # 'json'
+print(json.__file__)     # '/usr/lib/python3.13/json/__init__.py'
+print(json.__spec__.name)  # 'json'
+</code></pre>
+<hr>
+<h3 id="34-packages-__init__py-and-namespace-packages"><a class="header" href="#34-packages-__init__py-and-namespace-packages">3.4 Packages, <code>__init__.py</code>, and Namespace Packages</a></h3>
+<p><strong>Everyday Analogy:</strong> If a <code>.py</code> file is a <strong>document</strong>, a <strong>package</strong> is a <strong>folder</strong> of documents. Putting an <code>__init__.py</code> file inside the folder is like placing a <strong>front desk / index card</strong> at the entrance that says <em>“This folder is an official Python package, and here is what we expose.”</em></p>
+<p><strong>Technical Definition:</strong></p>
+<ol>
+<li><strong>Regular Package:</strong> A directory containing an <code>__init__.py</code> file (even an empty one). When you <code>import mypkg</code>, Python executes <code>mypkg/__init__.py</code> and binds <code>mypkg</code> to that module object.</li>
+<li><strong>Namespace Package (PEP 420):</strong> A directory <strong>without</strong> an <code>__init__.py</code> file. Python can merge multiple directories with the same name across different <code>sys.path</code> entries into a single logical package (useful for plugin ecosystems like <code>company.auth</code> and <code>company.billing</code> distributed as separate wheels—pre-built <code>.whl</code> packages).</li>
+</ol>
+<p><strong>Rule of thumb:</strong> Always include <code>__init__.py</code> in your application and library packages unless you intentionally need a PEP 420 namespace package—regular packages are faster to discover and clearer to tooling.</p>
+<hr>
+<h3 id="35-absolute-vs-relative-imports"><a class="header" href="#35-absolute-vs-relative-imports">3.5 Absolute vs Relative Imports</a></h3>
+<p><strong>Everyday Analogy:</strong></p>
+<ul>
+<li><strong>Absolute import</strong> is a <strong>full street address</strong>: <em>“123 Main St, Suite 4B”</em> (<code>from myapp.utils.crypto import hash_pw</code>). It works identically no matter where you’re standing.</li>
+<li><strong>Relative import</strong> is <strong>local directions</strong>: <em>“Two doors down on the left”</em> (<code>from .crypto import hash_pw</code> or <code>from ..models import User</code>).</li>
+</ul>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong>Absolute import:</strong> Starts from a top-level package on <code>sys.path</code>: <code>from mypkg.sub import helper</code>.</li>
+<li><strong>Relative import:</strong> Uses leading dots inside a package:
+<ul>
+<li><code>.</code> = current package (<code>from . import sibling</code>)</li>
+<li><code>..</code> = parent package (<code>from ..core import config</code>)</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>Rule:</strong> Relative imports only work <strong>inside a package</strong> (when <code>__package__</code> is set). Running a file directly with <code>python mypkg/sub/file.py</code> sets <code>__package__ = None</code>, causing <code>ImportError: attempted relative import with no known parent package</code>. Use <strong>absolute imports</strong> by default (PEP 8 recommendation) or run modules with <code>python -m</code>.</p>
+</blockquote>
+<hr>
+<h3 id="36-syspath-pythonpath-and-site"><a class="header" href="#36-syspath-pythonpath-and-site">3.6 <code>sys.path</code>, <code>PYTHONPATH</code>, and <code>site</code></a></h3>
+<p><strong>Everyday Analogy:</strong> When you ask Python to <code>import requests</code>, where does it look? It checks a <strong>prioritized list of folders</strong> called <code>sys.path</code>—like checking your desk first, then your local cabinet, then the city library.</p>
+<p><strong>Technical Definition:</strong> <code>sys.path</code> is a <code>list[str]</code> of directories Python searches when resolving imports, built at startup in this order:</p>
+<ol>
+<li><strong>Script directory</strong> (or current working directory <code>""</code> in interactive mode; omitted when <code>-P</code> / <code>PYTHONSAFEPATH=1</code> is used).</li>
+<li><strong><code>PYTHONPATH</code></strong> environment variable (colon-separated extra directories on Linux/macOS, semicolon-separated on Windows).</li>
+<li><strong>Standard library</strong> directories.</li>
+<li><strong><code>site-packages</code></strong> (populated by Python’s <code>site</code> module at startup, including <code>.pth</code> files and editable installs).</li>
+</ol>
+<pre><code class="language-python">import sys
+for entry in sys.path:
+    print(entry)
+</code></pre>
+<hr>
+<h3 id="37-module-search-and-importlib"><a class="header" href="#37-module-search-and-importlib">3.7 Module Search and <code>importlib</code></a></h3>
+<p><strong>Everyday Analogy:</strong> <code>importlib</code> is the <strong>Python engine behind the <code>import</code> keyword</strong>. In fact, <code>import</code> isn’t magic C-only syntax—it delegates directly to <code>importlib</code>!</p>
+<p><strong>Technical Definition:</strong> The <code>importlib</code> standard-library package implements Python’s import machinery in pure Python (<code>importlib._bootstrap</code> and <code>importlib._bootstrap_external</code>), and exposes public APIs for inspecting, loading, and reloading modules (<code>importlib.import_module</code>, <code>importlib.util.find_spec</code>, <code>importlib.reload</code>).</p>
+<hr>
+<h3 id="38-finders-loaders-and-sysmeta_path"><a class="header" href="#38-finders-loaders-and-sysmeta_path">3.8 Finders, Loaders, and <code>sys.meta_path</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Finding and loading a module is a <strong>two-step relay race</strong>:</p>
+<ol>
+<li><strong>Finder:</strong> <em>“Where does <code>json</code> live, and who knows how to read it?”</em> (Returns a <code>ModuleSpec</code>).</li>
+<li><strong>Loader:</strong> <em>“Great, I’ll read the bytes, compile/execute them into a module object, and populate its namespace.”</em></li>
+</ol>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): <code>sys.meta_path</code></strong>
+When a module is not in <code>sys.modules</code>, Python loops through <code>sys.meta_path</code>, a list of <strong>meta path finders</strong>:</p>
+<ol>
+<li><code>BuiltinImporter</code> — finds built-in C modules compiled into the interpreter (<code>sys</code>, <code>builtins</code>).</li>
+<li><code>FrozenImporter</code> — finds frozen modules (compiled bytecode embedded in Python, including <code>importlib</code> itself).</li>
+<li><code>PathFinder</code> — searches <code>sys.path</code> directories on disk (<code>.py</code>, <code>.pyc</code> in <code>__pycache__</code>, <code>.so</code>/<code>.pyd</code> C extensions, zip archives).</li>
+</ol>
+<p>Each finder implements <code>find_spec(fullname, path, target=None)</code>. The first finder that returns a <code>ModuleSpec</code> wins; the spec’s <code>loader</code> then runs <code>create_module()</code> and <code>exec_module()</code>.</p>
+</blockquote>
+<hr>
+<h3 id="39-module-caching-with-sysmodules"><a class="header" href="#39-module-caching-with-sysmodules">3.9 Module Caching with <code>sys.modules</code></a></h3>
+<p><strong>Everyday Analogy:</strong> <code>sys.modules</code> is Python’s <strong>coat check / cache</strong>. The <em>first</em> time you <code>import config</code>, Python finds it, runs its code top-to-bottom, and stores the resulting module object in <code>sys.modules["config"]</code>. Every subsequent <code>import config</code> anywhere in your app just grabs the <strong>already-loaded object</strong> from <code>sys.modules</code> in $O(1)$ time.</p>
+<p><strong>Technical Definition:</strong> <code>sys.modules</code> is a <code>dict[str, ModuleType]</code> mapping module names to already-loaded module objects.</p>
+<ul>
+<li><strong>Consequence 1:</strong> Top-level code in a module runs <strong>only once</strong> per process (unless you explicitly call <code>importlib.reload(mod)</code>).</li>
+<li><strong>Consequence 2:</strong> Mutating a module’s attribute (or patching it in tests) is visible to all other modules that imported it, because they all hold references to the <strong>same module object</strong>.</li>
+</ul>
+<hr>
+<h3 id="310-circular-imports-and-how-to-fix-them"><a class="header" href="#310-circular-imports-and-how-to-fix-them">3.10 Circular Imports and How to Fix Them</a></h3>
+<p><strong>Everyday Analogy:</strong> Alice can’t finish her report until Bob signs it, and Bob refuses to sign until he reads Alice’s finished report. Both freeze halfway through!</p>
+<p><strong>Technical Definition:</strong> A <strong>circular import</strong> happens when <code>a.py</code> imports from <code>b.py</code> at the top level while <code>b.py</code> is still in the middle of importing from <code>a.py</code>. Because Python inserts the <em>half-executed</em> <code>a</code> module into <code>sys.modules</code> before running its body, <code>b.py</code> sees an incomplete <code>a</code> and crashes with <code>ImportError: cannot import name '...' from partially initialized module '...' (most likely due to a circular import)</code> or <code>AttributeError</code>.</p>
+<p><strong>How to fix circular imports (in order of preference):</strong></p>
+<ol>
+<li><strong>Extract shared code into a third module <code>c.py</code></strong> (best architectural fix — turns a cycle into a clean DAG: Directed Acyclic Graph — a dependency graph with no loops).</li>
+<li><strong>Import inside the function</strong> (deferred/local import) when the dependency is only needed at call time.</li>
+<li><strong>Guard type-only imports with <code>if TYPE_CHECKING:</code></strong> (from <code>typing</code>), so static type checkers see them without executing them at runtime (especially clean in Python 3.13/3.14 with deferred annotations).</li>
+<li><strong>Use <code>import a</code> instead of <code>from a import X</code></strong> if you only access <code>a.X</code> inside functions, not at module import time.</li>
+</ol>
+<hr>
+<h3 id="311-__all__"><a class="header" href="#311-__all__">3.11 <code>__all__</code></a></h3>
+<p><strong>Everyday Analogy:</strong> <code>__all__</code> is the <strong>“Public Menu”</strong> posted at the front of a restaurant. Even though the kitchen has internal prep bowls (<code>_helper</code>, <code>os</code>, <code>sys</code>), <code>__all__</code> explicitly lists what customers are meant to order.</p>
+<p><strong>Technical Definition:</strong> <code>__all__</code> is a <code>list[str]</code> (or tuple) defined at module or package level that declares the <strong>public API</strong>:</p>
+<ul>
+<li>Controls what <code>from module import *</code> exports.</li>
+<li>Signals to documentation generators, linters, and type checkers (<code>pyright</code>/<code>mypy</code> in strict mode) which symbols are intentionally re-exported (e.g., in <code>__init__.py</code>).</li>
+</ul>
+<pre><code class="language-python"># mypkg/auth/__init__.py
+from .tokens import create_token, verify_token
+
+__all__ = ["create_token", "verify_token"]
+</code></pre>
+<hr>
+<h3 id="312-import-side-effects-and-the-__main__-guard"><a class="header" href="#312-import-side-effects-and-the-__main__-guard">3.12 Import Side Effects and the <code>__main__</code> Guard</a></h3>
+<p><strong>Everyday Analogy:</strong> Imagine a fire alarm that goes off every time someone simply <strong>opens the manual</strong> to read it. Importing a module should be silent and fast—it should define functions and classes, <em>not</em> connect to databases, start web servers, or print output.</p>
+<p><strong>Technical Definition:</strong> Any top-level code in a <code>.py</code> file executes during <code>import</code>.</p>
+<ul>
+<li><strong>Keep imports pure:</strong> Put executable entry-point code inside <code>main()</code> and protect it with:</li>
+</ul>
+<pre><code class="language-python">def main() -&gt; None:
+    print("Running as a script!")
+
+if __name__ == "__main__":
+    main()
+</code></pre>
+<p>When run directly (<code>python app.py</code>), Python sets <code>__name__ = "__main__"</code>. When imported (<code>import app</code>), <code>__name__ = "app"</code>, so <code>main()</code> is skipped.</p>
+<hr>
+<h3 id="313-python--m-and-__main__py"><a class="header" href="#313-python--m-and-__main__py">3.13 <code>python -m</code> and <code>__main__.py</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Running <code>python pkg/cli.py</code> is like sneaking in through a side window—Python doesn’t know <code>pkg</code> is a package. Running <code>python -m pkg.cli</code> is <strong>walking through the front door</strong>: Python sets up the package hierarchy properly and adds the current working directory to <code>sys.path</code>.</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><code>python -m pkg.mod</code> runs <code>pkg.mod</code> as <code>"__main__"</code> while preserving <code>__package__ = "pkg"</code>, so relative imports work cleanly.</li>
+<li>If a package contains a <strong><code>__main__.py</code></strong> file, running <code>python -m pkg</code> executes <code>pkg/__main__.py</code> automatically (e.g., <code>python -m pytest</code>, <code>python -m http.server</code>, <code>python -m venv</code>).</li>
+</ul>
+<hr>
+<h3 id="314-importlibresources-and-package-data"><a class="header" href="#314-importlibresources-and-package-data">3.14 <code>importlib.resources</code> and Package Data</a></h3>
+<p><strong>Everyday Analogy:</strong> Never hardcode <code>"./templates/email.html"</code> with relative file paths—what if your library is installed inside a <code>.zip</code> archive or site-packages? <code>importlib.resources</code> asks Python’s import system to hand you data files bundled inside your package safely.</p>
+<p><strong>Technical Definition:</strong> <code>importlib.resources</code> (modern API: <code>files()</code> and <code>as_file()</code>, Python 3.9+) reads non-code assets (SQL migrations, JSON schemas, templates) packaged alongside Python code:</p>
+<pre><code class="language-python">from importlib.resources import files
+
+schema_text = files("myapp.schemas").joinpath("user.json").read_text(encoding="utf-8")
+</code></pre>
+<hr>
+<h3 id="315-importlibmetadata-and-entry-points"><a class="header" href="#315-importlibmetadata-and-entry-points">3.15 <code>importlib.metadata</code> and Entry Points</a></h3>
+<p><strong>Everyday Analogy:</strong> <code>importlib.metadata</code> is like reading the <strong>nutritional label and plugin directory</strong> of installed packages—you can check a package’s version (<code>"2.31.0"</code>) or ask <em>“Which installed packages registered a plugin under <code>myapp.plugins</code>?”</em></p>
+<p><strong>Technical Definition:</strong> <code>importlib.metadata</code> (Python 3.8+) reads distribution metadata (<code>.dist-info</code>) of installed packages:</p>
+<pre><code class="language-python">from importlib.metadata import version, entry_points
+
+requests_ver = version("requests")
+
+# Discover all plugins registered under the "myapp.plugins" group in pyproject.toml
+for ep in entry_points(group="myapp.plugins"):
+    plugin_fn = ep.load()
+    plugin_fn()
+</code></pre>
+<hr>
+<h3 id="316-dynamic-imports-importlibimport_module"><a class="header" href="#316-dynamic-imports-importlibimport_module">3.16 Dynamic Imports (<code>importlib.import_module</code>)</a></h3>
+<p><strong>Everyday Analogy:</strong> Normally you write <code>import json</code> in code because you know the name ahead of time. Sometimes the module name comes from a <strong>config file or CLI flag</strong> at runtime—<code>importlib.import_module(name)</code> lets you import by string!</p>
+<p><strong>Technical Definition:</strong> <code>importlib.import_module(name, package=None)</code> programmatically imports a module given its dotted string name and returns the module object:</p>
+<pre><code class="language-python">import importlib
+
+backend_name = "json"  # Could come from an env var or config file
+serializer = importlib.import_module(backend_name)
+data = serializer.dumps({"ok": True})
+</code></pre>
+<hr>
+<h3 id="317-lazy-imports-pep-810-awareness-and-import-time--x-importtime"><a class="header" href="#317-lazy-imports-pep-810-awareness-and-import-time--x-importtime">3.17 Lazy Imports (PEP 810) Awareness and Import Time (<code>-X importtime</code>)</a></h3>
+<p><strong>Everyday Analogy:</strong> Imagine a car that refuses to turn on the ignition until it has inflated all four spare tires, washed the windows, and downloaded every map in the world. Heavy top-level imports make CLI tools and serverless functions start slowly!</p>
+<p><strong>Measuring Import Time:</strong> Run Python with <code>-X importtime</code> to see a tree of how many microseconds each module takes to import:</p>
+<pre><code class="language-bash">python -X importtime -c "import myapp"
+</code></pre>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): Lazy Imports (PEP 810 Awareness)</strong>
+Historically, Python evaluated every <code>import</code> eagerly when the line executed (forcing CLI tools to use manual local imports inside functions to stay fast). <strong>PEP 810</strong> (explicit <code>lazy import</code> syntax, proposed/targeted for modern Python 3.15+) introduces first-class <strong>explicit lazy imports</strong> (<code>lazy import heavy_lib</code>), where the module is only loaded and executed on its <strong>first attribute access</strong> rather than at module startup. Keep an eye on <code>lazy import</code> as Python evolves, and in Python 3.13/3.14 today, use <code>-X importtime</code> + local imports or <code>importlib.util.LazyLoader</code> for heavy optional dependencies.</p>
+</blockquote>
+<hr>
+<h3 id="318-plugin-architectures"><a class="header" href="#318-plugin-architectures">3.18 Plugin Architectures</a></h3>
+<p><strong>Everyday Analogy:</strong> A <strong>power strip</strong> doesn’t care whether you plug in a lamp, a fan, or a phone charger—as long as they all use the same <strong>plug shape</strong>. A plugin architecture lets third-party or modular code plug into your app without editing your core files.</p>
+<p><strong>Technical Definition:</strong> In Python, production plugin architectures combine three tools from this chapter:</p>
+<ol>
+<li><strong>Entry points</strong> (<code>importlib.metadata.entry_points</code>) — discover plugins declared in <code>pyproject.toml</code> (<code>[project.entry-points."myapp.plugins"]</code>).</li>
+<li><strong>Dynamic imports</strong> (<code>importlib.import_module</code> / <code>ep.load()</code>) — load plugins specified in config.</li>
+<li><strong>Namespace packages</strong> (PEP 420) — allow separate distributions to share a common <code>myapp.plugins.*</code> namespace.</li>
+</ol>
+<hr>
+<h3 id="319-project-layout-and-common-import-errors"><a class="header" href="#319-project-layout-and-common-import-errors">3.19 Project Layout and Common Import Errors</a></h3>
+<p><strong>The Modern <code>src/</code> Layout (Recommended):</strong>
+Putting your package inside a <code>src/</code> folder prevents Python from accidentally importing your uninstalled local folder instead of the installed package during tests!</p>
+<pre><code class="language-text">my_project/
+├── pyproject.toml
+├── src/
+│   └── my_pkg/
+│       ├── __init__.py
+│       ├── __main__.py
+│       ├── core.py
+│       └── data/
+│           └── config.json
+└── tests/
+    └── test_core.py
+</code></pre>
+<p><strong>Common Import Errors &amp; Quick Fixes:</strong></p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Error</th><th style="text-align: left">Root Cause</th><th style="text-align: left">Fix</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>ModuleNotFoundError: No module named 'my_pkg'</code></td><td style="text-align: left">Package not installed or <code>src/</code> not on <code>sys.path</code>.</td><td style="text-align: left">Install in editable mode: <code>pip install -e .</code></td></tr>
+<tr><td style="text-align: left"><code>ImportError: attempted relative import with no known parent package</code></td><td style="text-align: left">Ran a submodule directly (<code>python src/my_pkg/core.py</code>).</td><td style="text-align: left">Run as a module: <code>python -m my_pkg.core</code></td></tr>
+<tr><td style="text-align: left"><code>ImportError: cannot import name 'X' from partially initialized module</code></td><td style="text-align: left">Circular import between two modules.</td><td style="text-align: left">Extract shared code to a 3rd module or move import inside function / <code>TYPE_CHECKING</code>.</td></tr>
+<tr><td style="text-align: left"><strong>Shadowing bug</strong> (<code>AttributeError: module 'json' has no attribute 'dumps'</code>)</td><td style="text-align: left">You named your own file <code>json.py</code> or <code>random.py</code> in the current folder!</td><td style="text-align: left">Rename your file (never shadow stdlib module names).</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="4-visual-architecture-the-import-system--circular-import-fix"><a class="header" href="#4-visual-architecture-the-import-system--circular-import-fix">4. Visual Architecture: The Import System &amp; Circular Import Fix</a></h2>
+<pre><code class="language-mermaid">flowchart TD
+    Req["import mypkg.utils"] --&gt; Cache{"In sys.modules?"}
+    Cache -- "Yes" --&gt; ReturnCached["Return cached ModuleType object"]
+    Cache -- "No" --&gt; Meta["Loop through sys.meta_path Finders"]
+    Meta --&gt; Spec{"Finder returns ModuleSpec?"}
+    Spec -- "None found" --&gt; Err["Raise ModuleNotFoundError"]
+    Spec -- "Found" --&gt; Create["Loader.create_module(spec)"]
+    Create --&gt; Insert["Insert empty module into sys.modules"]
+    Insert --&gt; Exec["Loader.exec_module(module)"]
+    Exec --&gt; ReturnNew["Bind name in caller namespace"]
+</code></pre>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph Broken["Circular Import (Broken)"]
+        A1["a.py"] --&gt;|"imports at top"| B1["b.py"]
+        B1 --&gt;|"imports at top"| A1
+    end
+
+    subgraph Fixed["Clean DAG (Directed Acyclic Graph — no loops)"]
+        A2["a.py"] --&gt; C2["shared.py"]
+        B2["b.py"] --&gt; C2
+    end
+</code></pre>
+<hr>
+<h2 id="5-practical-examples"><a class="header" href="#5-practical-examples">5. Practical Examples</a></h2>
+<h3 id="example-1-safe-type_checking--dynamic-plugin-loader"><a class="header" href="#example-1-safe-type_checking--dynamic-plugin-loader">Example 1: Safe <code>TYPE_CHECKING</code> + Dynamic Plugin Loader</a></h3>
+<pre><code class="language-python">from __future__ import annotations  # Treats type hints as strings so circular type imports aren't evaluated at import time
+import importlib
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    # Imported ONLY for static type checkers (mypy/pyright), zero runtime cost or cycle!
+    from myapp.registry import PluginRegistry
+
+def load_plugin(dotted_path: str, registry: PluginRegistry) -&gt; None:
+    """Dynamically import 'pkg.mod:func' and register it."""
+    module_path, _, attr_name = dotted_path.partition(":")
+    module = importlib.import_module(module_path)
+    plugin_fn = getattr(module, attr_name)
+    plugin_fn(registry)
+</code></pre>
+<h3 id="example-2-inspecting-installed-package-metadata--resources"><a class="header" href="#example-2-inspecting-installed-package-metadata--resources">Example 2: Inspecting Installed Package Metadata &amp; Resources</a></h3>
+<pre><code class="language-python">from importlib.metadata import PackageNotFoundError, version
+from importlib.resources import files
+
+def get_package_version(dist_name: str) -&gt; str:
+    try:
+        return version(dist_name)
+    except PackageNotFoundError:
+        return "not-installed"
+
+# Example: reading bundled data from a package
+# data = files("my_pkg.data").joinpath("config.json").read_text(encoding="utf-8")
+</code></pre>
+<hr>
+<h2 id="6-common-pitfalls--edge-cases"><a class="header" href="#6-common-pitfalls--edge-cases">6. Common Pitfalls &amp; Edge Cases</a></h2>
+<ol>
+<li><strong>Shadowing standard library modules:</strong> Naming a file <code>email.py</code>, <code>logging.py</code>, or <code>typing.py</code> in your working directory breaks Python’s own imports because <code>sys.path[0]</code> (your folder) is checked <em>before</em> the standard library!</li>
+<li><strong>Expecting <code>importlib.reload()</code> to update existing references:</strong> <code>reload(mod)</code> mutates the module’s <code>__dict__</code> in place, but any module that already ran <code>from mod import func</code> still holds a reference to the <strong>old</strong> <code>func</code> object.</li>
+<li><strong>Mutable state in modules as accidental globals:</strong> Because <code>sys.modules</code> caches a single module instance, mutating a module-level list or dict affects every caller across the process—dangerous in multi-threaded apps.</li>
+</ol>
+<hr>
+<h2 id="7-quick-reference-table"><a class="header" href="#7-quick-reference-table">7. Quick Reference Table</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Tool / Attribute</th><th style="text-align: left">Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>sys.modules</code></td><td style="text-align: left">Dict cache of all loaded modules (<code>name -&gt; ModuleType</code>)</td></tr>
+<tr><td style="text-align: left"><code>sys.path</code></td><td style="text-align: left">List of directories searched for modules</td></tr>
+<tr><td style="text-align: left"><code>sys.meta_path</code></td><td style="text-align: left">List of Finder objects (<code>Builtin</code>, <code>Frozen</code>, <code>PathFinder</code>)</td></tr>
+<tr><td style="text-align: left"><code>__name__</code></td><td style="text-align: left">Module’s dotted name, or <code>"__main__"</code> when run as script</td></tr>
+<tr><td style="text-align: left"><code>__all__</code></td><td style="text-align: left">Explicit list of public symbols exported by <code>from m import *</code></td></tr>
+<tr><td style="text-align: left"><code>python -m pkg</code></td><td style="text-align: left">Run package’s <code>__main__.py</code> with proper package context</td></tr>
+<tr><td style="text-align: left"><code>python -X importtime</code></td><td style="text-align: left">Profile startup import durations per module</td></tr>
+<tr><td style="text-align: left"><code>importlib.import_module</code></td><td style="text-align: left">Import a module dynamically from a string name</td></tr>
+<tr><td style="text-align: left"><code>importlib.resources</code></td><td style="text-align: left">Read data files bundled inside a package</td></tr>
+<tr><td style="text-align: left"><code>importlib.metadata</code></td><td style="text-align: left">Read installed package versions and <code>entry_points</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="8-practice-exercises"><a class="header" href="#8-practice-exercises">8. Practice Exercises</a></h2>
+<ol>
+<li><strong>Trace <code>sys.modules</code>:</strong> Write a short script that imports <code>math</code>, checks <code>"math" in sys.modules</code>, and verifies <code>sys.modules["math"] is math</code>.</li>
+<li><strong>Fix a Circular Import:</strong> Suppose <code>orders.py</code> needs <code>User</code> from <code>users.py</code> for a type hint, and <code>users.py</code> needs <code>create_order</code> from <code>orders.py</code> inside a method. Show two clean ways to break the cycle.</li>
+<li><strong>Dynamic Loader:</strong> Write a function <code>load_callable(spec: str)</code> that takes <code>"math:sqrt"</code> and returns the <code>math.sqrt</code> function using <code>importlib.import_module</code> and <code>getattr</code>.</li>
+</ol>
+<details>
+<summary>Show Solutions</summary>
+<pre><code class="language-python"># 1. sys.modules identity check
+import math
+import sys
+
+assert "math" in sys.modules
+assert sys.modules["math"] is math
+
+# 2. Breaking circular imports
+# Option A: Extract shared types/helpers into a third module (models_base.py).
+# Option B: Use `if TYPE_CHECKING:` for type-only imports in orders.py,
+#           and/or import `create_order` locally inside the method in users.py.
+
+# 3. Dynamic callable loader
+import importlib
+
+def load_callable(spec: str):
+    mod_name, _, func_name = spec.partition(":")
+    mod = importlib.import_module(mod_name)
+    return getattr(mod, func_name)
+
+sqrt_fn = load_callable("math:sqrt")
+assert sqrt_fn(25) == 5.0
+</code></pre>
+</details>
+<hr>
+<h2 id="9-mastery-checkpoint"><a class="header" href="#9-mastery-checkpoint">9. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 5, verify you can answer “Yes” to every question below:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I trace what Python does during <code>import foo.bar</code> using <code>sys.modules</code>, <code>sys.meta_path</code> (Finders &amp; Loaders), and <code>sys.path</code>?</li>
+<li><input disabled="" type="checkbox"> Do I know the difference between regular packages (<code>__init__.py</code>) and PEP 420 namespace packages, and between absolute vs relative imports?</li>
+<li><input disabled="" type="checkbox"> Can I diagnose and fix circular imports, stdlib shadowing, and <code>python -m</code> / <code>__main__.py</code> issues?</li>
+<li><input disabled="" type="checkbox"> Can I use <code>importlib.import_module</code>, <code>importlib.resources</code>, <code>importlib.metadata</code> (entry points), and <code>-X importtime</code>?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch05-functional-patterns-and-context-managers.html">Chapter 5: Functional Patterns and Context Managers →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-03-advanced-python/ch03-comprehensions-unpacking-and-idioms.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-03-advanced-python/ch05-functional-patterns-and-context-managers.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-03-advanced-python/ch03-comprehensions-unpacking-and-idioms.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-03-advanced-python/ch05-functional-patterns-and-context-managers.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

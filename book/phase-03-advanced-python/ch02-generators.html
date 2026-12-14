@@ -1,0 +1,668 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 2: Generators - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-2-generators"><a class="header" href="#chapter-2-generators">Chapter 2: Generators</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch01-iterables-and-iterators.html">← Chapter 1: Iterables and Iterators</a> | <a href="./README.html">Phase 3 Home</a> | <a href="./ch03-comprehensions-unpacking-and-idioms.html">Chapter 3: Comprehensions, Unpacking and Pythonic Idioms →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>In <a href="./ch01-iterables-and-iterators.html">Chapter 1</a>, you saw that writing a custom iterator class requires boilerplate: a class, <code>__init__</code>, <code>__iter__</code>, <code>__next__</code>, manual state attributes, and <code>raise StopIteration</code>.</p>
+<p><strong>Generators</strong> let you write the exact same lazy, stateful iterator using a plain Python function and a single keyword: <code>yield</code>. Instead of computing every result upfront and returning a giant list, a generator produces one value at a time, <strong>pauses</strong> right where it is, and <strong>resumes</strong> from that exact line when the caller asks for the next value.</p>
+<p>Beyond simple lazy loops, generators are one of Python’s deepest building blocks:</p>
+<ul>
+<li>They power <strong>streaming data pipelines</strong> that process gigabytes in kilobytes of RAM.</li>
+<li>They support <strong>two-way communication</strong> (<code>send()</code>, <code>throw()</code>, <code>close()</code>, <code>yield from</code>).</li>
+<li>They were the <strong>historical foundation</strong> for <code>async</code>/<code>await</code> coroutines in Python, and their async cousins (<code>async def ... yield</code>) power modern LLM token streaming and FastAPI streaming responses.</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong>Iterables and iterators</strong> (<a href="./ch01-iterables-and-iterators.html">Chapter 1</a>) — <code>__iter__</code>, <code>__next__</code>, <code>StopIteration</code>, and lazy iteration.</li>
+<li><strong>Stack frames and execution internals</strong> (Phase 2, <a href="../phase-02-objects-data-model-internals/ch06-python-execution-internals.html">Chapter 6</a>) — how Python executes a function inside a frame object.</li>
+<li><strong>Type hints basics</strong> (Phase 1) — <code>list[int]</code>, <code>str | None</code>.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-what-is-a-generator"><a class="header" href="#31-what-is-a-generator">3.1 What Is a Generator?</a></h3>
+<p><strong>Everyday Analogy:</strong> A normal function is like a <strong>chef who cooks an entire 10-course banquet</strong>, puts all 10 plates on the table at once (<code>return</code>), and goes home. A <strong>generator</strong> is like a <strong>sushi chef at a counter</strong>: they make <em>one</em> piece, hand it to you (<code>yield</code>), pause while you eat it, and only make the next piece when you ask for it.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong>
+A <strong>generator</strong> is a special kind of iterator created either by:</p>
+<ol>
+<li>Calling a <strong>generator function</strong> (any function containing <code>yield</code>), or</li>
+<li>Evaluating a <strong>generator expression</strong> (<code>(x * 2 for x in items)</code>).</li>
+</ol>
+<p>Every generator object automatically implements <code>__iter__()</code> (returning <code>self</code>) and <code>__next__()</code>, so <code>isinstance(gen, collections.abc.Iterator)</code> is always <code>True</code>.</p>
+<hr>
+<h3 id="32-generator-functions-and-yield"><a class="header" href="#32-generator-functions-and-yield">3.2 Generator Functions and <code>yield</code></a></h3>
+<p><strong>Everyday Analogy:</strong> <code>return</code> is <strong>hanging up the phone</strong>—the call is over and everything on the desk is cleared away. <code>yield</code> is <strong>putting the caller on hold</strong>—you hand over one answer, keep all your notes on the desk, and wait for them to come back on the line.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong>
+When a <code>def</code> body contains the <code>yield</code> keyword anywhere inside it, Python compiles it as a generator function (<code>CO_GENERATOR</code> flag on <code>__code__</code>). Calling a generator function <strong>does not run its body yet</strong>—it immediately returns a <code>generator</code> object.</p>
+<pre><code class="language-python">def countdown(n: int):
+    print("Starting countdown!")
+    while n &gt; 0:
+        yield n
+        n -= 1
+    print("Liftoff!")
+
+
+gen = countdown(3)   # Nothing printed yet! Body has NOT started.
+print(next(gen))     # Prints "Starting countdown!", then returns 3
+print(next(gen))     # Resumes after yield, n=2 -&gt; returns 2
+print(next(gen))     # Resumes after yield, n=1 -&gt; returns 1
+# next(gen)          # Prints "Liftoff!", then raises StopIteration
+</code></pre>
+<hr>
+<h3 id="33-suspension-and-resumption-frame-state-preserved"><a class="header" href="#33-suspension-and-resumption-frame-state-preserved">3.3 Suspension and Resumption; Frame State Preserved</a></h3>
+<p><strong>Everyday Analogy:</strong> Think of <code>yield</code> like a <strong>video game save-state / pause button</strong>. When you hit pause, the game freezes your exact character position, health bar, score, and level on the heap. When you hit play (<code>next()</code>), you pick up on the exact next instruction as if no time passed.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong>
+Normally, when a Python function returns, its stack frame (local variables, instruction pointer <code>f_lasti</code>, evaluation stack) is destroyed. For a generator, Python keeps its <strong>frame object (<code>gi_frame</code>) alive on the heap</strong> between <code>yield</code>s:</p>
+<ul>
+<li><code>gen.gi_frame.f_locals</code> holds the current local variables.</li>
+<li><code>gen.gi_frame.f_lasti</code> (or <code>gi_suspended</code>) tracks the exact bytecode instruction where it paused.</li>
+<li>When <code>next(gen)</code> is called, the frame is pushed back onto the call stack and resumes at the instruction right after <code>yield</code>.</li>
+</ul>
+<pre><code class="language-mermaid">sequenceDiagram
+    participant Caller
+    participant Gen as "Generator Frame (on Heap)"
+    Caller-&gt;&gt;Gen: "gen = countdown(3)"
+    Note over Gen: "Frame created, paused at line 1"
+    Caller-&gt;&gt;Gen: "next(gen)"
+    Gen--&gt;&gt;Caller: "yield 3 (frame suspended, n=3 saved)"
+    Caller-&gt;&gt;Gen: "next(gen)"
+    Gen--&gt;&gt;Caller: "resume n-=1 -&gt; yield 2 (n=2 saved)"
+    Caller-&gt;&gt;Gen: "next(gen)"
+    Gen--&gt;&gt;Caller: "resume n-=1 -&gt; yield 1 (n=1 saved)"
+    Caller-&gt;&gt;Gen: "next(gen)"
+    Gen--&gt;&gt;Caller: "Exit function -&gt; raise StopIteration"
+</code></pre>
+<hr>
+<h3 id="34-generator-expressions"><a class="header" href="#34-generator-expressions">3.4 Generator Expressions</a></h3>
+<p><strong>Everyday Analogy:</strong> A list comprehension <code>[x * x for x in range(10)]</code> is like <strong>printing all 10 photos before looking at any of them</strong>. A generator expression <code>(x * x for x in range(10))</code> is like <strong>a digital photo frame that loads the next photo only when you swipe</strong>.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong>
+A <strong>generator expression</strong> uses parentheses <code>(...)</code> instead of square brackets <code>[...]</code>. It creates a lazy generator object in $O(1)$ memory. When passed as the <em>sole</em> argument to a function like <code>sum()</code>, <code>any()</code>, <code>all()</code>, or <code>max()</code>, you can omit the extra parentheses:</p>
+<pre><code class="language-python"># Extra parentheses omitted inside sum()
+total_squares = sum(x * x for x in range(1_000_000))
+
+# Standalone generator expression
+evens = (x for x in range(10) if x % 2 == 0)
+print(list(evens))  # [0, 2, 4, 6, 8]
+</code></pre>
+<blockquote>
+<p><strong>Note:</strong> Like all generators, a generator expression is <strong>single-use</strong> and exhausts after one pass.</p>
+</blockquote>
+<hr>
+<h3 id="35-two-way-communication-with-send"><a class="header" href="#35-two-way-communication-with-send">3.5 Two-Way Communication with <code>send()</code></a></h3>
+<p><strong>Everyday Analogy:</strong> <code>next(gen)</code> is a <strong>one-way radio</strong>: you say “next!” and the generator reports back. <code>gen.send(value)</code> is a <strong>two-way walkie-talkie</strong>: you hand the generator a new message <em>at the exact <code>yield</code> where it paused</em>, and it hands you back its next <code>yield</code>ed value.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong>
+<code>yield</code> is actually an <strong>expression</strong>, not just a statement!</p>
+<ul>
+<li><code>next(gen)</code> is equivalent to <code>gen.send(None)</code>.</li>
+<li>When <code>gen.send(val)</code> is called, <code>val</code> becomes the result of the <code>yield</code> expression inside the generator, and execution continues until the next <code>yield</code>.</li>
+<li><strong>Priming Rule:</strong> A newly created generator is paused at the very start of its body (not at a <code>yield</code> yet), so you <strong>must</strong> advance it to the first <code>yield</code> with <code>next(gen)</code> or <code>gen.send(None)</code> before sending a non-<code>None</code> value—otherwise Python raises <code>TypeError: can't send non-None value to a just-started generator</code>.</li>
+</ul>
+<pre><code class="language-python">def running_average():
+    total = 0.0
+    count = 0
+    avg = None
+    while True:
+        value = yield avg   # Sends avg out, receives value in!
+        total += value
+        count += 1
+        avg = total / count
+
+
+tracker = running_average()
+next(tracker)               # Prime the generator (runs up to first yield)
+print(tracker.send(10))     # 10.0
+print(tracker.send(20))     # 15.0
+print(tracker.send(30))     # 20.0
+</code></pre>
+<hr>
+<h3 id="36-delegation-with-yield-from"><a class="header" href="#36-delegation-with-yield-from">3.6 Delegation with <code>yield from</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Imagine a <strong>receptionist</strong> (<code>outer_gen</code>) who hands the phone directly to a <strong>specialist</strong> (<code>inner_gen</code>). While the specialist is on the line, callers talk straight to the specialist (<code>next</code>, <code>send</code>, <code>throw</code>) without the receptionist manually relaying every single word.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong>
+<code>yield from sub_iterable</code> delegates iteration (and <code>send()</code> / <code>throw()</code> / <code>close()</code> forwarding!) directly to <code>sub_iterable</code>, and evaluates to <code>sub_iterable</code>’s <code>return</code> value when it finishes.</p>
+<pre><code class="language-python">def flatten(nested):
+    for item in nested:
+        if isinstance(item, list):
+            yield from flatten(item)   # Recursive delegation!
+        else:
+            yield item
+
+
+print(list(flatten([1, [2, [3, 4]], 5])))  # [1, 2, 3, 4, 5]
+</code></pre>
+<p>Compare <code>yield from sub</code> vs <code>for x in sub: yield x</code>:</p>
+<ul>
+<li><code>yield from</code> is faster and <strong>forwards <code>.send()</code> and <code>.throw()</code></strong> straight into the sub-generator, which a manual <code>for</code> loop cannot do.</li>
+</ul>
+<hr>
+<h3 id="37-throw-close-and-generatorexit"><a class="header" href="#37-throw-close-and-generatorexit">3.7 <code>throw()</code>, <code>close()</code>, and <code>GeneratorExit</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Think of <strong>tapping a paused worker on the shoulder</strong>—either to hand them an emergency alert they can handle (<code>throw()</code>) or to tell them <em>“pack up and cancel the job”</em> (<code>close()</code>, which raises <code>GeneratorExit</code> so they can put away their tools).</p>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> You rarely call <code>.throw()</code> or <code>.close()</code> directly in everyday code—<code>with</code> blocks and async frameworks use them under the hood for cleanup.</p>
+</blockquote>
+<p>Generators have two lifecycle control methods besides <code>next()</code> and <code>send()</code>:</p>
+<ol>
+<li><strong><code>gen.throw(exc)</code>:</strong> Injects an exception <strong>at the exact <code>yield</code> line where the generator is paused</strong>. If the generator catches it inside a <code>try/except</code>, it can recover and <code>yield</code> another value; otherwise, the exception propagates back to the caller.</li>
+<li><strong><code>gen.close()</code>:</strong> Injects <code>GeneratorExit</code> (which inherits from <code>BaseException</code>, <strong>not</strong> <code>Exception</code>!) at the paused <code>yield</code>, allowing <code>finally:</code> blocks or <code>with</code> statements inside the generator to clean up resources (like closing files or DB connections).
+<ul>
+<li><strong>Rule:</strong> When a generator catches <code>GeneratorExit</code> (or runs a <code>finally:</code> block during <code>close()</code>), it <strong>must not <code>yield</code> another value</strong>—doing so raises <code>RuntimeError: generator ignored GeneratorExit</code>.</li>
+</ul>
+</li>
+</ol>
+<pre><code class="language-python">def stream_file(path):
+    f = open(path, "r", encoding="utf-8")
+    try:
+        for line in f:
+            yield line
+    finally:
+        f.close()
+        print("File closed cleanly!")
+
+
+gen = stream_file("notes.txt")
+print(next(gen))
+gen.close()   # Triggers GeneratorExit -&gt; runs finally -&gt; prints "File closed cleanly!"
+</code></pre>
+<hr>
+<h3 id="38-return-values-from-generators"><a class="header" href="#38-return-values-from-generators">3.8 Return Values from Generators</a></h3>
+<p><strong>Everyday Analogy:</strong> A generator handing out items via <code>yield</code> is like a <strong>cashier scanning groceries one by one</strong>, and <code>return summary</code> at the end is <strong>handing you the final receipt</strong> when the conveyor belt stops.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong>
+A generator can include <code>return value</code>. Returning does <strong>not</strong> yield <code>value</code> in a <code>for</code> loop; instead, Python raises <code>StopIteration(value)</code> where <code>exc.value == value</code>. You can capture that return value in two ways:</p>
+<ol>
+<li>Catching <code>StopIteration as e</code> and reading <code>e.value</code>.</li>
+<li>Using <code>result = yield from sub_gen()</code> inside a delegating generator!</li>
+</ol>
+<pre><code class="language-python">def accumulate_until_done():
+    total = 0
+    # ':=' (walrus operator) assigns the sent value to x and checks it in one expression
+    while (x := (yield)) is not None:
+        total += x
+    return total
+
+
+def driver():
+    final_sum = yield from accumulate_until_done()
+    print(f"Captured return value: {final_sum}")
+
+
+g = accumulate_until_done()
+next(g)       # Prime the generator to the first yield
+g.send(10)    # Sends 10; g.send(None) later ends the loop and raises StopIteration(10)
+</code></pre>
+<hr>
+<h3 id="39-infinite-sequences"><a class="header" href="#39-infinite-sequences">3.9 Infinite Sequences</a></h3>
+<p>Because generators compute values lazily on demand, representing an <strong>infinite sequence</strong> takes constant memory:</p>
+<pre><code class="language-python">def fibonacci():
+    a, b = 0, 1
+    while True:
+        yield a
+        a, b = b, a + b
+
+
+from itertools import islice
+print(list(islice(fibonacci(), 8)))  # [0, 1, 1, 2, 3, 5, 8, 13]
+</code></pre>
+<p>Never pass an infinite generator to <code>list()</code> or <code>sum()</code> without bounding it first (e.g., via <code>islice</code> or an early <code>break</code>).</p>
+<hr>
+<h3 id="310-lazy-pipelines"><a class="header" href="#310-lazy-pipelines">3.10 Lazy Pipelines</a></h3>
+<p><strong>Everyday Analogy:</strong> A <strong>factory assembly line</strong>: Station 1 reads a raw item, hands it immediately to Station 2 to clean, which hands it to Station 3 to package. Only <em>one</em> item is on each station at a time—you never pile up 1,000,000 raw items on the floor before starting Station 2.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong>
+Chaining generators together creates a <strong>pull-based lazy pipeline</strong>. Pulling one item at the sink (<code>for</code> loop) pulls one item through every upstream stage:</p>
+<pre><code class="language-mermaid">flowchart LR
+    A["read_lines(file)"] --&gt; B["strip_and_filter(lines)"]
+    B --&gt; C["parse_json(clean_lines)"]
+    C --&gt; D["Consumer: for record in ..."]
+</code></pre>
+<pre><code class="language-python">import json
+
+
+def read_lines(lines):
+    for line in lines:
+        yield line
+
+
+def non_empty(lines):
+    for line in lines:
+        s = line.strip()
+        if s:
+            yield s
+
+
+def parse_json(lines):
+    for line in lines:
+        yield json.loads(line)
+
+
+raw = [' {"id": 1} \n', "\n", ' {"id": 2}\n']
+pipeline = parse_json(non_empty(read_lines(raw)))
+print(list(pipeline))  # [{'id': 1}, {'id': 2}]
+</code></pre>
+<hr>
+<h3 id="311-memory-efficiency"><a class="header" href="#311-memory-efficiency">3.11 Memory Efficiency</a></h3>
+<p>Compare building a list of 1,000,000 items versus a generator:</p>
+<pre><code class="language-python">import sys
+
+list_comp = [x * 2 for x in range(1_000_000)]
+gen_exp = (x * 2 for x in range(1_000_000))
+
+print(sys.getsizeof(list_comp))  # ~8,448,728 bytes (~8.4 MB)
+print(sys.getsizeof(gen_exp))    # ~200 bytes (constant O(1)!)
+</code></pre>
+<p>A list allocates space for every pointer upfront, whereas a generator only stores its single suspended frame.</p>
+<hr>
+<h3 id="312-generators-as-state-machines"><a class="header" href="#312-generators-as-state-machines">3.12 Generators as State Machines</a></h3>
+<p><strong>Everyday Analogy:</strong> A <strong>traffic light</strong> remembers whether it is currently <code>"RED"</code>, <code>"GREEN"</code>, or <code>"YELLOW"</code>, and transitions cleanly to the next state on each tick—without you having to store <code>self.state = ...</code> in a class.</p>
+<pre><code class="language-python">def traffic_light():
+    while True:
+        cmd = yield "GREEN"
+        if cmd == "emergency":
+            yield "RED"
+            continue
+        yield "YELLOW"
+        yield "RED"
+
+
+light = traffic_light()
+print(next(light))             # GREEN
+print(light.send("normal"))    # YELLOW
+print(next(light))             # RED
+print(next(light))             # GREEN
+print(light.send("emergency")) # RED (jumped straight to RED!)
+</code></pre>
+<blockquote>
+<p><strong>Note:</strong> <code>"emergency"</code> is checked right after <code>"GREEN"</code> in this loop, so sending <code>"emergency"</code> while paused at <code>"GREEN"</code> jumps straight to <code>"RED"</code>.</p>
+</blockquote>
+<hr>
+<h3 id="313-generators-as-the-historical-basis-of-coroutines"><a class="header" href="#313-generators-as-the-historical-basis-of-coroutines">3.13 Generators as the Historical Basis of Coroutines</a></h3>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong>
+Before Python 3.5 introduced <code>async def</code> and <code>await</code>, Python built cooperative multitasking on top of generators!</p>
+<ul>
+<li><strong>PEP 342 (Python 2.5):</strong> Added <code>.send()</code>, <code>.throw()</code>, and <code>.close()</code>, turning generators into <strong>coroutines</strong> that could pause and receive values from an event loop scheduler.</li>
+<li><strong>PEP 380 (Python 3.3):</strong> Added <code>yield from</code>, allowing coroutines to call sub-coroutines cleanly.</li>
+<li><strong>PEP 492 (Python 3.5):</strong> Introduced native <code>async def</code> and <code>await</code> so coroutines had their own distinct type (<code>Coroutine</code>) instead of overloading generator <code>yield</code> for both iteration and async I/O.</li>
+</ul>
+<p>Understanding <code>yield</code> suspension and <code>yield from</code> delegation means you already understand the exact mechanics of how <code>await</code> suspends an async task!</p>
+<hr>
+<h3 id="314-async-generators-introduction"><a class="header" href="#314-async-generators-introduction">3.14 Async Generators Introduction</a></h3>
+<blockquote>
+<p><strong>Note:</strong> <em>Full <code>async</code> / <code>await</code> coverage is in Phase 4 — skim this as a preview.</em></p>
+</blockquote>
+<p><strong>Everyday Analogy:</strong> A regular generator is a <strong>sushi chef</strong> handing you pieces one by one; an <strong>async generator</strong> is a <strong>sushi chef who waits for fresh fish deliveries from a boat (<code>await</code>) between pieces (<code>yield</code>)</strong> without blocking the rest of the kitchen.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong>
+An <code>async def</code> function that contains <code>yield</code> is an <strong>async generator</strong> (<code>collections.abc.AsyncGenerator</code>). It cannot be used with <code>for</code>; it must be consumed with <code>async for</code> inside an <code>async def</code> function:</p>
+<pre><code class="language-python">import asyncio
+
+
+async def stream_tokens(tokens: list[str]):
+    for token in tokens:
+        await asyncio.sleep(0.05)  # Non-blocking wait (e.g., network/LLM)
+        yield token
+
+
+async def main():
+    async for tok in stream_tokens(["Hello", " ", "world", "!"]):
+        print(tok, end="", flush=True)
+
+
+asyncio.run(main())
+</code></pre>
+<hr>
+<h3 id="315-typing-generators"><a class="header" href="#315-typing-generators">3.15 Typing Generators</a></h3>
+<p>In Python 3.9+, import <code>Generator</code> and <code>AsyncGenerator</code> from <code>collections.abc</code> (no need for <code>typing.Generator</code>):</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Type Hint</th><th style="text-align: left">Meaning</th><th style="text-align: left">When to Use</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>Generator[YieldType, SendType, ReturnType]</code></td><td style="text-align: left">Full 3-parameter generator type</td><td style="text-align: left">When callers use <code>.send()</code> or capture <code>return</code> via <code>StopIteration.value</code>.</td></tr>
+<tr><td style="text-align: left"><code>Generator[int, None, None]</code></td><td style="text-align: left">Generator that only yields <code>int</code></td><td style="text-align: left">Standard yield-only generator.</td></tr>
+<tr><td style="text-align: left"><code>Iterator[int]</code></td><td style="text-align: left">Any iterator yielding <code>int</code></td><td style="text-align: left"><strong>Preferred</strong> return type when callers only loop over it (<code>for x in fn():</code>).</td></tr>
+<tr><td style="text-align: left"><code>AsyncGenerator[YieldType, SendType]</code></td><td style="text-align: left">Async generator (2 params—no <code>ReturnType</code>, since <code>return val</code> is illegal in async generators)</td><td style="text-align: left">Streaming async endpoints / LLM token streams.</td></tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-python">from collections.abc import AsyncGenerator, Generator, Iterator
+
+
+def squares(n: int) -&gt; Iterator[int]:
+    for i in range(n):
+        yield i * i
+
+
+def accumulator() -&gt; Generator[float, float, str]:
+    total = 0.0
+    while True:
+        val = yield total
+        if val &lt; 0:
+            return "stopped"
+        total += val
+
+
+async def token_stream() -&gt; AsyncGenerator[str, None]:
+    yield "hi"
+</code></pre>
+<hr>
+<h2 id="4-real-world-backend--ai-example-streaming-chunked-responses"><a class="header" href="#4-real-world-backend--ai-example-streaming-chunked-responses">4. Real-World Backend &amp; AI Example: Streaming Chunked Responses</a></h2>
+<p>In LLM backends (like FastAPI <code>StreamingResponse</code>) or ETL pipelines, generators keep Time-To-First-Byte (TTFB) near zero and memory flat:</p>
+<pre><code class="language-python">from collections.abc import Iterator
+
+
+def chunk_text(text: str, max_chars: int = 200) -&gt; Iterator[str]:
+    """Yield text in bounded chunks without slicing the whole list upfront."""
+    for start in range(0, len(text), max_chars):
+        yield text[start : start + max_chars]
+</code></pre>
+<hr>
+<h2 id="5-common-pitfalls--anti-patterns"><a class="header" href="#5-common-pitfalls--anti-patterns">5. Common Pitfalls &amp; Anti-Patterns</a></h2>
+<ol>
+<li><strong>Forgetting to prime before <code>.send(val)</code>:</strong> Calling <code>gen.send(42)</code> on a fresh generator raises <code>TypeError</code>. Call <code>next(gen)</code> first.</li>
+<li><strong>Expecting a <code>return</code> value in a <code>for</code> loop:</strong> <code>for x in gen():</code> only sees <code>yield</code>ed values; <code>return "done"</code> is hidden inside <code>StopIteration("done")</code>.</li>
+<li><strong>Catching <code>Exception</code> around <code>yield</code> and missing <code>GeneratorExit</code>:</strong> <code>GeneratorExit</code> inherits from <code>BaseException</code>, not <code>Exception</code>—which is good! Never catch <code>BaseException</code> and <code>yield</code> inside it.</li>
+<li><strong>Creating a generator but never iterating over it:</strong> Calling <code>my_gen()</code> does <em>not</em> execute the function body! If you put side effects (like DB writes) in a generator and forget to loop over it, nothing happens.</li>
+<li><strong>Reusing an exhausted generator:</strong> Generators cannot be rewound. Call the generator function again to get a fresh one.</li>
+</ol>
+<hr>
+<h2 id="6-under-the-hood-generator-inspection-attributes"><a class="header" href="#6-under-the-hood-generator-inspection-attributes">6. Under the Hood: Generator Inspection Attributes</a></h2>
+<p>Every generator object exposes live state attributes you can inspect in a debugger:</p>
+<ul>
+<li><code>gen.gi_frame</code>: The suspended frame object (<code>None</code> once exhausted or closed).</li>
+<li><code>gen.gi_running</code>: <code>True</code> while currently executing inside <code>next()</code>/<code>send()</code>, <code>False</code> while paused.</li>
+<li><code>gen.gi_suspended</code>: <code>True</code> if paused at a <code>yield</code> (Python 3.11+).</li>
+<li><code>inspect.getgeneratorstate(gen)</code>: Returns <code>'GEN_CREATED'</code>, <code>'GEN_RUNNING'</code>, <code>'GEN_SUSPENDED'</code>, or <code>'GEN_CLOSED'</code>.</li>
+</ul>
+<hr>
+<h2 id="7-quick-cheat-sheet"><a class="header" href="#7-quick-cheat-sheet">7. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Feature</th><th style="text-align: left">Syntax / Method</th><th style="text-align: left">Key Rule</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Generator function</strong></td><td style="text-align: left"><code>def f(): yield x</code></td><td style="text-align: left">Calling <code>f()</code> returns a generator without running the body.</td></tr>
+<tr><td style="text-align: left"><strong>Generator expression</strong></td><td style="text-align: left"><code>(x for x in seq)</code></td><td style="text-align: left">Lazy, $O(1)$ memory, single-use.</td></tr>
+<tr><td style="text-align: left"><strong>Send value in</strong></td><td style="text-align: left"><code>val = yield out</code> + <code>g.send(x)</code></td><td style="text-align: left">Must prime with <code>next(g)</code> before sending non-<code>None</code>.</td></tr>
+<tr><td style="text-align: left"><strong>Delegate</strong></td><td style="text-align: left"><code>res = yield from sub()</code></td><td style="text-align: left">Forwards <code>next</code>/<code>send</code>/<code>throw</code>/<code>close</code> and captures <code>return</code>.</td></tr>
+<tr><td style="text-align: left"><strong>Inject error / close</strong></td><td style="text-align: left"><code>g.throw(Err)</code> / <code>g.close()</code></td><td style="text-align: left"><code>close()</code> raises <code>GeneratorExit</code> (<code>BaseException</code>); cannot <code>yield</code> after it.</td></tr>
+<tr><td style="text-align: left"><strong>Return value</strong></td><td style="text-align: left"><code>return final_val</code></td><td style="text-align: left">Raises <code>StopIteration(final_val)</code> when exhausted.</td></tr>
+<tr><td style="text-align: left"><strong>Async generator</strong></td><td style="text-align: left"><code>async def f(): ... yield x</code></td><td style="text-align: left">Consumed with <code>async for</code>; cannot <code>return value</code>.</td></tr>
+<tr><td style="text-align: left"><strong>Type hints</strong></td><td style="text-align: left"><code>Iterator[Y]</code> / <code>Generator[Y, S, R]</code></td><td style="text-align: left">Prefer <code>Iterator[Y]</code> unless <code>.send()</code> or <code>return</code> is used.</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="8-practice-exercises"><a class="header" href="#8-practice-exercises">8. Practice Exercises</a></h2>
+<ol>
+<li><strong>Inspect Generator States:</strong> Write a simple generator <code>two_steps()</code> with two <code>yield</code>s. Print <code>inspect.getgeneratorstate(g)</code> before the first <code>next()</code>, after the first <code>next()</code>, and after exhaustion.</li>
+<li><strong>Moving-Average Coroutine:</strong> Write a generator <code>moving_avg(window_size)</code> using <code>collections.deque(maxlen=window_size)</code> and <code>val = yield current_avg</code> so callers can <code>.send()</code> numbers and get back the rolling average.</li>
+<li><strong>Recursive <code>yield from</code>:</strong> Write a generator <code>walk_dict(d)</code> that yields all <code>(key_path, value)</code> pairs from an arbitrarily nested dictionary using <code>yield from</code>.</li>
+<li><strong>3-Stage Lazy Pipeline:</strong> Build a pipeline of three generator functions: <code>generate_orders(n)</code> -&gt; <code>filter_large(orders, min_total)</code> -&gt; <code>format_receipt(orders)</code>, and verify with <code>sys.getsizeof</code> that the pipeline object stays tiny.</li>
+</ol>
+<hr>
+<h2 id="9-mastery-checkpoint"><a class="header" href="#9-mastery-checkpoint">9. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 3, make sure you can answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I explain how <code>yield</code> suspends a function’s stack frame on the heap and resumes it later?</li>
+<li><input disabled="" type="checkbox"> Do I know when to use a generator expression <code>(x for x in ...)</code> vs. a list comprehension <code>[x for x in ...]</code>?</li>
+<li><input disabled="" type="checkbox"> Can I use <code>send()</code> (including priming with <code>next()</code>) and explain what <code>yield from</code> delegates?</li>
+<li><input disabled="" type="checkbox"> Do I understand how <code>throw()</code>, <code>close()</code>, <code>GeneratorExit</code>, and <code>return</code> values work in generators?</li>
+<li><input disabled="" type="checkbox"> Can I build a multi-stage lazy pipeline and explain why it uses $O(1)$ memory?</li>
+<li><input disabled="" type="checkbox"> Do I know how <code>async def</code> + <code>yield</code> works and how to type generators using <code>collections.abc</code>?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch03-comprehensions-unpacking-and-idioms.html">Chapter 3: Comprehensions, Unpacking and Pythonic Idioms →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-03-advanced-python/ch01-iterables-and-iterators.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-03-advanced-python/ch03-comprehensions-unpacking-and-idioms.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-03-advanced-python/ch01-iterables-and-iterators.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-03-advanced-python/ch03-comprehensions-unpacking-and-idioms.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,868 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 7: Collections, Data Structures and Binary Data - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-7-collections-data-structures-and-binary-data"><a class="header" href="#chapter-7-collections-data-structures-and-binary-data">Chapter 7: Collections, Data Structures and Binary Data</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch06-metaclasses-descriptors-and-metaprogramming.html">← Chapter 6: Metaclasses, Descriptors and Metaprogramming</a> | <a href="./README.html">Phase 3 Home</a> | <a href="./ch08-regular-expressions.html">Chapter 8: Regular Expressions →</a></p>
+</blockquote>
+<hr>
+<h2 id="learning-objectives"><a class="header" href="#learning-objectives">Learning Objectives</a></h2>
+<p>By the end of this chapter, you will be able to:</p>
+<ul>
+<li>Pick the right specialized container from <code>collections</code> (<code>deque</code>, <code>defaultdict</code>, <code>Counter</code>, <code>OrderedDict</code>, <code>ChainMap</code>, <code>UserDict</code>).</li>
+<li>Use <code>heapq</code>, <code>bisect</code>, and <code>queue</code> for priority queues, binary search on sorted lists, and thread-safe work queues.</li>
+<li>Work with low-level binary data using <code>bytes</code>, <code>bytearray</code>, <code>array</code>, <code>memoryview</code>, <code>struct</code>, <code>int.from_bytes</code> / <code>int.to_bytes</code>, and endianness.</li>
+<li>Encode, hash, and authenticate data with <code>base64</code>, <code>binascii</code>, <code>hashlib</code>, and <code>hmac</code>, and treat in-memory buffers like files with <code>io.BytesIO</code> and <code>io.StringIO</code>.</li>
+<li>Implement classic data structures (stacks, queues, linked lists, heaps, tries, graphs) and resolve dependency graphs with <code>graphlib.TopologicalSorter</code>.</li>
+<li>Reason about Big-O time complexity of Python’s built-in structures, know when <code>sortedcontainers</code> helps, and safely choose between <code>copy</code>, <code>pickle</code> (understanding its security risks), <code>marshal</code>, <code>shelve</code>, <code>mmap</code>, and advanced <code>enum</code> patterns.</li>
+</ul>
+<hr>
+<h2 id="1-specialized-containers-in-collections"><a class="header" href="#1-specialized-containers-in-collections">1. Specialized Containers in <code>collections</code></a></h2>
+<p>Think of Python’s built-in <code>list</code> and <code>dict</code> as a <strong>multi-purpose Swiss Army knife</strong>. They handle 80% of daily tasks well, but if you are chopping down a tree or tightening a watch screw, you want a dedicated tool. The <code>collections</code> module gives you specialized containers built for specific jobs.</p>
+<h3 id="11-deque-double-ended-queue"><a class="header" href="#11-deque-double-ended-queue">1.1 <code>deque</code> (Double-Ended Queue)</a></h3>
+<p><strong>Analogy:</strong> A <strong>ticket line with two doors</strong> — people can enter or leave from either the front or the back instantly, without making everyone else shuffle one step sideways.</p>
+<p>In a Python <code>list</code>, <code>append()</code> and <code>pop()</code> at the right end are fast ($O(1)$), but <code>insert(0, x)</code> or <code>pop(0)</code> at the left end are slow ($O(n)$) because Python has to shift every other item in memory. <code>collections.deque</code> (pronounced “deck”) is implemented as a doubly-linked list of blocks, so adding or removing from <strong>both</strong> ends is $O(1)$.</p>
+<pre><code class="language-python">from collections import deque
+
+# Basic queue (FIFO) and stack (LIFO) operations
+dq = deque(["b", "c", "d"])
+dq.append("e")        # Right end: deque(['b', 'c', 'd', 'e'])
+dq.appendleft("a")    # Left end:  deque(['a', 'b', 'c', 'd', 'e'])
+
+right = dq.pop()      # 'e'
+left = dq.popleft()   # 'a'
+
+# Bounded deque: automatically drops items from the opposite end when full
+recent_logs = deque(maxlen=3)
+for msg in ["login", "click", "scroll", "logout"]:
+    recent_logs.append(msg)
+
+print(list(recent_logs))  # ['click', 'scroll', 'logout']
+
+# Rotate items right (+n) or left (-n)
+ring = deque([1, 2, 3, 4, 5])
+ring.rotate(2)            # deque([4, 5, 1, 2, 3])
+</code></pre>
+<blockquote>
+<p><strong>Note:</strong> <code>deque</code> is fast at both ends ($O(1)$), but indexing in the middle (<code>dq[5000]</code>) is $O(n)$ because Python must walk through the blocks. Use <code>list</code> when you mostly need random index access.</p>
+</blockquote>
+<hr>
+<h3 id="12-defaultdict"><a class="header" href="#12-defaultdict">1.2 <code>defaultdict</code></a></h3>
+<p><strong>Analogy:</strong> A <strong>smart filing cabinet</strong> that automatically creates an empty folder the moment you try to file a paper under a label that doesn’t exist yet.</p>
+<p>With a normal <code>dict</code>, accessing or appending to a missing key raises <code>KeyError</code>. <code>defaultdict(default_factory)</code> calls <code>default_factory()</code> (a zero-argument callable like <code>list</code>, <code>set</code>, <code>int</code>, or a <code>lambda</code>) whenever a key is missing.</p>
+<pre><code class="language-python">from collections import defaultdict
+
+# Grouping items without `if key not in d:` boilerplate
+words = ["apple", "ant", "banana", "boat", "apricot"]
+by_letter = defaultdict(list)
+
+for word in words:
+    by_letter[word[0]].append(word)
+
+print(dict(by_letter))
+# {'a': ['apple', 'ant', 'apricot'], 'b': ['banana', 'boat']}
+
+# Nested defaultdict for 2D counts or graphs
+matrix = defaultdict(lambda: defaultdict(int))
+matrix["row1"]["col2"] += 1
+</code></pre>
+<blockquote>
+<p><strong>Gotcha:</strong> Simply <em>reading</em> <code>by_letter["z"]</code> inserts <code>"z": []</code> into the dictionary! If you only want to check whether <code>"z"</code> exists without creating it, use <code>"z" in by_letter</code> or <code>by_letter.get("z")</code>.</p>
+</blockquote>
+<hr>
+<h3 id="13-counter"><a class="header" href="#13-counter">1.3 <code>Counter</code></a></h3>
+<p><strong>Analogy:</strong> A <strong>tally clicker board</strong> that keeps track of how many times each item appears.</p>
+<p><code>Counter</code> is a <code>dict</code> subclass for counting hashable objects. Missing keys return <code>0</code> instead of raising <code>KeyError</code>.</p>
+<pre><code class="language-python">from collections import Counter
+
+votes = ["alice", "bob", "alice", "carol", "alice", "bob"]
+tally = Counter(votes)
+
+print(tally)                  # Counter({'alice': 3, 'bob': 2, 'carol': 1})
+print(tally["dave"])          # 0 (no KeyError!)
+print(tally.most_common(2))   # [('alice', 3), ('bob', 2)]
+
+# Arithmetic on multisets (bags)
+a = Counter(apples=3, bananas=1)
+b = Counter(apples=1, bananas=2, cherries=4)
+print(a + b)   # Counter({'apples': 4, 'cherries': 4, 'bananas': 3})
+print(a - b)   # Counter({'apples': 2}) — keeps only positive counts
+print(a &amp; b)   # Counter({'apples': 1, 'bananas': 1}) — minimum of each
+print(a | b)   # Counter({'cherries': 4, 'apples': 3, 'bananas': 2}) — maximum
+</code></pre>
+<hr>
+<h3 id="14-ordereddict"><a class="header" href="#14-ordereddict">1.4 <code>OrderedDict</code></a></h3>
+<p>In Python 3.7+, standard <code>dict</code> <strong>already preserves insertion order</strong>. So why does <code>OrderedDict</code> still exist?</p>
+<ol>
+<li><strong>Order-sensitive equality:</strong> Two plain <code>dict</code>s are equal if they have the same key-value pairs, regardless of order. Two <code>OrderedDict</code>s are equal <strong>only if their order also matches</strong>.</li>
+<li><strong><code>move_to_end(key, last=True)</code> and <code>popitem(last=True)</code>:</strong> <code>OrderedDict</code> makes it trivial to build an LRU (Least Recently Used) cache or reorder keys in $O(1)$ time.</li>
+</ol>
+<pre><code class="language-python">from collections import OrderedDict
+
+print({"a": 1, "b": 2} == {"b": 2, "a": 1})                      # True
+print(OrderedDict(a=1, b=2) == OrderedDict(b=2, a=1))            # False
+
+cache = OrderedDict([("p1", 100), ("p2", 200), ("p3", 300)])
+cache.move_to_end("p1")          # Move "p1" to the back (most recent)
+oldest_key, _ = cache.popitem(last=False)  # Pop from the front: ('p2', 200)
+</code></pre>
+<hr>
+<h3 id="15-chainmap"><a class="header" href="#15-chainmap">1.5 <code>ChainMap</code></a></h3>
+<p><strong>Analogy:</strong> <strong>Stacked transparent sheets</strong> — when you look down from the top, you see the value on the highest sheet that defines a key, without copying or merging the sheets underneath.</p>
+<p><code>ChainMap</code> groups multiple dictionaries into a single view. Lookups search each dictionary in order; writes, updates, and deletes always affect <strong>only the first dictionary</strong>.</p>
+<pre><code class="language-python">from collections import ChainMap
+
+defaults = {"theme": "light", "timeout": 30, "retries": 3}
+env_vars = {"timeout": 10}
+cli_args = {"theme": "dark"}
+
+config = ChainMap(cli_args, env_vars, defaults)
+
+print(config["theme"])    # 'dark' (from cli_args)
+print(config["timeout"])  # 10 (from env_vars)
+print(config["retries"])  # 3 (from defaults)
+
+# New child scope (great for variable scopes in interpreters)
+local_scope = config.new_child({"retries": 0})
+print(local_scope["retries"])  # 0
+print(config["retries"])       # 3 (original untouched)
+</code></pre>
+<hr>
+<h3 id="16-userdict"><a class="header" href="#16-userdict">1.6 <code>UserDict</code></a></h3>
+<p>If you want to create a custom dictionary class by subclassing, subclassing built-in <code>dict</code> directly has a famous trap: C-level methods like <code>dict.update()</code> or <code>dict.get()</code> often bypass your overridden <code>__setitem__</code> or <code>__getitem__</code>.</p>
+<p><code>collections.UserDict</code> is a pure-Python wrapper around a real dictionary stored at <code>self.data</code>. Every method routes cleanly through your custom <code>__getitem__</code> / <code>__setitem__</code>, making it safe and predictable to subclass.</p>
+<pre><code class="language-python">from collections import UserDict
+
+class LowerCaseDict(UserDict):
+    """A dictionary that normalizes all string keys to lowercase."""
+    def __setitem__(self, key, value):
+        if isinstance(key, str):
+            key = key.lower()
+        super().__setitem__(key, value)
+
+    def __getitem__(self, key):
+        if isinstance(key, str):
+            key = key.lower()
+        return super().__getitem__(key)
+
+headers = LowerCaseDict({"Content-Type": "application/json"})
+print(headers["content-type"])  # 'application/json'
+</code></pre>
+<hr>
+<h2 id="2-heapq-bisect-and-queue"><a class="header" href="#2-heapq-bisect-and-queue">2. <code>heapq</code>, <code>bisect</code>, and <code>queue</code></a></h2>
+<h3 id="21-heapq-min-heap--priority-queue"><a class="header" href="#21-heapq-min-heap--priority-queue">2.1 <code>heapq</code> (Min-Heap / Priority Queue)</a></h3>
+<p><strong>Analogy:</strong> An <strong>emergency room triage desk</strong> — patients aren’t seen in the order they walked in; the most urgent patient is always at the front of the line.</p>
+<p><code>heapq</code> turns a regular Python <code>list</code> into a <strong>min-heap</strong>, where the smallest item is always at index <code>0</code> (<code>heap[0]</code>). Pushing and popping take $O(\log n)$ time.</p>
+<pre><code class="language-python">import heapq
+
+tasks = []
+heapq.heappush(tasks, (2, "write docs"))
+heapq.heappush(tasks, (1, "fix production outage"))
+heapq.heappush(tasks, (3, "refactor tests"))
+
+while tasks:
+    priority, task = heapq.heappop(tasks)
+    print(f"[{priority}] {task}")
+# [1] fix production outage
+# [2] write docs
+# [3] refactor tests
+
+# Top-K elements from a large stream in O(n log k)
+scores = [42, 99, 15, 87, 64, 91, 23]
+print(heapq.nlargest(3, scores))   # [99, 91, 87]
+print(heapq.nsmallest(2, scores))  # [15, 23]
+</code></pre>
+<blockquote>
+<p><strong>Tip:</strong> Python’s <code>heapq</code> is a <strong>min-heap</strong> only. To build a max-heap for numbers, negate them (<code>-x</code>) when pushing and negate again when popping. For custom objects that might tie on priority, push <code>(priority, tie_breaker_counter, item)</code> so Python never tries to compare two unorderable objects:</p>
+<pre><code class="language-python">from itertools import count
+tie_breaker_counter = count()
+heapq.heappush(tasks, (1, next(tie_breaker_counter), custom_task_obj))
+</code></pre>
+</blockquote>
+<hr>
+<h3 id="22-bisect-binary-search-on-sorted-lists"><a class="header" href="#22-bisect-binary-search-on-sorted-lists">2.2 <code>bisect</code> (Binary Search on Sorted Lists)</a></h3>
+<p><strong>Analogy:</strong> Looking up a word in a <strong>paper dictionary</strong> — you open to the middle, check if your word comes before or after, and cut the search space in half each step ($O(\log n)$).</p>
+<pre><code class="language-python">import bisect
+
+# Grading brackets using bisect_left / bisect_right
+breakpoints = [60, 70, 80, 90]
+grades = ["F", "D", "C", "B", "A"]
+
+def get_grade(score: int) -&gt; str:
+    idx = bisect.bisect_right(breakpoints, score)
+    return grades[idx]
+
+print(get_grade(80))  # 'B' (80 meets the 80 breakpoint -&gt; index 3)
+print(get_grade(59))  # 'F'
+
+# Inserting while keeping the list sorted (note: list insertion itself is O(n))
+sorted_nums = [10, 20, 40, 50]
+bisect.insort(sorted_nums, 30)
+print(sorted_nums)  # [10, 20, 30, 40, 50]
+</code></pre>
+<ul>
+<li><code>bisect_left(a, x)</code>: returns the first index where <code>x</code> can be inserted (before any existing <code>x</code>).</li>
+<li><code>bisect_right(a, x)</code> (alias <code>bisect</code>): returns the index after any existing <code>x</code>.</li>
+</ul>
+<hr>
+<h3 id="23-the-queue-module-thread-safe-queues"><a class="header" href="#23-the-queue-module-thread-safe-queues">2.3 The <code>queue</code> Module (Thread-Safe Queues)</a></h3>
+<p>While <code>collections.deque</code> is fast in single-threaded code, the <code>queue</code> module provides <strong>thread-safe</strong> queues with built-in locking and blocking (<code>get()</code> waits until an item arrives; <code>put()</code> waits if <code>maxsize</code> is reached):</p>
+<ul>
+<li><code>queue.Queue(maxsize=0)</code> — FIFO (First-In, First-Out).</li>
+<li><code>queue.LifoQueue(maxsize=0)</code> — LIFO (Stack).</li>
+<li><code>queue.PriorityQueue(maxsize=0)</code> — Min-heap priority queue.</li>
+<li><code>queue.SimpleQueue()</code> — Lighter FIFO queue without <code>task_done()</code>/<code>join()</code> tracking.</li>
+</ul>
+<pre><code class="language-python">import queue
+
+q = queue.Queue(maxsize=2)
+q.put("job-1")
+q.put("job-2")
+
+item = q.get()
+print("Processing:", item)
+q.task_done()  # Signals that this item's work is complete (used with q.join())
+</code></pre>
+<hr>
+<h2 id="3-binary-data-buffers-and-memoryview"><a class="header" href="#3-binary-data-buffers-and-memoryview">3. Binary Data, Buffers, and <code>memoryview</code></a></h2>
+<h3 id="31-bytes-and-bytearray"><a class="header" href="#31-bytes-and-bytearray">3.1 <code>bytes</code> and <code>bytearray</code></a></h3>
+<p>Strings (<code>str</code>) in Python are sequences of <strong>Unicode characters</strong> (human text). Computers, networks, and files store <strong>raw bytes</strong> (integers from <code>0</code> to <code>255</code>).</p>
+<ul>
+<li><strong><code>bytes</code></strong>: <strong>Immutable</strong> sequence of bytes (<code>b"hello"</code>, <code>bytes([72, 105])</code>). Can be used as dict keys.</li>
+<li><strong><code>bytearray</code></strong>: <strong>Mutable</strong> sequence of bytes (<code>bytearray(b"hello")</code>). You can modify bytes in place without allocating a new object.</li>
+</ul>
+<pre><code class="language-python">raw = b"ABC"
+print(list(raw))            # [65, 66, 67]
+print(raw.decode("utf-8"))  # 'ABC'
+
+buf = bytearray(b"hello")
+buf[0] = ord("H")           # Mutate in place!
+print(buf)                  # bytearray(b'Hello')
+</code></pre>
+<hr>
+<h3 id="32-arrayarray"><a class="header" href="#32-arrayarray">3.2 <code>array.array</code></a></h3>
+<p>A Python <code>list</code> of 1,000,000 integers stores 1,000,000 separate Python <code>int</code> objects (each ~28 bytes + 8-byte pointer = ~36 MB). <code>array.array</code> stores raw C-style values packed tightly in contiguous memory (e.g., <code>'i'</code> for 4-byte signed ints = ~4 MB).</p>
+<pre><code class="language-python">from array import array
+
+nums = array("i", [10, 20, 30, 40])  # 'i' = signed 4-byte integer
+nums.append(50)
+print(nums.tobytes())  # Raw contiguous bytes
+</code></pre>
+<hr>
+<h3 id="33-memoryview-zero-copy-buffer-slices"><a class="header" href="#33-memoryview-zero-copy-buffer-slices">3.3 <code>memoryview</code> (Zero-Copy Buffer Slices)</a></h3>
+<p><strong>Analogy:</strong> Putting a <strong>cardboard window frame</strong> over a giant poster — you can look at (or even paint over) one section of the poster without photocopying the whole thing.</p>
+<p>Normally, slicing a <code>bytes</code> or <code>bytearray</code> object (<code>data[1000:5000]</code>) <strong>copies</strong> those 4,000 bytes into a brand-new object. <code>memoryview</code> lets you slice and inspect buffers with <strong>zero copying</strong>.</p>
+<pre><code class="language-mermaid">flowchart LR
+    BUF["bytearray (10 MB in memory)"]
+    MV1["memoryview slice [0:1024] (Zero Copy)"]
+    MV2["memoryview slice [1024:2048] (Zero Copy)"]
+    BUF --&gt; MV1
+    BUF --&gt; MV2
+</code></pre>
+<pre><code class="language-python">data = bytearray(b"HEADER:PAYLOAD_DATA")
+view = memoryview(data)
+
+payload_view = view[7:]          # Zero-copy slice!
+payload_view[0:7] = b"UPDATED"   # Modifies `data` directly in place!
+
+print(data)  # bytearray(b'HEADER:UPDATED_DATA')
+</code></pre>
+<hr>
+<h2 id="4-struct-endianness-and-intfrom_bytes--intto_bytes"><a class="header" href="#4-struct-endianness-and-intfrom_bytes--intto_bytes">4. <code>struct</code>, Endianness, and <code>int.from_bytes</code> / <code>int.to_bytes</code></a></h2>
+<p>When reading network packets, PNG headers, or binary file formats, data isn’t stored as text like <code>"1024"</code>; it is packed as raw fixed-width binary numbers.</p>
+<h3 id="41-endianness-byte-order"><a class="header" href="#41-endianness-byte-order">4.1 Endianness (Byte Order)</a></h3>
+<p><strong>Analogy:</strong> Writing the number <strong>1,234</strong> on paper — in English we write the most significant digit first (<code>1234</code>). Some systems store the <strong>most significant byte first</strong> (<strong>Big-Endian</strong>), while others store the <strong>least significant byte first</strong> (<strong>Little-Endian</strong>).</p>
+<p>Take the 32-bit integer <code>0x12345678</code>:</p>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph BE["Big-Endian ('&gt;') — Network Standard"]
+        direction LR
+        B0["Addr 0: 0x12"] --&gt; B1["Addr 1: 0x34"] --&gt; B2["Addr 2: 0x56"] --&gt; B3["Addr 3: 0x78"]
+    end
+    subgraph LE["Little-Endian ('&lt;') — x86 / ARM CPUs"]
+        direction LR
+        L0["Addr 0: 0x78"] --&gt; L1["Addr 1: 0x56"] --&gt; L2["Addr 2: 0x34"] --&gt; L3["Addr 3: 0x12"]
+    end
+</code></pre>
+<ul>
+<li><strong>Big-Endian (<code>&gt;</code> or <code>!</code> for network order):</strong> Most significant byte at the lowest address. Used in TCP/IP, PNG, and many protocols.</li>
+<li><strong>Little-Endian (<code>&lt;</code>):</strong> Least significant byte at the lowest address. Used natively by most modern x86-64 and ARM CPUs.</li>
+</ul>
+<hr>
+<h3 id="42-struct-for-binary-packing"><a class="header" href="#42-struct-for-binary-packing">4.2 <code>struct</code> for Binary Packing</a></h3>
+<p>The <code>struct</code> module converts between Python values and C-style packed <code>bytes</code> using format strings:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Format</th><th style="text-align: left">C Type</th><th style="text-align: left">Size (bytes)</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>B</code> / <code>b</code></td><td style="text-align: left">unsigned / signed <code>char</code></td><td style="text-align: left">1</td></tr>
+<tr><td style="text-align: left"><code>H</code> / <code>h</code></td><td style="text-align: left">unsigned / signed <code>short</code></td><td style="text-align: left">2</td></tr>
+<tr><td style="text-align: left"><code>I</code> / <code>i</code></td><td style="text-align: left">unsigned / signed <code>int</code></td><td style="text-align: left">4</td></tr>
+<tr><td style="text-align: left"><code>Q</code> / <code>q</code></td><td style="text-align: left">unsigned / signed <code>long long</code></td><td style="text-align: left">8</td></tr>
+<tr><td style="text-align: left"><code>f</code> / <code>d</code></td><td style="text-align: left"><code>float</code> / <code>double</code></td><td style="text-align: left">4 / 8</td></tr>
+<tr><td style="text-align: left"><code>s</code></td><td style="text-align: left"><code>char[]</code> (e.g., <code>4s</code> = 4 bytes)</td><td style="text-align: left">N</td></tr>
+</tbody>
+</table>
+</div>
+<p>Prefix the format string with <code>!</code> (network/big-endian), <code>&gt;</code> (big-endian), or <code>&lt;</code> (little-endian).</p>
+<pre><code class="language-python">import struct
+
+# Pack a custom packet: 2-byte magic, 4-byte user_id, 4-byte float score (Big-Endian)
+packet = struct.pack("!2sIf", b"PY", 42, 98.5)
+print(packet)  # b'PY\x00\x00\x00*B\xc5\x00\x00'
+
+magic, user_id, score = struct.unpack("!2sIf", packet)
+print(magic, user_id, score)  # b'PY' 42 98.5
+</code></pre>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): Alignment, Padding, and <code>struct.Struct</code></strong>
+If you omit the endianness prefix (<code>"IH"</code> instead of <code>"!IH"</code>), <code>struct</code> uses native byte order <strong>and</strong> native C struct alignment, which may insert invisible padding bytes between fields. Always specify <code>!</code>, <code>&gt;</code>, or <code>&lt;</code> when reading/writing files or network protocols so padding is disabled and sizes are portable. For hot loops, pre-compile a <code>fmt = struct.Struct("!2sIf")</code> object to avoid re-parsing the format string on every call.</p>
+</blockquote>
+<hr>
+<h3 id="43-intfrom_bytes-and-intto_bytes"><a class="header" href="#43-intfrom_bytes-and-intto_bytes">4.3 <code>int.from_bytes</code> and <code>int.to_bytes</code></a></h3>
+<p>For converting a single integer of <strong>any</strong> byte length (not just 2, 4, or 8 bytes), Python’s <code>int</code> has built-in methods:</p>
+<pre><code class="language-python">num = 0x123456
+raw_be = num.to_bytes(3, byteorder="big")     # b'\x124V'
+raw_le = num.to_bytes(3, byteorder="little")  # b'V4\x12'
+
+print(int.from_bytes(raw_be, "big") == 0x123456)     # True
+print(int.from_bytes(raw_le, "little") == 0x123456)  # True
+
+# Signed integers
+neg = (-42).to_bytes(2, byteorder="big", signed=True)
+print(int.from_bytes(neg, "big", signed=True))       # -42
+</code></pre>
+<hr>
+<h2 id="5-encoding-hashing-hmac-and-in-memory-streams"><a class="header" href="#5-encoding-hashing-hmac-and-in-memory-streams">5. Encoding, Hashing, HMAC, and In-Memory Streams</a></h2>
+<h3 id="51-base64-and-binascii"><a class="header" href="#51-base64-and-binascii">5.1 <code>base64</code> and <code>binascii</code></a></h3>
+<ul>
+<li><strong><code>base64</code></strong>: Encodes arbitrary binary bytes into safe ASCII text (using <code>A-Z</code>, <code>a-z</code>, <code>0-9</code>, <code>+</code>, <code>/</code>, <code>=</code>) so binary data can travel through JSON, email, or URLs (<code>urlsafe_b64encode</code>).</li>
+<li><strong><code>binascii</code></strong>: Low-level conversions between binary and ASCII hex (<code>hexlify</code> / <code>unhexlify</code>), plus CRC32. Note that <code>bytes.hex()</code> and <code>bytes.fromhex()</code> are built right into <code>bytes</code>.</li>
+</ul>
+<pre><code class="language-python">import base64
+import binascii
+
+secret_bytes = b"\x00\xff\x10\xab"
+
+b64 = base64.b64encode(secret_bytes)
+print(b64)                         # b'AP8Qqw=='
+print(base64.b64decode(b64))       # b'\x00\xff\x10\xab'
+
+hex_bytes = binascii.hexlify(secret_bytes)
+print(hex_bytes)                   # b'00ff10ab'
+print(secret_bytes.hex())          # '00ff10ab' (built-in str method)
+</code></pre>
+<hr>
+<h3 id="52-hashlib-and-hmac"><a class="header" href="#52-hashlib-and-hmac">5.2 <code>hashlib</code> and <code>hmac</code></a></h3>
+<ul>
+<li><strong><code>hashlib</code></strong> computes one-way cryptographic fingerprints (SHA-256, SHA-512, BLAKE2b). Changing even 1 bit of input completely scrambles the digest.</li>
+<li><strong><code>hmac</code></strong> (Hash-based Message Authentication Code) combines a hash with a <strong>shared secret key</strong> to prove both <strong>integrity</strong> (data wasn’t altered) and <strong>authenticity</strong> (it came from someone who knows the key), like webhook signatures.</li>
+</ul>
+<pre><code class="language-python">import hashlib
+import hmac
+
+# 1. File/data integrity fingerprint with hashlib
+digest = hashlib.sha256(b"important payload").hexdigest()
+print(digest)
+
+# 2. Authenticating a message with a shared secret key
+secret_key = b"super-secret-webhook-key"
+message = b'{"event":"payment.succeeded"}'
+
+signature = hmac.new(secret_key, message, hashlib.sha256).hexdigest()
+
+# ALWAYS use hmac.compare_digest() to prevent timing attacks!
+expected = hmac.new(secret_key, message, hashlib.sha256).hexdigest()
+is_valid = hmac.compare_digest(signature, expected)
+print("Valid signature:", is_valid)
+</code></pre>
+<blockquote>
+<p><strong>Warning:</strong> Never compare cryptographic hashes or HMAC signatures with <code>==</code>. Standard <code>==</code> stops at the first mismatched byte, leaking timing clues to attackers. Always use <code>hmac.compare_digest()</code>. Also, never use raw SHA-256 for password storage—use a slow password KDF (Key Derivation Function) like <code>hashlib.scrypt</code> or <code>argon2</code>.</p>
+</blockquote>
+<hr>
+<h3 id="53-iobytesio-and-iostringio"><a class="header" href="#53-iobytesio-and-iostringio">5.3 <code>io.BytesIO</code> and <code>io.StringIO</code></a></h3>
+<p><strong>Analogy:</strong> A <strong>RAM disk</strong> — an in-memory buffer that pretends to be an open file (<code>read()</code>, <code>write()</code>, <code>seek()</code>, <code>getvalue()</code>).</p>
+<p>Great for unit testing functions that expect a file object, or building CSV/ZIP/image data in memory without touching the hard drive.</p>
+<pre><code class="language-python">import io
+import csv
+
+text_buf = io.StringIO()
+writer = csv.writer(text_buf)
+writer.writerow(["name", "score"])
+writer.writerow(["Alice", 95])
+
+print(text_buf.getvalue())
+# name,score
+# Alice,95
+
+bin_buf = io.BytesIO(b"PNGDATA")
+print(bin_buf.read(3))  # b'PNG'
+bin_buf.seek(0)         # Rewind to start
+</code></pre>
+<hr>
+<h2 id="6-classic-data-structures--graphlibtopologicalsorter"><a class="header" href="#6-classic-data-structures--graphlibtopologicalsorter">6. Classic Data Structures &amp; <code>graphlib.TopologicalSorter</code></a></h2>
+<p>Python gives you the building blocks to implement classic structures cleanly:</p>
+<ul>
+<li><strong>Stack (LIFO):</strong> Use <code>list</code> (<code>append</code> / <code>pop</code>) or <code>collections.deque</code> (<code>append</code> / <code>pop</code>).</li>
+<li><strong>Queue (FIFO):</strong> Use <code>collections.deque</code> (<code>append</code> / <code>popleft</code>).</li>
+<li><strong>Heap (Priority Queue):</strong> Use <code>heapq</code> on a <code>list</code>.</li>
+<li><strong>Linked List:</strong> Nodes holding <code>value</code> and <code>next</code> pointer:</li>
+</ul>
+<pre><code class="language-python">from dataclasses import dataclass
+from typing import Optional
+
+@dataclass
+class Node:
+    value: int
+    next: Optional["Node"] = None
+
+head = Node(1, Node(2, Node(3)))
+</code></pre>
+<ul>
+<li><strong>Trie (Prefix Tree):</strong> Nested dictionaries where each character leads to the next dict, with a special sentinel key (like <code>"*"</code> or <code>None</code>) marking the end of a word:</li>
+</ul>
+<pre><code class="language-python">class Trie:
+    def __init__(self):
+        self.root = {}
+
+    def insert(self, word: str) -&gt; None:
+        node = self.root
+        for ch in word:
+            node = node.setdefault(ch, {})
+        node["*"] = True
+
+    def starts_with(self, prefix: str) -&gt; bool:
+        node = self.root
+        for ch in prefix:
+            if ch not in node:
+                return False
+            node = node[ch]
+        return True
+</code></pre>
+<ul>
+<li><strong>Graph (Adjacency List):</strong> <code>defaultdict(list)</code> or <code>dict[node, list[node]]</code>, traversed with BFS (Breadth-First Search, using <code>deque</code>) or DFS (Depth-First Search, using recursion or a stack).</li>
+</ul>
+<h3 id="61-graphlibtopologicalsorter"><a class="header" href="#61-graphlibtopologicalsorter">6.1 <code>graphlib.TopologicalSorter</code></a></h3>
+<p><strong>Analogy:</strong> Figuring out <strong>what order to put on clothes</strong> — socks before shoes, shirt before jacket.</p>
+<p>When tasks or packages have dependencies (a Directed Acyclic Graph, or DAG), <code>graphlib.TopologicalSorter</code> computes a valid execution order and automatically raises <code>graphlib.CycleError</code> if there is a circular dependency.</p>
+<pre><code class="language-python">from graphlib import TopologicalSorter
+
+# Mapping: node -&gt; iterable of predecessors (dependencies)
+tasks = {
+    "deploy": {"build", "test"},
+    "test": {"build"},
+    "build": {"install_deps"},
+    "install_deps": set(),
+}
+
+sorter = TopologicalSorter(tasks)
+print(list(sorter.static_order()))
+# ['install_deps', 'build', 'test', 'deploy']
+</code></pre>
+<hr>
+<h2 id="7-big-o-complexity--sortedcontainers"><a class="header" href="#7-big-o-complexity--sortedcontainers">7. Big-O Complexity &amp; <code>sortedcontainers</code></a></h2>
+<h3 id="71-big-o-of-built-in-structures"><a class="header" href="#71-big-o-of-built-in-structures">7.1 Big-O of Built-in Structures</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Operation</th><th style="text-align: left"><code>list</code></th><th style="text-align: left"><code>deque</code></th><th style="text-align: left"><code>dict</code> / <code>set</code></th><th style="text-align: left"><code>heapq</code> (on <code>list</code>)</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Index / Key lookup</td><td style="text-align: left">$O(1)$</td><td style="text-align: left">$O(n)$</td><td style="text-align: left">$O(1)$ avg</td><td style="text-align: left">$O(1)$ for min (<code>[0]</code>)</td></tr>
+<tr><td style="text-align: left">Append / Push right</td><td style="text-align: left">$O(1)$ amortized</td><td style="text-align: left">$O(1)$</td><td style="text-align: left">—</td><td style="text-align: left">$O(\log n)$ (<code>heappush</code>)</td></tr>
+<tr><td style="text-align: left">Pop right</td><td style="text-align: left">$O(1)$</td><td style="text-align: left">$O(1)$</td><td style="text-align: left">—</td><td style="text-align: left">$O(\log n)$ (<code>heappop</code>)</td></tr>
+<tr><td style="text-align: left">Insert / Pop left</td><td style="text-align: left">$O(n)$</td><td style="text-align: left">$O(1)$</td><td style="text-align: left">—</td><td style="text-align: left">—</td></tr>
+<tr><td style="text-align: left">Membership (<code>x in c</code>)</td><td style="text-align: left">$O(n)$</td><td style="text-align: left">$O(n)$</td><td style="text-align: left">$O(1)$ avg</td><td style="text-align: left">$O(n)$</td></tr>
+<tr><td style="text-align: left">Sort / Heapify</td><td style="text-align: left">$O(n \log n)$</td><td style="text-align: left">—</td><td style="text-align: left">—</td><td style="text-align: left">$O(n)$ (<code>heapify</code>)</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="72-sortedcontainers-awareness"><a class="header" href="#72-sortedcontainers-awareness">7.2 <code>sortedcontainers</code> Awareness</a></h3>
+<p>Python’s standard library does <strong>not</strong> include a self-balancing binary search tree (like C++ <code>std::map</code> or Java <code>TreeMap</code>). If you ever need a list, dict, or set that stays <strong>automatically sorted</strong> with $O(\log n)$ inserts, deletes, and range queries (<code>irange</code>), the widely used third-party package <strong><code>sortedcontainers</code></strong> (<code>SortedList</code>, <code>SortedDict</code>, <code>SortedSet</code>) is pure Python and remarkably fast.</p>
+<hr>
+<h2 id="8-copying-serialization-mmap-and-advanced-enum"><a class="header" href="#8-copying-serialization-mmap-and-advanced-enum">8. Copying, Serialization, <code>mmap</code>, and Advanced <code>enum</code></a></h2>
+<h3 id="81-copy-shallow-vs-deep-copy"><a class="header" href="#81-copy-shallow-vs-deep-copy">8.1 <code>copy</code>: Shallow vs Deep Copy</a></h3>
+<ul>
+<li><strong>Assignment (<code>b = a</code>)</strong>: Both names point to the exact same object.</li>
+<li><strong>Shallow copy (<code>copy.copy(a)</code> or <code>a.copy()</code>)</strong>: Creates a new outer container, but inner nested objects are <strong>shared</strong>.</li>
+<li><strong>Deep copy (<code>copy.deepcopy(a)</code>)</strong>: Recursively copies the outer container <strong>and</strong> all nested objects.</li>
+</ul>
+<pre><code class="language-python">import copy
+
+original = [[1, 2], [3, 4]]
+shallow = copy.copy(original)
+deep = copy.deepcopy(original)
+
+original[0].append(99)
+print(shallow)  # [[1, 2, 99], [3, 4]] — inner list was shared!
+print(deep)     # [[1, 2], [3, 4]]     — completely independent
+</code></pre>
+<hr>
+<h3 id="82-pickle-and-its-security-risks-marshal-and-shelve"><a class="header" href="#82-pickle-and-its-security-risks-marshal-and-shelve">8.2 <code>pickle</code> (and Its Security Risks), <code>marshal</code>, and <code>shelve</code></a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Module</th><th style="text-align: left">Purpose</th><th style="text-align: left">Key Warning / Fact</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong><code>pickle</code></strong></td><td style="text-align: left">Serializes almost any Python object to bytes.</td><td style="text-align: left"><strong>CRITICAL SECURITY RISK:</strong> Never unpickle data from untrusted sources! Unpickling can execute arbitrary Python code (<code>__reduce__</code>) and compromise your machine. Use JSON for untrusted data.</td></tr>
+<tr><td style="text-align: left"><strong><code>marshal</code></strong></td><td style="text-align: left">Internal format Python uses for <code>.pyc</code> bytecode files.</td><td style="text-align: left">Not guaranteed compatible across Python versions; also unsafe for untrusted data.</td></tr>
+<tr><td style="text-align: left"><strong><code>shelve</code></strong></td><td style="text-align: left">Persistent <code>dict</code>-like key-value file store on disk.</td><td style="text-align: left">Uses <code>pickle</code> under the hood—same security warning applies; not safe for concurrent multi-process writes.</td></tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-python">import pickle
+
+data = {"user": "abhi", "roles": ["admin", "dev"]}
+blob = pickle.dumps(data)
+restored = pickle.loads(blob)  # Only do this on data YOU created and trust!
+</code></pre>
+<hr>
+<h3 id="83-mmap-introduction"><a class="header" href="#83-mmap-introduction">8.3 <code>mmap</code> Introduction</a></h3>
+<p><strong>Analogy:</strong> Instead of reading a 2 GB book into your backpack (<code>file.read()</code>), you <strong>lay the book open on a table</strong> and look straight at page 500.</p>
+<p><code>mmap</code> maps a file on disk directly into your process’s virtual memory space. The OS loads pages lazily as you slice or search them, letting you scan huge files with minimal RAM.</p>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): <code>mmap</code> Example</strong></p>
+<pre><code class="language-python">import mmap
+
+with open("large.log", "rb") as f:
+    with mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as mm:
+        pos = mm.find(b"ERROR")
+        if pos != -1:
+            print("First error at byte:", pos)
+</code></pre>
+<p>Remember: <code>mmap</code> treats the file as a mutable/readable byte array, and you cannot <code>mmap</code> an empty (0-byte) file.</p>
+</blockquote>
+<hr>
+<h3 id="84-advanced-enum-usage"><a class="header" href="#84-advanced-enum-usage">8.4 Advanced <code>enum</code> Usage</a></h3>
+<p>Enums prevent “magic strings” and “magic numbers”. Beyond basic <code>Enum</code>, Python’s <code>enum</code> module offers:</p>
+<ul>
+<li><strong><code>IntEnum</code> / <code>StrEnum</code> (Python 3.11+):</strong> Behave like <code>int</code> or <code>str</code> directly (great for JSON serialization and HTTP status codes).</li>
+<li><strong><code>Flag</code> / <code>IntFlag</code>:</strong> Combine permissions with bitwise <code>|</code>, <code>&amp;</code>, <code>~</code>.</li>
+<li><strong><code>auto()</code> &amp; <code>@unique</code>:</strong> Auto-assign values and guarantee no two members share the same value.</li>
+</ul>
+<pre><code class="language-python">from enum import StrEnum, Flag, auto, unique
+
+@unique
+class HttpMethod(StrEnum):
+    GET = auto()   # 'get'
+    POST = auto()  # 'post'
+
+class Permission(Flag):
+    READ = auto()
+    WRITE = auto()
+    EXECUTE = auto()
+    RW = READ | WRITE
+
+user_perms = Permission.READ | Permission.WRITE
+print(Permission.READ in user_perms)  # True
+print(user_perms == Permission.RW)    # True
+</code></pre>
+<hr>
+<h2 id="common-pitfalls"><a class="header" href="#common-pitfalls">Common Pitfalls</a></h2>
+<ol>
+<li><strong>Using <code>list.pop(0)</code> in a loop:</strong> Shifting elements costs $O(n)$ per pop ($O(n^2)$ total). Switch to <code>collections.deque.popleft()</code>.</li>
+<li><strong>Reading a <code>defaultdict</code> key just to check it:</strong> <code>if my_dd["missing"]:</code> silently inserts <code>"missing"</code> with a default value. Use <code>"missing" in my_dd</code>.</li>
+<li><strong>Unpickling untrusted bytes:</strong> <code>pickle.loads(untrusted)</code> is an instant Remote Code Execution (RCE) vulnerability. Use <code>json</code> or <code>struct</code> for external input.</li>
+<li><strong>Comparing hashes with <code>==</code>:</strong> Use <code>hmac.compare_digest()</code> to avoid timing side-channel leaks.</li>
+</ol>
+<hr>
+<h2 id="practice-exercises"><a class="header" href="#practice-exercises">Practice Exercises</a></h2>
+<ol>
+<li><strong>LRU Cache with <code>OrderedDict</code>:</strong> Implement a small <code>LRUCache(capacity)</code> class using <code>OrderedDict</code> with <code>get(key)</code> and <code>put(key, value)</code> in $O(1)$ time.</li>
+<li><strong>Binary Packet Parser:</strong> Use <code>struct.pack</code> and <code>struct.unpack</code> with network byte order (<code>!</code>) to encode and decode a sensor reading: <code>(sensor_id: uint16, timestamp: uint32, temperature: float32)</code>.</li>
+<li><strong>Build Pipeline:</strong> Given a dictionary of build targets and their dependencies, use <code>graphlib.TopologicalSorter</code> to print a valid build order, and test what happens when you introduce a cycle.</li>
+</ol>
+<hr>
+<h2 id="key-takeaways"><a class="header" href="#key-takeaways">Key Takeaways</a></h2>
+<ul>
+<li>Pick specialized containers (<code>deque</code>, <code>defaultdict</code>, <code>Counter</code>, <code>ChainMap</code>) over forcing <code>list</code> and <code>dict</code> to do everything.</li>
+<li>Use <code>heapq</code> for priority queues, <code>bisect</code> for binary search on sorted lists, and <code>queue</code> for thread-safe producer-consumer pipelines.</li>
+<li>Use <code>bytes</code>, <code>bytearray</code>, <code>memoryview</code>, <code>struct</code>, and explicit endianness (<code>!</code> / <code>&gt;</code> / <code>&lt;</code>) for zero-copy, portable binary protocols.</li>
+<li>Never unpickle untrusted data, and always compare secrets/HMACs with <code>hmac.compare_digest()</code>.</li>
+</ul>
+<hr>
+<h2 id="quick-cheat-sheet"><a class="header" href="#quick-cheat-sheet">Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Use Case</th><th style="text-align: left">Recommended Tool</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Fast append/pop on both ends ($O(1)$)</td><td style="text-align: left"><code>collections.deque</code></td></tr>
+<tr><td style="text-align: left">Frequency counting</td><td style="text-align: left"><code>collections.Counter</code></td></tr>
+<tr><td style="text-align: left">Layered config / scopes without copying</td><td style="text-align: left"><code>collections.ChainMap</code></td></tr>
+<tr><td style="text-align: left">Priority queue (min-heap)</td><td style="text-align: left"><code>heapq</code> (with <code>itertools.count()</code> tie-breaker)</td></tr>
+<tr><td style="text-align: left">Binary search / insertion in sorted list</td><td style="text-align: left"><code>bisect.bisect_left</code> / <code>bisect.insort</code></td></tr>
+<tr><td style="text-align: left">Thread-safe producer-consumer queue</td><td style="text-align: left"><code>queue.Queue</code></td></tr>
+<tr><td style="text-align: left">Zero-copy slice of <code>bytes</code> / <code>bytearray</code></td><td style="text-align: left"><code>memoryview</code></td></tr>
+<tr><td style="text-align: left">Pack/unpack fixed binary protocol</td><td style="text-align: left"><code>struct.pack</code> / <code>struct.unpack</code> with <code>!</code></td></tr>
+<tr><td style="text-align: left">Constant-time hash / HMAC check</td><td style="text-align: left"><code>hmac.compare_digest()</code></td></tr>
+<tr><td style="text-align: left">Dependency ordering (DAG)</td><td style="text-align: left"><code>graphlib.TopologicalSorter</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="mastery-checkpoint"><a class="header" href="#mastery-checkpoint">Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 8, make sure you can answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I choose between <code>list</code>, <code>deque</code>, <code>defaultdict</code>, <code>Counter</code>, and <code>ChainMap</code> based on their Big-O trade-offs?</li>
+<li><input disabled="" type="checkbox"> Can I implement a priority queue with <code>heapq</code> and avoid tie-breaker comparison errors on custom objects?</li>
+<li><input disabled="" type="checkbox"> Do I know how <code>memoryview</code> avoids copying bytes and how <code>struct</code> handles endianness (<code>!</code>, <code>&gt;</code>, <code>&lt;</code>)?</li>
+<li><input disabled="" type="checkbox"> Do I understand why <code>hmac.compare_digest()</code> and slow KDFs (<code>scrypt</code>, <code>argon2</code>) matter for security, and why <code>pickle</code> must never be used on untrusted data?</li>
+<li><input disabled="" type="checkbox"> Can I resolve a dependency graph and detect cycles using <code>graphlib.TopologicalSorter</code>?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch08-regular-expressions.html">Chapter 8: Regular Expressions →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-03-advanced-python/ch06-metaclasses-descriptors-and-metaprogramming.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-03-advanced-python/ch08-regular-expressions.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-03-advanced-python/ch06-metaclasses-descriptors-and-metaprogramming.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-03-advanced-python/ch08-regular-expressions.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

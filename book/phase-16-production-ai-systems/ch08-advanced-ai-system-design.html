@@ -1,0 +1,594 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 8: Advanced AI System Design - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-8-advanced-ai-system-design"><a class="header" href="#chapter-8-advanced-ai-system-design">Chapter 8: Advanced AI System Design</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch07-deployment-and-scaling.html">← Chapter 7: Deployment and Scaling</a> | <a href="./README.html">Phase 16 Home</a> | <a href="./capstone-project.html">Final Capstone Project →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>In Chapters 1–7, you mastered the building blocks of production AI: gateways, Arq/Celery workers, OpenTelemetry observability, eval gates, multi-tenant security, semantic caching, and AWS deployment.</p>
+<p>In real architecture reviews and senior backend interviews, you are rarely asked about one isolated piece. Instead, you are given an open-ended prompt: <em>“Design a multi-tenant RAG platform for 50,000 enterprise users”</em> or <em>“Design a long-running autonomous research agent.”</em></p>
+<p>This chapter gives you a repeatable <strong>8-Step AI System Design Framework</strong> and applies it end-to-end across <strong>7 real-world AI system case studies</strong>—complete with back-of-the-envelope capacity math, FastAPI/PostgreSQL schemas, failure modes, security boundaries, and architectural trade-offs.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, you should be comfortable with:</p>
+<ul>
+<li>FastAPI async endpoints, SSE streaming, and background workers (Arq/Celery).</li>
+<li>PostgreSQL + <code>pgvector</code> (HNSW, <code>tenant_id</code> filtering, <code>JSONB</code> checkpoints), Redis, and S3.</li>
+<li>LLM Gateways, RAG pipelines, and agentic tool-use patterns from Phases 13–16.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="the-8-step-ai-system-design-framework"><a class="header" href="#the-8-step-ai-system-design-framework">The 8-Step AI System Design Framework</a></h3>
+<p>Think of designing an AI system like designing an international airport: you never pick the runway concrete before knowing how many planes land per hour, what security checkpoints are required, and what happens if fog closes a runway.</p>
+<ol>
+<li><strong>Step 1 — Gather Requirements:</strong>
+<ul>
+<li><em>Functional:</em> What does the user actually do? (chat, upload 500-page PDFs, trigger workflows, run code).</li>
+<li><em>Non-Functional:</em> <strong>TTFT</strong> (Time to First Token, e.g., <code>&lt; 500 ms</code>), throughput (<strong>QPS</strong> [Queries Per Second]), accuracy/faithfulness <strong>SLOs</strong> (Service-Level Objectives—measurable reliability/quality targets), and compliance (SOC 2, ZDR, GDPR deletion).</li>
+</ul>
+</li>
+<li><strong>Step 2 — Estimate Workload (Back-of-the-Envelope):</strong>
+<ul>
+<li>Calculate <strong>average &amp; peak QPS</strong>, <strong>daily token volume</strong>, <strong><code>pgvector</code> HNSW RAM</strong>, <strong>S3 storage</strong>, and <strong>monthly LLM spend</strong> before picking databases or model tiers.</li>
+</ul>
+</li>
+<li><strong>Step 3 — Design APIs &amp; Database Schemas:</strong>
+<ul>
+<li>Define FastAPI REST + SSE endpoints (<code>POST /v1/chats/{id}/messages</code>, <code>GET /v1/jobs/{id}/events</code>) and PostgreSQL/<code>pgvector</code> tables (<code>tenants</code>, <code>conversations</code>, <code>messages</code>, <code>document_chunks</code>, <code>agent_checkpoints</code>).</li>
+</ul>
+</li>
+<li><strong>Step 4 — Identify Components &amp; Data Flows:</strong>
+<ul>
+<li>Separate the <strong>synchronous edge</strong> (FastAPI + SSE + LLM Gateway) from the <strong>asynchronous plane</strong> (Redis + Arq workers + S3).</li>
+</ul>
+</li>
+<li><strong>Step 5 — Identify Bottlenecks:</strong>
+<ul>
+<li>Spot where systems choke under load: <strong>LLM provider RPM/TPM rate limits</strong>, <strong>PostgreSQL connection exhaustion</strong>, <strong>embedding throughput</strong>, and <strong>HNSW index spilling out of RAM</strong>.</li>
+</ul>
+</li>
+<li><strong>Step 6 — Discuss Failures &amp; Recovery:</strong>
+<ul>
+<li>Plan for <strong>LLM provider outages</strong> (circuit-breaker fallback), <strong>worker crashes mid-agent</strong> (checkpoint resumption), <strong>stale vector indexes</strong> (async re-indexing), and <strong>partial SSE streams</strong> (persisting partial tokens + client reconnect).</li>
+</ul>
+</li>
+<li><strong>Step 7 — Address Security &amp; Governance:</strong>
+<ul>
+<li>Enforce <strong>tenant isolation</strong> (<code>tenant_id</code> everywhere), <strong>input/output guardrails</strong>, <strong>RBAC on agent tools</strong>, <strong>Human-in-the-Loop (HITL)</strong> for destructive actions, and <strong>Docker/Firecracker sandboxing</strong> for code execution.</li>
+</ul>
+</li>
+<li><strong>Step 8 — Explain Scalability &amp; Trade-offs:</strong>
+<ul>
+<li>Articulate <em>why</em> you chose A over B: <strong>latency vs. cost vs. accuracy</strong> (model routing, semantic caching), <strong><code>pgvector</code> vs. Qdrant</strong>, and <strong>synchronous HTTP vs. queue-based workers</strong>.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<h3 id="41-the-8-step-ai-system-design-loop"><a class="header" href="#41-the-8-step-ai-system-design-loop">4.1 The 8-Step AI System Design Loop</a></h3>
+<pre><code class="language-mermaid">flowchart LR
+    S1["1. Requirements (TTFT, SLOs)"] --&gt; S2["2. Workload Math (QPS, RAM, Cost)"]
+    S2 --&gt; S3["3. APIs &amp; Schemas (FastAPI, Postgres)"]
+    S3 --&gt; S4["4. Components &amp; Data Flow"]
+    S4 --&gt; S5["5. Bottlenecks (TPM, HNSW RAM)"]
+    S5 --&gt; S6["6. Failures (Outages, Crashes)"]
+    S6 --&gt; S7["7. Security (Isolation, HITL)"]
+    S7 --&gt; S8["8. Trade-offs (Cost vs Latency)"]
+</code></pre>
+<h3 id="42-high-level-blueprint-chatgpt-like-application"><a class="header" href="#42-high-level-blueprint-chatgpt-like-application">4.2 High-Level Blueprint: ChatGPT-Like Application</a></h3>
+<pre><code class="language-mermaid">flowchart TB
+    User["Client (Web / Mobile)"] --&gt;|POST /messages + SSE| Edge["FastAPI Edge (Auth, Rate Limit, Guardrails)"]
+    Edge --&gt;|Cache Check| Redis["Redis (Semantic Cache + PubSub)"]
+    Edge --&gt;|Route &amp; Stream| GW["LLM Gateway (Circuit Breaker + Token Ledger)"]
+    GW --&gt;|Stream Tokens| LLM["Primary / Fallback LLM"]
+    Edge --&gt;|Persist Turns| PG["PostgreSQL (conversations, messages)"]
+    Edge --&gt;|Async Title / Memory| Worker["Arq Worker (Summarization &amp; Memory)"]
+</code></pre>
+<h3 id="43-high-level-blueprint-multi-tenant-rag-service"><a class="header" href="#43-high-level-blueprint-multi-tenant-rag-service">4.3 High-Level Blueprint: Multi-Tenant RAG Service</a></h3>
+<pre><code class="language-mermaid">flowchart TB
+    Client["Tenant App"] --&gt;|Presigned Upload| S3["S3 (tenants/t_id/docs)"]
+    Client --&gt;|POST /ingest| API["FastAPI API"]
+    API --&gt;|Enqueue| RedisQ["Redis Queue"]
+    RedisQ --&gt; Worker["Arq Ingestion Worker (Parse, Chunk, Embed)"]
+    Worker --&gt;|Upsert Vectors| PGV["PostgreSQL + pgvector (tenant_id indexed)"]
+    Client --&gt;|POST /query| API
+    API --&gt;|Hybrid Search + Rerank| PGV
+    API --&gt;|Grounded Prompt + Citations| GW["LLM Gateway"]
+</code></pre>
+<h3 id="44-high-level-blueprint-long-running-agent-execution-platform"><a class="header" href="#44-high-level-blueprint-long-running-agent-execution-platform">4.4 High-Level Blueprint: Long-Running Agent Execution Platform</a></h3>
+<pre><code class="language-mermaid">flowchart TB
+    User["User / Trigger"] --&gt;|POST /agent-runs| API["FastAPI API"]
+    API --&gt;|Enqueue Run| RedisQ["Redis Queue"]
+    RedisQ --&gt; AgentW["Arq Agent Worker (Checkpoint Loop)"]
+    AgentW --&gt;|Save Step State| PG["PostgreSQL (agent_checkpoints JSONB)"]
+    AgentW --&gt;|Publish Events| RedisPS["Redis Pub/Sub"]
+    RedisPS --&gt;|SSE /jobs/id/events| API
+    AgentW --&gt;|Untrusted Code| Sandbox["Ephemeral Container Sandbox"]
+    AgentW --&gt;|Destructive Tool| HITL["Approval Gate (Pause &amp; Resume)"]
+</code></pre>
+<h3 id="45-the-7-end-to-end-ai-system-design-case-studies"><a class="header" href="#45-the-7-end-to-end-ai-system-design-case-studies">4.5 The 7 End-to-End AI System Design Case Studies</a></h3>
+<p>Below, we apply all <strong>8 Steps</strong> systematically to each of the 7 production AI architectures.</p>
+<h4 id="case-study-1-designing-a-chatgpt-like-application"><a class="header" href="#case-study-1-designing-a-chatgpt-like-application">Case Study 1: Designing a ChatGPT-Like Application</a></h4>
+<ul>
+<li><strong>1. Requirements:</strong> Multi-turn streaming chat, conversation history, file/image attachments, <code>&lt; 500 ms</code> TTFT, 99.9% availability, SOC 2 / ZDR compliance.</li>
+<li><strong>2. Workload:</strong> 100k <strong>DAU</strong> (Daily Active Users) × 20 msgs/day = 2M req/day (~23 avg QPS, ~70 peak QPS, ~350 concurrent SSE streams).</li>
+<li><strong>3. APIs &amp; Schema:</strong> <code>POST /v1/conversations/{id}/messages</code> (SSE stream), <code>GET /v1/conversations</code> (paginated). Tables: <code>tenants</code>, <code>users</code>, <code>conversations</code>, <code>messages (role, content, token_count, model)</code>.</li>
+<li><strong>4. Components &amp; Flow:</strong> FastAPI Edge → Redis Sliding-Window Rate Limiter → Context Window Trimmer (last N turns + summary) → LLM Gateway (SSE stream) → Async Arq task for conversation title generation &amp; long-term memory extraction.</li>
+<li><strong>5. Bottlenecks:</strong> Long-lived SSE connections exhausting Uvicorn workers; prompt token growth in 50-turn threads; LLM <code>429</code> TPM limits.</li>
+<li><strong>6. Failures:</strong> Client disconnects mid-stream (persist partial assistant message with <code>status="partial"</code>), provider <code>503</code> (gateway fails over to secondary model).</li>
+<li><strong>7. Security:</strong> Per-user/tenant JWT auth, input prompt-injection classifier, output PII redaction, ZDR provider headers.</li>
+<li><strong>8. Trade-offs:</strong> Sliding-window + async summarization vs. stuffing full history (cuts input token cost by 60–80% with negligible quality loss).</li>
+</ul>
+<h4 id="case-study-2-designing-a-document-intelligence-platform"><a class="header" href="#case-study-2-designing-a-document-intelligence-platform">Case Study 2: Designing a Document Intelligence Platform</a></h4>
+<ul>
+<li><strong>1. Requirements:</strong> Ingest 100–1,000 page PDFs, scanned images, and spreadsheets; extract structured JSON schemas + tables with bounding-box citations; batch SLAs under 5 minutes.</li>
+<li><strong>2. Workload:</strong> 50,000 documents/day (~250 pages avg = 12.5M pages/day); ~5 TB/month S3 storage; heavy OCR/<strong>VLM</strong> (Vision-Language Model, which reads page images directly) burst.</li>
+<li><strong>3. APIs &amp; Schema:</strong> <code>POST /v1/documents/presign</code> (S3 upload URL), <code>POST /v1/documents/{id}/extract</code>, <code>GET /v1/jobs/{id}</code>. Tables: <code>documents</code>, <code>extraction_jobs</code>, <code>extracted_records (JSONB, confidence_score)</code>.</li>
+<li><strong>4. Components &amp; Flow:</strong> Direct S3 upload → FastAPI enqueues job → Heavy ML Worker (separate Docker image with <code>pymupdf</code>/OCR/layout model) → Page-level parallel LLM/VLM extraction → Schema validation (Pydantic) → Webhook callback.</li>
+<li><strong>5. Bottlenecks:</strong> CPU/GPU saturation during PDF rendering/OCR; hitting LLM rate limits on 1,000-page fan-outs.</li>
+<li><strong>6. Failures:</strong> Worker <strong>OOM</strong> (Out-Of-Memory crash) on malformed 500 MB PDF (enforce file-size/page caps + isolated worker pools + DLQ); partial extraction (checkpoint per 10 pages).</li>
+<li><strong>7. Security:</strong> Presigned URLs with 5-minute TTL, malware scanning on S3 upload, strict <code>tenant_id</code> S3 prefixes + KMS encryption.</li>
+<li><strong>8. Trade-offs:</strong> Dedicated OCR/layout parser + cheap LLM vs. sending every page as a high-res image to a frontier VLM (hybrid approach reduces cost by ~5x).</li>
+</ul>
+<h4 id="case-study-3-designing-an-ai-customer-support-system"><a class="header" href="#case-study-3-designing-an-ai-customer-support-system">Case Study 3: Designing an AI Customer Support System</a></h4>
+<ul>
+<li><strong>1. Requirements:</strong> Instant <strong>deflection</strong> (resolving user issues automatically without creating a human agent ticket) on common tickets, accurate order/account lookups, seamless escalation to human agents with full summary, <code>&lt; 1.5s</code> response, zero hallucinated refund promises.</li>
+<li><strong>2. Workload:</strong> 500k tickets/month (~0.2 avg QPS, ~2 peak QPS), 1M knowledge-base chunks.</li>
+<li><strong>3. APIs &amp; Schema:</strong> <code>POST /v1/support/sessions/{id}/reply</code>, <code>POST /v1/support/sessions/{id}/escalate</code>. Tables: <code>support_sessions</code>, <code>kb_articles</code>, <code>tool_audit_logs</code>.</li>
+<li><strong>4. Components &amp; Flow:</strong> FastAPI → Intent Classifier (small fast model) → Semantic Cache (FAQ hits) → Hybrid RAG (KB articles) + Read-only Order API tools → Confidence Check → Escalation to Zendesk/Intercom queue if confidence <code>&lt; 0.75</code>.</li>
+<li><strong>5. Bottlenecks:</strong> Downstream <strong>CRM</strong> (Customer Relationship Management, e.g., Salesforce/Zendesk)/Order microservice latency blocking the agent loop; stale KB embeddings after policy updates.</li>
+<li><strong>6. Failures:</strong> CRM API timeout (graceful fallback message + auto-escalate to human); hallucinated policy (output guardrail verifying citations against retrieved KB).</li>
+<li><strong>7. Security:</strong> Strict RBAC on support tools (read-only by default; refunds &gt; $50 require HITL approval), PII masking in logs.</li>
+<li><strong>8. Trade-offs:</strong> Semantic caching + small router model handles ~40% of FAQ traffic at <code>&lt; 100 ms</code> and near-zero token cost, reserving frontier models for complex multi-step issues.</li>
+</ul>
+<h4 id="case-study-4-designing-a-long-running-research-agent"><a class="header" href="#case-study-4-designing-a-long-running-research-agent">Case Study 4: Designing a Long-Running Research Agent</a></h4>
+<ul>
+<li><strong>1. Requirements:</strong> Deep multi-source research taking 5–30 minutes (web/doc search, synthesis, report generation), live progress streaming, pause/resume/cancel, deterministic citations.</li>
+<li><strong>2. Workload:</strong> 2,000 research runs/day, 30–60 LLM/tool steps per run (~150k tokens/run = 300M tokens/day).</li>
+<li><strong>3. APIs &amp; Schema:</strong> <code>POST /v1/research/runs</code> (<code>202 Accepted</code>), <code>GET /v1/research/runs/{id}/events</code> (SSE via Redis Pub/Sub), <code>POST /v1/research/runs/{id}/cancel</code>. Tables: <code>research_runs</code>, <code>agent_checkpoints (JSONB)</code>, <code>citations</code>.</li>
+<li><strong>4. Components &amp; Flow:</strong> FastAPI enqueues run → Arq Worker executes plan-execute-reflect loop → Checkpoints every step to Postgres → Publishes progress events to Redis Pub/Sub → FastAPI streams events to browser.</li>
+<li><strong>5. Bottlenecks:</strong> Context window explosion after 30 web searches; worker concurrency tied up by slow external web fetches.</li>
+<li><strong>6. Failures:</strong> Worker killed by <code>SIGTERM</code> (new worker resumes from last Postgres <code>agent_checkpoints</code> row); infinite search loop (hard <code>max_steps</code> + token budget cap).</li>
+<li><strong>7. Security:</strong> <strong>SSRF</strong> (Server-Side Request Forgery—tricking the backend into fetching internal network URLs) protection on web-fetch tools (block internal VPC/metadata IPs <code>169.254.169.254</code>), prompt-injection sanitization on scraped web pages.</li>
+<li><strong>8. Trade-offs:</strong> Queue-backed Arq workers with <code>JSONB</code> checkpoints vs. keeping the agent in an HTTP request (HTTP timeouts make &gt; 60s runs impossible in production).</li>
+</ul>
+<h4 id="case-study-5-designing-an-ai-workflow-automation-platform"><a class="header" href="#case-study-5-designing-an-ai-workflow-automation-platform">Case Study 5: Designing an AI Workflow Automation Platform</a></h4>
+<ul>
+<li><strong>1. Requirements:</strong> Visual/<strong>DAG</strong> (Directed Acyclic Graph—a step-by-step workflow with no circular loops) workflows (trigger → classify → extract → branch → call webhook/Slack/DB), thousands of tenant-defined workflows, deterministic retries per node.</li>
+<li><strong>2. Workload:</strong> 5M node executions/day (~58 avg node QPS, ~250 peak QPS).</li>
+<li><strong>3. APIs &amp; Schema:</strong> <code>POST /v1/workflows/{id}/trigger</code>, <code>GET /v1/executions/{id}</code>. Tables: <code>workflows (dag_json)</code>, <code>workflow_executions</code>, <code>node_executions (status, idempotency_key, output_json)</code>.</li>
+<li><strong>4. Components &amp; Flow:</strong> Webhook/Cron Trigger → FastAPI → DAG Orchestrator (Arq or Temporal) → Per-node execution with idempotency keys → Structured LLM output (<code>response_format</code>) → Downstream connectors.</li>
+<li><strong>5. Bottlenecks:</strong> Fan-out bursts (one CSV upload triggering 10,000 workflow runs) starving other tenants.</li>
+<li><strong>6. Failures:</strong> Downstream Slack/CRM rate limits (per-node exponential backoff + DLQ); duplicate webhook delivery (deduplicate via <code>idempotency_key</code>).</li>
+<li><strong>7. Security:</strong> Encrypted per-tenant OAuth tokens in AWS Secrets Manager/KMS, per-tenant Redis fair-queuing so one tenant cannot starve others.</li>
+<li><strong>8. Trade-offs:</strong> Redis + Arq with Postgres state vs. Temporal: start with Arq for simple linear/fan-out flows; adopt Temporal when workflows need multi-day timers, complex signals, and <strong>saga compensations</strong> (automatic undo/rollback steps when a later workflow step fails).</li>
+</ul>
+<h4 id="case-study-6-designing-a-multi-tenant-rag-service"><a class="header" href="#case-study-6-designing-a-multi-tenant-rag-service">Case Study 6: Designing a Multi-Tenant RAG Service</a></h4>
+<ul>
+<li><strong>1. Requirements:</strong> Isolated knowledge bases for 1,000+ B2B tenants, hybrid search (vector + <strong>BM25</strong> [Best Matching 25, classic keyword-frequency ranking]), <code>&lt; 800 ms</code> retrieval + TTFT, instant document deletion (GDPR).</li>
+<li><strong>2. Workload:</strong> 20M total chunks across tenants (~200 GiB <code>pgvector</code> HNSW in <code>float32</code>, or ~100 GiB in <code>halfvec</code>), 100 peak query QPS.</li>
+<li><strong>3. APIs &amp; Schema:</strong> <code>POST /v1/tenants/{id}/documents</code>, <code>POST /v1/tenants/{id}/query</code>. Tables: <code>document_chunks (id, tenant_id, doc_id, content, tsvector, embedding halfvec(1536))</code>.</li>
+<li><strong>4. Components &amp; Flow:</strong> Tenant Middleware extracts <code>tenant_id</code> → Hybrid Search (<code>pgvector</code> cosine + Postgres <strong><code>tsvector</code></strong> [full-text search token vector] <strong>RRF</strong> [Reciprocal Rank Fusion—combining keyword and vector rankings into one list]) filtered by <code>tenant_id</code> → Cross-Encoder Reranker → LLM Gateway with grounded citations.</li>
+<li><strong>5. Bottlenecks:</strong> HNSW index exceeding single-node Postgres RAM; noisy-neighbor ingestion jobs slowing query latency.</li>
+<li><strong>6. Failures:</strong> Stale index during re-embedding (blue-green <code>index_version</code> column); cross-tenant leak risk (enforce PostgreSQL Row-Level Security + <code>WHERE tenant_id = :tid</code>).</li>
+<li><strong>7. Security:</strong> RLS policies in Postgres, tenant-prefixed Redis keys (<code>t:{tid}:...</code>), cascading <code>DELETE</code> across Postgres + S3 on tenant offboarding.</li>
+<li><strong>8. Trade-offs:</strong> <code>pgvector</code> (<code>halfvec</code>) vs. Qdrant: <code>pgvector</code> wins up to ~20–50M vectors for ACID joins and zero-sync permissions; migrate to Qdrant when you need horizontal sharding across 100M+ vectors.</li>
+</ul>
+<h4 id="case-study-7-designing-an-agent-execution-platform"><a class="header" href="#case-study-7-designing-an-agent-execution-platform">Case Study 7: Designing an Agent Execution Platform</a></h4>
+<ul>
+<li><strong>1. Requirements:</strong> Multi-agent platform where agents write/run Python/Bash code, call external APIs, and pause for human approval on sensitive actions.</li>
+<li><strong>2. Workload:</strong> 10,000 active sandboxes/day, bursty CPU/memory during code execution.</li>
+<li><strong>3. APIs &amp; Schema:</strong> <code>POST /v1/sessions</code>, <code>POST /v1/sessions/{id}/approve</code>, <code>WS/SSE /v1/sessions/{id}/stream</code>. Tables: <code>agent_sessions</code>, <code>sandbox_leases</code>, <code>approval_requests</code>.</li>
+<li><strong>4. Components &amp; Flow:</strong> FastAPI Control Plane → Agent Runtime Worker → Sandbox Manager (ephemeral Docker / Firecracker microVMs / gVisor) → Tool Proxy (injects credentials <em>outside</em> the sandbox).</li>
+<li><strong>5. Bottlenecks:</strong> Cold-start time of spinning up a fresh container per tool call (2–5 seconds).</li>
+<li><strong>6. Failures:</strong> Agent writes an infinite <code>while True</code> loop or fork bomb (enforce strict cgroups CPU/RAM limits + 30s execution timeout).</li>
+<li><strong>7. Security:</strong> <strong>Zero secrets inside the sandbox</strong>—the agent calls a Tool Proxy outside the microVM which validates RBAC and attaches API keys; <strong>network egress allowlist</strong> (only permit outbound traffic to explicitly approved domains/IPs) only; HITL gate for writes.</li>
+<li><strong>8. Trade-offs:</strong> Warm pool of pre-booted Firecracker/Docker sandboxes vs. cold-boot per call (warm pool cuts tool latency from ~3s to <code>&lt; 100 ms</code> at a small idle RAM cost).</li>
+</ul>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="51-runnable-ai-capacity--cost-estimator"><a class="header" href="#51-runnable-ai-capacity--cost-estimator">5.1 Runnable AI Capacity &amp; Cost Estimator</a></h3>
+<p>Before drawing architecture diagrams, run back-of-the-envelope numbers. This script computes <strong>QPS</strong>, <strong>peak concurrency</strong>, <strong><code>pgvector</code> HNSW RAM</strong>, and <strong>monthly LLM spend</strong> for any workload.</p>
+<pre><code class="language-python">from dataclasses import dataclass
+
+
+@dataclass
+class WorkloadSpec:
+    daily_active_users: int
+    requests_per_user_per_day: float
+    avg_input_tokens: int
+    avg_output_tokens: int
+    total_vector_chunks: int
+    embedding_dims: int = 1536
+    # Store embeddings as 16-bit floats (halfvec) instead of 32-bit floats to halve HNSW RAM usage
+    use_halfvec: bool = False
+    peak_to_avg_ratio: float = 3.0
+    avg_stream_seconds: float = 4.0
+    input_cost_per_1m: float = 2.50
+    output_cost_per_1m: float = 10.00
+
+
+def estimate_capacity(spec: WorkloadSpec) -&gt; dict[str, float]:
+    daily_requests = spec.daily_active_users * spec.requests_per_user_per_day
+    avg_qps = daily_requests / 86_400
+    peak_qps = avg_qps * spec.peak_to_avg_ratio
+
+    # Little's Law: concurrent open SSE connections = peak_qps * avg_duration
+    peak_concurrent_streams = peak_qps * spec.avg_stream_seconds
+
+    # pgvector HNSW RAM: vectors * dims * bytes_per_dim * 1.75 (graph overhead)
+    bytes_per_dim = 2 if spec.use_halfvec else 4
+    hnsw_ram_bytes = (
+        spec.total_vector_chunks * spec.embedding_dims * bytes_per_dim * 1.75
+    )
+    hnsw_ram_gb = hnsw_ram_bytes / (1024**3)
+
+    # Monthly LLM token cost (30 days)
+    monthly_requests = daily_requests * 30
+    monthly_input_m = (monthly_requests * spec.avg_input_tokens) / 1_000_000
+    monthly_output_m = (monthly_requests * spec.avg_output_tokens) / 1_000_000
+    monthly_llm_cost = (
+        monthly_input_m * spec.input_cost_per_1m
+        + monthly_output_m * spec.output_cost_per_1m
+    )
+
+    return {
+        "daily_requests": round(daily_requests, 1),
+        "avg_qps": round(avg_qps, 2),
+        "peak_qps": round(peak_qps, 2),
+        "peak_concurrent_streams": round(peak_concurrent_streams, 1),
+        "hnsw_ram_gb": round(hnsw_ram_gb, 2),
+        "monthly_llm_cost_usd": round(monthly_llm_cost, 2),
+    }
+
+
+if __name__ == "__main__":
+    rag_saas = WorkloadSpec(
+        daily_active_users=25_000,
+        requests_per_user_per_day=12,
+        avg_input_tokens=2_200,
+        avg_output_tokens=350,
+        total_vector_chunks=5_000_000,
+        use_halfvec=True,
+    )
+    print("Multi-Tenant RAG Estimate:", estimate_capacity(rag_saas))
+</code></pre>
+<h3 id="52-unified-fastapi--postgresql-schema-blueprint-core-tables"><a class="header" href="#52-unified-fastapi--postgresql-schema-blueprint-core-tables">5.2 Unified FastAPI + PostgreSQL Schema Blueprint (Core Tables)</a></h3>
+<p>Across all 7 case studies, a clean PostgreSQL + <code>pgvector</code> schema anchors conversations, documents, and durable agent checkpoints:</p>
+<pre><code class="language-python">from datetime import datetime
+from typing import Any
+from uuid import UUID
+
+from pydantic import BaseModel, Field
+
+
+class ChatMessageRequest(BaseModel):
+    conversation_id: UUID
+    content: str = Field(..., min_length=1, max_length=16_000)
+    use_rag: bool = True
+    # Regex constraint ensures callers can only select one of the three supported model tiers
+    model_tier: str = Field(default="balanced", pattern="^(fast|balanced|reasoning)$")
+
+
+class AgentRunRequest(BaseModel):
+    goal: str = Field(..., min_length=5, max_length=8_000)
+    allowed_tools: list[str] = Field(default_factory=list)
+    max_steps: int = Field(default=12, ge=1, le=50)
+    require_hitl_for_writes: bool = True
+
+
+class AgentCheckpointState(BaseModel):
+    run_id: UUID
+    tenant_id: UUID
+    step_index: int
+    status: str  # "running" | "waiting_approval" | "completed" | "failed"
+    messages_history: list[dict[str, Any]]
+    pending_tool_call: dict[str, Any] | None = None
+    updated_at: datetime
+</code></pre>
+<hr>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): Synchronous vs. Queue-Based Execution</strong>
+A common system design mistake is forcing every AI feature into synchronous HTTP/SSE. Use <strong>synchronous FastAPI + SSE</strong> when total execution is <code>&lt; 30–60s</code> and the user is actively watching (chat, RAG Q&amp;A). Switch to <strong>queue-based (<code>202 Accepted</code> + Arq + Postgres checkpoints + Redis Pub/Sub SSE)</strong> whenever a task can exceed 60 seconds, involves multi-step retries, or must survive browser refreshes and container deploys.</p>
+</blockquote>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Skipping workload math:</strong> Designing a 10-microservice Kafka + Qdrant cluster for 0.1 QPS (when FastAPI + <code>pgvector</code> handles it on one RDS instance), or conversely putting 50M <code>float32</code> vectors on an 8 GB Postgres box.</li>
+<li><strong>No separation between API and Ingestion/Agent workers:</strong> Running heavy PDF parsing or 20-minute agent loops inside FastAPI request handlers.</li>
+<li><strong>Giving sandboxes direct access to API keys or VPC:</strong> Letting LLM-generated Python code read <code>os.environ["OPENAI_API_KEY"]</code> or query internal databases.</li>
+<li><strong>Ignoring partial failures:</strong> Assuming LLM calls or SSE streams either 100% succeed or 100% fail, instead of checkpointing steps and saving partial streams.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage-in-fastapi-backends"><a class="header" href="#7-real-world-usage-in-fastapi-backends">7. Real-World Usage in FastAPI Backends</a></h2>
+<p>In production FastAPI architectures, these 7 systems share one <strong>modular core</strong>:</p>
+<ul>
+<li><strong>API Edge:</strong> FastAPI + Pydantic v2 + Tenant Middleware + <code>/health/ready</code>.</li>
+<li><strong>Unified Gateway:</strong> One internal LLM Gateway module handling routing, fallbacks, token budgets, and OpenTelemetry spans.</li>
+<li><strong>Durable State:</strong> PostgreSQL (<code>pgvector</code> + <code>JSONB</code> checkpoints) + Redis (queues, Pub/Sub, semantic cache) + S3 (presigned object storage).</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">System</th><th style="text-align: left">Primary Pattern</th><th style="text-align: left">Critical Bottleneck</th><th style="text-align: left">Key Security Control</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>ChatGPT-Like App</strong></td><td style="text-align: left">Sync FastAPI + SSE + Async Memory</td><td style="text-align: left">SSE concurrency &amp; context length</td><td style="text-align: left">Prompt guardrails + ZDR</td></tr>
+<tr><td style="text-align: left"><strong>Doc Intelligence</strong></td><td style="text-align: left">Presigned S3 + Heavy ML Worker</td><td style="text-align: left">OCR CPU/GPU + LLM TPM</td><td style="text-align: left">File caps + KMS + Malware scan</td></tr>
+<tr><td style="text-align: left"><strong>AI Support</strong></td><td style="text-align: left">Intent Router + Cache + Hybrid RAG</td><td style="text-align: left">CRM API latency + stale KB</td><td style="text-align: left">Read-only tools + HITL refunds</td></tr>
+<tr><td style="text-align: left"><strong>Research Agent</strong></td><td style="text-align: left">Arq + Checkpoints + Pub/Sub SSE</td><td style="text-align: left">Context bloat + slow web fetch</td><td style="text-align: left">SSRF blocklist + step caps</td></tr>
+<tr><td style="text-align: left"><strong>Workflow Platform</strong></td><td style="text-align: left">DAG + Idempotent Node Retries</td><td style="text-align: left">Tenant fan-out noisy neighbor</td><td style="text-align: left">Per-tenant fair queues + KMS</td></tr>
+<tr><td style="text-align: left"><strong>Multi-Tenant RAG</strong></td><td style="text-align: left"><code>pgvector</code> (<code>halfvec</code>) + Hybrid RRF</td><td style="text-align: left">HNSW RAM + noisy ingestion</td><td style="text-align: left">Postgres RLS + <code>tenant_id</code></td></tr>
+<tr><td style="text-align: left"><strong>Agent Platform</strong></td><td style="text-align: left">Control Plane + MicroVM Sandbox</td><td style="text-align: left">Sandbox cold-start latency</td><td style="text-align: left">Zero secrets in sandbox + cgroups</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Capacity Estimation:</strong> Run the Python <code>estimate_capacity()</code> script for a <strong>ChatGPT-like app</strong> with 80,000 DAU, 15 requests/day, 3,000 avg input tokens, and 500 avg output tokens. How many concurrent SSE streams must your FastAPI/ALB layer hold at peak?</li>
+<li><strong>Schema &amp; API Design:</strong> Design the PostgreSQL <code>agent_checkpoints</code> table and the FastAPI <code>POST /v1/research/runs/{id}/approve</code> endpoint for Case Study 4/7 so a human can approve or reject a pending tool call and resume the Arq worker.</li>
+<li><strong>Trade-off Memo:</strong> Write a 1-page architecture decision record (ADR) comparing <strong><code>pgvector</code> (<code>halfvec</code>)</strong> vs. <strong>managed Qdrant</strong> for a 15M-chunk multi-tenant RAG SaaS.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before starting the Final Capstone Project, confirm you can:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Apply all <strong>8 steps</strong> of the AI System Design Framework to any new AI product prompt.</li>
+<li><input disabled="" type="checkbox"> Calculate QPS, concurrent SSE connections, <code>pgvector</code> HNSW RAM, and monthly LLM spend from scratch.</li>
+<li><input disabled="" type="checkbox"> Choose cleanly between <strong>synchronous SSE</strong> and <strong>checkpointed queue-based execution</strong>.</li>
+<li><input disabled="" type="checkbox"> Identify and mitigate the top bottlenecks, failure modes, and security risks across all 7 AI system archetypes.</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-16-production-ai-systems/ch07-deployment-and-scaling.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-16-production-ai-systems/capstone-project.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-16-production-ai-systems/ch07-deployment-and-scaling.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-16-production-ai-systems/capstone-project.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

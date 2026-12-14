@@ -1,0 +1,775 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 4: Real-Time Systems (FastAPI) - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-4-real-time-systems-fastapi"><a class="header" href="#chapter-4-real-time-systems-fastapi">Chapter 4: Real-Time Systems (FastAPI)</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch03-background-jobs-with-celery-and-friends.html">← Chapter 3: Background Jobs with Celery and Friends</a> | <a href="./README.html">Phase 11 Home</a> | <a href="./ch05-messaging-systems.html">Chapter 5: Messaging Systems →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Standard HTTP works like sending letters in the mail: the client sends a request, waits for the server to reply, and the connection’s job is done. If you want live updates—like a chat room, multiplayer cursor positions, a live sports scoreboard, or an AI streaming tokens word-by-word—asking the server <em>“Anything new yet?”</em> every second wastes bandwidth, battery, and database connections.</p>
+<p><strong>Real-time systems</strong> flip this around so the server can push updates to clients <strong>the instant an event happens</strong>. In Python’s FastAPI ecosystem, you don’t need a separate heavy framework like Django Channels. Because FastAPI is built on <strong>Starlette</strong> and <strong>ASGI</strong> (an asynchronous server interface), it handles thousands of open, long-lived connections natively on a single event loop.</p>
+<p>In this chapter, you’ll learn how to build production-grade real-time systems in <strong>100% FastAPI</strong>:</p>
+<ul>
+<li>Native WebSockets (<code>websockets</code> and FastAPI <code>@app.websocket</code>) and Socket.IO (<code>python-socketio</code> mounted as an <code>ASGIApp</code>).</li>
+<li>How FastAPI + Redis Pub/Sub replaces Django Channels for rooms, groups, and multi-worker scaling.</li>
+<li>WebSocket authentication patterns, acknowledgements, heartbeats, exponential backoff + jitter reconnection, presence tracking, Server-Sent Events (<code>sse-starlette</code>), and backpressure protection.</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before diving into this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong>FastAPI &amp; ASGI basics</strong> (<a href="../phase-10-backend-frameworks/ch01-fastapi-and-asgi-introduction.html">Phase 10, Chapter 1</a>) and FastAPI WebSocket basics (<a href="../phase-10-backend-frameworks/ch07-fastapi-websockets-and-streaming.html">Phase 10, Chapter 7</a>).</li>
+<li><strong><code>asyncio</code> fundamentals</strong>: <code>async def</code>, <code>await</code>, <code>asyncio.Queue</code>, <code>asyncio.create_task</code>, and non-blocking I/O (<a href="../phase-04-concurrency-parallelism-asyncio/README.html">Phase 4</a>).</li>
+<li><strong>Redis basics</strong>: <code>redis.asyncio</code>, Sets, and TTL keys (<a href="./ch02-caching-engineering.html">Chapter 2: Caching Engineering</a>).</li>
+</ul>
+<p>To run the examples in this chapter, install the packages with <code>uv</code>:</p>
+<pre><code class="language-bash">uv add fastapi "uvicorn[standard]" redis python-socketio sse-starlette websockets
+</code></pre>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-websockets-websockets-starlette--fastapi-appwebsocket"><a class="header" href="#31-websockets-websockets-starlette--fastapi-appwebsocket">3.1 WebSockets (<code>websockets</code>, Starlette / FastAPI <code>@app.websocket</code>)</a></h3>
+<ul>
+<li><strong>Analogy:</strong> Standard HTTP is a <strong>walkie-talkie</strong> where you press to talk, wait for a reply, and hang up. A <strong>WebSocket</strong> is a <strong>phone call</strong>: you dial once (the HTTP <code>Upgrade</code> handshake), both sides keep the line open, and either side can talk at any moment without re-dialing.</li>
+<li><strong>Exact Definition:</strong> A persistent, full-duplex (two-way) TCP communication protocol (<code>ws://</code> or encrypted <code>wss://</code>) defined in RFC 6455. It starts as an HTTP/1.1 <code>GET</code> request with <code>Upgrade: websocket</code> and <code>Connection: Upgrade</code> headers, then switches to a lightweight binary/text framing protocol.</li>
+<li><strong>In FastAPI:</strong> <code>@app.websocket("/ws/{room_id}")</code> gives you a <code>WebSocket</code> object (from Starlette) backed by the <code>websockets</code> or <code>wsproto</code> library inside Uvicorn.</li>
+</ul>
+<h3 id="32-socketio-with-python-socketio-asyncserver--asgiapp"><a class="header" href="#32-socketio-with-python-socketio-asyncserver--asgiapp">3.2 Socket.IO with <code>python-socketio</code> (<code>AsyncServer</code> + <code>ASGIApp</code>)</a></h3>
+<ul>
+<li><strong>Analogy:</strong> Raw WebSockets are like buying a <strong>bare car chassis</strong>—fast and lightweight, but you have to build your own seatbelts (reconnection), turn signals (rooms), and radio (acknowledgements). <strong>Socket.IO</strong> is a <strong>fully equipped car</strong> that includes those features out of the box, plus a fallback to HTTP long-polling if a corporate firewall blocks WebSockets.</li>
+<li><strong>Exact Definition:</strong> Socket.IO is an application-level protocol built <em>on top of</em> Engine.IO (<em>Socket.IO’s low-level transport layer</em>, which manages HTTP long-polling and WebSocket upgrades). In Python, <code>python-socketio</code> provides <code>socketio.AsyncServer(async_mode="asgi")</code> wrapped in <code>socketio.ASGIApp(sio, other_asgi_app=app)</code> so it runs seamlessly alongside FastAPI routes.</li>
+<li><strong>Important Gotcha:</strong> Socket.IO is <strong>not</strong> compatible with a plain browser <code>new WebSocket(...)</code> client—Socket.IO servers require Socket.IO clients (and vice versa) because of its custom packet framing (<code>42["event", data]</code>).</li>
+</ul>
+<h3 id="33-fastapi-websocket-architecture-replacing-django-channels"><a class="header" href="#33-fastapi-websocket-architecture-replacing-django-channels">3.3 FastAPI WebSocket Architecture (Replacing Django Channels)</a></h3>
+<ul>
+<li><strong>Analogy:</strong> Django was built for synchronous “one request, one response” letters. To support phone calls (WebSockets), Django needed an add-on adapter called <strong>Django Channels</strong> with a separate <code>ChannelLayer</code> protocol and ASGI worker process (<code>daphne</code>). FastAPI is <strong>already</strong> native ASGI—its Uvicorn workers speak HTTP <em>and</em> WebSockets directly in the same process.</li>
+<li><strong>Exact Definition:</strong> Instead of Django Channels’ <code>AsyncWebsocketConsumer</code> + <code>channel_layer.group_send</code>, a FastAPI real-time service uses:
+<ol>
+<li><strong>Local ConnectionManager</strong> (in-memory <code>dict[room_id, set[WebSocket]]</code> per Uvicorn worker) to hold active socket objects.</li>
+<li><strong>Redis Pub/Sub Backplane</strong> (<code>redis.asyncio</code>) so that when Worker 1 publishes a message to <code>room:42</code>, Worker 2, Worker 3, and Worker 4 also receive it and forward it to their locally connected clients.</li>
+</ol>
+</li>
+</ul>
+<h3 id="34-rooms-and-namespaces"><a class="header" href="#34-rooms-and-namespaces">3.4 Rooms and Namespaces</a></h3>
+<ul>
+<li><strong>Analogy:</strong> Think of a <strong>conference building</strong>:
+<ul>
+<li>A <strong>Namespace</strong> (<code>/chat</code>, <code>/notifications</code>, <code>/admin</code>) is a <strong>separate floor or department</strong> on the same server address, with its own auth rules and event handlers.</li>
+<li>A <strong>Room</strong> (<code>room:general</code>, <code>doc:99</code>) is a <strong>meeting room</strong> inside that floor—only people who joined that room hear messages broadcast to it.</li>
+</ul>
+</li>
+<li><strong>Exact Definition:</strong>
+<ul>
+<li><strong>Rooms:</strong> Logical groupings of connections (e.g., <code>dict[str, set[WebSocket]]</code> in native FastAPI, or <code>sio.enter_room(sid, "room-1")</code> in Socket.IO).</li>
+<li><strong>Namespaces:</strong> Multiplexed logical channels over a single connection path (native to Socket.IO via <code>namespace="/chat"</code>, or simulated in FastAPI with separate <code>@app.websocket("/ws/chat")</code> and <code>@app.websocket("/ws/alerts")</code> endpoints).</li>
+</ul>
+</li>
+</ul>
+<h3 id="35-acknowledgements-app-level-acks--socketio-callbacks"><a class="header" href="#35-acknowledgements-app-level-acks--socketio-callbacks">3.5 Acknowledgements (App-Level ACKs &amp; Socket.IO Callbacks)</a></h3>
+<ul>
+<li><strong>Analogy:</strong> Sending a text message and seeing <strong>“Delivered ✓”</strong>—you don’t just fire words into the void; the receiver sends back a tiny receipt confirming it got message <code>#42</code>.</li>
+<li><strong>Exact Definition:</strong> WebSockets guarantee TCP packet delivery at the OS level, <em>not</em> that your application logic processed the message.
+<ul>
+<li><strong>Native FastAPI:</strong> Include a client-generated <code>msg_id</code> (UUID) in JSON payloads, and have the server reply with <code>{"type": "ack", "msg_id": "...", "status": "ok"}</code>.</li>
+<li><strong>Socket.IO:</strong> Built-in callback support! When the client emits with a callback, returning a value (e.g., <code>return {"ok": True, "id": 123}</code>) from the <code>@sio.on("send_msg")</code> handler automatically invokes the client’s ACK function.</li>
+</ul>
+</li>
+</ul>
+<h3 id="36-authentication-on-sockets"><a class="header" href="#36-authentication-on-sockets">3.6 Authentication on Sockets</a></h3>
+<ul>
+<li><strong>Analogy:</strong> Browsers won’t let you tape an ID badge (<code>Authorization: Bearer ...</code> header) onto the outside of a <code>new WebSocket(url)</code> envelope. So you either show your <strong>stamped wristband</strong> (HttpOnly cookie), whisper the <strong>secret password</strong> as your very first sentence (first-message auth), or exchange your ID for a <strong>one-time 30-second VIP ticket</strong> at the door.</li>
+<li><strong>Exact Definition:</strong> Because the browser <code>WebSocket</code> API does not allow custom HTTP headers during the upgrade handshake, production FastAPI apps use one of four patterns:
+<ol>
+<li><strong>HttpOnly Cookies:</strong> Browsers <em>do</em> send cookies automatically on same-origin <code>wss://</code> upgrades (<code>websocket.cookies.get("session")</code>).</li>
+<li><strong>First-Message Auth:</strong> Accept the socket, require the first JSON frame within 5 seconds to be <code>{"type": "auth", "token": "..."}</code>, validate the JWT, or close with code <code>4001</code>.</li>
+<li><strong>Short-Lived Ticket (Recommended for Cross-Origin/Mobile):</strong> Client calls <code>POST /api/ws-ticket</code> (authenticated via normal <code>Authorization: Bearer</code> header), server stores a random <code>ticket</code> in Redis with <code>EX=30</code>, and client connects to <code>wss://api.example.com/ws?ticket=...</code>. The server atomically consumes (<code>GETDEL</code>) the ticket in Redis—so even if a URL appears in a proxy log, it is already dead.</li>
+<li><strong>Subprotocols (<code>Sec-WebSocket-Protocol</code>):</strong> Client passes <code>new WebSocket(url, ["bearer", jwt])</code> (avoid putting raw long-lived JWTs here if proxies log headers; prefer tickets).</li>
+</ol>
+</li>
+</ul>
+<h3 id="37-redis-pubsub-as-a-backplane--horizontal-scaling"><a class="header" href="#37-redis-pubsub-as-a-backplane--horizontal-scaling">3.7 Redis Pub/Sub as a Backplane &amp; Horizontal Scaling</a></h3>
+<ul>
+<li><strong>Analogy:</strong> Imagine 4 customer support agents (Uvicorn workers) sitting in separate soundproof booths. If Alice is on the phone with Agent 1 and Bob is on the phone with Agent 2, Agent 1 can’t just yell across the room. Instead, every agent listens to a <strong>shared intercom channel</strong> (Redis Pub/Sub). When Alice sends a message, Agent 1 announces it on the intercom, and Agent 2 hears it and tells Bob.</li>
+<li><strong>Exact Definition:</strong> Uvicorn runs multiple worker processes (<code>uvicorn main:app --workers 4</code>) to use multiple CPU cores. Each worker has its own memory, so <code>worker_1</code>’s <code>ConnectionManager</code> cannot see <code>worker_2</code>’s sockets. A <strong>Redis Pub/Sub backplane</strong> (<code>PUBLISH</code> / <code>PSUBSCRIBE</code>) broadcasts events across all workers in sub-millisecond time.</li>
+</ul>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> Redis Pub/Sub is <strong>fire-and-forget</strong>—if a Uvicorn worker briefly disconnects from Redis, messages published during that gap are not replayed. For chat history or guaranteed delivery, persist messages in Postgres or Redis Streams, and use Redis Pub/Sub purely for live fan-out.</p>
+</blockquote>
+<h3 id="38-sticky-sessions-socketio-long-polling-vs-pure-websockets"><a class="header" href="#38-sticky-sessions-socketio-long-polling-vs-pure-websockets">3.8 Sticky Sessions (Socket.IO Long-Polling vs. Pure WebSockets)</a></h3>
+<ul>
+<li><strong>Analogy:</strong> A <strong>pure WebSocket</strong> is one continuous phone call—once connected to Worker 2, you stay on Worker 2 until you hang up. <strong>HTTP long-polling</strong> (used by Socket.IO during its initial handshake before upgrading) is like sending <strong>3 separate postcards</strong> (<code>POST /socket.io/?sid=abc</code>, <code>GET /socket.io/?sid=abc</code>) to establish the session. If Postcard 1 goes to Worker 1 and Postcard 2 goes to Worker 2, Worker 2 says <em>“Who is <code>sid=abc</code>? Never heard of you!”</em> (<code>400 Bad Request</code>).</li>
+<li><strong>Exact Definition:</strong>
+<ul>
+<li><strong>Pure WebSockets:</strong> Do <strong>not</strong> require load-balancer sticky sessions because the TCP connection stays pinned to the same backend worker for its entire lifetime (as long as you use Redis Pub/Sub for cross-worker fan-out).</li>
+<li><strong>Socket.IO:</strong> Starts with HTTP long-polling by default, so a multi-worker or multi-server deployment <strong>must</strong> either enable sticky sessions (e.g., Nginx <code>ip_hash</code> or cookie affinity) <em>or</em> force <code>transports: ["websocket"]</code> on the client and configure <code>socketio.AsyncRedisManager</code>.</li>
+</ul>
+</li>
+</ul>
+<h3 id="39-heartbeats-pingpong-and-reconnection-exponential-backoff--jitter"><a class="header" href="#39-heartbeats-pingpong-and-reconnection-exponential-backoff--jitter">3.9 Heartbeats (<code>ping</code>/<code>pong</code>) and Reconnection (Exponential Backoff + Jitter)</a></h3>
+<ul>
+<li><strong>Analogy:</strong>
+<ul>
+<li><strong>Heartbeat:</strong> Saying <em>“You still there?”</em> / <em>“Yep, still here!”</em> every 20 seconds so neither side—nor a silent Wi-Fi router or Nginx proxy—hangs up thinking the line went dead.</li>
+<li><strong>Exponential Backoff + Jitter:</strong> If a concert hall’s power flickers and 10,000 people try to walk through the exit door at the exact same second, everyone gets crushed (<strong>thundering herd</strong>). Instead, wait 1s, then 2s, then 4s, plus a random delay (<strong>jitter</strong>) so clients reconnect smoothly in waves.</li>
+</ul>
+</li>
+<li><strong>Exact Definition:</strong>
+<ul>
+<li><strong>Heartbeats:</strong> Protocol-level WebSocket <code>ping</code>/<code>pong</code> frames (handled by Uvicorn <code>--ws-ping-interval 20 --ws-ping-timeout 20</code>) <em>plus</em> optional application-level <code>{"type": "ping"}</code> / <code>{"type": "pong"}</code> JSON heartbeats so JavaScript clients can detect half-open connections.</li>
+<li><strong>Reconnection:</strong> Client waits <code>delay = min(max_delay, base * 2^attempt) + random(0, jitter)</code> before reconnecting.</li>
+</ul>
+</li>
+</ul>
+<h3 id="310-presence-tracking-redis-sets--ttl-keys"><a class="header" href="#310-presence-tracking-redis-sets--ttl-keys">3.10 Presence Tracking (Redis Sets / TTL Keys)</a></h3>
+<ul>
+<li><strong>Analogy:</strong> An office whiteboard with magnetic name tags—and a rule that if you don’t tap your badge every 30 seconds, your tag automatically falls off so you don’t appear “Online” forever if your laptop battery dies.</li>
+<li><strong>Exact Definition:</strong> Track online users in Redis using either:
+<ul>
+<li><strong>TTL Keys per connection/user:</strong> <code>SET presence:user:{user_id} "1" EX 35</code> refreshed on every heartbeat/pong, plus <code>SADD room:{id}:online {user_id}</code> cleaned up on disconnect or expiry.</li>
+<li><strong>Redis Sets + Sorted Sets (<code>ZSET</code>):</strong> Store <code>ZADD presence:room:{id} &lt;unix_timestamp&gt; &lt;user_id&gt;</code> and prune stale users with <code>ZREMRANGEBYSCORE</code> where <code>score &lt; now - 35</code>.</li>
+</ul>
+</li>
+</ul>
+<h3 id="311-server-sent-events-sse-with-fastapi--sse-starlette"><a class="header" href="#311-server-sent-events-sse-with-fastapi--sse-starlette">3.11 Server-Sent Events (SSE with FastAPI + <code>sse-starlette</code>)</a></h3>
+<ul>
+<li><strong>Analogy:</strong> If a WebSocket is a two-way phone call, <strong>SSE</strong> is a <strong>one-way radio broadcast</strong> over plain HTTP. The server keeps an HTTP response open and streams <code>data: ...\n\n</code> events; the client only listens.</li>
+<li><strong>Exact Definition:</strong> A standard HTTP/1.1 or HTTP/2 protocol (<code>Content-Type: text/event-stream</code>) where the browser’s built-in <code>EventSource</code> API automatically reconnects and tracks <code>Last-Event-ID</code>. In FastAPI, <strong><code>sse-starlette</code></strong> provides <code>EventSourceResponse</code> with clean disconnect detection and ping keepalives—making it the #1 choice for LLM token streaming, live notifications, and dashboards where the client doesn’t need to push high-frequency messages back.</li>
+</ul>
+<h3 id="312-backpressure-in-real-time-streams"><a class="header" href="#312-backpressure-in-real-time-streams">3.12 Backpressure in Real-Time Streams</a></h3>
+<ul>
+<li><strong>Analogy:</strong> A firehose pouring water into a tiny funnel. If the server produces 1,000 stock ticks per second, and one user is on a slow 3G train connection that only reads 10 messages per second, buffering unread messages in RAM will eventually crash your entire FastAPI worker with an <strong>Out-Of-Memory (OOM)</strong> error.</li>
+<li><strong>Exact Definition:</strong> <strong>Backpressure</strong> occurs when a producer generates data faster than a consumer can drain it. In FastAPI, never <code>await websocket.send_json(...)</code> directly inside a broadcast loop (one slow client stalls everyone!). Instead, give each client a <strong>bounded <code>asyncio.Queue(maxsize=100)</code></strong> and a dedicated writer task: if the queue is full (<code>asyncio.QueueFull</code>), either drop stale non-critical updates (e.g., old price ticks) or disconnect the slow consumer cleanly (<code>code=1008</code> — <em>Policy Violation</em>).</li>
+</ul>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<h3 id="multi-worker-fastapi-websocket--redis-pubsub-backplane"><a class="header" href="#multi-worker-fastapi-websocket--redis-pubsub-backplane">Multi-Worker FastAPI WebSocket + Redis Pub/Sub Backplane</a></h3>
+<p>When you run <code>uvicorn app.main:app --workers 4</code>, the OS spawns 4 independent Python processes. Here is how a message sent by Alice (connected to Worker 1) reaches Bob (connected to Worker 2):</p>
+<pre><code class="language-mermaid">flowchart LR
+    Alice["Alice Browser (WS)"] --&gt;|1. send_json| W1["Uvicorn Worker 1"]
+    W1 --&gt;|2. PUBLISH room:42| Redis[("Redis Pub/Sub Backplane")]
+    Redis --&gt;|3. message on room:42| W1
+    Redis --&gt;|3. message on room:42| W2["Uvicorn Worker 2"]
+    W1 --&gt;|4. enqueue| Q1["Alice Queue (maxsize=100)"]
+    W2 --&gt;|4. enqueue| Q2["Bob Queue (maxsize=100)"]
+    Q2 --&gt;|5. writer task send_json| Bob["Bob Browser (WS)"]
+</code></pre>
+<p>Notice two critical design details in this architecture:</p>
+<ol>
+<li><strong>Decoupled Listener:</strong> Each Uvicorn worker runs a single background <code>asyncio</code> task during FastAPI’s <code>lifespan</code> that subscribes to Redis Pub/Sub (<code>room:*</code>).</li>
+<li><strong>Per-Client Bounded Queue:</strong> When Redis delivers a message to Worker 2, Worker 2 puts it into Bob’s <code>asyncio.Queue(maxsize=100)</code> using <code>put_nowait()</code>. A separate per-connection writer task drains Bob’s queue and calls <code>await ws.send_json(...)</code>. If Bob’s network freezes, only Bob’s queue fills up—Alice and other users never slow down.</li>
+</ol>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> Under the hood, Starlette’s <code>WebSocket</code> wraps the ASGI <code>receive</code> and <code>send</code> callables. Calling <code>await websocket.accept()</code> sends <code>{"type": "websocket.accept"}</code> to Uvicorn, which completes the HTTP 101 Switching Protocols response. Calling <code>await websocket.receive_json()</code> awaits <code>{"type": "websocket.receive", "text": ...}</code> from Uvicorn’s socket reader.</p>
+</blockquote>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-production-fastapi-websocket--redis-pubsub--ticket-auth--bounded-queue--acks"><a class="header" href="#example-1-production-fastapi-websocket--redis-pubsub--ticket-auth--bounded-queue--acks">Example 1: Production FastAPI WebSocket + Redis Pub/Sub + Ticket Auth + Bounded Queue + ACKs</a></h3>
+<p>This complete, runnable FastAPI module demonstrates:</p>
+<ol>
+<li><strong>Short-lived ticket auth</strong> (<code>POST /ws-ticket</code> -&gt; <code>GETDEL</code> on <code>/ws/{room_id}?ticket=...</code>).</li>
+<li><strong>Redis Pub/Sub backplane</strong> in FastAPI <code>lifespan</code> for multi-worker scaling.</li>
+<li><strong>Bounded <code>asyncio.Queue(maxsize=100)</code></strong> per client to prevent slow-consumer OOMs.</li>
+<li><strong>App-level ACKs</strong> and <strong>Presence tracking</strong> with Redis TTL/Sets.</li>
+</ol>
+<pre><code class="language-python">from __future__ import annotations
+
+import asyncio
+import json
+import secrets
+from contextlib import asynccontextmanager, suppress
+from typing import Annotated
+
+from fastapi import Depends, FastAPI, HTTPException, Query, WebSocket, WebSocketDisconnect, status
+import redis.asyncio as aioredis
+
+
+REDIS_URL = "redis://localhost:6379/0"
+
+
+class RoomBackplane:
+    """Manages local WebSocket queues and cross-worker Redis Pub/Sub fan-out."""
+
+    def __init__(self, redis_client: aioredis.Redis) -&gt; None:
+        self.redis = redis_client
+        # room_id -&gt; set of per-client bounded outbound queues
+        self.rooms: dict[str, set[asyncio.Queue[dict]]] = {}
+        self._listener_task: asyncio.Task[None] | None = None
+
+    async def start(self) -&gt; None:
+        self._listener_task = asyncio.create_task(self._redis_listener())
+
+    async def stop(self) -&gt; None:
+        if self._listener_task:
+            self._listener_task.cancel()
+            with suppress(asyncio.CancelledError):
+                await self._listener_task
+
+    async def _redis_listener(self) -&gt; None:
+        pubsub = self.redis.pubsub()
+        await pubsub.psubscribe("ws:room:*")
+        try:
+            async for raw_msg in pubsub.listen():
+                if raw_msg["type"] != "pmessage":
+                    continue
+                channel = raw_msg["channel"]
+                if isinstance(channel, bytes):
+                    channel = channel.decode("utf-8")
+                room_id = channel.removeprefix("ws:room:")
+                payload = json.loads(raw_msg["data"])
+                self._enqueue_local(room_id, payload)
+        finally:
+            await pubsub.punsubscribe("ws:room:*")
+            await pubsub.aclose()
+
+    def _enqueue_local(self, room_id: str, payload: dict) -&gt; None:
+        for queue in list(self.rooms.get(room_id, ())):
+            try:
+                queue.put_nowait(payload)
+            except asyncio.QueueFull:
+                # Backpressure: drop oldest message or signal disconnect
+                with suppress(asyncio.QueueEmpty):
+                    queue.get_nowait()
+                with suppress(asyncio.QueueFull):
+                    queue.put_nowait(payload)
+
+    def join(self, room_id: str, queue: asyncio.Queue[dict]) -&gt; None:
+        self.rooms.setdefault(room_id, set()).add(queue)
+
+    def leave(self, room_id: str, queue: asyncio.Queue[dict]) -&gt; None:
+        clients = self.rooms.get(room_id)
+        if not clients:
+            return
+        clients.discard(queue)
+        if not clients:
+            self.rooms.pop(room_id, None)
+
+    async def broadcast(self, room_id: str, payload: dict) -&gt; None:
+        await self.redis.publish(f"ws:room:{room_id}", json.dumps(payload))
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    redis_client = aioredis.from_url(REDIS_URL, decode_responses=True)
+    backplane = RoomBackplane(redis_client)
+    await backplane.start()
+    app.state.redis = redis_client
+    app.state.backplane = backplane
+    try:
+        yield
+    finally:
+        await backplane.stop()
+        await redis_client.aclose()
+
+
+app = FastAPI(title="FastAPI Real-Time Chat", lifespan=lifespan)
+
+
+def get_redis() -&gt; aioredis.Redis:
+    return app.state.redis
+
+
+def get_backplane() -&gt; RoomBackplane:
+    return app.state.backplane
+
+
+@app.post("/api/ws-ticket")
+async def create_ws_ticket(
+    user_id: str,
+    redis_client: Annotated[aioredis.Redis, Depends(get_redis)],
+) -&gt; dict[str, str]:
+    """Exchange normal HTTP auth for a single-use, 30-second WebSocket ticket."""
+    if not user_id.strip():
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid user_id")
+    ticket = secrets.token_urlsafe(24)
+    await redis_client.set(f"ws:ticket:{ticket}", user_id, ex=30)
+    return {"ticket": ticket}
+
+
+async def _writer_loop(websocket: WebSocket, queue: asyncio.Queue[dict]) -&gt; None:
+    while True:
+        payload = await queue.get()
+        await websocket.send_json(payload)
+
+
+@app.websocket("/ws/{room_id}")
+async def websocket_endpoint(
+    websocket: WebSocket,
+    room_id: str,
+    ticket: Annotated[str, Query(...)],
+    redis_client: Annotated[aioredis.Redis, Depends(get_redis)],
+    backplane: Annotated[RoomBackplane, Depends(get_backplane)],
+) -&gt; None:
+    # 1. Atomically verify and consume the one-time ticket
+    user_id = await redis_client.getdel(f"ws:ticket:{ticket}")
+    if not user_id:
+        await websocket.close(code=status.WS_1008_POLICY_VIOLATION, reason="Invalid or expired ticket")
+        return
+
+    await websocket.accept()
+
+    # 2. Track presence (TTL key + room set)
+    await redis_client.set(f"presence:user:{user_id}", "online", ex=35)
+    await redis_client.sadd(f"presence:room:{room_id}", user_id)
+
+    outbound_queue: asyncio.Queue[dict] = asyncio.Queue(maxsize=100)
+    backplane.join(room_id, outbound_queue)
+    writer_task = asyncio.create_task(_writer_loop(websocket, outbound_queue))
+
+    await backplane.broadcast(room_id, {"type": "presence", "user_id": user_id, "status": "joined"})
+
+    try:
+        while True:
+            data = await websocket.receive_json()
+            msg_type = data.get("type")
+
+            if msg_type == "ping":
+                # Refresh presence TTL on application heartbeat
+                await redis_client.expire(f"presence:user:{user_id}", 35)
+                try:
+                    outbound_queue.put_nowait({"type": "pong"})
+                except asyncio.QueueFull:
+                    pass  # Never block the receive loop if outbound buffer is full
+                continue
+
+            if msg_type == "chat":
+                msg_id = data.get("msg_id")
+                await backplane.broadcast(
+                    room_id,
+                    {"type": "chat", "user_id": user_id, "text": data.get("text", ""), "msg_id": msg_id},
+                )
+                # Send app-level ACK back to the sender
+                if msg_id:
+                    try:
+                        outbound_queue.put_nowait({"type": "ack", "msg_id": msg_id, "status": "delivered"})
+                    except asyncio.QueueFull:
+                        pass  # Never block the receive loop if outbound buffer is full
+    except WebSocketDisconnect:
+        pass
+    finally:
+        writer_task.cancel()
+        with suppress(asyncio.CancelledError):
+            await writer_task
+        backplane.leave(room_id, outbound_queue)
+        await redis_client.srem(f"presence:room:{room_id}", user_id)
+        await backplane.broadcast(room_id, {"type": "presence", "user_id": user_id, "status": "left"})
+</code></pre>
+<h3 id="example-2-socketio-mounted-on-fastapi-python-socketio--asyncredismanager"><a class="header" href="#example-2-socketio-mounted-on-fastapi-python-socketio--asyncredismanager">Example 2: Socket.IO Mounted on FastAPI (<code>python-socketio</code> + <code>AsyncRedisManager</code>)</a></h3>
+<p>Use <code>python-socketio</code> when you need built-in namespaces, rooms, callback ACKs, and automatic HTTP long-polling fallback.</p>
+<pre><code class="language-python">from fastapi import FastAPI
+import socketio
+
+
+# AsyncRedisManager keeps rooms/broadcasts synced across Uvicorn workers
+mgr = socketio.AsyncRedisManager("redis://localhost:6379/0")
+sio = socketio.AsyncServer(
+    async_mode="asgi",
+    client_manager=mgr,
+    cors_allowed_origins="*",
+)
+
+fastapi_app = FastAPI(title="FastAPI + Socket.IO")
+
+
+@fastapi_app.get("/healthz")
+async def healthz() -&gt; dict[str, str]:
+    return {"status": "ok"}
+
+
+@sio.event(namespace="/chat")
+async def connect(sid: str, environ: dict, auth: dict | None) -&gt; bool:
+    # auth dict comes from the Socket.IO client handshake: io("/chat", { auth: { token: "..." } })
+    token = (auth or {}).get("token")
+    if token != "secret-demo-token":
+        return False  # Rejects connection with ConnectionRefusedError
+    await sio.save_session(sid, {"user": "alice"}, namespace="/chat")
+    return True
+
+
+@sio.on("join_room", namespace="/chat")
+async def handle_join(sid: str, data: dict) -&gt; dict[str, str]:
+    room = data["room"]
+    await sio.enter_room(sid, room, namespace="/chat")
+    # Returning a dict automatically triggers the client's ACK callback!
+    return {"status": "joined", "room": room}
+
+
+@sio.on("send_message", namespace="/chat")
+async def handle_message(sid: str, data: dict) -&gt; dict[str, bool]:
+    session = await sio.get_session(sid, namespace="/chat")
+    await sio.emit(
+        "new_message",
+        {"user": session["user"], "text": data["text"]},
+        room=data["room"],
+        namespace="/chat",
+    )
+    return {"delivered": True}
+
+
+# Mount FastAPI inside Socket.IO's ASGIApp (run with: uvicorn app:socket_app --workers 4)
+socket_app = socketio.ASGIApp(sio, other_asgi_app=fastapi_app)
+</code></pre>
+<h3 id="example-3-server-sent-events-sse-with-fastapi--sse-starlette"><a class="header" href="#example-3-server-sent-events-sse-with-fastapi--sse-starlette">Example 3: Server-Sent Events (SSE) with FastAPI + <code>sse-starlette</code></a></h3>
+<p>Use SSE for one-way server-to-client streaming (e.g., AI token generation, live job progress). Notice <code>request.is_disconnected()</code> so you stop wasting CPU/GPU if the user closes their browser tab.</p>
+<pre><code class="language-python">import asyncio
+import json
+from collections.abc import AsyncIterator
+
+from fastapi import FastAPI, Request
+from sse_starlette.sse import EventSourceResponse
+
+
+app = FastAPI(title="FastAPI SSE Streaming")
+
+
+async def token_generator(request: Request, prompt: str) -&gt; AsyncIterator[dict[str, str]]:
+    tokens = ["FastAPI", "streams", "tokens", "over", "SSE", "cleanly!"]
+    for idx, token in enumerate(tokens, start=1):
+        if await request.is_disconnected():
+            # Client closed the tab; abort work immediately
+            break
+        yield {
+            "id": str(idx),
+            "event": "token",
+            "data": json.dumps({"token": token}),
+            "retry": "3000",  # Tell EventSource to wait 3s before reconnecting
+        }
+        await asyncio.sleep(0.25)
+
+    yield {"event": "done", "data": json.dumps({"finished": True})}
+
+
+@app.get("/api/stream")
+async def stream_tokens(request: Request, prompt: str = "hello") -&gt; EventSourceResponse:
+    return EventSourceResponse(token_generator(request, prompt), ping=15)
+</code></pre>
+<h3 id="example-4-client-side-reconnection-with-exponential-backoff--jitter"><a class="header" href="#example-4-client-side-reconnection-with-exponential-backoff--jitter">Example 4: Client-Side Reconnection with Exponential Backoff + Jitter</a></h3>
+<pre><code class="language-python">import asyncio
+import random
+
+
+async def connect_with_backoff(connect_fn, max_delay: float = 30.0) -&gt; None:
+    """Reconnect loop using exponential backoff + full jitter to avoid thundering herds."""
+    attempt = 0
+    while True:
+        try:
+            await connect_fn()
+            attempt = 0  # Reset after a clean session
+        except Exception as exc:
+            base_delay = min(max_delay, 1.0 * (2 ** attempt))
+            jitter = random.uniform(0, base_delay * 0.5)
+            sleep_for = base_delay + jitter
+            print(f"Disconnected ({exc}); reconnecting in {sleep_for:.2f}s...")
+            await asyncio.sleep(sleep_for)
+            attempt += 1
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Storing WebSockets only in a Python <code>dict</code> and running <code>--workers 4</code>:</strong> Half your users connect to Worker 1 and the other half to Worker 2, so broadcasts silently miss half the room. Always back multi-worker WebSockets with Redis Pub/Sub.</li>
+<li><strong>Broadcasting with <code>await ws.send_json(...)</code> inside a <code>for ws in room:</code> loop:</strong> One user on a slow connection stalls the loop for every other user in the room—and if one socket is dead, <code>RuntimeError</code> aborts the loop for everyone else. Use per-client bounded <code>asyncio.Queue</code>s and writer tasks.</li>
+<li><strong>Putting long-lived JWTs in <code>?token=...</code> query strings:</strong> Query parameters are routinely logged in plain text by Nginx, AWS ALB, and browser history. Use short-lived single-use tickets (<code>GETDEL</code> in Redis) or <code>HttpOnly</code> cookies instead.</li>
+<li><strong>Forgetting sticky sessions with Socket.IO:</strong> Socket.IO starts with HTTP long-polling; without sticky sessions (or forcing <code>transports: ["websocket"]</code>), load-balanced requests hit different workers and fail with <code>400 Session ID unknown</code>.</li>
+<li><strong>Reconnecting immediately (<code>while True: connect()</code>) on disconnect:</strong> If your server restarts, 10,000 clients hammering <code>/ws</code> at the exact same millisecond will DDoS your own API. Always use exponential backoff + jitter.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Use Case</th><th style="text-align: left">Best Tool in FastAPI</th><th style="text-align: left">Why</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Chat, multiplayer games, live collaboration</strong></td><td style="text-align: left">FastAPI <code>@app.websocket</code> + Redis Pub/Sub</td><td style="text-align: left">Low-latency two-way binary/JSON frames, full control over backpressure.</td></tr>
+<tr><td style="text-align: left"><strong>Legacy browsers / corporate firewalls / rooms+ACKs out of the box</strong></td><td style="text-align: left"><code>python-socketio</code> (<code>ASGIApp</code>) + <code>AsyncRedisManager</code></td><td style="text-align: left">Automatic long-polling fallback, built-in namespaces, rooms, and callbacks.</td></tr>
+<tr><td style="text-align: left"><strong>AI/LLM token streaming, live notifications, job progress</strong></td><td style="text-align: left"><code>sse-starlette</code> (<code>EventSourceResponse</code>)</td><td style="text-align: left">Standard HTTP, works with CDN/HTTP/2, automatic browser <code>EventSource</code> reconnect + <code>Last-Event-ID</code>.</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept</th><th style="text-align: left">FastAPI Implementation</th><th style="text-align: left">Key Takeaway</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Native WebSocket</strong></td><td style="text-align: left"><code>@app.websocket("/ws")</code> + <code>WebSocket</code></td><td style="text-align: left">Full-duplex, zero extra framework needed (replaces Django Channels).</td></tr>
+<tr><td style="text-align: left"><strong>Socket.IO</strong></td><td style="text-align: left"><code>socketio.AsyncServer(async_mode="asgi")</code> + <code>ASGIApp</code></td><td style="text-align: left">Needs Socket.IO client; use sticky sessions if HTTP polling is enabled.</td></tr>
+<tr><td style="text-align: left"><strong>Multi-worker scaling</strong></td><td style="text-align: left"><code>redis.asyncio</code> Pub/Sub (<code>PUBLISH</code> / <code>PSUBSCRIBE</code>)</td><td style="text-align: left">Syncs events across Uvicorn workers; pure WS doesn’t need sticky sessions.</td></tr>
+<tr><td style="text-align: left"><strong>Socket Auth</strong></td><td style="text-align: left"><code>POST /ws-ticket</code> (<code>GETDEL</code> in Redis) or <code>HttpOnly</code> cookie</td><td style="text-align: left">Browser <code>WebSocket</code> API cannot set custom <code>Authorization</code> headers.</td></tr>
+<tr><td style="text-align: left"><strong>Backpressure</strong></td><td style="text-align: left"><code>asyncio.Queue(maxsize=100)</code> + writer task</td><td style="text-align: left">Never let one slow consumer OOM or stall the whole worker.</td></tr>
+<tr><td style="text-align: left"><strong>Heartbeats</strong></td><td style="text-align: left">Uvicorn <code>--ws-ping-interval 20</code> + app <code>ping</code>/<code>pong</code></td><td style="text-align: left">Detects silent half-open TCP drops and refreshes presence TTLs.</td></tr>
+<tr><td style="text-align: left"><strong>SSE</strong></td><td style="text-align: left"><code>sse-starlette</code> <code>EventSourceResponse</code></td><td style="text-align: left">One-way HTTP streaming; check <code>await request.is_disconnected()</code>.</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Ticket Auth + Presence API:</strong> Extend Example 1 with a <code>GET /api/rooms/{room_id}/online</code> endpoint that reads <code>SMEMBERS presence:room:{room_id}</code>, cross-checks each user’s <code>presence:user:{user_id}</code> TTL key, and prunes any stale users.</li>
+<li><strong>Slow-Consumer Disconnect:</strong> Modify <code>_enqueue_local</code> in Example 1 so that instead of dropping old messages when <code>asyncio.QueueFull</code> occurs, it tracks a counter and closes the slow client’s WebSocket with code <code>1008</code> (“Slow consumer”).</li>
+<li><strong>SSE + Redis Pub/Sub:</strong> Build a <code>GET /api/notifications/stream</code> SSE endpoint using <code>sse-starlette</code> that subscribes to <code>notifications:{user_id}</code> in Redis Pub/Sub and streams events until <code>await request.is_disconnected()</code> becomes <code>True</code>.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<ul>
+<li><input disabled="" type="checkbox"> Can I explain how FastAPI + Uvicorn + Redis Pub/Sub replaces Django Channels without a separate adapter layer?</li>
+<li><input disabled="" type="checkbox"> Do I know the difference between native WebSockets (<code>@app.websocket</code>) and <code>python-socketio</code> (<code>ASGIApp</code>), and why Socket.IO long-polling needs sticky sessions while pure WebSockets don’t?</li>
+<li><input disabled="" type="checkbox"> Can I implement short-lived single-use ticket authentication (<code>GETDEL</code>) for WebSockets?</li>
+<li><input disabled="" type="checkbox"> Can I design a multi-worker Redis Pub/Sub backplane with per-client bounded <code>asyncio.Queue</code>s to handle backpressure safely?</li>
+<li><input disabled="" type="checkbox"> Can I explain why exponential backoff + jitter prevents thundering herds during server restarts?</li>
+<li><input disabled="" type="checkbox"> Do I know when to choose SSE (<code>sse-starlette</code>) over WebSockets?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch05-messaging-systems.html">Chapter 5: Messaging Systems →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-11-advanced-backend-production/ch03-background-jobs-with-celery-and-friends.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-11-advanced-backend-production/ch05-messaging-systems.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-11-advanced-backend-production/ch03-background-jobs-with-celery-and-friends.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-11-advanced-backend-production/ch05-messaging-systems.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

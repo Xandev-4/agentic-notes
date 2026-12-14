@@ -1,0 +1,741 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 6: REST API Design - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-6-rest-api-design"><a class="header" href="#chapter-6-rest-api-design">Chapter 6: REST API Design</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch05-https-and-tls.html">← Chapter 5: HTTPS and TLS</a> | <a href="./README.html">Phase 7 Home</a> | <a href="./ch07-authentication-and-authorization.html">Chapter 7: Authentication and Authorization →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Knowing how HTTP and HTTPS carry bytes safely is only half the battle. When you build a Python backend (with FastAPI, Django, or Flask), you have to decide <em>what URLs to expose</em>, <em>which HTTP methods to use</em>, <em>how to return 100,000 rows without crashing</em>, <em>how to report errors cleanly</em>, and <em>how to change your API without breaking existing mobile apps</em>.</p>
+<p>Think of an <strong>API</strong> like a <strong>restaurant menu and order counter</strong>:</p>
+<ul>
+<li>You don’t walk into the kitchen and touch the stove or the fridge (the database).</li>
+<li>Instead, the menu lists <strong>exactly what you can ask for</strong>, what options you can pass (“no onions”, “size large”), and what kind of plate—or error message (“sorry, sold out”)—comes back.</li>
+</ul>
+<p><strong>REST</strong> (<strong>Representational State Transfer</strong>) is the most popular architectural style for designing HTTP APIs so they feel predictable, scalable, and intuitive to every developer.</p>
+<p>By the end of this chapter, you will know how to design clean RESTful resources, handle idempotency safely, choose between offset and cursor pagination, implement filtering/sorting/versioning, format errors with <strong>RFC 9457 Problem Details</strong>, read <strong>OpenAPI</strong> specs, and understand when teams reach for <strong>GraphQL</strong> or <strong>gRPC</strong>.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, you should be comfortable with:</p>
+<ul>
+<li>HTTP methods, status codes, headers, and JSON from <a href="./ch04-http-protocol.html">Chapter 4</a>.</li>
+<li>HTTPS basics from <a href="./ch05-https-and-tls.html">Chapter 5</a>.</li>
+<li>Python type hints, dictionaries, <code>dataclasses</code>, and <code>json</code>.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-what-is-an-api"><a class="header" href="#31-what-is-an-api">3.1 What Is an API?</a></h3>
+<ul>
+<li><strong>Plain-English Idea:</strong> An <strong>API</strong> (<strong>Application Programming Interface</strong>) is a documented contract between two pieces of software: <em>“Send me a request shaped like X, and I promise to return a response shaped like Y.”</em></li>
+<li><strong>Technical Definition:</strong> In software engineering, an API can be a local library interface (like Python’s <code>json.loads()</code>), an OS interface (like POSIX sockets), or a <strong>Web API</strong> exposed over HTTP/HTTPS where clients (web browsers, mobile apps, other microservices) exchange structured data such as JSON.</li>
+</ul>
+<h3 id="32-rest-principles"><a class="header" href="#32-rest-principles">3.2 REST Principles</a></h3>
+<p><strong>REST</strong> (defined by Roy Fielding in 2000) is an architectural style built around <strong>6 constraints</strong>:</p>
+<ol>
+<li><strong>Client–Server Separation:</strong> The UI (React/iOS) and data storage (Python/Postgres) evolve independently as long as the API contract holds.</li>
+<li><strong>Statelessness:</strong> The server stores <strong>zero client session state</strong> in memory between requests. Every HTTP request must carry all context needed to process it (e.g., an auth token and resource ID).</li>
+<li><strong>Cacheability:</strong> Responses must declare whether they can be cached (<code>Cache-Control</code>, <code>ETag</code>) so browsers and CDNs can serve repeated reads without hitting your database.</li>
+<li><strong>Uniform Interface:</strong> Every resource follows the same predictable rules: clear URLs, standard HTTP methods, standard media types (<code>application/json</code>), and optionally hypermedia links (<strong>HATEOAS</strong> — <em>Hypermedia as the Engine of Application State</em>, returning links to next actions inside responses):
+<pre><code class="language-json">{"id": 42, "status": "pending",
+ "_links": {"self": "/orders/42", "cancel": "/orders/42/cancel"}}
+</code></pre>
+</li>
+<li><strong>Layered System:</strong> A client cannot tell (and doesn’t need to care) if it is talking directly to your Python app or through a CDN, load balancer, and API gateway.</li>
+<li><strong>Code on Demand (Optional):</strong> Servers may optionally send executable code (like JavaScript) to extend client functionality.</li>
+</ol>
+<h3 id="33-resources-and-endpoints-nouns-not-verbs"><a class="header" href="#33-resources-and-endpoints-nouns-not-verbs">3.3 Resources and Endpoints (Nouns, Not Verbs!)</a></h3>
+<ul>
+<li><strong>Plain-English Idea:</strong> Treat your API URLs like <strong>folders of things (nouns)</strong>, and let the <strong>HTTP method</strong> supply the <strong>action (verb)</strong>.</li>
+<li><strong>Best Practices:</strong>
+<ul>
+<li><strong>Use plural nouns:</strong> <code>/users</code>, <code>/orders</code>, <code>/invoices</code> (not <code>/getUsers</code> or <code>/createOrder</code>).</li>
+<li><strong>Address specific items by ID:</strong> <code>/users/42</code>, <code>/orders/991</code>.</li>
+<li><strong>Keep nesting shallow (max 2 levels):</strong> <code>/users/42/orders</code> is clear; <code>/orgs/1/teams/2/users/42/orders/99/items</code> is brittle—prefer <code>/orders/99/items</code> or <code>/items?order_id=99</code>.</li>
+<li><strong>Use lowercase kebab-case:</strong> <code>/order-items</code> rather than <code>/orderItems</code> or <code>/order_items</code>.</li>
+</ul>
+</li>
+</ul>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Bad (RPC-Style Verbs)</th><th style="text-align: left">Good (RESTful Nouns + HTTP Methods)</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>GET /getAllUsers</code></td><td style="text-align: left"><code>GET /users</code></td></tr>
+<tr><td style="text-align: left"><code>POST /createNewUser</code></td><td style="text-align: left"><code>POST /users</code></td></tr>
+<tr><td style="text-align: left"><code>POST /updateUser?id=42</code></td><td style="text-align: left"><code>PATCH /users/42</code> (or <code>PUT /users/42</code>)</td></tr>
+<tr><td style="text-align: left"><code>GET /deleteUser/42</code></td><td style="text-align: left"><code>DELETE /users/42</code></td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="34-http-methods-in-rest"><a class="header" href="#34-http-methods-in-rest">3.4 HTTP Methods in REST</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Method</th><th style="text-align: left">CRUD Action</th><th style="text-align: left">Request Body?</th><th style="text-align: left">Typical Success Status</th><th style="text-align: left">Safe?</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong><code>GET</code></strong></td><td style="text-align: left">Read collection or single item</td><td style="text-align: left">No</td><td style="text-align: left"><code>200 OK</code></td><td style="text-align: left"><strong>Yes</strong> (read-only)</td></tr>
+<tr><td style="text-align: left"><strong><code>POST</code></strong></td><td style="text-align: left">Create a new resource (server assigns ID)</td><td style="text-align: left">Yes</td><td style="text-align: left"><code>201 Created</code> (+ <code>Location</code> header)</td><td style="text-align: left">No</td></tr>
+<tr><td style="text-align: left"><strong><code>PUT</code></strong></td><td style="text-align: left">Full replacement of a resource at known URI</td><td style="text-align: left">Yes (full object)</td><td style="text-align: left"><code>200 OK</code> or <code>204 No Content</code></td><td style="text-align: left">No</td></tr>
+<tr><td style="text-align: left"><strong><code>PATCH</code></strong></td><td style="text-align: left">Partial update of specific fields</td><td style="text-align: left">Yes (changed fields)</td><td style="text-align: left"><code>200 OK</code></td><td style="text-align: left">No</td></tr>
+<tr><td style="text-align: left"><strong><code>DELETE</code></strong></td><td style="text-align: left">Remove a resource</td><td style="text-align: left">Usually No</td><td style="text-align: left"><code>204 No Content</code> or <code>200 OK</code></td><td style="text-align: left">No</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="35-idempotency"><a class="header" href="#35-idempotency">3.5 Idempotency</a></h3>
+<ul>
+<li><strong>Plain-English Idea:</strong>
+<ul>
+<li>Pressing an <strong>elevator “Up” button</strong> 5 times still calls the elevator once—repeating it has the exact same effect as doing it once. That is <strong>idempotent</strong>.</li>
+<li>Clicking <strong>“Charge my card $50”</strong> 5 times charges you $250! That is <strong>not idempotent</strong>.</li>
+</ul>
+</li>
+<li><strong>Technical Definition (RFC 9110):</strong> An HTTP method is <strong>idempotent</strong> if making the exact same request 1 time or $N$ times leaves the server in the <strong>same state</strong> (assuming no other requests interfere).
+<ul>
+<li><strong>Idempotent:</strong> <code>GET</code>, <code>HEAD</code>, <code>OPTIONS</code>, <code>PUT</code>, <code>DELETE</code>.
+<ul>
+<li><em>Why <code>DELETE</code> is idempotent:</em> Deleting user <code>42</code> once removes user <code>42</code>. Calling <code>DELETE /users/42</code> again leaves user <code>42</code> still deleted (even if the second response is <code>404 Not Found</code>, the server state didn’t change again).</li>
+</ul>
+</li>
+<li><strong>Not Idempotent:</strong> <code>POST</code> (creates a new row each time) and <code>PATCH</code> (e.g., <code>{"increment_views": 1}</code> is not idempotent, though simple field sets can be).</li>
+</ul>
+</li>
+<li><strong>Idempotency Keys for Safe Retries:</strong> Mobile networks drop packets! If a client times out waiting for <code>POST /payments</code>, how can it retry safely without double-charging? The client generates a unique UUID header: <code>Idempotency-Key: 9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d</code>. The server stores the result of the first request under that key in Redis/Postgres and replays the exact same response on retries.</li>
+</ul>
+<h3 id="36-pagination-offset-vs-cursor"><a class="header" href="#36-pagination-offset-vs-cursor">3.6 Pagination: Offset vs. Cursor</a></h3>
+<p>Never return an unbounded list (<code>SELECT * FROM orders</code>) from an API—it will time out and crash your server. Always paginate!</p>
+<ul>
+<li><strong>1. Offset Pagination (<code>?limit=20&amp;offset=40</code> or <code>?page=3&amp;per_page=20</code>):</strong>
+<ul>
+<li><em>How it works:</em> Runs <code>SELECT * FROM posts ORDER BY id LIMIT 20 OFFSET 40</code>.</li>
+<li><em>Pros:</em> Easy to implement; supports jumping directly to “Page 5”.</li>
+<li><em>Cons:</em>
+<ol>
+<li><strong>Slow at deep pages:</strong> <code>OFFSET 100000</code> forces the database to scan and throw away 100,000 rows first.</li>
+<li><strong>Row drift / duplicates:</strong> If a new post is inserted at the top while a user moves from Page 1 to Page 2, items shift down and the user sees duplicates!</li>
+</ol>
+</li>
+</ul>
+</li>
+<li><strong>2. Cursor (Keyset) Pagination (<code>?limit=20&amp;cursor=eyJpZCI6MTAwfQ==</code>):</strong>
+<ul>
+<li><em>How it works:</em> The server returns an opaque <code>next_cursor</code> encoding the last seen sort key (e.g., <code>id=100</code>). The next request runs <code>SELECT * FROM posts WHERE id &gt; 100 ORDER BY id LIMIT 20</code>.</li>
+<li><em>Pros:</em> <strong>Constant $O(1)$ index speed</strong> even at row 10,000,000, and <strong>zero duplicates/skips</strong> on live feeds.</li>
+<li><em>Cons:</em> Cannot jump straight to arbitrary “Page 47”. Best for infinite scroll, activity feeds, and large datasets.</li>
+</ul>
+</li>
+</ul>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph Offset["Offset Pagination (LIMIT 2 OFFSET 2)"]
+        O1["Scan &amp; discard rows 1..2"] --&gt; O2["Return rows 3..4"]
+        O2 --&gt; O3["Deep offset = slow scan + drift"]
+    end
+
+    subgraph Cursor["Cursor Pagination (WHERE id &gt; 2 LIMIT 2)"]
+        C1["Index jump directly to id &gt; 2"] --&gt; C2["Return rows 3..4 + next_cursor"]
+        C2 --&gt; C3["Fast at any depth + no drift"]
+    end
+</code></pre>
+<h3 id="37-filtering-and-sorting"><a class="header" href="#37-filtering-and-sorting">3.7 Filtering and Sorting</a></h3>
+<ul>
+<li><strong>Plain-English Idea:</strong> Let clients narrow down and order collections using clean <strong>query parameters</strong> rather than inventing new endpoints.</li>
+<li><strong>Common Conventions:</strong>
+<ul>
+<li><strong>Filtering:</strong> <code>GET /orders?status=paid&amp;customer_id=42</code> or range filters like <code>GET /orders?created_after=2026-01-01&amp;min_total=50</code>.</li>
+<li><strong>Sorting:</strong> <code>GET /users?sort=-created_at,name</code> (convention: <code>-</code> prefix means descending <code>DESC</code>, no prefix means ascending <code>ASC</code>), or <code>GET /users?sort_by=created_at&amp;order=desc</code>.</li>
+<li><strong>Security Rule:</strong> Always <strong>whitelist</strong> allowed filter and sort column names in Python (e.g., <code>ALLOWED_SORTS = {"created_at", "name"}</code>) so users cannot inject SQL or sort by unindexed columns and lock up your database.</li>
+</ul>
+</li>
+</ul>
+<h3 id="38-versioning"><a class="header" href="#38-versioning">3.8 Versioning</a></h3>
+<p>APIs evolve, and you cannot force every mobile user to update their app overnight.</p>
+<ul>
+<li><strong>Additive changes (non-breaking):</strong> Adding a new optional JSON field (<code>"nickname": null</code>) or a new endpoint does <strong>not</strong> require a new version—clients should ignore unknown fields.</li>
+<li><strong>Breaking changes:</strong> Renaming/removing a field, changing a type (<code>"123"</code> → <code>123</code>), or changing error formats <strong>requires versioning</strong>:
+<ol>
+<li><strong>URI Path Versioning (<code>/v1/users</code>, <code>/v2/users</code>):</strong> Most popular (Stripe, GitHub, FastAPI apps). Explicit, easy to read in logs, easy to route and cache.</li>
+<li><strong>Header Versioning (<code>Accept: application/vnd.myapi.v2+json</code> or <code>API-Version: 2026-01-01</code>):</strong> Keeps URLs clean, used by GitHub/Stripe date-based versions, slightly harder to test in a browser bar.</li>
+<li><strong>Query Parameter (<code>?version=2</code>):</strong> Simple, though less common in strict REST.</li>
+</ol>
+</li>
+<li><strong>Sunsetting:</strong> Announce retirements with standard HTTP <code>Deprecation</code> and <code>Sunset</code> response headers before turning off <code>/v1/</code>.</li>
+</ul>
+<h3 id="39-error-response-design-rfc-9457-problem-details"><a class="header" href="#39-error-response-design-rfc-9457-problem-details">3.9 Error Response Design (RFC 9457 Problem Details)</a></h3>
+<ul>
+<li><strong>Plain-English Idea:</strong> Instead of every endpoint inventing a different error shape (<code>{"error": "bad"}</code>, <code>{"msg": "fail"}</code>, <code>{"detail": "..."}</code>), use one universal JSON envelope.</li>
+<li><strong>Technical Definition (RFC 9457, obsoleting RFC 7807):</strong> <strong>Problem Details for HTTP APIs</strong> uses <code>Content-Type: application/problem+json</code> and 5 standard fields (plus custom extensions like <code>errors</code>):</li>
+</ul>
+<pre><code class="language-json">{
+  "type": "https://api.example.com/errors/validation-error",
+  "title": "Your request parameters didn't validate.",
+  "status": 422,
+  "detail": "One or more fields failed validation.",
+  "instance": "/orders/991",
+  "errors": [
+    {"field": "quantity", "reason": "must be greater than 0"}
+  ]
+}
+</code></pre>
+<h3 id="310-openapi-introduction"><a class="header" href="#310-openapi-introduction">3.10 OpenAPI Introduction</a></h3>
+<ul>
+<li><strong>Plain-English Idea:</strong> <strong>OpenAPI</strong> (formerly Swagger) is the <strong>machine-readable blueprint</strong> for your REST API.</li>
+<li><strong>Technical Definition:</strong> An OpenAPI 3.1 document (YAML or JSON) formally describes every endpoint, HTTP method, query parameter, JSON request/response schema, status code, and authentication method.</li>
+<li><strong>Why it matters:</strong> From one OpenAPI file, tools can auto-generate <strong>interactive docs</strong> (Swagger UI / Redoc), <strong>client SDKs</strong> (TypeScript, Python, Go), and <strong>automated contract tests</strong>. Modern Python frameworks like <strong>FastAPI</strong> generate OpenAPI 3.1 automatically from your Python type hints and Pydantic models!</li>
+</ul>
+<pre><code class="language-yaml">openapi: 3.1.0
+info:
+  title: Orders API
+  version: 1.0.0
+paths:
+  /v1/orders/{order_id}:
+    get:
+      summary: Get an order by ID
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Order found
+        "404":
+          description: Problem Details (RFC 9457)
+</code></pre>
+<h3 id="311-graphql-and-grpc-awareness"><a class="header" href="#311-graphql-and-grpc-awareness">3.11 GraphQL and gRPC (Awareness)</a></h3>
+<p>REST over JSON is the default for public web APIs, but two major alternatives solve specific pain points:</p>
+<ul>
+<li><strong>GraphQL:</strong>
+<ul>
+<li><em>What it is:</em> A query language with a <strong>single endpoint</strong> (<code>POST /graphql</code>) where the client specifies the exact nested fields it wants.</li>
+<li><em>Strengths:</em> Eliminates <strong>over-fetching</strong> (getting 30 fields when you need 2) and <strong>under-fetching</strong> (making 5 REST calls for a user’s profile, posts, and followers).</li>
+<li><em>Trade-offs:</em> Standard HTTP URL caching doesn’t work out of the box; complex nested queries can cause database <strong>N+1</strong> performance issues (1 query for a list + N extra queries for each item) if not guarded.</li>
+</ul>
+</li>
+<li><strong>gRPC:</strong>
+<ul>
+<li><em>What it is:</em> A high-performance Remote Procedure Call (RPC) framework by Google using <strong>HTTP/2</strong> and <strong>Protocol Buffers (Protobuf)</strong> binary serialization.</li>
+<li><em>Strengths:</em> 5x–10x smaller/faster payloads than JSON, strict <code>.proto</code> contracts, built-in bidirectional streaming.</li>
+<li><em>Trade-offs:</em> Binary payloads aren’t human-readable in <code>curl</code>/DevTools, and browsers cannot call raw gRPC directly without a proxy (gRPC-Web).</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): REST vs. GraphQL vs. gRPC</strong></p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Dimension</th><th style="text-align: left">REST (HTTP + JSON)</th><th style="text-align: left">GraphQL</th><th style="text-align: left">gRPC (HTTP/2 + Protobuf)</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Endpoints</strong></td><td style="text-align: left">Many resource URLs (<code>/users/1</code>)</td><td style="text-align: left">Single (<code>POST /graphql</code>)</td><td style="text-align: left">Service methods (<code>UserService.GetUser</code>)</td></tr>
+<tr><td style="text-align: left"><strong>Payload</strong></td><td style="text-align: left">Human-readable JSON</td><td style="text-align: left">JSON (client-selected shape)</td><td style="text-align: left">Compact binary Protobuf</td></tr>
+<tr><td style="text-align: left"><strong>HTTP Caching</strong></td><td style="text-align: left">Built-in (<code>GET</code>, <code>ETag</code>)</td><td style="text-align: left">Manual / normalized client cache</td><td style="text-align: left">Not standard</td></tr>
+<tr><td style="text-align: left"><strong>Best For</strong></td><td style="text-align: left">Public APIs, CRUD, web backends</td><td style="text-align: left">Complex UIs, mobile BFFs (Backend for Frontend)</td><td style="text-align: left">Internal microservices, low latency</td></tr>
+</tbody>
+</table>
+</div>
+</blockquote>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>When a client calls <code>GET /v1/orders?status=paid&amp;limit=2&amp;cursor=eyJpZCI6MTB9</code>:</p>
+<ol>
+<li><strong>Routing:</strong> Your web framework (e.g., FastAPI/Starlette) matches <code>/v1/orders</code> + <code>GET</code> to the <code>list_orders</code> handler.</li>
+<li><strong>Validation &amp; Whitelisting:</strong> Query params are validated (<code>limit</code> clamped between <code>1</code> and <code>100</code>, <code>status</code> checked against an enum, <code>cursor</code> base64-decoded safely).</li>
+<li><strong>Keyset Query:</strong> The backend queries <code>WHERE status = 'paid' AND id &gt; 10 ORDER BY id ASC LIMIT 3</code> (fetching <code>limit + 1</code> rows—a classic trick to know if a next page exists without running a slow <code>COUNT(*)</code>!).</li>
+<li><strong>Envelope Response:</strong> It returns <code>200 OK</code> with <code>items</code> (2 rows), <code>next_cursor</code> (encoded <code>id</code> of row 2, or <code>null</code> if fewer than 3 rows came back), and <code>Cache-Control</code> headers.</li>
+<li><strong>Error Path:</strong> If <code>cursor</code> is malformed, the handler returns <code>400 Bad Request</code> with <code>Content-Type: application/problem+json</code> following <strong>RFC 9457</strong>.</li>
+</ol>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-cursor-pagination--filtering--whitelisted-sorting-pure-python"><a class="header" href="#example-1-cursor-pagination--filtering--whitelisted-sorting-pure-python">Example 1: Cursor Pagination + Filtering + Whitelisted Sorting (Pure Python)</a></h3>
+<p>This standalone Python example demonstrates keyset/cursor pagination, safe sort whitelisting, and the <code>limit + 1</code> trick for <code>has_more</code>.</p>
+<pre><code class="language-python">import base64
+import json
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Order:
+    id: int
+    status: str
+    total_cents: int
+    created_at: str
+
+
+ORDERS_DB = [
+    Order(1, "paid", 1500, "2026-01-01"),
+    Order(2, "pending", 2200, "2026-01-02"),
+    Order(3, "paid", 3400, "2026-01-03"),
+    Order(4, "paid", 900, "2026-01-04"),
+    Order(5, "paid", 4100, "2026-01-05"),
+]
+
+ALLOWED_SORTS = {
+    "created_at": (lambda o: (o.created_at, o.id), False),
+    "-created_at": (lambda o: (o.created_at, o.id), True),
+    "total_cents": (lambda o: (o.total_cents, o.id), False),
+    "-total_cents": (lambda o: (o.total_cents, o.id), True),
+}
+
+
+def encode_cursor(last_id: int) -&gt; str:
+    payload = json.dumps({"last_id": last_id}).encode("utf-8")
+    return base64.urlsafe_b64encode(payload).decode("ascii")
+
+
+def decode_cursor(cursor: str) -&gt; int:
+    raw = base64.urlsafe_b64decode(cursor.encode("ascii"))
+    return int(json.loads(raw)["last_id"])
+
+
+def list_orders(
+    status: str | None = None,
+    sort: str = "-created_at",
+    cursor: str | None = None,
+    limit: int = 2,
+) -&gt; dict:
+    if sort not in ALLOWED_SORTS:
+        raise ValueError(f"Invalid sort field: {sort!r}")
+    limit = max(1, min(limit, 100))  # Clamp page size
+    last_id = decode_cursor(cursor) if cursor else None
+
+    key_fn, reverse = ALLOWED_SORTS[sort]
+    filtered = [o for o in ORDERS_DB if status is None or o.status == status]
+    ordered = sorted(filtered, key=key_fn, reverse=reverse)
+
+    if last_id is not None:
+        ids = [o.id for o in ordered]
+        if last_id in ids:
+            ordered = ordered[ids.index(last_id) + 1 :]
+
+    # Fetch limit + 1 to detect whether another page exists without COUNT(*)
+    page = ordered[:limit]
+    has_more = len(ordered) &gt; limit
+    next_cursor = encode_cursor(page[-1].id) if has_more and page else None
+
+    return {
+        "items": [
+            {
+                "id": o.id,
+                "status": o.status,
+                "total_cents": o.total_cents,
+                "created_at": o.created_at,
+            }
+            for o in page
+        ],
+        "next_cursor": next_cursor,
+    }
+
+
+if __name__ == "__main__":
+    p1 = list_orders(status="paid", sort="-created_at", limit=2)
+    print("Page 1:", p1)
+    p2 = list_orders(status="paid", sort="-created_at", cursor=p1["next_cursor"], limit=2)
+    print("Page 2:", p2)
+</code></pre>
+<h3 id="example-2-idempotency-key-store-for-safe-post-retries"><a class="header" href="#example-2-idempotency-key-store-for-safe-post-retries">Example 2: Idempotency Key Store for Safe <code>POST</code> Retries</a></h3>
+<p>This shows how a backend prevents duplicate charges when a client retries a timed-out <code>POST /payments</code> request.</p>
+<pre><code class="language-python">from dataclasses import dataclass
+
+
+@dataclass
+class CachedResponse:
+    status_code: int
+    body: dict
+
+
+IDEMPOTENCY_STORE: dict[str, CachedResponse] = {}
+
+
+def create_payment(idempotency_key: str, amount_cents: int) -&gt; tuple[int, dict]:
+    if idempotency_key in IDEMPOTENCY_STORE:
+        cached = IDEMPOTENCY_STORE[idempotency_key]
+        return cached.status_code, {**cached.body, "replayed": True}
+
+    # Simulate charging once and persisting the result under the key
+    result = {"payment_id": f"pay_{len(IDEMPOTENCY_STORE) + 1}", "amount_cents": amount_cents}
+    IDEMPOTENCY_STORE[idempotency_key] = CachedResponse(201, result)
+    return 201, {**result, "replayed": False}
+
+
+if __name__ == "__main__":
+    key = "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d"
+    print("First call:", create_payment(key, 5000))
+    print("Retry call:", create_payment(key, 5000))
+</code></pre>
+<h3 id="example-3-building-an-rfc-9457-problem-details-error-helper"><a class="header" href="#example-3-building-an-rfc-9457-problem-details-error-helper">Example 3: Building an RFC 9457 Problem Details Error Helper</a></h3>
+<pre><code class="language-python">def problem_details(
+    *,
+    error_type: str,
+    title: str,
+    status: int,
+    detail: str,
+    instance: str,
+    errors: list[dict] | None = None,
+) -&gt; tuple[int, dict[str, str], dict]:
+    headers = {"Content-Type": "application/problem+json"}
+    body: dict = {
+        "type": f"https://api.example.com/errors/{error_type}",
+        "title": title,
+        "status": status,
+        "detail": detail,
+        "instance": instance,
+    }
+    if errors:
+        body["errors"] = errors
+    return status, headers, body
+
+
+if __name__ == "__main__":
+    print(
+        problem_details(
+            error_type="validation-error",
+            title="Validation Failed",
+            status=422,
+            detail="Request body contained invalid fields.",
+            instance="/v1/orders",
+            errors=[{"field": "quantity", "reason": "must be &gt;= 1"}],
+        )
+    )
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Putting verbs in URLs (<code>/getUser</code>, <code>/createOrder</code>, <code>/deleteItem/5</code>):</strong>
+<ul>
+<li><em>Mistake:</em> Ignoring HTTP methods and using <code>GET</code> or <code>POST</code> for everything.</li>
+<li><em>Fix:</em> Use plural nouns (<code>/users</code>, <code>/orders</code>, <code>/items/5</code>) and let <code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code> express the action.</li>
+</ul>
+</li>
+<li><strong>Returning <code>200 OK</code> for errors (<code>{"ok": false, "error": "Not found"}</code>):</strong>
+<ul>
+<li><em>Mistake:</em> Hiding failures inside <code>200 OK</code>, which breaks HTTP clients (<code>resp.raise_for_status()</code>), CDNs, and monitoring tools.</li>
+<li><em>Fix:</em> Return proper <code>4xx</code>/<code>5xx</code> status codes paired with an <strong>RFC 9457</strong> <code>application/problem+json</code> body.</li>
+</ul>
+</li>
+<li><strong>Returning unpaginated lists (<code>GET /users</code> returning 50,000 objects):</strong>
+<ul>
+<li><em>Mistake:</em> Works fine with 10 test rows in development, then OOM-crashes production.</li>
+<li><em>Fix:</em> Enforce a default <code>limit</code> (e.g., <code>20</code>) and a strict <code>max_limit</code> (e.g., <code>100</code>) on every collection endpoint from day one.</li>
+</ul>
+</li>
+<li><strong>Trusting user-supplied <code>sort=</code> strings directly in SQL:</strong>
+<ul>
+<li><em>Mistake:</em> Passing <code>?sort=created_at</code> straight into an f-string SQL <code>ORDER BY {sort}</code>, creating a SQL injection vulnerability.</li>
+<li><em>Fix:</em> Map allowed sort keys through a strict Python <code>dict</code> or <code>Enum</code> whitelist.</li>
+</ul>
+</li>
+<li><strong>Breaking existing clients without versioning:</strong>
+<ul>
+<li><em>Mistake:</em> Renaming <code>"user_name"</code> to <code>"username"</code> in <code>/users/1</code> in place, crashing mobile apps in the wild.</li>
+<li><em>Fix:</em> Add new fields alongside old ones, or introduce <code>/v2/users/1</code> with <code>Deprecation</code> headers on <code>/v1/</code>.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>Stripe API:</strong> Famous gold standard of REST design—uses <code>/v1/</code> URI versioning, <code>Idempotency-Key</code> headers on <code>POST</code> mutations, cursor pagination (<code>starting_after</code>), and consistent structured error objects.</li>
+<li><strong>FastAPI (Python):</strong> Automatically generates <strong>OpenAPI 3.1</strong> schemas + Swagger UI from Python type hints and Pydantic models, making contract-first REST development effortless.</li>
+<li><strong>Microservice Architectures:</strong> Teams often expose <strong>REST</strong> (or <strong>GraphQL</strong> for mobile/web BFFs) at the public edge while using <strong>gRPC</strong> internally between high-throughput Python/Go services.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept</th><th style="text-align: left">Key Takeaway</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>API</strong></td><td style="text-align: left">Contract between software components; Web APIs communicate over HTTP(S)</td></tr>
+<tr><td style="text-align: left"><strong>REST Constraints</strong></td><td style="text-align: left">Client–Server, Stateless, Cacheable, Uniform Interface, Layered System</td></tr>
+<tr><td style="text-align: left"><strong>Endpoints</strong></td><td style="text-align: left">Plural nouns (<code>/v1/users/42/orders</code>), shallow nesting, query params for options</td></tr>
+<tr><td style="text-align: left"><strong>HTTP Methods</strong></td><td style="text-align: left"><code>GET</code> (read), <code>POST</code> (create), <code>PUT</code> (replace), <code>PATCH</code> (partial), <code>DELETE</code> (remove)</td></tr>
+<tr><td style="text-align: left"><strong>Idempotency</strong></td><td style="text-align: left"><code>GET</code>, <code>PUT</code>, <code>DELETE</code> = idempotent; <code>POST</code> = use <code>Idempotency-Key</code> header</td></tr>
+<tr><td style="text-align: left"><strong>Pagination</strong></td><td style="text-align: left"><strong>Offset</strong> (<code>LIMIT/OFFSET</code>: jump to page, slow deep); <strong>Cursor</strong> (keyset: $O(1)$, no drift)</td></tr>
+<tr><td style="text-align: left"><strong>Filtering &amp; Sorting</strong></td><td style="text-align: left">Query params (<code>?status=paid&amp;sort=-created_at</code>) + strict server-side whitelists</td></tr>
+<tr><td style="text-align: left"><strong>Versioning</strong></td><td style="text-align: left"><code>/v1/</code> URI path (most common), headers, or query params; additive changes are safe</td></tr>
+<tr><td style="text-align: left"><strong>Error Format</strong></td><td style="text-align: left"><strong>RFC 9457</strong> (<code>application/problem+json</code>: <code>type</code>, <code>title</code>, <code>status</code>, <code>detail</code>, <code>instance</code>)</td></tr>
+<tr><td style="text-align: left"><strong>OpenAPI / Alt APIs</strong></td><td style="text-align: left">OpenAPI 3.1 = machine-readable REST contract; <strong>GraphQL</strong> = flexible queries; <strong>gRPC</strong> = fast HTTP/2 + Protobuf</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Endpoint Redesign:</strong> Convert these 4 RPC-style endpoints into clean RESTful resource endpoints with the right HTTP method and success status code:
+<ul>
+<li><code>POST /getOrderDetails?orderId=12</code></li>
+<li><code>GET /cancelOrder/12</code></li>
+<li><code>POST /updateUserEmail</code></li>
+<li><code>GET /listPaidInvoicesSortedByDate</code></li>
+</ul>
+</li>
+<li><strong>Offset vs. Cursor Trade-off:</strong> Explain in 3 sentences why a social-media timeline uses <strong>cursor</strong> pagination instead of <strong>offset</strong> pagination, and one scenario where offset pagination is still acceptable.</li>
+<li><strong>RFC 9457 Error Mapper:</strong> Extend Example 3 (<code>problem_details</code>) to handle a <code>409 Conflict</code> when a user tries to register with an email that already exists, including a custom <code>"existing_field": "email"</code> extension member.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Check yourself without looking back:</p>
+<ul>
+<li><input disabled="" type="checkbox"> What are the core <strong>REST principles</strong>, and why does <strong>statelessness</strong> matter for horizontal scaling?</li>
+<li><input disabled="" type="checkbox"> Which HTTP methods are <strong>idempotent</strong>, and how does an <code>Idempotency-Key</code> make <code>POST</code> retries safe?</li>
+<li><input disabled="" type="checkbox"> Why does <strong>cursor pagination</strong> outperform <strong>offset pagination</strong> on large, live datasets?</li>
+<li><input disabled="" type="checkbox"> What are the 5 standard fields of an <strong>RFC 9457 Problem Details</strong> response?</li>
+<li><input disabled="" type="checkbox"> What problem does <strong>OpenAPI</strong> solve, and when would a team choose <strong>GraphQL</strong> or <strong>gRPC</strong> over REST?</li>
+</ul>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch07-authentication-and-authorization.html">Chapter 7: Authentication and Authorization →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-07-networking-web-fundamentals/ch05-https-and-tls.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-07-networking-web-fundamentals/ch07-authentication-and-authorization.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-07-networking-web-fundamentals/ch05-https-and-tls.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-07-networking-web-fundamentals/ch07-authentication-and-authorization.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

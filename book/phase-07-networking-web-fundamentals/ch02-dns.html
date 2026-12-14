@@ -1,0 +1,586 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 2: DNS (Domain Name System) - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-2-dns-domain-name-system"><a class="header" href="#chapter-2-dns-domain-name-system">Chapter 2: DNS (Domain Name System)</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch01-computer-networking-foundations.html">← Chapter 1: Computer Networking Foundations</a> | <a href="./README.html">Phase 7 Home</a> | <a href="./ch03-tcp-and-udp.html">Chapter 3: TCP and UDP →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>In Chapter 1, you learned that computers on the internet communicate using numerical <strong>IP addresses</strong> like <code>142.250.190.78</code> or <code>2606:4700:4700::1111</code>. Imagine if every time you wanted to visit a website, check your email, or call a payment API, you had to memorize strings of numbers like <code>142.250.190.78</code> instead of <code>google.com</code> or <code>api.stripe.com</code>. Worse, if a server moved to a new IP address, everyone’s bookmarks and apps would break overnight.</p>
+<p>The <strong>Domain Name System (DNS)</strong> solves this problem by acting as the <strong>phone book / contacts app of the internet</strong>. It translates human-friendly domain names (like <code>api.github.com</code>) into machine-friendly IP addresses (like <code>140.82.113.6</code>), and it does so at global scale in milliseconds.</p>
+<p>By the end of this chapter, you will clearly understand:</p>
+<ul>
+<li><strong>What DNS is</strong> and how <strong>domain names</strong> are structured hierarchically.</li>
+<li><strong>DNS resolution</strong> from start to finish, including <strong>recursive resolvers</strong> and <strong>authoritative DNS servers</strong>.</li>
+<li>Essential <strong>DNS record types</strong>: <code>A</code>, <code>AAAA</code>, <code>CNAME</code>, <code>MX</code>, and <code>TXT</code>.</li>
+<li><strong>DNS caching</strong> and <strong>TTL (Time to Live)</strong>, and why DNS changes are not always instant.</li>
+<li><strong>Resolving names in Python</strong> using <code>socket.getaddrinfo()</code> and <code>dnspython</code>.</li>
+<li>Why <strong>standard DNS calls block <code>asyncio</code> event loops</strong> and how <code>loop.getaddrinfo()</code> solves it.</li>
+<li><strong>What happens after you enter a URL in a browser</strong> (end-to-end overview).</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong>IP addresses (IPv4 &amp; IPv6) and ports</strong> (Phase 7, Chapter 1).</li>
+<li><strong>Client-server architecture</strong> (Phase 7, Chapter 1).</li>
+<li><strong><code>asyncio</code> basics and event loops</strong> (Phase 4, Chapter 5) — why blocking I/O freezes concurrent coroutines.</li>
+<li>Optional third-party package for querying specific DNS record types: <code>dnspython</code> (<code>pip install dnspython</code>).</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-what-is-dns"><a class="header" href="#31-what-is-dns">3.1 What Is DNS?</a></h3>
+<p><strong>Everyday Analogy: Your Phone’s Contacts App</strong>
+You do not dial your friend’s 10-digit phone number from memory; you tap <strong>“Alex”</strong> in your Contacts app, and your phone looks up <code>555-0194</code> behind the scenes. If Alex gets a new phone number, you update their contact entry once, and tapping “Alex” still works.</p>
+<p><strong>Exact Definition:</strong>
+The <strong>Domain Name System (DNS)</strong> is a hierarchical, distributed naming database for computers and services connected to the internet. Its primary job is translating human-readable <strong>domain names</strong> into <strong>IP addresses</strong> (and other metadata such as mail servers or domain verification tokens).</p>
+<hr>
+<h3 id="32-domain-names"><a class="header" href="#32-domain-names">3.2 Domain Names</a></h3>
+<p><strong>Everyday Analogy: Reading a Mailing Address Backwards</strong>
+A domain name is structured like an address written from most specific to most general: <code>api.payments.stripe.com.</code> (notice the invisible trailing dot <code>.</code> at the very right!).</p>
+<p>Reading from <strong>right to left</strong>:</p>
+<ol>
+<li><strong><code>.</code> (Root):</strong> The top of the entire DNS tree (usually omitted when typing).</li>
+<li><strong><code>com</code> (TLD — Top-Level Domain):</strong> Controlled by registries (other TLDs include <code>.org</code>, <code>.io</code>, <code>.dev</code>, <code>.uk</code>).</li>
+<li><strong><code>stripe</code> (Second-Level Domain / Apex):</strong> The registered domain name owned by an organization.</li>
+<li><strong><code>payments</code> &amp; <code>api</code> (Subdomains):</strong> Custom subdivisions managed by the domain owner to route traffic to specific services.</li>
+</ol>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): FQDN (Fully Qualified Domain Name)</strong>
+A <strong>Fully Qualified Domain Name (FQDN)</strong> includes every label all the way up to the root dot, e.g., <code>api.example.com.</code>. Most tools accept <code>api.example.com</code> without the trailing dot, though inside DNS <strong>zone files</strong> (<em>plain-text files on an authoritative server listing a domain’s DNS records</em>) the trailing dot distinguishes an absolute domain from a relative one.</p>
+</blockquote>
+<hr>
+<h3 id="33-dns-resolution-recursive-vs-authoritative-dns-servers"><a class="header" href="#33-dns-resolution-recursive-vs-authoritative-dns-servers">3.3 DNS Resolution: Recursive vs. Authoritative DNS Servers</a></h3>
+<p><strong>Everyday Analogy: Asking a Librarian Who Checks the Catalog</strong>
+Suppose you walk into a library and ask the <strong>reference librarian</strong> (the <strong>Recursive Resolver</strong>) for a rare book’s shelf number:</p>
+<ol>
+<li>If the librarian already remembers the answer (<strong>Cache hit</strong>), they tell you immediately.</li>
+<li>Otherwise, the librarian does the legwork for you:
+<ul>
+<li>First, they ask the <strong>Master Directory</strong> (<strong>Root Server</strong>): <em>“Who handles <code>.com</code>?”</em></li>
+<li>Next, they ask the <strong><code>.com</code> Desk</strong> (<strong>TLD Server</strong>): <em>“Who owns <code>example.com</code>?”</em></li>
+<li>Finally, they ask the <strong>Publisher’s Official Desk</strong> (<strong>Authoritative Name Server</strong>): <em>“What is the exact IP of <code>api.example.com</code>?”</em></li>
+</ul>
+</li>
+<li>The librarian hands you the IP address and jots it down on a sticky note for the next visitor.</li>
+</ol>
+<p><strong>Exact Definitions:</strong></p>
+<ul>
+<li><strong>Recursive DNS Resolver:</strong> A server (usually run by your ISP, your office router, or public resolvers like Cloudflare <code>1.1.1.1</code> / Google <code>8.8.8.8</code>) that accepts a query from your device and performs the entire multi-step lookup on your behalf until it gets a final answer.</li>
+<li><strong>Root Name Server:</strong> The top-level directory (<code>13</code> logical root server clusters worldwide, <code>a.root-servers.net</code> through <code>m.root-servers.net</code>) that points resolvers to the right <strong>TLD server</strong>.</li>
+<li><strong>TLD (Top-Level Domain) Name Server:</strong> Manages a specific TLD (like <code>.com</code> or <code>.org</code>) and points resolvers to the domain’s <strong>authoritative name server</strong>.</li>
+<li><strong>Authoritative DNS Server:</strong> The final source of truth for a domain (e.g., Cloudflare DNS, AWS Route 53, Google Cloud DNS). It holds the actual DNS records configured by the domain owner.</li>
+</ul>
+<pre><code class="language-mermaid">sequenceDiagram
+    participant B as "Browser / Python App"
+    participant LC as "Local OS &amp; Browser Cache"
+    participant RR as "Recursive Resolver (e.g. 1.1.1.1)"
+    participant Root as "Root DNS Server (.)"
+    participant TLD as "TLD Server (.com)"
+    participant Auth as "Authoritative Server (example.com)"
+
+    B-&gt;&gt;LC: "1. Resolve api.example.com"
+    alt "Cache Hit (TTL not expired)"
+        LC--&gt;&gt;B: "Return cached IP immediately"
+    else "Cache Miss"
+        LC-&gt;&gt;RR: "2. Ask Recursive Resolver"
+        RR-&gt;&gt;Root: "3. Where is .com?"
+        Root--&gt;&gt;RR: "4. Ask TLD Server for .com"
+        RR-&gt;&gt;TLD: "5. Where is example.com?"
+        TLD--&gt;&gt;RR: "6. Ask Authoritative Server ns1.example.com"
+        RR-&gt;&gt;Auth: "7. What is IP of api.example.com?"
+        Auth--&gt;&gt;RR: "8. Return A record (93.184.216.34, TTL=300s)"
+        RR--&gt;&gt;LC: "9. Cache &amp; return IP"
+        LC--&gt;&gt;B: "10. Connect to 93.184.216.34"
+    end
+</code></pre>
+<hr>
+<h3 id="34-dns-records-a-aaaa-cname-mx-txt"><a class="header" href="#34-dns-records-a-aaaa-cname-mx-txt">3.4 DNS Records (<code>A</code>, <code>AAAA</code>, <code>CNAME</code>, <code>MX</code>, <code>TXT</code>)</a></h3>
+<p>A domain does not just store one IP address; it stores a table of typed <strong>DNS records</strong>:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Record Type</th><th style="text-align: left">Full Name</th><th style="text-align: left">What It Stores</th><th style="text-align: left">Example</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong><code>A</code></strong></td><td style="text-align: left">Address (IPv4)</td><td style="text-align: left">Maps a domain name to an <strong>IPv4</strong> address</td><td style="text-align: left"><code>example.com</code> $\rightarrow$ <code>93.184.216.34</code></td></tr>
+<tr><td style="text-align: left"><strong><code>AAAA</code></strong></td><td style="text-align: left">Quad-A (IPv6)</td><td style="text-align: left">Maps a domain name to an <strong>IPv6</strong> address</td><td style="text-align: left"><code>example.com</code> $\rightarrow$ <code>2606:2800:220:1::...</code></td></tr>
+<tr><td style="text-align: left"><strong><code>CNAME</code></strong></td><td style="text-align: left">Canonical Name</td><td style="text-align: left">Alias pointing one domain name to <strong>another domain name</strong></td><td style="text-align: left"><code>www.example.com</code> $\rightarrow$ <code>example.com</code></td></tr>
+<tr><td style="text-align: left"><strong><code>MX</code></strong></td><td style="text-align: left">Mail Exchange</td><td style="text-align: left">Specifies the <strong>email servers</strong> (with priority) for the domain</td><td style="text-align: left"><code>example.com</code> $\rightarrow$ <code>10 mail.example.com</code></td></tr>
+<tr><td style="text-align: left"><strong><code>NS</code></strong></td><td style="text-align: left">Name Server</td><td style="text-align: left">Delegates a domain to its <strong>authoritative DNS servers</strong></td><td style="text-align: left"><code>example.com</code> $\rightarrow$ <code>ns1.example.com</code></td></tr>
+<tr><td style="text-align: left"><strong><code>TXT</code></strong></td><td style="text-align: left">Text Record</td><td style="text-align: left">Arbitrary human/machine text (domain verification, <code>SPF</code>/<code>DKIM</code>/<code>DMARC</code> <em>email anti-spoofing rules</em>)</td><td style="text-align: left"><code>example.com</code> $\rightarrow$ <code>"v=spf1 include:_spf.google.com ~all"</code></td></tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<p><strong>Rule of Thumb:</strong> A <code>CNAME</code> cannot be placed on the root/apex domain (like <code>example.com</code>) alongside other required records like <code>NS</code> or <code>MX</code> in standard DNS. Cloud providers offer proprietary workarounds (<code>ALIAS</code> / <code>ANAME</code> / CNAME flattening) for apex domains.</p>
+</blockquote>
+<hr>
+<h3 id="35-dns-caching-and-ttl-time-to-live"><a class="header" href="#35-dns-caching-and-ttl-time-to-live">3.5 DNS Caching and TTL (Time to Live)</a></h3>
+<p><strong>Everyday Analogy: Writing a Phone Number on a Sticky Note With an Expiration Date</strong>
+If you called the recursive resolver from scratch for every single image, CSS file, and API request on a web page, the internet would crawl. Instead, every layer—your <strong>browser</strong>, your <strong>operating system</strong>, and the <strong>recursive resolver</strong>—caches the answer.</p>
+<p><strong>Exact Definitions:</strong></p>
+<ul>
+<li><strong>DNS Caching:</strong> Storing previously resolved DNS answers locally or at intermediate resolvers to avoid repeated network round-trips.</li>
+<li><strong>TTL (Time to Live):</strong> A number (in <strong>seconds</strong>) attached to every DNS record by the authoritative server that tells caches <strong>how long they are allowed to keep the record</strong> before discarding it and asking again.
+<ul>
+<li>Common TTLs: <code>60</code> seconds (fast updates during migrations), <code>300</code> seconds (5 minutes, standard default), <code>3600</code>–<code>86400</code> seconds (1–24 hours for stable records).</li>
+</ul>
+</li>
+</ul>
+<p><strong>Why DNS changes take time (“DNS propagation”):</strong>
+If your old <code>A</code> record had a TTL of <code>3600</code> (1 hour) and you change your server IP, resolvers that cached the old record 5 minutes ago will legally keep serving the old IP for another 55 minutes. Before a planned server migration, engineers lower the TTL to <code>60</code> seconds a day in advance!</p>
+<hr>
+<h3 id="36-what-happens-after-you-enter-a-url-in-a-browser"><a class="header" href="#36-what-happens-after-you-enter-a-url-in-a-browser">3.6 What Happens After You Enter a URL in a Browser?</a></h3>
+<p>When you type <code>https://api.example.com/v1/users</code> and press <strong>Enter</strong>, here is the big-picture sequence (we will dive deep into TCP, HTTP, and TLS in Chapters 3–5):</p>
+<ol>
+<li><strong>URL Parsing:</strong> The browser splits the URL into scheme (<code>https</code>), host (<code>api.example.com</code>), implicit port (<code>443</code>), and path (<code>/v1/users</code>).</li>
+<li><strong>DNS Resolution:</strong> The browser checks its own cache $\rightarrow$ OS cache (<code>/etc/hosts</code> + OS <strong>stub resolver</strong>, <em>the OS’s tiny built-in DNS client</em>) $\rightarrow$ Recursive DNS Resolver to turn <code>api.example.com</code> into an IP address (e.g., <code>93.184.216.34</code>).</li>
+<li><strong>TCP Connection (Chapter 3):</strong> The browser opens a TCP connection to <code>93.184.216.34:443</code> using a 3-way handshake (<code>SYN</code>, <code>SYN-ACK</code>, <code>ACK</code>).</li>
+<li><strong>TLS Handshake (Chapter 5):</strong> Because the scheme is <code>https</code>, the browser and server verify certificates and negotiate encryption keys.</li>
+<li><strong>HTTP Request &amp; Response (Chapter 4):</strong> The browser sends <code>GET /v1/users HTTP/1.1</code> (or HTTP/2/3) inside the encrypted tunnel, and the server replies with <code>200 OK</code> and JSON/HTML bytes.</li>
+<li><strong>Rendering / Processing:</strong> The browser parses the HTML/CSS/JS (or your Python client parses the JSON body).</li>
+</ol>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<h3 id="how-socketgetaddrinfo-works-in-cpython"><a class="header" href="#how-socketgetaddrinfo-works-in-cpython">How <code>socket.getaddrinfo()</code> Works in CPython</a></h3>
+<p>In Python, <code>socket.getaddrinfo(host, port)</code> is the modern, dual-stack (IPv4 + IPv6) function for DNS resolution. It wraps the OS C library function <code>getaddrinfo(3)</code>:</p>
+<ol>
+<li>First, the OS checks <code>/etc/hosts</code> (or <code>C:\Windows\System32\drivers\etc\hosts</code> on Windows) for static overrides.</li>
+<li>Next, it checks local DNS caches (e.g., <code>systemd-resolved</code> on Linux, <code>mDNSResponder</code> on macOS).</li>
+<li>If not cached, it sends a <strong>UDP packet to port 53</strong> of your configured recursive resolver.</li>
+</ol>
+<h3 id="why-standard-dns-blocks-asyncio-and-how-loopgetaddrinfo-fixes-it"><a class="header" href="#why-standard-dns-blocks-asyncio-and-how-loopgetaddrinfo-fixes-it">Why Standard DNS Blocks <code>asyncio</code> (and How <code>loop.getaddrinfo()</code> Fixes It)</a></h3>
+<p>Notice a subtle trap! Even though DNS uses fast UDP packets, the OS C function <code>getaddrinfo(3)</code> is <strong>synchronous and blocking</strong>. If a DNS server is slow or unreachable (taking 2–5 seconds to time out), calling <code>socket.getaddrinfo()</code> directly inside an <code>async def</code> coroutine <strong>freezes the entire <code>asyncio</code> event loop</strong>—no other coroutines or HTTP requests can run during that time!</p>
+<p>How does <code>asyncio</code> solve this?
+<code>await loop.getaddrinfo(host, port)</code> offloads the blocking <code>socket.getaddrinfo()</code> call to Python’s default <strong>thread pool executor</strong> (<code>ThreadPoolExecutor</code>), frees the event loop to run other tasks concurrently, and resumes your coroutine as soon as the thread finishes resolving the name.</p>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="51-resolving-hostnames-with-socketgetaddrinfo-standard-library"><a class="header" href="#51-resolving-hostnames-with-socketgetaddrinfo-standard-library">5.1 Resolving Hostnames with <code>socket.getaddrinfo()</code> (Standard Library)</a></h3>
+<p><code>socket.getaddrinfo()</code> returns a list of 5-tuples: <code>(family, type, proto, canonname, sockaddr)</code>. It automatically returns both IPv4 (<code>AF_INET</code>) and IPv6 (<code>AF_INET6</code>) addresses when available.</p>
+<pre><code class="language-python">import socket
+
+
+def resolve_host(host: str, port: int = 443) -&gt; None:
+    print(f"Resolving {host}:{port} via socket.getaddrinfo()...")
+    try:
+        results = socket.getaddrinfo(
+            host,
+            port,
+            family=socket.AF_UNSPEC,  # Allow both IPv4 and IPv6
+            type=socket.SOCK_STREAM,  # TCP
+        )
+    except socket.gaierror as exc:
+        print(f"  DNS resolution failed: {exc}")
+        return
+
+    for family, _socktype, _proto, _canonname, sockaddr in results:
+        version = "IPv6" if family == socket.AF_INET6 else "IPv4"
+        ip = sockaddr[0]
+        resolved_port = sockaddr[1]
+        print(f"  [{version}] {ip}:{resolved_port}")
+
+
+if __name__ == "__main__":
+    resolve_host("localhost", 8000)
+    resolve_host("example.com", 443)
+</code></pre>
+<h3 id="52-querying-a-aaaa-cname-mx-and-txt-records-with-dnspython"><a class="header" href="#52-querying-a-aaaa-cname-mx-and-txt-records-with-dnspython">5.2 Querying <code>A</code>, <code>AAAA</code>, <code>CNAME</code>, <code>MX</code>, and <code>TXT</code> Records with <code>dnspython</code></a></h3>
+<p><code>socket.getaddrinfo()</code> only gives you IP addresses (<code>A</code>/<code>AAAA</code>). To inspect <code>MX</code>, <code>TXT</code>, <code>CNAME</code>, and exact <strong>TTL</strong> values, backend engineers use <code>dnspython</code> (<code>pip install dnspython</code>).</p>
+<pre><code class="language-python">try:
+    import dns.resolver
+except ImportError:
+    dns = None  # type: ignore[assignment]
+
+
+def query_dns_records(domain: str, record_type: str) -&gt; None:
+    if dns is None:
+        print("dnspython is not installed. Run: pip install dnspython")
+        return
+
+    print(f"\nQuerying {record_type} records for {domain}:")
+    try:
+        answers = dns.resolver.resolve(domain, record_type)
+        ttl = answers.rrset.ttl if answers.rrset else "unknown"
+        print(f"  TTL: {ttl} seconds")
+        for rdata in answers:
+            print(f"  -&gt; {rdata.to_text()}")
+    except dns.resolver.NoAnswer:
+        print(f"  No {record_type} record found.")
+    except dns.resolver.NXDOMAIN:
+        print(f"  Domain {domain} does not exist (NXDOMAIN).")
+    except Exception as exc:
+        print(f"  DNS query error: {exc}")
+
+
+if __name__ == "__main__":
+    for rtype in ("A", "AAAA", "MX", "TXT"):
+        query_dns_records("example.com", rtype)
+    query_dns_records("www.github.com", "CNAME")
+</code></pre>
+<h3 id="53-non-blocking-async-dns-resolution-with-asyncio-loopgetaddrinfo"><a class="header" href="#53-non-blocking-async-dns-resolution-with-asyncio-loopgetaddrinfo">5.3 Non-Blocking Async DNS Resolution with <code>asyncio</code> (<code>loop.getaddrinfo</code>)</a></h3>
+<p>Here is how <code>asyncio</code> resolves multiple hostnames concurrently without blocking the event loop:</p>
+<pre><code class="language-python">import asyncio
+import socket
+
+
+async def async_resolve(host: str, port: int = 443) -&gt; list[str]:
+    loop = asyncio.get_running_loop()
+    try:
+        # Offloads blocking getaddrinfo() to the loop's thread pool
+        infos = await loop.getaddrinfo(
+            host,
+            port,
+            family=socket.AF_UNSPEC,
+            type=socket.SOCK_STREAM,
+        )
+    except socket.gaierror as exc:
+        print(f"{host}: failed ({exc})")
+        return []
+
+    ips = sorted({info[4][0] for info in infos})
+    print(f"{host} -&gt; {ips}")
+    return ips
+
+
+async def main() -&gt; None:
+    hosts = ["example.com", "python.org", "github.com"]
+    await asyncio.gather(*(async_resolve(h) for h in hosts))
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li>
+<p><strong>Using <code>socket.gethostbyname()</code> instead of <code>socket.getaddrinfo()</code>:</strong></p>
+<ul>
+<li><strong>Symptom:</strong> Your app only supports IPv4 and fails on IPv6-only networks or containers.</li>
+<li><strong>Fix:</strong> Always prefer <code>socket.getaddrinfo()</code>, which is dual-stack (IPv4 + IPv6) and returns ready-to-use socket address tuples.</li>
+</ul>
+</li>
+<li>
+<p><strong>Calling <code>socket.getaddrinfo()</code> inside <code>async def</code> code:</strong></p>
+<ul>
+<li><strong>Symptom:</strong> Your FastAPI or <code>asyncio</code> worker experiences sudden latency spikes affecting <em>all</em> users whenever an external hostname is slow to resolve.</li>
+<li><strong>Fix:</strong> Use <code>await asyncio.get_running_loop().getaddrinfo(...)</code> or an async HTTP/DNS client (like <code>httpx</code> or <code>aiodns</code>) that already handles non-blocking resolution.</li>
+</ul>
+</li>
+<li>
+<p><strong>Forgetting to lower TTL before a server migration:</strong></p>
+<ul>
+<li><strong>Symptom:</strong> You update your <code>A</code> record to a new server IP, and half your users still hit the old server for hours.</li>
+<li><strong>Fix:</strong> Lower the DNS record’s TTL (e.g., from <code>3600</code> to <code>60</code> seconds) at least 24 hours <em>before</em> switching the IP.</li>
+</ul>
+</li>
+<li>
+<p><strong>Confusing <code>NXDOMAIN</code> with <code>NoAnswer</code>:</strong></p>
+<ul>
+<li><strong>Symptom:</strong> Treating every DNS error as “domain does not exist.”</li>
+<li><strong>Fix:</strong> <code>NXDOMAIN</code> means the domain itself does not exist; <code>NoAnswer</code> means the domain exists, but it has no record of the requested type (for example, no <code>AAAA</code> record on an IPv4-only domain).</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>Zero-Downtime Deployments &amp; Load Balancing:</strong> DNS <code>A</code>/<code>AAAA</code> and <code>CNAME</code> records route traffic to cloud load balancers (AWS ALB, Cloudflare) and allow switching regions during outages.</li>
+<li><strong>Email Deliverability &amp; Anti-Spoofing:</strong> Backend systems sending transactional emails (password resets, receipts) rely on <code>MX</code> records to find recipient mail servers and <code>TXT</code> records (<code>SPF</code>, <code>DKIM</code>, <code>DMARC</code> — <em>email anti-spoofing rules</em>) to prove emails are not spam.</li>
+<li><strong>Service Discovery in Containers:</strong> Inside Docker Compose or Kubernetes (<code>my-db.default.svc.cluster.local</code>), an internal DNS server automatically maps service names to dynamic container IPs so your app code never hardcodes IP addresses.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Term / Tool</th><th style="text-align: left">Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>DNS</strong></td><td style="text-align: left">Translates domain names (<code>api.example.com</code>) into IP addresses</td></tr>
+<tr><td style="text-align: left"><strong>Recursive Resolver</strong></td><td style="text-align: left">Does the multi-step lookup for your device and caches results</td></tr>
+<tr><td style="text-align: left"><strong>Authoritative Server</strong></td><td style="text-align: left">Official source of truth holding a domain’s DNS records</td></tr>
+<tr><td style="text-align: left"><strong><code>A</code> / <code>AAAA</code></strong></td><td style="text-align: left">Maps domain $\rightarrow$ IPv4 (<code>A</code>) or IPv6 (<code>AAAA</code>)</td></tr>
+<tr><td style="text-align: left"><strong><code>CNAME</code></strong></td><td style="text-align: left">Alias pointing one domain name to another domain name</td></tr>
+<tr><td style="text-align: left"><strong><code>MX</code> / <code>TXT</code></strong></td><td style="text-align: left">Mail server routing (<code>MX</code>) and verification/security text (<code>TXT</code>)</td></tr>
+<tr><td style="text-align: left"><strong>TTL</strong></td><td style="text-align: left">Cache lifetime in seconds before a resolver must re-query</td></tr>
+<tr><td style="text-align: left"><strong><code>socket.getaddrinfo()</code></strong></td><td style="text-align: left">Standard library dual-stack DNS lookup (blocking)</td></tr>
+<tr><td style="text-align: left"><strong><code>loop.getaddrinfo()</code></strong></td><td style="text-align: left"><code>asyncio</code>-safe non-blocking DNS lookup via thread pool</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Dual-Stack Resolver:</strong> Write a Python script using <code>socket.getaddrinfo()</code> that takes a domain name and prints its IPv4 and IPv6 addresses in two separate lists.</li>
+<li><strong>Email &amp; Verification Inspector:</strong> Using <code>dnspython</code>, query the <code>MX</code> and <code>TXT</code> records of a well-known domain (such as <code>python.org</code> or <code>github.com</code>) and print their TTLs.</li>
+<li><strong>Concurrent Async Lookup:</strong> Extend the <code>asyncio</code> example in Section 5.3 to measure how long resolving 5 domains takes concurrently with <code>asyncio.gather()</code> compared to resolving them one by one in a loop.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 3, make sure you can answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I explain <strong>what DNS is</strong> using the contacts app / phone book analogy?</li>
+<li><input disabled="" type="checkbox"> Can I read a <strong>domain name</strong> from right to left (Root $\rightarrow$ TLD $\rightarrow$ Domain $\rightarrow$ Subdomain)?</li>
+<li><input disabled="" type="checkbox"> Can I trace a <strong>DNS resolution</strong> across Browser Cache, Recursive Resolver, Root, TLD, and Authoritative servers?</li>
+<li><input disabled="" type="checkbox"> Do I know what <strong><code>A</code></strong>, <strong><code>AAAA</code></strong>, <strong><code>CNAME</code></strong>, <strong><code>MX</code></strong>, and <strong><code>TXT</code></strong> records are used for?</li>
+<li><input disabled="" type="checkbox"> Can I explain <strong>DNS caching</strong> and <strong>TTL</strong>, and why engineers lower TTL before migrations?</li>
+<li><input disabled="" type="checkbox"> Can I resolve names in Python using <strong><code>socket.getaddrinfo()</code></strong> and <strong><code>dnspython</code></strong>?</li>
+<li><input disabled="" type="checkbox"> Do I know why standard DNS blocks <code>asyncio</code> and how <strong><code>loop.getaddrinfo()</code></strong> avoids blocking?</li>
+<li><input disabled="" type="checkbox"> Can I summarize <strong>what happens after entering a URL in a browser</strong>?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch03-tcp-and-udp.html">Chapter 3: TCP and UDP →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-07-networking-web-fundamentals/ch01-computer-networking-foundations.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-07-networking-web-fundamentals/ch03-tcp-and-udp.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-07-networking-web-fundamentals/ch01-computer-networking-foundations.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-07-networking-web-fundamentals/ch03-tcp-and-udp.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,711 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 8: Build a Simple HTTP Server - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-8-build-a-simple-http-server"><a class="header" href="#chapter-8-build-a-simple-http-server">Chapter 8: Build a Simple HTTP Server</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch07-authentication-and-authorization.html">← Chapter 7: Authentication and Authorization</a> | <a href="./README.html">Phase 7 Home</a> | <a href="./capstone-project.html">Capstone Project →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Up to this point, we have treated web servers as magic boxes that receive HTTP requests and return JSON. In this chapter, we open the box and build an HTTP server <strong>from the ground up</strong> in four progressive layers:</p>
+<ol>
+<li><strong>Raw <code>socket</code>:</strong> Listening on a TCP port, reading raw bytes, parsing HTTP text, routing, and managing connection reuse.</li>
+<li><strong><code>http.server</code>:</strong> Python’s built-in standard-library HTTP parser and <code>ThreadingHTTPServer</code>.</li>
+<li><strong>WSGI (<code>wsgiref</code>):</strong> Python’s classic synchronous web-server-to-framework interface (<code>environ</code>, <code>start_response</code>).</li>
+<li><strong>ASGI:</strong> Python’s modern asynchronous interface (<code>scope</code>, <code>receive</code>, <code>send</code>) that powers FastAPI and Starlette.</li>
+</ol>
+<p>Think of this progression like a <strong>receptionist taking phone orders</strong> for a restaurant:</p>
+<ul>
+<li><strong>Raw <code>socket</code>:</strong> You wire the phone jack yourself, answer the ring, listen to raw speech byte-by-byte, figure out where the order ends, hand-write the receipt, and decide whether to hang up or stay on the line for another order.</li>
+<li><strong><code>http.server</code>:</strong> Someone installs a basic phone switchboard that transcribes the caller’s words into a neat order slip (<code>self.path</code>, <code>self.headers</code>) for you.</li>
+<li><strong>WSGI (<code>wsgiref</code>):</strong> The restaurant industry agrees on a <strong>universal synchronous order ticket</strong> (<code>environ</code> + <code>start_response</code>). Now <em>any</em> receptionist (Gunicorn, <code>wsgiref</code>) can pass orders to <em>any</em> synchronous kitchen (Django, Flask) — though each receptionist handles one caller at a time per thread.</li>
+<li><strong>ASGI:</strong> An <strong>async receptionist</strong> using three standardized channels (<code>scope</code>, <code>receive</code>, <code>send</code>). They can put a caller on hold while waiting for the database, stream updates back piece-by-piece, and handle thousands of concurrent callers (and WebSockets) in one event loop.</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, you should be comfortable with:</p>
+<ul>
+<li>TCP sockets (<code>socket.socket</code>, <code>bind</code>, <code>listen</code>, <code>accept</code>, <code>recv</code>, <code>sendall</code>) from <a href="./ch03-tcp-and-udp.html">Chapter 3</a>.</li>
+<li>HTTP/1.1 request/response wire format, <code>Content-Length</code>, and <code>Connection: keep-alive</code> from <a href="./ch04-http-protocol.html">Chapter 4</a>.</li>
+<li><code>asyncio</code> coroutines (<code>async def</code>, <code>await</code>) and <code>bytes</code> vs. <code>str</code> encoding (<code>utf-8</code> / <code>latin-1</code>).</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-how-a-server-listens-on-a-port"><a class="header" href="#31-how-a-server-listens-on-a-port">3.1 How a Server Listens on a Port</a></h3>
+<p>A server cannot receive connections until it claims a local IP address and TCP port with the OS kernel:</p>
+<ol>
+<li><strong><code>socket(AF_INET, SOCK_STREAM)</code>:</strong> Creates an IPv4 TCP socket.</li>
+<li><strong><code>setsockopt(SOL_SOCKET, SO_REUSEADDR, 1)</code>:</strong> Allows immediate restart on the same port even if old connections are in <code>TIME_WAIT</code>.</li>
+<li><strong><code>bind(("127.0.0.1", 8080))</code>:</strong> Reserves port <code>8080</code> on localhost (<code>0.0.0.0</code> binds all network interfaces).</li>
+<li><strong><code>listen(128)</code>:</strong> Marks the socket as a <strong>passive listening socket</strong> with a kernel queue (backlog) for incoming TCP handshakes.</li>
+</ol>
+<hr>
+<h3 id="32-how-a-client-connects"><a class="header" href="#32-how-a-client-connects">3.2 How a Client Connects</a></h3>
+<p>When a client (<code>curl</code>, browser, <code>httpx</code>) connects to <code>127.0.0.1:8080</code>:</p>
+<ul>
+<li>The OS kernel completes the TCP 3-way handshake and places the ready connection in the <code>listen()</code> queue.</li>
+<li>Your server calls <strong><code>conn, addr = server_sock.accept()</code></strong>, which blocks until a client arrives and returns:
+<ul>
+<li><code>conn</code>: A <strong>brand-new socket</strong> dedicated exclusively to talking to <em>that one client</em>.</li>
+<li><code>addr</code>: The client’s <code>(ip, port)</code> tuple.</li>
+</ul>
+</li>
+<li>The original <code>server_sock</code> stays open to accept the <em>next</em> client.</li>
+</ul>
+<hr>
+<h3 id="33-how-request-bytes-arrive"><a class="header" href="#33-how-request-bytes-arrive">3.3 How Request Bytes Arrive</a></h3>
+<p>TCP is a <strong>byte stream</strong>, not a message queue. A single <code>conn.recv(4096)</code> call might return:</p>
+<ul>
+<li>Half of the HTTP headers,</li>
+<li>All headers plus part of the body, or</li>
+<li>Two pipelined requests glued together.</li>
+</ul>
+<p>Therefore, a real HTTP server <strong>loops <code>recv()</code> into a buffer</strong>:</p>
+<ol>
+<li>Keep reading until the header terminator <strong><code>b"\r\n\r\n"</code></strong> appears in the buffer.</li>
+<li>Parse the headers to check <strong><code>Content-Length</code></strong> (if present).</li>
+<li>Keep reading until <code>len(body_bytes) &gt;= content_length</code>.</li>
+</ol>
+<hr>
+<h3 id="34-how-http-requests-are-parsed"><a class="header" href="#34-how-http-requests-are-parsed">3.4 How HTTP Requests Are Parsed</a></h3>
+<p>Once you split the raw header block on <code>b"\r\n\r\n"</code>, decode the header section using <code>latin-1</code> (RFC 9112 restricts HTTP/1.1 headers to ISO-8859-1 / <code>latin-1</code>, a 1-byte-per-character encoding that preserves raw wire bytes, whereas JSON bodies use <code>utf-8</code> to support all Unicode characters) and split lines by <code>\r\n</code>:</p>
+<ol>
+<li><strong>Request Line (line 0):</strong> <code>METHOD TARGET VERSION</code> (e.g., <code>GET /users/42 HTTP/1.1</code>). Split into <code>method</code>, <code>raw_path</code> (which may include <code>?query=1</code>), and <code>version</code>.</li>
+<li><strong>Headers (remaining lines):</strong> Each line has <code>Name: Value</code>. Split on the <strong>first</strong> <code>:</code> (<code>line.split(":", 1)</code>), strip whitespace, and lowercase the header name (HTTP header names are case-insensitive).</li>
+<li><strong>Body:</strong> The exact <code>Content-Length</code> bytes immediately following <code>\r\n\r\n</code>.</li>
+</ol>
+<hr>
+<h3 id="35-how-routing-works"><a class="header" href="#35-how-routing-works">3.5 How Routing Works</a></h3>
+<p><strong>Routing</strong> maps an incoming <code>(method, path)</code> to a Python handler function:</p>
+<ul>
+<li><strong>Exact routes:</strong> A dictionary like <code>{("GET", "/"): home_handler, ("GET", "/health"): health_handler}</code>.</li>
+<li><strong>Dynamic routes:</strong> Matching path segments or regexes (e.g., <code>/users/42</code> extracts <code>user_id="42"</code>).</li>
+<li><strong>Standard error responses:</strong>
+<ul>
+<li>If the path doesn’t exist at all → <strong><code>404 Not Found</code></strong>.</li>
+<li>If the path exists for <code>GET</code> but the client sent <code>DELETE</code> → <strong><code>405 Method Not Allowed</code></strong>.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="36-how-responses-are-generated"><a class="header" href="#36-how-responses-are-generated">3.6 How Responses Are Generated</a></h3>
+<p>To reply, your server formats valid HTTP/1.1 bytes and sends them with <code>conn.sendall(...)</code>:</p>
+<pre><code class="language-text">HTTP/1.1 200 OK\r\n
+Content-Type: application/json; charset=utf-8\r\n
+Content-Length: 12\r\n
+Connection: close\r\n
+\r\n
+{"ok": true}
+</code></pre>
+<p><strong>Important:</strong> <code>Content-Length</code> must equal <code>len(body_bytes)</code> (in <strong>bytes</strong>, not <code>len(str)</code> characters — multi-byte UTF-8 characters like emojis have more bytes than characters!).</p>
+<hr>
+<h3 id="37-how-the-connection-is-closed-or-reused"><a class="header" href="#37-how-the-connection-is-closed-or-reused">3.7 How the Connection Is Closed or Reused</a></h3>
+<ul>
+<li><strong>HTTP/1.0 default (<code>Connection: close</code>):</strong> Handle one request, send the response, and call <code>conn.close()</code>. Simple, but pays a full TCP (and TLS) handshake on every request.</li>
+<li><strong>HTTP/1.1 default (<code>Connection: keep-alive</code>):</strong> Wrap the request-read/route/respond cycle in a <code>while True:</code> loop on <code>conn</code>.
+<ul>
+<li>Keep reusing <code>conn</code> until:
+<ol>
+<li>The client sends <code>Connection: close</code>,</li>
+<li><code>recv()</code> returns <code>b""</code> (client closed the TCP socket), or</li>
+<li>An idle timeout (<code>conn.settimeout(5.0)</code>) expires.</li>
+</ol>
+</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="38-building-on-socket-vs-httpserver"><a class="header" href="#38-building-on-socket-vs-httpserver">3.8 Building on <code>socket</code> vs. <code>http.server</code></a></h3>
+<ul>
+<li><strong>Raw <code>socket</code>:</strong> Total control; teaches you every byte on the wire. You must handle framing, parsing, threading/<code>asyncio</code>, and edge cases yourself.</li>
+<li><strong><code>http.server</code> (<code>BaseHTTPRequestHandler</code> + <code>ThreadingHTTPServer</code>):</strong> Built into Python’s standard library. It parses the request line and headers for you and calls <code>do_GET()</code>, <code>do_POST()</code>, etc. Great for quick local tools or mocks, <strong>never recommended for production</strong> (lacks hardened timeouts, worker management, and HTTP/2).</li>
+</ul>
+<hr>
+<h3 id="39-minimal-wsgi-application-wsgiref"><a class="header" href="#39-minimal-wsgi-application-wsgiref">3.9 Minimal WSGI Application (<code>wsgiref</code>)</a></h3>
+<p><strong>WSGI (PEP 3333 — Web Server Gateway Interface)</strong> decouples Python web frameworks from web servers. A WSGI app is simply <strong>any synchronous callable</strong> with two arguments:</p>
+<pre><code class="language-python">from collections.abc import Callable
+from typing import Any
+
+def app(environ: dict, start_response: Callable[..., Any]) -&gt; list[bytes]:
+    ...
+</code></pre>
+<ul>
+<li><code>environ</code>: A <code>dict</code> containing <strong>CGI-style (Common Gateway Interface)</strong> keys (<code>REQUEST_METHOD</code>, <code>PATH_INFO</code>, <code>QUERY_STRING</code>, <code>wsgi.input</code> stream, <code>HTTP_*</code> headers).</li>
+<li><code>start_response(status, headers)</code>: A callback you call <em>before</em> returning the body, e.g. <code>start_response("200 OK", [("Content-Type", "text/plain")])</code>.</li>
+<li><strong>Return value:</strong> An iterable of <code>bytes</code> chunks (e.g., <code>[b"Hello, WSGI!"]</code>).</li>
+</ul>
+<p>Python includes <strong><code>wsgiref.simple_server.make_server</code></strong> in the standard library so you can run any WSGI app immediately.</p>
+<hr>
+<h3 id="310-minimal-asgi-application-by-hand"><a class="header" href="#310-minimal-asgi-application-by-hand">3.10 Minimal ASGI Application by Hand</a></h3>
+<p><strong>ASGI (Asynchronous Server Gateway Interface)</strong> is the async successor to WSGI. Instead of blocking a thread per request, an ASGI app is an <strong><code>async def</code></strong> function with three arguments:</p>
+<pre><code class="language-python">from collections.abc import Awaitable, Callable
+
+async def app(
+    scope: dict,
+    receive: Callable[[], Awaitable[dict]],
+    send: Callable[[dict], Awaitable[None]],
+) -&gt; None:
+    ...
+</code></pre>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): ASGI <code>scope</code>, <code>receive</code>, and <code>send</code></strong></p>
+<ul>
+<li><strong><code>scope</code> (dict):</strong> Connection metadata, created once per request/connection. For HTTP, <code>scope["type"] == "http"</code>, <code>scope["method"] == "GET"</code>, <code>scope["path"] == "/hello"</code>, <code>scope["headers"]</code> is a list of <code>(bytes, bytes)</code> pairs.</li>
+<li><strong><code>receive()</code> (async callable):</strong> <code>await receive()</code> returns the next incoming event dict, e.g. <code>{"type": "http.request", "body": b"...", "more_body": False}</code>.</li>
+<li><strong><code>send(event)</code> (async callable):</strong> Sends events back to the server in two steps:
+<ol>
+<li><code>await send({"type": "http.response.start", "status": 200, "headers": [(b"content-type", b"application/json")]})</code></li>
+<li><code>await send({"type": "http.response.body", "body": b'{"ok": true}', "more_body": False})</code></li>
+</ol>
+</li>
+</ul>
+</blockquote>
+<p>Because ASGI is pure Python <code>async/await</code>, frameworks like <strong>FastAPI</strong> and <strong>Starlette</strong> are literally fancy ASGI callables running on an ASGI server like <strong>Uvicorn</strong> or <strong>Hypercorn</strong>!</p>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<h3 id="raw-socket-vs-httpserver-vs-wsgi-vs-asgi-architecture"><a class="header" href="#raw-socket-vs-httpserver-vs-wsgi-vs-asgi-architecture">Raw Socket vs. <code>http.server</code> vs. WSGI vs. ASGI Architecture</a></h3>
+<pre><code class="language-mermaid">flowchart LR
+    Client["Client (Browser / httpx / curl)"] --&gt;|"Raw TCP Bytes"| Sock["Raw socket (accept + recv + parse)"]
+    Sock --&gt;|"Manual HTTP Parse"| App1["Your Handler Function"]
+
+    Client --&gt;|"Raw TCP Bytes"| HS["http.server (ThreadingHTTPServer)"]
+    HS --&gt;|"BaseHTTPRequestHandler"| App2["do_GET / do_POST"]
+
+    Client --&gt;|"Raw TCP Bytes"| WSGISrv["WSGI Server (wsgiref / Gunicorn)"]
+    WSGISrv --&gt;|"environ + start_response"| WSGIApp["Sync App (Flask / Django)"]
+
+    Client --&gt;|"Raw TCP Bytes"| ASGISrv["ASGI Server (Uvicorn / Hypercorn)"]
+    ASGISrv --&gt;|"async scope, receive, send"| ASGIApp["Async App (FastAPI / Starlette)"]
+</code></pre>
+<p>Notice how <strong>every</strong> layer still terminates in a TCP socket at the OS level — WSGI and ASGI simply standardize the Python boundary between the <em>server</em> (which speaks TCP + HTTP bytes) and your <em>application</em> (which speaks routes + JSON).</p>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-raw-socket-http11-server-with-parsing-routing--keep-alive"><a class="header" href="#example-1-raw-socket-http11-server-with-parsing-routing--keep-alive">Example 1: Raw <code>socket</code> HTTP/1.1 Server with Parsing, Routing &amp; Keep-Alive</a></h3>
+<pre><code class="language-python">import json
+import socket
+import threading
+
+
+def parse_http_request(raw_head: bytes) -&gt; tuple[str, str, dict[str, str]]:
+    """Parse HTTP/1.1 request line and headers into (method, path, headers)."""
+    lines = raw_head.decode("latin-1").split("\r\n")
+    method, path, _version = lines[0].split(" ", 2)
+    headers: dict[str, str] = {}
+    for line in lines[1:]:
+        if ":" in line:
+            name, value = line.split(":", 1)
+            headers[name.strip().lower()] = value.strip()
+    return method, path, headers
+
+
+def build_response(status: str, body: dict, keep_alive: bool) -&gt; bytes:
+    """Build a valid HTTP/1.1 JSON response in bytes."""
+    payload = json.dumps(body).encode("utf-8")
+    conn_header = "keep-alive" if keep_alive else "close"
+    headers = (
+        f"HTTP/1.1 {status}\r\n"
+        f"Content-Type: application/json; charset=utf-8\r\n"
+        f"Content-Length: {len(payload)}\r\n"
+        f"Connection: {conn_header}\r\n"
+        f"\r\n"
+    ).encode("latin-1")
+    return headers + payload
+
+
+def route_request(method: str, path: str, body: bytes) -&gt; tuple[str, dict]:
+    """Simple route table mapping (method, path) -&gt; (status, json_dict)."""
+    if method == "GET" and path == "/health":
+        return "200 OK", {"status": "healthy"}
+    if method == "POST" and path == "/echo":
+        data = json.loads(body.decode("utf-8")) if body else {}
+        return "200 OK", {"echo": data}
+    return "404 Not Found", {"error": "not found", "path": path}
+
+
+def handle_client(conn: socket.socket) -&gt; None:
+    """Serve one or more HTTP/1.1 requests on a single TCP connection."""
+    conn.settimeout(5.0)
+    buffer = b""
+    try:
+        while True:
+            while b"\r\n\r\n" not in buffer:
+                chunk = conn.recv(4096)
+                if not chunk:
+                    return
+                buffer += chunk
+
+            raw_head, buffer = buffer.split(b"\r\n\r\n", 1)
+            method, path, headers = parse_http_request(raw_head)
+            content_length = int(headers.get("content-length", "0"))
+
+            while len(buffer) &lt; content_length:
+                chunk = conn.recv(4096)
+                if not chunk:
+                    return
+                buffer += chunk
+
+            req_body = buffer[:content_length]
+            buffer = buffer[content_length:]
+
+            keep_alive = headers.get("connection", "").lower() != "close"
+            status, resp_dict = route_request(method, path, req_body)
+            conn.sendall(build_response(status, resp_dict, keep_alive))
+
+            if not keep_alive:
+                return
+    except TimeoutError:
+        return
+    finally:
+        conn.close()
+
+
+def run_raw_server(host: str = "127.0.0.1", port: int = 8080) -&gt; None:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as srv:
+        srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        srv.bind((host, port))
+        srv.listen(128)
+        print(f"Raw socket server listening on http://{host}:{port}")
+        while True:
+            conn, _addr = srv.accept()
+            threading.Thread(target=handle_client, args=(conn,), daemon=True).start()
+</code></pre>
+<h3 id="example-2-built-in-httpserver-threadinghttpserver"><a class="header" href="#example-2-built-in-httpserver-threadinghttpserver">Example 2: Built-in <code>http.server</code> (<code>ThreadingHTTPServer</code>)</a></h3>
+<pre><code class="language-python">from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+
+
+class SimpleHandler(BaseHTTPRequestHandler):
+    def _send_json(self, status_code: int, data: dict) -&gt; None:
+        payload = json.dumps(data).encode("utf-8")
+        self.send_response(status_code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(payload)))
+        self.end_headers()
+        self.wfile.write(payload)
+
+    def do_GET(self) -&gt; None:
+        if self.path == "/health":
+            self._send_json(200, {"status": "ok"})
+        else:
+            self._send_json(404, {"error": "not found"})
+
+    def do_POST(self) -&gt; None:
+        length = int(self.headers.get("Content-Length", "0"))
+        raw_body = self.rfile.read(length)
+        data = json.loads(raw_body.decode("utf-8")) if raw_body else {}
+        self._send_json(201, {"received": data})
+
+
+def run_stdlib_server(port: int = 8081) -&gt; None:
+    server = ThreadingHTTPServer(("127.0.0.1", port), SimpleHandler)
+    print(f"ThreadingHTTPServer listening on http://127.0.0.1:{port}")
+    server.serve_forever()
+</code></pre>
+<h3 id="example-3-minimal-wsgi-application-with-wsgiref"><a class="header" href="#example-3-minimal-wsgi-application-with-wsgiref">Example 3: Minimal WSGI Application with <code>wsgiref</code></a></h3>
+<pre><code class="language-python">import json
+from wsgiref.simple_server import make_server
+
+
+def wsgi_app(environ: dict, start_response) -&gt; list[bytes]:
+    """Minimal PEP 3333 WSGI application."""
+    method = environ["REQUEST_METHOD"]
+    path = environ.get("PATH_INFO", "/")
+
+    if method == "GET" and path == "/":
+        body = json.dumps({"message": "Hello from WSGI!"}).encode("utf-8")
+        status = "200 OK"
+    elif method == "POST" and path == "/echo":
+        length = int(environ.get("CONTENT_LENGTH") or "0")
+        raw = environ["wsgi.input"].read(length)
+        body = json.dumps({"echo": json.loads(raw.decode("utf-8"))}).encode("utf-8")
+        status = "200 OK"
+    else:
+        body = json.dumps({"error": "not found"}).encode("utf-8")
+        status = "404 Not Found"
+
+    headers = [
+        ("Content-Type", "application/json; charset=utf-8"),
+        ("Content-Length", str(len(body))),
+    ]
+    start_response(status, headers)
+    return [body]
+
+
+def run_wsgi_server(port: int = 8082) -&gt; None:
+    with make_server("127.0.0.1", port, wsgi_app) as httpd:
+        print(f"WSGI server listening on http://127.0.0.1:{port}")
+        httpd.serve_forever()
+</code></pre>
+<h3 id="example-4-minimal-asgi-application-by-hand-with-a-pure-stdlib-test-runner"><a class="header" href="#example-4-minimal-asgi-application-by-hand-with-a-pure-stdlib-test-runner">Example 4: Minimal ASGI Application by Hand (with a Pure-Stdlib Test Runner)</a></h3>
+<pre><code class="language-python">import asyncio
+import json
+
+
+async def asgi_app(scope: dict, receive, send) -&gt; None:
+    """Minimal ASGI 3.0 HTTP application."""
+    if scope["type"] != "http":
+        return
+
+    # 1. Read the full request body from receive()
+    chunks: list[bytes] = []
+    while True:
+        event = await receive()
+        if event["type"] == "http.request":
+            chunks.append(event.get("body", b""))
+            if not event.get("more_body", False):
+                break
+        elif event["type"] == "http.disconnect":
+            return
+
+    req_body = b"".join(chunks)
+    method = scope["method"]
+    path = scope["path"]
+
+    if method == "GET" and path == "/":
+        status = 200
+        payload = json.dumps({"message": "Hello from ASGI!"}).encode("utf-8")
+    elif method == "POST" and path == "/echo":
+        status = 200
+        data = json.loads(req_body.decode("utf-8")) if req_body else {}
+        payload = json.dumps({"echo": data}).encode("utf-8")
+    else:
+        status = 404
+        payload = json.dumps({"error": "not found"}).encode("utf-8")
+
+    # 2. Send response start + response body
+    await send(
+        {
+            "type": "http.response.start",
+            "status": status,
+            "headers": [
+                (b"content-type", b"application/json; charset=utf-8"),
+                (b"content-length", str(len(payload)).encode("latin-1")),
+            ],
+        }
+    )
+    await send(
+        {
+            "type": "http.response.body",
+            "body": payload,
+            "more_body": False,
+        }
+    )
+
+
+async def test_asgi_locally() -&gt; None:
+    """Invoke our ASGI app directly without an external server."""
+    sent_events: list[dict] = []
+
+    async def fake_receive() -&gt; dict:
+        return {"type": "http.request", "body": b'{"hi": "asgi"}', "more_body": False}
+
+    async def fake_send(event: dict) -&gt; None:
+        sent_events.append(event)
+
+    scope = {"type": "http", "method": "POST", "path": "/echo", "headers": []}
+    await asgi_app(scope, fake_receive, fake_send)
+    print("ASGI start:", sent_events[0])
+    print("ASGI body:", sent_events[1]["body"].decode("utf-8"))
+
+
+asyncio.run(test_asgi_locally())
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Assuming <code>conn.recv(4096)</code> reads an entire HTTP request:</strong> TCP streams can split a request across multiple <code>recv()</code> calls or bundle two requests together. Always buffer until <code>\r\n\r\n</code> and then read <code>Content-Length</code> bytes.</li>
+<li><strong>Computing <code>Content-Length</code> from <code>len(text)</code> instead of <code>len(text.encode("utf-8"))</code>:</strong> Non-ASCII characters take 2–4 bytes in UTF-8; a wrong <code>Content-Length</code> causes clients to hang or truncate JSON.</li>
+<li><strong>Forgetting <code>SO_REUSEADDR</code> on a raw server socket:</strong> Restarting your server quickly fails with <code>OSError: [Errno 98] Address already in use</code> while old sockets sit in <code>TIME_WAIT</code>.</li>
+<li><strong>Blocking the event loop in an ASGI app:</strong> Calling <code>time.sleep()</code> or synchronous <code>requests.get()</code> inside <code>async def app(...)</code> freezes every concurrent connection in the server.</li>
+<li><strong>Deploying <code>http.server</code> or <code>wsgiref.simple_server</code> to production:</strong> Both are single-process development servers without production-grade security hardening, worker supervision, or <strong>Slowloris</strong> protection (an attack that holds connections open by sending bytes super slowly).</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>Production WSGI:</strong> Gunicorn or uWSGI (or Waitress on Windows) running Django or Flask apps.</li>
+<li><strong>Production ASGI:</strong> Uvicorn (often managed by Gunicorn’s worker manager or Kubernetes pods) running FastAPI, Starlette, or Litestar.</li>
+<li><strong>Why you still learn raw <code>socket</code>:</strong> When debugging reverse-proxy buffering, keep-alive connection drops, slowloris timeouts, or custom binary protocols, knowing how bytes actually enter <code>recv()</code> and leave <code>sendall()</code> makes you 10× faster at root-cause analysis.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Layer</th><th style="text-align: left">Concurrency Model</th><th style="text-align: left">Key Interface</th><th style="text-align: left">Stdlib / Popular Server</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Raw <code>socket</code></strong></td><td style="text-align: left">Manual (loop, threads, or <code>selectors</code>)</td><td style="text-align: left"><code>bind</code>, <code>listen</code>, <code>accept</code>, <code>recv</code>, <code>sendall</code></td><td style="text-align: left"><code>socket</code> (stdlib)</td></tr>
+<tr><td style="text-align: left"><strong><code>http.server</code></strong></td><td style="text-align: left">Sync or threaded (<code>ThreadingHTTPServer</code>)</td><td style="text-align: left"><code>BaseHTTPRequestHandler</code> (<code>do_GET</code>, <code>do_POST</code>)</td><td style="text-align: left"><code>http.server</code> (stdlib)</td></tr>
+<tr><td style="text-align: left"><strong>WSGI</strong></td><td style="text-align: left">Synchronous (1 thread/process per request)</td><td style="text-align: left"><code>app(environ, start_response) -&gt; [bytes]</code></td><td style="text-align: left"><code>wsgiref</code> (stdlib), Gunicorn</td></tr>
+<tr><td style="text-align: left"><strong>ASGI</strong></td><td style="text-align: left">Asynchronous (<code>async/await</code> event loop)</td><td style="text-align: left"><code>async def app(scope, receive, send)</code></td><td style="text-align: left">Uvicorn, Hypercorn</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Query Parameter Parsing:</strong> Extend <code>parse_http_request</code> in Example 1 to separate <code>/search?q=python&amp;page=2</code> into <code>path = "/search"</code> and <code>query = {"q": "python", "page": "2"}</code> using <code>urllib.parse.urlsplit</code> and <code>parse_qs</code>.</li>
+<li><strong>405 Method Not Allowed:</strong> Update <code>route_request</code> in Example 1 so that sending <code>DELETE /health</code> returns <code>405 Method Not Allowed</code> instead of <code>404 Not Found</code>.</li>
+<li><strong>WSGI Middleware:</strong> Write a tiny WSGI middleware function <code>timing_middleware(app)</code> that wraps <code>wsgi_app</code>, measures how long <code>app(environ, start_response)</code> takes using <code>time.perf_counter()</code>, and prints the method, path, and elapsed milliseconds.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Check yourself without looking back:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can you trace the exact 4 socket calls (<code>socket</code>, <code>bind</code>, <code>listen</code>, <code>accept</code>) that turn a Python process into a listening TCP server?</li>
+<li><input disabled="" type="checkbox"> Why do you need to loop <code>recv()</code> until <code>\r\n\r\n</code> and then read <code>Content-Length</code> bytes?</li>
+<li><input disabled="" type="checkbox"> How does <code>Connection: keep-alive</code> change the server’s <code>handle_client</code> loop compared to <code>Connection: close</code>?</li>
+<li><input disabled="" type="checkbox"> What are the exact function signatures of a <strong>WSGI</strong> app and an <strong>ASGI</strong> app, and why does ASGI use <code>receive</code> and <code>send</code>?</li>
+</ul>
+<blockquote>
+<p><strong>Next:</strong> <a href="./capstone-project.html">Phase 7 Capstone: Raw Socket, WSGI &amp; ASGI HTTP Server + Client + Tests →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-07-networking-web-fundamentals/ch07-authentication-and-authorization.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-07-networking-web-fundamentals/capstone-project.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-07-networking-web-fundamentals/ch07-authentication-and-authorization.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-07-networking-web-fundamentals/capstone-project.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,720 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 3: Comprehensions, Unpacking and Pythonic Idioms - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-3-comprehensions-unpacking-and-pythonic-idioms"><a class="header" href="#chapter-3-comprehensions-unpacking-and-pythonic-idioms">Chapter 3: Comprehensions, Unpacking and Pythonic Idioms</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch02-generators.html">← Chapter 2: Generators</a> | <a href="./README.html">Phase 3 Home</a> | <a href="./ch04-modules-packages-and-import-system.html">Chapter 4: Modules, Packages and the Import System →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Imagine two cooks preparing a salad. Cook A grabs a bowl, picks up one tomato at a time, slices it, checks if it’s ripe, and drops it into the bowl—repeating boilerplate steps over and over. Cook B uses a kitchen prep station where ingredients flow smoothly through a slicer, a strainer, and straight into the serving bowl in one clean motion.</p>
+<p>In Python, <strong>comprehensions</strong>, <strong>unpacking</strong>, and <strong>Pythonic idioms</strong> are that clean prep station. They let you transform, filter, destructure, and combine data in ways that are concise, fast, and immediately readable to any experienced Python developer.</p>
+<p>Mastering these tools—along with knowing <em>where to stop</em> before code becomes “too clever”—is what separates code that merely runs in Python from code that feels genuinely <strong>Pythonic</strong>.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong>Iterables &amp; Iterators</strong> (<a href="./ch01-iterables-and-iterators.html">Chapter 1</a>) — how <code>for</code> loops, <code>enumerate</code>, <code>zip</code>, and lazy iteration work.</li>
+<li><strong>Generators</strong> (<a href="./ch02-generators.html">Chapter 2</a>) — how <code>yield</code> suspends execution and produces values on demand.</li>
+<li><strong>Lists, Tuples, Sets, and Dicts</strong> (<a href="../phase-01-programming-fundamentals/README.html">Phase 1</a>) — core Python collection types.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-list-dict-and-set-comprehensions"><a class="header" href="#31-list-dict-and-set-comprehensions">3.1 List, Dict, and Set Comprehensions</a></h3>
+<p><strong>Everyday Analogy:</strong> A comprehension is like a <strong>recipe card on an assembly line</strong>: <em>“Take every item from this crate, keep only the ripe ones, slice them, and pack them into a box.”</em> Instead of writing 4 lines of loop scaffolding (<code>result = []</code>, <code>for ...:</code>, <code>if ...:</code>, <code>result.append(...)</code>), you state the transformation directly.</p>
+<p><strong>Technical Definition:</strong> A <strong>comprehension</strong> is a syntactic expression that builds a new <code>list</code>, <code>dict</code>, or <code>set</code> from any iterable in a single expression:</p>
+<ul>
+<li><strong>List comprehension:</strong> <code>[expr for item in iterable]</code></li>
+<li><strong>Set comprehension:</strong> <code>{expr for item in iterable}</code> (automatically deduplicates)</li>
+<li><strong>Dict comprehension:</strong> <code>{key_expr: val_expr for item in iterable}</code></li>
+</ul>
+<pre><code class="language-python">numbers = [1, 2, 2, 3, 4]
+
+squares = [n * n for n in numbers]                  # [1, 4, 4, 9, 16]
+unique_squares = {n * n for n in numbers}           # {1, 4, 9, 16}
+square_map = {n: n * n for n in numbers}            # {1: 1, 2: 4, 3: 9, 4: 16}
+</code></pre>
+<blockquote>
+<p><strong>Note:</strong> There is <strong>no tuple comprehension</strong>. Writing <code>(n * n for n in numbers)</code> creates a <strong>generator expression</strong> (see Section 3.4). To build a tuple, pass a generator expression to <code>tuple(...)</code>: <code>tuple(n * n for n in numbers)</code>.</p>
+</blockquote>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): PEP 709 Inlined Comprehensions (Python 3.12+)</strong>
+Before Python 3.12, every comprehension compiled into a hidden anonymous function and called it on every evaluation. Starting in <strong>Python 3.12+ (PEP 709)</strong>, list, dict, and set comprehensions are <strong>inlined</strong> directly into the surrounding bytecode—eliminating the function-call overhead while still keeping the loop variable isolated in its own scope so it never leaks out.</p>
+</blockquote>
+<hr>
+<h3 id="32-nested-comprehensions-and-readability-limits"><a class="header" href="#32-nested-comprehensions-and-readability-limits">3.2 Nested Comprehensions and Readability Limits</a></h3>
+<p><strong>Everyday Analogy:</strong> Think of reading a <strong>table of contents</strong>: outer section first, then inner subsection. Nested comprehensions follow the exact same top-to-bottom order as regular nested <code>for</code> loops.</p>
+<p><strong>Technical Definition:</strong> A comprehension can have multiple <code>for</code> clauses. They are evaluated <strong>left to right</strong>, matching the nesting order of standard <code>for</code> loops from top to bottom:</p>
+<pre><code class="language-python">matrix = [
+    [1, 2, 3],
+    [4, 5, 6],
+]
+
+# Reading order: outer loop first (for row in matrix), inner loop second (for num in row)
+flat = [num for row in matrix for num in row]
+# Equivalent to:
+# flat = []
+# for row in matrix:
+#     for num in row:
+#         flat.append(num)
+</code></pre>
+<p>Compare <strong>flattening</strong> (two <code>for</code> clauses in one comprehension) with <strong>building a 2D structure</strong> (a comprehension <em>inside</em> the output expression):</p>
+<pre><code class="language-python"># Builds a 3x4 grid of zeros (each row is a separate list)
+grid = [[0 for _ in range(4)] for _ in range(3)]
+</code></pre>
+<p><strong>Readability Limits:</strong>
+Just because you <em>can</em> nest 3 loops and 2 conditions in one comprehension doesn’t mean you <em>should</em>.</p>
+<ul>
+<li><strong>Rule of thumb:</strong> At most <strong>2 <code>for</code> clauses</strong> and <strong>1 <code>if</code> filter</strong>.</li>
+<li>If a comprehension wraps across 3+ lines or makes you pause for more than 2 seconds to trace, rewrite it as a clean <code>for</code> loop or a small helper function.</li>
+</ul>
+<hr>
+<h3 id="33-conditional-clauses-and-the-walrus-operator-"><a class="header" href="#33-conditional-clauses-and-the-walrus-operator-">3.3 Conditional Clauses and the Walrus Operator (<code>:=</code>)</a></h3>
+<p><strong>Everyday Analogy:</strong> There are two places you can make a decision on an assembly line:</p>
+<ol>
+<li><strong>At the gate (filter <code>if</code>):</strong> <em>“Only let ripe apples onto the belt.”</em></li>
+<li><strong>At the labeling station (ternary <code>if/else</code>):</strong> <em>“Every apple gets packed, but label green ones <code>'tart'</code> and red ones <code>'sweet'</code>.”</em></li>
+</ol>
+<p><strong>Technical Definition:</strong></p>
+<ol>
+<li><strong>Filter clause (<code>if</code> at the end):</strong> Keeps only items where the condition is truthy.</li>
+<li><strong>Conditional expression (<code>a if cond else b</code> at the start):</strong> Transforms <em>every</em> item into one of two values.</li>
+</ol>
+<pre><code class="language-python">nums = [-2, -1, 0, 1, 2, 3]
+
+# 1. Filter: only keep positives
+positives = [n for n in nums if n &gt; 0]                 # [1, 2, 3]
+
+# 2. Transform (ternary): clamp negatives to 0
+clamped = [n if n &gt; 0 else 0 for n in nums]            # [0, 0, 0, 1, 2, 3]
+</code></pre>
+<p><strong>The Walrus Operator (<code>:=</code>, Assignment Expression, PEP 572):</strong>
+Sometimes you compute an expensive value to <em>filter</em> on it, and you also want that computed value in the <em>output</em>. Without <code>:=</code>, you’d have to call the function twice.</p>
+<pre><code class="language-python">raw_lines = ["  alice  ", "", "   ", "bob\n"]
+
+# Compute stripped once, filter out empty strings, and keep the stripped value
+cleaned = [clean for line in raw_lines if (clean := line.strip())]
+# ['alice', 'bob']
+</code></pre>
+<blockquote>
+<p><strong>Gotcha with <code>:=</code> in comprehensions:</strong> While the loop variable (<code>line</code>) stays isolated inside the comprehension, a variable bound with <code>:=</code> (<code>clean</code>) <strong>binds in the enclosing scope</strong> (the function or module containing the comprehension). Avoid reusing <code>clean</code> accidentally afterward!</p>
+</blockquote>
+<hr>
+<h3 id="34-generator-expressions-vs-list-comprehensions"><a class="header" href="#34-generator-expressions-vs-list-comprehensions">3.4 Generator Expressions vs List Comprehensions</a></h3>
+<p><strong>Everyday Analogy:</strong></p>
+<ul>
+<li>A <strong>list comprehension</strong> <code>[...]</code> is like <strong>printing an entire 500-page book</strong> before reading page 1—you need shelf space for all 500 pages right now.</li>
+<li>A <strong>generator expression</strong> <code>(...)</code> is like a <strong>Kindle</strong>: it renders only the single page you are currently reading, using almost zero memory.</li>
+</ul>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><code>[expr for x in it]</code> builds the <strong>entire list in memory immediately</strong> (eager evaluation).</li>
+<li><code>(expr for x in it)</code> returns a <strong>generator object</strong> that computes each item <strong>lazily on demand</strong> ($O(1)$ memory).</li>
+</ul>
+<pre><code class="language-python"># Eager: allocates a list of 1,000,000 ints in RAM
+total_eager = sum([x * x for x in range(1_000_000)])
+
+# Lazy: computes one square at a time, ~100 bytes of memory!
+total_lazy = sum(x * x for x in range(1_000_000))
+</code></pre>
+<p>Notice that when a generator expression is the <strong>only argument</strong> to a function like <code>sum()</code>, <code>any()</code>, <code>all()</code>, <code>max()</code>, <code>min()</code>, or <code>",".join(...)</code>, Python lets you omit the extra parentheses!</p>
+<p><strong>When to choose which:</strong></p>
+<ul>
+<li>Use a <strong>generator expression</strong> when you only iterate once (aggregations, streaming large files, <code>any()</code>/<code>all()</code> short-circuiting).</li>
+<li>Use a <strong>list comprehension</strong> when you need random indexing (<code>items[3]</code>), <code>len(items)</code>, or multiple passes over the data.</li>
+</ul>
+<hr>
+<h3 id="35-sequence-unpacking-and-nested-unpacking"><a class="header" href="#35-sequence-unpacking-and-nested-unpacking">3.5 Sequence Unpacking and Nested Unpacking</a></h3>
+<p><strong>Everyday Analogy:</strong> Sequence unpacking is like <strong>opening a compartmentalized bento box</strong>: instead of reaching into <code>box[0]</code>, <code>box[1]</code>, <code>box[2]</code> by index numbers, you lift the lid and assign each compartment directly to a meaningful name.</p>
+<p><strong>Technical Definition:</strong> <strong>Sequence (iterable) unpacking</strong> assigns elements from <em>any</em> iterable (tuple, list, string, generator, <code>dict.items()</code>) on the right-hand side to a matching structure of target names on the left-hand side.</p>
+<pre><code class="language-python"># Basic unpacking
+host, port = ("localhost", 8080)
+
+# Classic Python swap (tuple packing on right, unpacking on left)
+a, b = 10, 20
+a, b = b, a  # a is 20, b is 10
+
+# Nested unpacking
+city, (lat, lon) = ("Tokyo", (35.6762, 139.6503))
+</code></pre>
+<p>If the number of items does not match the targets, Python raises <code>ValueError: too many values to unpack</code> or <code>not enough values to unpack</code>.</p>
+<hr>
+<h3 id="36-extended-unpacking-with-rest"><a class="header" href="#36-extended-unpacking-with-rest">3.6 Extended Unpacking with <code>*rest</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Imagine dealing a hand of cards: <em>“Give the first card to Alice, the last card to Bob, and put everything in between into the middle pile.”</em></p>
+<p><strong>Technical Definition:</strong> Prefixing one target variable with <code>*</code> (PEP 3132) captures <strong>zero or more</strong> remaining elements into a <strong><code>list</code></strong> (always a <code>list</code>, even if the source was a tuple or if zero items matched).</p>
+<pre><code class="language-python">first, *middle, last = (10, 20, 30, 40, 50)
+# first = 10, middle = [20, 30, 40], last = 50
+
+head, *tail = [1]
+# head = 1, tail = []  (still a list!)
+
+# Discard unwanted middle items cleanly with *_
+header, *_, footer = ["=== START ===", "row1", "row2", "=== END ==="]
+</code></pre>
+<p><strong>Rule:</strong> You can have <strong>at most one</strong> <code>*target</code> per unpacking level.</p>
+<hr>
+<h3 id="37--dict-unpacking"><a class="header" href="#37--dict-unpacking">3.7 <code>**</code> Dict Unpacking</a></h3>
+<p><strong>Everyday Analogy:</strong> <code>**</code> is like <strong>pouring the contents of a labeled spice rack</strong> onto a counter or into another jar—every <code>key=value</code> pair gets unpacked by name.</p>
+<p><strong>Technical Definition:</strong></p>
+<ol>
+<li><strong>In function calls:</strong> <code>func(**mapping)</code> unpacks a dictionary’s string keys and values as <strong>keyword arguments</strong>.</li>
+<li><strong>In dict literals:</strong> <code>{**d1, **d2}</code> unpacks key-value pairs into a new dictionary (later keys overwrite earlier ones).</li>
+</ol>
+<pre><code class="language-python">def create_user(name: str, role: str = "viewer", active: bool = True) -&gt; dict:
+    return {"name": name, "role": role, "active": active}
+
+payload = {"name": "Maya", "role": "admin"}
+user = create_user(**payload)  # Equivalent to create_user(name="Maya", role="admin")
+</code></pre>
+<blockquote>
+<p><strong>Note:</strong> Unlike <code>*rest</code>, <code>**rest</code> is <strong>not</strong> allowed on the left-hand side of <code>=</code> (<code>{**rest} = d</code> is a <code>SyntaxError</code>). However, <code>**rest</code> <em>is</em> supported inside <code>match</code>/<code>case</code> mapping patterns (Section 3.12).</p>
+</blockquote>
+<hr>
+<h3 id="38--in-function-calls-and-literals"><a class="header" href="#38--in-function-calls-and-literals">3.8 <code>*</code> in Function Calls and Literals</a></h3>
+<p><strong>Everyday Analogy:</strong> <code>*</code> in an expression is the <strong>unboxer</strong>: it takes a packed box (a list, tuple, set, or generator) and spills its individual items right where they stand.</p>
+<p><strong>Technical Definition (PEP 448):</strong></p>
+<ul>
+<li><strong>In function calls:</strong> <code>func(*iterable)</code> passes each element as a separate positional argument.</li>
+<li><strong>In literals:</strong> <code>[*a, 0, *b]</code>, <code>(*a, *b)</code>, and <code>{*a, *b}</code> unpack iterables inline when building a new <code>list</code>, <code>tuple</code>, or <code>set</code>.</li>
+</ul>
+<pre><code class="language-python">args = [1, 2, 3]
+print(*args, sep="-")           # 1-2-3  (passed as 3 separate positional args)
+
+part1 = [1, 2]
+part2 = [3, 4]
+combined = [0, *part1, *part2]  # [0, 1, 2, 3, 4]
+unique = {*"hello", *"world"}   # {'h', 'e', 'l', 'o', 'w', 'r', 'd'}
+</code></pre>
+<hr>
+<h3 id="39-unpacking-in-for-loops"><a class="header" href="#39-unpacking-in-for-loops">3.9 Unpacking in <code>for</code> Loops</a></h3>
+<p><strong>Everyday Analogy:</strong> Instead of receiving a sealed envelope on every iteration and opening it inside the loop body, Python opens the envelope <em>right in the <code>for</code> header</em>.</p>
+<p><strong>Technical Definition:</strong> Any valid unpacking pattern (including nested and <code>*rest</code> patterns) can be used as the target of a <code>for</code> loop:</p>
+<pre><code class="language-python">users = [
+    ("alice", ("admin", "read", "write")),
+    ("bob", ("viewer", "read")),
+]
+
+for username, (role, *permissions) in users:
+    print(f"{username} [{role}]: {permissions}")
+
+# Also standard with enumerate(), zip(), and dict.items():
+for idx, (key, val) in enumerate({"a": 1, "b": 2}.items(), start=1):
+    print(f"{idx}. {key} = {val}")
+</code></pre>
+<hr>
+<h3 id="310-dict-merging-idioms"><a class="header" href="#310-dict-merging-idioms">3.10 Dict Merging Idioms</a></h3>
+<p><strong>Everyday Analogy:</strong> Suppose you have a <strong>default settings sheet</strong> and a <strong>user overrides sheet</strong>. How you combine them depends on whether you want a fresh combined sheet, to scribble updates onto the original, or to stack transparent sheets on top of each other.</p>
+<p><strong>Technical Definition:</strong> Python offers four idiomatic ways to combine dictionaries:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Idiom</th><th style="text-align: center">Mutates Original?</th><th style="text-align: center">Python Version</th><th style="text-align: left">Best Use Case</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>d1 | d2</code></td><td style="text-align: center">No (new dict)</td><td style="text-align: center">3.9+ (PEP 584)</td><td style="text-align: left">Cleanest way to merge into a new dict</td></tr>
+<tr><td style="text-align: left"><code>d1 |= d2</code></td><td style="text-align: center">Yes (in-place)</td><td style="text-align: center">3.9+</td><td style="text-align: left">Updating an existing dict cleanly</td></tr>
+<tr><td style="text-align: left"><code>{**d1, **d2}</code></td><td style="text-align: center">No (new dict)</td><td style="text-align: center">3.5+</td><td style="text-align: left">Adding extra literal keys inline: <code>{**d1, "debug": True}</code></td></tr>
+<tr><td style="text-align: left"><code>d1.update(d2)</code></td><td style="text-align: center">Yes (in-place)</td><td style="text-align: center">All</td><td style="text-align: left">Classic in-place update (returns <code>None</code>)</td></tr>
+<tr><td style="text-align: left"><code>ChainMap(d2, d1)</code></td><td style="text-align: center">No (view)</td><td style="text-align: center">All</td><td style="text-align: left">Zero-copy layered lookup (CLI flags → env → defaults)</td></tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<p><strong>Note:</strong> <code>collections.ChainMap</code> (covered in depth in Chapter 7) layers multiple dicts for lookup without copying them.</p>
+</blockquote>
+<pre><code class="language-python">defaults = {"host": "localhost", "port": 8000, "debug": False}
+overrides = {"port": 9000, "debug": True}
+
+# Python 3.9+ dict union operator (right-hand side wins on key collisions)
+config = defaults | overrides
+# {'host': 'localhost', 'port': 9000, 'debug': True}
+</code></pre>
+<hr>
+<h3 id="311-parameter-patterns-for-clean-apis"><a class="header" href="#311-parameter-patterns-for-clean-apis">3.11 Parameter Patterns for Clean APIs</a></h3>
+<p><strong>Everyday Analogy:</strong> Think of a <strong>USB-C port vs labeled screw terminals</strong>. Some inputs are obvious by position (<code>connect("127.0.0.1", 8080)</code>), while optional flags (<code>timeout=5.0, verify_ssl=True</code>) are dangerous if passed without names because nobody remembers whether the 4th boolean means <code>verify_ssl</code> or <code>retry</code>.</p>
+<p><strong>Technical Definition:</strong> Python function signatures use <code>/</code> and <code>*</code> to enforce how callers pass arguments:</p>
+<pre><code>def func(pos_only1, pos_only2, /, standard1, *args, kw_only1, kw_only2=True, **kwargs):
+         ^^^^^^^^^^^^^^^^^^^^^     ^^^^^^^^^  ^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^
+         Positional-only (3.8+)    Pos or Kw  Extra  Keyword-only (3.0+)      Extra Kw
+                                              Pos                             
+</code></pre>
+<pre><code class="language-python">def request(
+    method: str,
+    url: str,
+    /,                  # Everything BEFORE / is positional-only
+    *,                  # Everything AFTER * is keyword-only
+    timeout: float = 5.0,
+    retries: int = 3,
+) -&gt; None:
+    ...
+
+request("GET", "https://api.example.com", timeout=2.0)   # Valid
+# request(method="GET", url="...")                       # TypeError!
+# request("GET", "https://api.example.com", 2.0)         # TypeError!
+</code></pre>
+<p><strong>Why this matters for API design:</strong></p>
+<ul>
+<li><strong>Positional-only (<code>/</code>)</strong> lets you rename parameters later without breaking callers, and prevents <code>**kwargs</code> collisions.</li>
+<li><strong>Keyword-only (<code>*</code>)</strong> makes call sites self-documenting and prevents callers from passing <code>True, False, 3</code> in the wrong order.</li>
+</ul>
+<hr>
+<h3 id="312-structural-pattern-matching-as-destructuring-match--case"><a class="header" href="#312-structural-pattern-matching-as-destructuring-match--case">3.12 Structural Pattern Matching as Destructuring (<code>match</code> / <code>case</code>)</a></h3>
+<p><strong>Everyday Analogy:</strong> Imagine a <strong>mail sorting machine</strong> at a post office. It doesn’t just check a zip code—it inspects the <em>shape</em> of the package: <em>“If it’s a flat envelope with a return address, put the address in <code>sender</code>; if it’s a box with 3 items inside, unpack all 3 items.”</em></p>
+<p><strong>Technical Definition:</strong> Introduced in Python 3.10 (PEP 634), <code>match</code> / <code>case</code> is <strong>structural pattern matching</strong>: it simultaneously checks the <strong>type/shape</strong> of a value and <strong>destructures</strong> (unpacks) its parts into variables.</p>
+<pre><code class="language-python">def handle_event(event: dict | list) -&gt; str:
+    match event:
+        # Mapping pattern: matches dicts containing at least these keys (extra keys allowed!)
+        case {"type": "http", "method": "GET" | "HEAD", "path": path}:
+            return f"Read request to {path}"
+
+        case {"type": "http", "method": method, "status": code, **rest} if code &gt;= 500:
+            return f"Server error {code} on {method}, extra={rest}"
+
+        # Sequence pattern with *rest
+        case ["batch", first, *others]:
+            return f"Batch starting with {first}, +{len(others)} more"
+
+        case _:
+            return "Unknown event"
+</code></pre>
+<p><strong>Key rules to remember:</strong></p>
+<ul>
+<li><strong>Mapping patterns</strong> (<code>{"a": x}</code>) match <strong>sub-dictionaries</strong>—extra keys in the dict are ignored unless you explicitly forbid them or capture them with <code>**rest</code>.</li>
+<li><strong>OR patterns</strong> (<code>"GET" | "HEAD"</code>) match either value.</li>
+<li><strong>Guards</strong> (<code>if code &gt;= 500</code>) run <em>after</em> the pattern matches and variables are bound.</li>
+<li><strong>Gotcha:</strong> A bare name like <code>case RED:</code> <strong>always matches</strong> and binds <code>RED</code> as a local variable! Use dotted names (<code>case Color.RED:</code>) to match against constants/enums.</li>
+</ul>
+<hr>
+<h3 id="313-idiomatic-pythonic-code-and-import-this"><a class="header" href="#313-idiomatic-pythonic-code-and-import-this">3.13 Idiomatic (Pythonic) Code and <code>import this</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Every language has an accent. You can speak English using word-for-word translations from another language and be understood, or you can speak naturally. Writing <strong>Pythonic</strong> code means using Python’s built-in idioms so your code reads like native Python.</p>
+<p>Running <code>import this</code> in Python prints <strong>The Zen of Python</strong> by Tim Peters—19 guiding aphorisms. The most practical ones for daily backend work:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Zen Principle</th><th style="text-align: left">What It Means in Practice</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><em>“Readability counts.”</em></td><td style="text-align: left">Clear names and simple structure beat clever one-liners.</td></tr>
+<tr><td style="text-align: left"><em>“Explicit is better than implicit.”</em></td><td style="text-align: left">Avoid magic side effects; use keyword-only flags.</td></tr>
+<tr><td style="text-align: left"><em>“Flat is better than nested.”</em></td><td style="text-align: left">Use early <code>return</code>s and guard clauses instead of 5 levels of <code>if</code>.</td></tr>
+<tr><td style="text-align: left"><em>“Errors should never pass silently.”</em></td><td style="text-align: left">Never write <code>except: pass</code> without logging or re-raising.</td></tr>
+<tr><td style="text-align: left"><em>“There should be one—and preferably only one—obvious way to do it.”</em></td><td style="text-align: left">Use <code>enumerate()</code>, <code>zip()</code>, <code>with</code>, and comprehensions.</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>EAFP vs LBYL:</strong></p>
+<ul>
+<li><strong>LBYL (Look Before You Leap):</strong> Check conditions first (<code>if key in d: val = d[key]</code>).</li>
+<li><strong>EAFP (Easier to Ask for Forgiveness than Permission):</strong> Try the operation and handle the exception (<code>try: val = d[key] except KeyError: ...</code>). Python favors <strong>EAFP</strong> (or <code>d.get(key)</code>), especially when checking-then-acting could cause race conditions (e.g., checking if a file exists before opening it).</li>
+</ul>
+<p><strong>Essential Pythonic Habits:</strong></p>
+<ul>
+<li>Test truthiness directly: <code>if items:</code> instead of <code>if len(items) &gt; 0:</code>.</li>
+<li>Compare singletons with <code>is</code>: <code>if x is None:</code> instead of <code>if x == None:</code>.</li>
+<li>Check types with <code>isinstance(x, int)</code> instead of <code>type(x) == int</code>.</li>
+</ul>
+<hr>
+<h3 id="314-anti-patterns-and-code-smells"><a class="header" href="#314-anti-patterns-and-code-smells">3.14 Anti-Patterns and Code Smells</a></h3>
+<p>Knowing what <em>not</em> to write is just as important as knowing the idioms:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Anti-Pattern (Don’t Do This)</th><th style="text-align: left">Why It’s a Problem</th><th style="text-align: left">Pythonic Fix</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>def add(item, target=[]):</code></td><td style="text-align: left">Mutable default is created <strong>once</strong> at <code>def</code> time and shared across all calls!</td><td style="text-align: left"><code>def add(item, target=None): target = [] if target is None else target</code></td></tr>
+<tr><td style="text-align: left"><code>for i in range(len(items)):</code></td><td style="text-align: left">Verbose, error-prone manual indexing.</td><td style="text-align: left"><code>for i, item in enumerate(items):</code></td></tr>
+<tr><td style="text-align: left"><code>[print(x) for x in items]</code></td><td style="text-align: left">Builds a useless list of <code>None</code>s in memory just for a side effect.</td><td style="text-align: left"><code>for x in items: print(x)</code></td></tr>
+<tr><td style="text-align: left"><code>s = ""; for w in words: s += w</code></td><td style="text-align: left">Repeated string allocations ($O(n^2)$ worst case).</td><td style="text-align: left"><code>s = "".join(words)</code></td></tr>
+<tr><td style="text-align: left"><code>for x in items: items.remove(x)</code></td><td style="text-align: left">Mutating a list while iterating skips elements!</td><td style="text-align: left"><code>items = [x for x in items if keep(x)]</code></td></tr>
+<tr><td style="text-align: left"><code>except: pass</code></td><td style="text-align: left">Swallows <code>KeyboardInterrupt</code>, <code>SystemExit</code>, and real bugs silently.</td><td style="text-align: left">Catch specific exceptions: <code>except ValueError as exc: logger.warning(...)</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="4-visual-flow-comprehensions--structural-unpacking"><a class="header" href="#4-visual-flow-comprehensions--structural-unpacking">4. Visual Flow: Comprehensions &amp; Structural Unpacking</a></h2>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph Comp["Comprehension vs Generator Pipeline"]
+        Src["Iterable Source"] --&gt; Filter{"if condition?"}
+        Filter -- "False" --&gt; Skip["Skip Item"]
+        Filter -- "True" --&gt; Walrus["Optional ':=' bind"]
+        Walrus --&gt; Trans["Transform Expression"]
+        Trans --&gt;|"List '[...]' / Dict / Set"| Eager["Allocated in RAM immediately"]
+        Trans --&gt;|"Generator '(...)'"| Lazy["Yielded lazily one-by-one"]
+    end
+
+    subgraph Unpack["Destructuring &amp; Unpacking"]
+        Data["Incoming Data: (id, *tags, meta)"] --&gt; Match{"Sequence or Mapping?"}
+        Match -- "Sequence" --&gt; Seq["first, *rest, last = seq"]
+        Match -- "Mapping" --&gt; Map["case {'type': t, **extra}:"]
+    end
+</code></pre>
+<hr>
+<h2 id="5-practical-examples"><a class="header" href="#5-practical-examples">5. Practical Examples</a></h2>
+<h3 id="example-1-config-layering--clean-api-signature"><a class="header" href="#example-1-config-layering--clean-api-signature">Example 1: Config Layering &amp; Clean API Signature</a></h3>
+<pre><code class="language-python">from collections import ChainMap
+
+def build_db_url(
+    driver: str,
+    host: str,
+    /,
+    *,
+    port: int = 5432,
+    database: str = "app",
+    ssl: bool = True,
+) -&gt; str:
+    scheme = f"{driver}+ssl" if ssl else driver
+    return f"{scheme}://{host}:{port}/{database}"
+
+env_overrides = {"port": 6432}
+cli_overrides = {"ssl": False}
+defaults = {"port": 5432, "database": "prod", "ssl": True}
+
+# Zero-copy layered lookup: CLI &gt; Env &gt; Defaults
+effective = ChainMap(cli_overrides, env_overrides, defaults)
+
+# Unpack only the keys build_db_url expects
+url = build_db_url("postgresql", "db.internal", **effective)
+assert url == "postgresql://db.internal:6432/prod"
+</code></pre>
+<h3 id="example-2-log-processing-with-walrus--and-matchcase"><a class="header" href="#example-2-log-processing-with-walrus--and-matchcase">Example 2: Log Processing with Walrus <code>:=</code> and <code>match</code>/<code>case</code></a></h3>
+<pre><code class="language-python">raw_events = [
+    "2026-01-01 INFO user=42 login",
+    "   ",
+    "2026-01-01 ERROR user=99 timeout=5000ms",
+]
+
+# Clean and split non-empty lines in one pass using walrus :=
+parsed = [
+    parts
+    for line in raw_events
+    if (clean := line.strip()) and (parts := clean.split())
+]
+
+for event in parsed:
+    match event:
+        case [date, "ERROR", user, *details]:
+            print(f"ALERT on {date} for {user}: {' '.join(details)}")
+        case [date, "INFO", *_]:
+            print(f"OK on {date}")
+</code></pre>
+<hr>
+<h2 id="6-common-pitfalls--edge-cases"><a class="header" href="#6-common-pitfalls--edge-cases">6. Common Pitfalls &amp; Edge Cases</a></h2>
+<ol>
+<li><strong>Expecting <code>(x for x in items)</code> to be a tuple:</strong> It’s a generator! Calling <code>len((x for x in items))</code> raises <code>TypeError: object of type 'generator' has no len()</code>.</li>
+<li><strong>Reusing a generator expression twice:</strong> The second loop yields nothing because the generator is already exhausted.</li>
+<li><strong>Dict comprehension key collisions:</strong> <code>{x % 2: x for x in [1, 2, 3, 4]}</code> silently overwrites earlier keys, leaving <code>{1: 3, 0: 4}</code>.</li>
+<li><strong><code>match</code>/<code>case</code> variable capture trap:</strong> Writing <code>case EXPECTED_STATUS:</code> does <em>not</em> compare against <code>EXPECTED_STATUS</code>—it creates a new local variable named <code>EXPECTED_STATUS</code> and matches anything! Always use a dotted attribute (<code>Status.OK</code>) or a guard (<code>case status if status == EXPECTED_STATUS:</code>).</li>
+</ol>
+<hr>
+<h2 id="7-quick-reference-table"><a class="header" href="#7-quick-reference-table">7. Quick Reference Table</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Goal</th><th style="text-align: left">Idiomatic Python</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Transform &amp; filter into a list</td><td style="text-align: left"><code>[f(x) for x in items if cond(x)]</code></td></tr>
+<tr><td style="text-align: left">Deduplicate while transforming</td><td style="text-align: left"><code>{f(x) for x in items}</code></td></tr>
+<tr><td style="text-align: left">Invert a 1-to-1 dictionary</td><td style="text-align: left"><code>{v: k for k, v in d.items()}</code></td></tr>
+<tr><td style="text-align: left">Stream sum without building a list</td><td style="text-align: left"><code>sum(f(x) for x in items)</code></td></tr>
+<tr><td style="text-align: left">Grab first, last, and middle</td><td style="text-align: left"><code>first, *middle, last = items</code></td></tr>
+<tr><td style="text-align: left">Merge dicts into a new dict (3.9+)</td><td style="text-align: left"><code>merged = defaults | overrides</code></td></tr>
+<tr><td style="text-align: left">Enforce positional / keyword args</td><td style="text-align: left"><code>def f(pos, /, *, kw=1):</code></td></tr>
+<tr><td style="text-align: left">Destructure nested JSON/dicts</td><td style="text-align: left"><code>match data: case {"id": uid, **rest}:</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="8-practice-exercises"><a class="header" href="#8-practice-exercises">8. Practice Exercises</a></h2>
+<ol>
+<li><strong>Dict Inversion &amp; Filtering:</strong> Given <code>scores = {"alice": 92, "bob": 58, "carol": 85}</code>, write a single dict comprehension that keeps only passing scores (<code>&gt;= 60</code>) and converts names to uppercase.</li>
+<li><strong>Extended Unpacking:</strong> Given <code>record = ("HTTP", 200, "application/json", "gzip", b"...")</code>, unpack the protocol, status code, middle headers into <code>headers</code>, and body in one line.</li>
+<li><strong>Clean API + <code>match</code>/<code>case</code>:</strong> Write a function <code>route(req: dict) -&gt; str</code> using <code>match</code>/<code>case</code> that handles <code>{"method": "GET", "path": "/health"}</code>, <code>{"method": "POST", "path": path, "body": dict() as body}</code>, and a fallback <code>case _:</code>. <em>(Hint: <code>dict() as body</code> matches any <code>dict</code> value and captures it into <code>body</code>.)</em></li>
+</ol>
+<details>
+<summary>Show Solutions</summary>
+<pre><code class="language-python"># 1. Dict comprehension with filter
+scores = {"alice": 92, "bob": 58, "carol": 85}
+passing = {name.upper(): score for name, score in scores.items() if score &gt;= 60}
+assert passing == {"ALICE": 92, "CAROL": 85}
+
+# 2. Extended unpacking
+record = ("HTTP", 200, "application/json", "gzip", b"...")
+proto, status, *headers, body = record
+assert headers == ["application/json", "gzip"]
+
+# 3. Structural pattern matching
+def route(req: dict) -&gt; str:
+    match req:
+        case {"method": "GET", "path": "/health"}:
+            return "200 OK"
+        case {"method": "POST", "path": path, "body": dict() as body}:  # 'dict() as body' captures a dict into 'body'
+            return f"POST to {path} with {len(body)} fields"
+        case _:
+            return "404 Not Found"
+</code></pre>
+</details>
+<hr>
+<h2 id="9-mastery-checkpoint"><a class="header" href="#9-mastery-checkpoint">9. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 4, verify you can answer “Yes” to every question below:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I write list, dict, and set comprehensions and explain why <code>(x for x in it)</code> is a generator, not a tuple?</li>
+<li><input disabled="" type="checkbox"> Do I know the left-to-right reading order of nested comprehensions and when to stop nesting for readability?</li>
+<li><input disabled="" type="checkbox"> Can I explain the difference between a filter <code>if</code>, a ternary <code>if/else</code>, and the walrus operator <code>:=</code> inside a comprehension?</li>
+<li><input disabled="" type="checkbox"> Can I unpack sequences with <code>*rest</code>, unpack dicts with <code>**</code>, merge dicts with <code>|</code>, and design APIs with <code>/</code> and <code>*</code>?</li>
+<li><input disabled="" type="checkbox"> Can I destructure dicts and sequences with <code>match</code>/<code>case</code> and spot common anti-patterns like mutable defaults?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch04-modules-packages-and-import-system.html">Chapter 4: Modules, Packages and the Import System →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-03-advanced-python/ch02-generators.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-03-advanced-python/ch04-modules-packages-and-import-system.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-03-advanced-python/ch02-generators.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-03-advanced-python/ch04-modules-packages-and-import-system.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

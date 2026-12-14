@@ -1,0 +1,670 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 5: Signals, Events and Hooks - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-5-signals-events-and-hooks"><a class="header" href="#chapter-5-signals-events-and-hooks">Chapter 5: Signals, Events and Hooks</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch04-streams-io-and-streaming-pipelines.html">← Chapter 4: Streams, I/O and Streaming Pipelines</a> | <a href="./README.html">Phase 8 Home</a> | <a href="./ch06-networking-in-python.html">Chapter 6: Networking in Python →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>In a real backend application, things happen that don’t fit neatly into a single top-to-bottom function call:</p>
+<ul>
+<li>A user signs up, and three unrelated parts of the system need to react: send a welcome email, update analytics, and provision a starter workspace.</li>
+<li>Kubernetes sends a <code>SIGTERM</code> signal telling your FastAPI server to finish in-flight requests and shut down cleanly within 30 seconds.</li>
+<li>A background worker thread crashes with an unhandled exception, and you need a central hook to log structured JSON to Sentry before the thread disappears silently.</li>
+<li>Your security team wants an unbypassable audit log whenever any library calls <code>open()</code>, <code>subprocess</code>, or <code>socket.connect()</code>.</li>
+</ul>
+<p>Instead of hardcoding every reaction directly inside the caller (“tight coupling”), Python and its ecosystem give you <strong>signals, events, and hooks</strong>: ways for code to announce <em>“something happened”</em> or <em>“something is about to happen”</em> while letting other parts of the program subscribe and react independently.</p>
+<p>In this chapter, you will learn the observer pattern, callbacks and registries, <code>threading.Event</code> vs <code>asyncio.Event</code>, OS signals (<code>SIGINT</code>/<code>SIGTERM</code>), <code>atexit</code>, <code>sys.excepthook</code> and <code>threading.excepthook</code>, PEP 578 audit hooks, PEP 669 <code>sys.monitoring</code>, event libraries (<code>blinker</code>, <code>pyee</code>), Django/Flask signals vs FastAPI <code>lifespan</code>, in-process pub/sub, async event queues, and how to prevent memory leaks with <code>weakref.WeakSet</code>.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, you should be familiar with:</p>
+<ul>
+<li>Functions as first-class objects, decorators, and closures.</li>
+<li>Basic <code>threading</code> and <code>asyncio</code> (<code>async def</code>, <code>await</code>, <code>asyncio.Queue</code>) from Phase 4.</li>
+<li>Python’s runtime startup and <code>sys</code> module from <a href="./ch01-python-runtime-architecture.html">Chapter 1: Python Runtime Architecture</a>.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-the-observer-pattern"><a class="header" href="#31-the-observer-pattern">3.1 The Observer Pattern</a></h3>
+<p>Think of a <strong>YouTube channel and its subscribers</strong>:</p>
+<ul>
+<li>The creator (the <strong>Subject</strong> or <strong>Publisher</strong>) uploads a new video and hits “Publish”. The creator does not personally phone 10,000 people.</li>
+<li>Viewers (the <strong>Observers</strong> or <strong>Subscribers</strong>) click “Subscribe”. Whenever a new video is published, YouTube notifies everyone on the subscriber list.</li>
+<li>If a viewer unsubscribes, the creator’s upload workflow doesn’t change at all.</li>
+</ul>
+<p>In software, the <strong>Observer Pattern</strong> decouples the component that <em>produces</em> an event from the components that <em>react</em> to it. The producer holds a collection of callbacks (or observer objects) and calls each one when a state change occurs.</p>
+<h3 id="32-callbacks-and-callable-registries"><a class="header" href="#32-callbacks-and-callable-registries">3.2 Callbacks and Callable Registries</a></h3>
+<p>The simplest Python implementation of the observer pattern is a <strong>callable registry</strong> — a list or dictionary mapping event names to lists of functions:</p>
+<pre><code class="language-python">from collections import defaultdict
+from typing import Callable
+
+listeners: dict[str, list[Callable[..., None]]] = defaultdict(list)
+
+def on(event_name: str):
+    """Decorator to register a callback for an event."""
+    def decorator(fn: Callable[..., None]):
+        listeners[event_name].append(fn)
+        return fn
+    return decorator
+
+def emit(event_name: str, **payload: object) -&gt; None:
+    for fn in listeners[event_name]:
+        fn(**payload)
+
+@on("user.created")
+def send_welcome_email(user_id: int, email: str) -&gt; None:
+    print(f"Sending welcome email to {email} (id={user_id})")
+
+emit("user.created", user_id=42, email="ada@example.com")
+</code></pre>
+<p>This pattern powers CLI frameworks, plugin systems, and web middleware stacks.</p>
+<h3 id="33-threadingevent-vs-asyncioevent"><a class="header" href="#33-threadingevent-vs-asyncioevent">3.3 <code>threading.Event</code> vs <code>asyncio.Event</code></a></h3>
+<p>Think of an <code>Event</code> object as a <strong>traffic light</strong> (starts red, turns green when <code>.set()</code> is called):</p>
+<ul>
+<li><strong><code>.is_set()</code></strong>: Check if the light is currently green (<code>True</code>) or red (<code>False</code>).</li>
+<li><strong><code>.set()</code></strong>: Turn the light green — every waiter wakes up immediately.</li>
+<li><strong><code>.clear()</code></strong>: Turn the light back to red.</li>
+<li><strong><code>.wait()</code></strong>: Wait until the light turns green.</li>
+</ul>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Feature</th><th style="text-align: left"><code>threading.Event</code></th><th style="text-align: left"><code>asyncio.Event</code></th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Where to use</strong></td><td style="text-align: left">OS threads (<code>threading.Thread</code>)</td><td style="text-align: left"><code>async def</code> coroutines on an event loop</td></tr>
+<tr><td style="text-align: left"><strong>How waiting works</strong></td><td style="text-align: left"><code>event.wait(timeout=5.0)</code> blocks the OS thread</td><td style="text-align: left"><code>await event.wait()</code> yields control to the event loop</td></tr>
+<tr><td style="text-align: left"><strong>Thread safety</strong></td><td style="text-align: left">Fully thread-safe across threads</td><td style="text-align: left"><strong>Not</strong> thread-safe! Only call from the event loop thread</td></tr>
+<tr><td style="text-align: left"><strong>Cross-thread wakeup</strong></td><td style="text-align: left">Direct <code>event.set()</code> from any thread</td><td style="text-align: left">Use <code>loop.call_soon_threadsafe(async_event.set)</code> (safely enqueues the callback so another thread doesn’t corrupt the event loop’s internal queue)</td></tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-python">import asyncio
+import threading
+
+# Threading: worker waits for stop_event
+stop_thread_event = threading.Event()
+
+# Asyncio: background task waits for shutdown_event
+async def watcher(stop_event: asyncio.Event) -&gt; None:
+    await stop_event.wait()
+    print("Shutdown signal received in coroutine!")
+</code></pre>
+<h3 id="34-signals-the-signal-module-sigint-sigterm"><a class="header" href="#34-signals-the-signal-module-sigint-sigterm">3.4 Signals: The <code>signal</code> Module (<code>SIGINT</code>, <code>SIGTERM</code>)</a></h3>
+<p>An <strong>OS signal</strong> is like a <strong>fire alarm or tap on the shoulder</strong> sent directly by the operating system kernel (or another process) to your Python process:</p>
+<ul>
+<li><strong><code>SIGINT</code> (Interrupt)</strong>: Sent when you press <code>Ctrl+C</code> in a terminal. By default, Python translates this into a <code>KeyboardInterrupt</code> exception.</li>
+<li><strong><code>SIGTERM</code> (Terminate)</strong>: Sent by Docker, Kubernetes, <code>systemd</code>, or <code>kill &lt;pid&gt;</code> to politely ask your process to finish its current work and exit.</li>
+<li><strong><code>SIGKILL</code> (<code>kill -9</code>)</strong>: Forceful immediate termination by the OS kernel. <strong>Cannot be caught, ignored, or handled</strong> by Python.</li>
+</ul>
+<p>Key rules for <code>signal</code> in Python:</p>
+<ol>
+<li><strong>Main thread only</strong>: <code>signal.signal()</code> can only be called from the main thread of the main interpreter.</li>
+<li><strong>Keep handlers tiny</strong>: A signal handler can interrupt Python bytecode at almost any moment. Never acquire locks or do heavy I/O inside a raw <code>signal.signal()</code> handler — set a flag or <code>threading.Event</code> instead.</li>
+<li><strong>In <code>asyncio</code></strong>: Prefer <code>loop.add_signal_handler(signal.SIGTERM, ...)</code> on Unix, which safely schedules your callback onto the event loop rather than interrupting arbitrary Python code.</li>
+</ol>
+<pre><code class="language-mermaid">flowchart LR
+    K8s["Kubernetes / Docker"] --&gt;|"Sends SIGTERM"| OS["OS Kernel"]
+    OS --&gt;|"Interrupts Main Thread"| Handler["Signal Handler / loop.add_signal_handler"]
+    Handler --&gt;|"Sets"| Flag["shutdown_event.set()"]
+    Flag --&gt;|"Wakes up"| Server["Server stops accepting new requests"]
+    Server --&gt;|"Finishes in-flight work"| Cleanup["atexit / lifespan cleanup &amp; exit(0)"]
+</code></pre>
+<h3 id="35-atexit"><a class="header" href="#35-atexit">3.5 <code>atexit</code></a></h3>
+<p>Think of <code>atexit</code> as a <strong>closing checklist taped to the back of the front door</strong>:</p>
+<ul>
+<li>You register cleanup functions with <code>atexit.register(fn, *args, **kwargs)</code> (or <code>@atexit.register</code>).</li>
+<li>Python runs them in <strong>LIFO (Last-In, First-Out)</strong> order — the last resource registered is cleaned up first.</li>
+<li><strong>Gotcha</strong>: <code>atexit</code> runs on normal interpreter exit or an unhandled Python exception, <strong>not</strong> if the process is killed by <code>SIGKILL</code>, <code>os._exit()</code>, or an unhandled <code>SIGTERM</code> (unless your <code>SIGTERM</code> handler calls <code>sys.exit(0)</code>).</li>
+</ul>
+<pre><code class="language-python">import atexit
+
+@atexit.register
+def close_metrics_buffer() -&gt; None:
+    print("Flushing remaining metrics before exit...")
+</code></pre>
+<h3 id="36-sysexcepthook-and-threadingexcepthook"><a class="header" href="#36-sysexcepthook-and-threadingexcepthook">3.6 <code>sys.excepthook</code> and <code>threading.excepthook</code></a></h3>
+<p>Normally, when an exception escapes all <code>try/except</code> blocks, Python prints a traceback to <code>sys.stderr</code>. You can override this last-resort handler to emit <strong>structured JSON crash logs</strong> or send alerts:</p>
+<ul>
+<li><strong><code>sys.excepthook(exc_type, exc_value, exc_traceback)</code></strong>: Called for uncaught exceptions in the <strong>main thread</strong>.</li>
+<li><strong><code>threading.excepthook(args)</code></strong>: Called for uncaught exceptions inside a <strong><code>threading.Thread</code></strong> (since Python 3.8). Without this, a background thread crash prints to stderr while your main program keeps running unaware.</li>
+<li><em>(For <code>asyncio</code> tasks, use <code>loop.set_exception_handler(...)</code> for uncaught task exceptions that are never awaited.)</em></li>
+</ul>
+<pre><code class="language-python">import sys
+import threading
+
+def log_main_crash(exc_type, exc_value, exc_tb) -&gt; None:
+    print(f"[FATAL MAIN] {exc_type.__name__}: {exc_value}", file=sys.stderr)
+
+def log_thread_crash(args: threading.ExceptHookArgs) -&gt; None:
+    thread_name = args.thread.name if args.thread else "unknown"
+    print(
+        f"[FATAL THREAD {thread_name}] "
+        f"{args.exc_type.__name__}: {args.exc_value}",
+        file=sys.stderr,
+    )
+
+sys.excepthook = log_main_crash
+threading.excepthook = log_thread_crash
+</code></pre>
+<h3 id="37-audit-hooks-sysaddaudithook-pep-578"><a class="header" href="#37-audit-hooks-sysaddaudithook-pep-578">3.7 Audit Hooks (<code>sys.addaudithook</code>, PEP 578)</a></h3>
+<p>Imagine <strong>security cameras in a bank vault</strong> that cannot be turned off once installed.</p>
+<p>Python 3.8 introduced <strong>Audit Hooks</strong> (PEP 578). CPython’s stdlib and C runtime emit audit events whenever sensitive operations happen — such as <code>open()</code>, <code>import</code>, <code>os.system()</code>, <code>subprocess.Popen()</code>, or <code>socket.connect()</code>.</p>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): PEP 578 Audit Hooks</strong></p>
+<p>Audit hooks are <strong>append-only</strong>: once you register a hook via <code>sys.addaudithook(hook_fn)</code>, there is <strong>no <code>removeaudithook()</code> API</strong> in Python. Even C extensions call <code>PySys_Audit()</code>, which fires your Python hook. If the hook raises an exception (e.g., <code>PermissionError</code>), the sensitive operation is aborted before it executes. Note that registering an audit hook itself triggers the <code>"sys.addaudithook"</code> audit event, so an already-installed policy can even block new hooks from being added!</p>
+</blockquote>
+<pre><code class="language-python">import sys
+
+def security_audit_hook(event: str, args: tuple) -&gt; None:
+    if event in {"subprocess.Popen", "os.system"}:
+        print(f"[AUDIT] Blocked/logged {event} with args={args}")
+
+sys.addaudithook(security_audit_hook)
+</code></pre>
+<h3 id="38-sysmonitoring-pep-669"><a class="header" href="#38-sysmonitoring-pep-669">3.8 <code>sys.monitoring</code> (PEP 669)</a></h3>
+<p>Previously, profilers and debuggers used <code>sys.settrace()</code>, which called a Python function on <strong>every single line of code</strong>, slowing programs down by 10x–50x.</p>
+<p>Python 3.12 introduced <strong><code>sys.monitoring</code></strong> (PEP 669), and Python 3.13/3.14 build on it as the standard low-overhead instrumentation API. Think of it like <strong>smart motion-sensor lights</strong> instead of leaving a security guard staring at every hallway 24/7:</p>
+<ul>
+<li>You claim a <strong>tool ID</strong> (<code>0</code>–<code>5</code>, e.g., <code>sys.monitoring.PROFILER_ID</code> or <code>DEBUGGER_ID</code>).</li>
+<li>You enable only the specific events you care about (<code>PY_START</code>, <code>CALL</code>, <code>LINE</code>, <code>RAISE</code>).</li>
+<li>A callback can return <code>sys.monitoring.DISABLE</code> to tell CPython: <em>“Never fire this event at this exact code location again”</em>, achieving near-zero overhead for hot paths.</li>
+</ul>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): How PEP 669 Keeps Overhead Near Zero</strong></p>
+<p>In CPython 3.12+, bytecode instructions are dynamically instrumented per code object (<code>PyCodeObject</code>). When an event is disabled globally or at a specific bytecode offset (<code>sys.monitoring.DISABLE</code>), the interpreter’s evaluation loop skips the callback check entirely—no Python frame is created and no arguments are boxed (wrapped from raw C values into heap-allocated Python objects) unless the specific event is active at that offset.</p>
+</blockquote>
+<h3 id="39-event-libraries-blinker-pyee"><a class="header" href="#39-event-libraries-blinker-pyee">3.9 Event Libraries (<code>blinker</code>, <code>pyee</code>)</a></h3>
+<p>While a <code>dict[str, list[Callable]]</code> works for tiny scripts, mature libraries handle edge cases like weak references, named signals, temporary test overrides, and async emitters:</p>
+<ul>
+<li><strong><code>blinker</code></strong>: Lightweight, fast, battle-tested signal library (used internally by <strong>Flask</strong>). Provides named <code>Signal</code> objects, <code>.connect()</code>, <code>.send()</code>, and <code>with sig.connected_to(mock_fn):</code> for clean unit tests.</li>
+<li><strong><code>pyee</code></strong>: Brings Node.js-style <code>EventEmitter</code> to Python, with <code>EventEmitter</code> (sync), <code>AsyncIOEventEmitter</code> (awaits or schedules async handlers), and <code>ThreadPoolExecutor</code> variants.</li>
+</ul>
+<h3 id="310-django-and-flask-signals-and-fastapis-approach"><a class="header" href="#310-django-and-flask-signals-and-fastapis-approach">3.10 Django and Flask Signals (and FastAPI’s Approach)</a></h3>
+<p>If you read Django or Flask codebases, you will see signals everywhere:</p>
+<ul>
+<li><strong>Django signals</strong> (<code>django.dispatch.Signal</code>, e.g., <code>post_save</code>, <code>request_finished</code>): Synchronous in-process hooks fired around ORM saves or request lifecycles.</li>
+<li><strong>Flask signals</strong> (powered by <code>blinker</code>, e.g., <code>request_started</code>, <code>got_request_exception</code>): Let extensions hook into Flask’s request flow.</li>
+<li><strong>FastAPI’s approach</strong>: FastAPI intentionally <strong>avoids global signals</strong> (which can make control flow hard to trace in async apps). Instead, FastAPI uses:
+<ol>
+<li><strong><code>lifespan</code> async context manager</strong> for startup/shutdown hooks (DB pools, <code>httpx.AsyncClient</code>).</li>
+<li><strong>Middleware / Dependencies (<code>Depends</code>)</strong> for per-request hooks (auth, logging, timing).</li>
+<li><strong><code>BackgroundTasks</code></strong> (or <code>asyncio.Queue</code> / task workers) for post-response side effects.</li>
+</ol>
+</li>
+</ul>
+<h3 id="311-in-process-pubsub"><a class="header" href="#311-in-process-pubsub">3.11 In-Process Pub/Sub</a></h3>
+<p><strong>In-process pub/sub</strong> (Publish/Subscribe) is an event bus inside a single Python process. Publishers emit typed events or topic strings (<code>"order.paid"</code>), and subscribers register handlers without knowing who published the event.</p>
+<pre><code class="language-mermaid">flowchart LR
+    API["FastAPI Route / Service"] --&gt;|"publish('order.paid', data)"| Bus["In-Process EventBus"]
+    Bus --&gt;|"fan-out"| S1["Subscriber 1: Send Receipt"]
+    Bus --&gt;|"fan-out"| S2["Subscriber 2: Update Inventory"]
+    Bus --&gt;|"fan-out"| S3["Subscriber 3: Record Metrics"]
+</code></pre>
+<p><em>(Note: In-process pub/sub only works inside <strong>one</strong> worker process. If you run Uvicorn with <code>--workers 4</code> or multiple containers, use Redis Pub/Sub, RabbitMQ, or Kafka for cross-process events.)</em></p>
+<h3 id="312-async-event-handling"><a class="header" href="#312-async-event-handling">3.12 Async Event Handling</a></h3>
+<p>In <code>asyncio</code>, an event handler might need to <code>await</code> a database or HTTP call. You have two main patterns:</p>
+<ol>
+<li><strong><code>await</code> all subscribers directly</strong> (using <code>asyncio.gather(..., return_exceptions=True)</code>): The publisher waits until all subscribers finish.</li>
+<li><strong>Enqueue onto an <code>asyncio.Queue</code></strong>: The publisher <code>await queue.put(event)</code> in microseconds, and one or more background consumer tasks process events at their own pace with built-in backpressure (<code>maxsize</code>).</li>
+</ol>
+<h3 id="313-emitters-vs-callbacks-vs-async-queues"><a class="header" href="#313-emitters-vs-callbacks-vs-async-queues">3.13 Emitters vs Callbacks vs Async Queues</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Pattern</th><th style="text-align: left">Coupling</th><th style="text-align: left">Backpressure</th><th style="text-align: left">Execution Order</th><th style="text-align: left">Best For</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Direct Callback</strong></td><td style="text-align: left">Medium (caller holds fn)</td><td style="text-align: left">Synchronous (blocks caller)</td><td style="text-align: left">Immediate, deterministic</td><td style="text-align: left">Simple plugins, hooks, UI/CLI actions</td></tr>
+<tr><td style="text-align: left"><strong>Event Emitter (<code>blinker</code>/<code>pyee</code>)</strong></td><td style="text-align: left">Low (topic/signal name)</td><td style="text-align: left">None (runs all handlers)</td><td style="text-align: left">Registration order</td><td style="text-align: left">Decoupled domain events, framework hooks</td></tr>
+<tr><td style="text-align: left"><strong><code>asyncio.Queue</code></strong></td><td style="text-align: left">Very Low (producer/consumer)</td><td style="text-align: left"><strong>Yes</strong> (<code>maxsize</code> slows producer)</td><td style="text-align: left">FIFO queue order</td><td style="text-align: left">High-throughput async pipelines, background workers</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="314-listener-leaks-strong-vs-weak-references-weakrefweakset"><a class="header" href="#314-listener-leaks-strong-vs-weak-references-weakrefweakset">3.14 Listener Leaks: Strong vs Weak References (<code>weakref.WeakSet</code>)</a></h3>
+<p>A classic bug in event systems is the <strong>listener leak</strong>:</p>
+<ol>
+<li>A temporary object (like a per-request handler or UI widget) subscribes to a global <code>EventBus</code>.</li>
+<li>The request finishes, and you expect Python’s garbage collector to free the object.</li>
+<li><strong>It never gets freed!</strong> Because the global <code>EventBus</code> still holds a <strong>strong reference</strong> to the subscriber in its list. Over hours, RAM grows until the server crashes.</li>
+</ol>
+<p><strong>Solution:</strong> Use <code>weakref.WeakSet</code> (for objects) or <code>weakref.WeakMethod</code> (for bound methods like <code>self.on_event</code>). A weak reference lets the garbage collector reclaim the subscriber as soon as nothing else in your program uses it!</p>
+<p><em>(Important nuance: A plain <code>WeakSet</code> cannot hold a bound method like <code>obj.handle</code> directly in a useful way. Every time you evaluate <code>obj.handle</code>, Python creates a fresh temporary bound-method wrapper object tying <code>obj</code> to <code>handle</code>; if nothing else holds a strong reference to that wrapper, its reference count immediately drops to <code>0</code> and it is garbage-collected right away—removing it from the <code>WeakSet</code>! Use <code>weakref.WeakMethod(obj.handle)</code> for bound methods.)</em></p>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<ol>
+<li><strong>OS Signals (<code>SIGINT</code>/<code>SIGTERM</code>)</strong>: When a signal arrives, the OS kernel interrupts the process and runs CPython’s C-level signal handler (<code>signal_handler</code>). Because running arbitrary Python code inside a C signal handler is unsafe (it could corrupt the GIL or object refcounts), CPython simply sets a <strong>pending-calls flag</strong> on the main thread’s interpreter state (<code>_Py_MakePendingCalls</code>) and writes a byte to a <strong>wakeup file descriptor</strong> if <code>signal.set_wakeup_fd()</code> is active (which <code>asyncio</code> uses to wake <code>epoll</code>/<code>kqueue</code>). On the next bytecode check in the eval loop, the main thread runs your Python signal handler.</li>
+<li><strong>Audit Hooks</strong>: <code>sys.addaudithook()</code> appends your callable to a linked list in the CPython interpreter state (<code>interp-&gt;audit_hooks</code>). Every instrumented stdlib/C function calls <code>PySys_Audit(event, format, ...)</code>, which walks that list synchronously before proceeding.</li>
+<li><strong><code>weakref.WeakSet</code></strong>: Stores <code>weakref.ref</code> wrappers in a <code>set</code>. When an object’s reference count drops to <code>0</code>, CPython runs the weakref’s internal removal callback, automatically deleting the dead entry from the <code>WeakSet</code> without you calling <code>.unsubscribe()</code>.</li>
+</ol>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-graceful-shutdown-with-signal--asyncioevent"><a class="header" href="#example-1-graceful-shutdown-with-signal--asyncioevent">Example 1: Graceful Shutdown with <code>signal</code> + <code>asyncio.Event</code></a></h3>
+<pre><code class="language-python">import asyncio
+import signal
+
+async def run_worker() -&gt; None:
+    stop_event = asyncio.Event()
+    loop = asyncio.get_running_loop()
+
+    def request_shutdown(sig_name: str) -&gt; None:
+        print(f"Received {sig_name}, shutting down gracefully...")
+        stop_event.set()
+
+    # Register Unix signal handlers safely on the event loop
+    for sig in (signal.SIGINT, signal.SIGTERM):
+        loop.add_signal_handler(sig, request_shutdown, sig.name)
+
+    print("Worker running. Press Ctrl+C or send SIGTERM to stop.")
+    while not stop_event.is_set():
+        try:
+            await asyncio.wait_for(stop_event.wait(), timeout=1.0)
+        except TimeoutError:
+            print("Processing batch...")
+
+    print("Cleanup complete. Exiting cleanly.")
+
+if __name__ == "__main__":
+    asyncio.run(run_worker())
+</code></pre>
+<h3 id="example-2-in-process-async-event-bus-with-asyncioqueue"><a class="header" href="#example-2-in-process-async-event-bus-with-asyncioqueue">Example 2: In-Process Async Event Bus with <code>asyncio.Queue</code></a></h3>
+<pre><code class="language-python">import asyncio
+from collections import defaultdict
+from typing import Awaitable, Callable
+
+Handler = Callable[[dict], Awaitable[None]]
+
+class AsyncEventBus:
+    """Decoupled in-process pub/sub backed by an asyncio.Queue."""
+
+    def __init__(self, maxsize: int = 100) -&gt; None:
+        self._subscribers: dict[str, list[Handler]] = defaultdict(list)
+        self._queue: asyncio.Queue[tuple[str, dict]] = asyncio.Queue(maxsize=maxsize)
+
+    def subscribe(self, topic: str, handler: Handler) -&gt; None:
+        self._subscribers[topic].append(handler)
+
+    async def publish(self, topic: str, payload: dict) -&gt; None:
+        await self._queue.put((topic, payload))
+
+    async def run_forever(self) -&gt; None:
+        while True:
+            topic, payload = await self._queue.get()
+            try:
+                handlers = self._subscribers.get(topic, [])
+                results = await asyncio.gather(
+                    *(h(payload) for h in handlers),
+                    return_exceptions=True,
+                )
+                for res in results:
+                    if isinstance(res, Exception):
+                        print(f"Subscriber error on {topic}: {res!r}")
+            finally:
+                self._queue.task_done()
+</code></pre>
+<h3 id="example-3-preventing-listener-leaks-with-weakrefweakset"><a class="header" href="#example-3-preventing-listener-leaks-with-weakrefweakset">Example 3: Preventing Listener Leaks with <code>weakref.WeakSet</code></a></h3>
+<pre><code class="language-python">import gc
+import weakref
+
+class Listener:
+    def __init__(self, name: str) -&gt; None:
+        self.name = name
+
+    def notify(self, msg: str) -&gt; None:
+        print(f"{self.name} received: {msg}")
+
+class WeakEventSource:
+    def __init__(self) -&gt; None:
+        self._listeners: weakref.WeakSet[Listener] = weakref.WeakSet()
+
+    def subscribe(self, listener: Listener) -&gt; None:
+        self._listeners.add(listener)
+
+    def emit(self, msg: str) -&gt; None:
+        for listener in list(self._listeners):
+            listener.notify(msg)
+
+source = WeakEventSource()
+temp_listener = Listener("TempRequestHandler")
+source.subscribe(temp_listener)
+print("Before del:", len(source._listeners))  # 1
+
+del temp_listener
+gc.collect()
+print("After del:", len(source._listeners))   # 0 — no memory leak!
+</code></pre>
+<h3 id="example-4-low-overhead-tracing-with-sysmonitoring-python-312"><a class="header" href="#example-4-low-overhead-tracing-with-sysmonitoring-python-312">Example 4: Low-Overhead Tracing with <code>sys.monitoring</code> (Python 3.12+)</a></h3>
+<pre><code class="language-python">import sys
+
+def demo_monitoring() -&gt; None:
+    tool_id = sys.monitoring.PROFILER_ID
+    sys.monitoring.use_tool_id(tool_id, "mini-profiler")
+
+    def on_py_start(code, instruction_offset):
+        if code.co_name == "target_fn":
+            print(f"[mon] Entered {code.co_name}")
+        return sys.monitoring.DISABLE  # Fire once per call site, then disable
+
+    sys.monitoring.register_callback(
+        tool_id, sys.monitoring.events.PY_START, on_py_start
+    )
+    sys.monitoring.set_events(tool_id, sys.monitoring.events.PY_START)
+
+    def target_fn() -&gt; int:
+        return 42
+
+    target_fn()
+    target_fn()  # Callback disabled at this site after first call!
+
+    sys.monitoring.set_events(tool_id, sys.monitoring.events.NO_EVENTS)
+    sys.monitoring.free_tool_id(tool_id)
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Calling <code>asyncio.Event.set()</code> directly from another OS thread</strong>: <code>asyncio.Event</code> is not thread-safe. Always use <code>loop.call_soon_threadsafe(event.set)</code> when waking an <code>asyncio</code> task from a worker thread so the worker thread doesn’t corrupt the event loop’s internal ready queue or fail to wake the I/O selector.</li>
+<li><strong>Expecting <code>atexit</code> to run on <code>SIGTERM</code> or <code>SIGKILL</code></strong>: On Linux/macOS, an unhandled <code>SIGTERM</code> terminates the process <em>immediately</em> without running <code>atexit</code> callbacks. Register a <code>SIGTERM</code> handler that triggers graceful shutdown or calls <code>sys.exit(0)</code>.</li>
+<li><strong>Doing blocking I/O or acquiring locks inside <code>signal.signal()</code></strong>: A raw signal handler can interrupt code that already holds a lock, causing a deadlock. Set a flag/event and return immediately.</li>
+<li><strong>Holding strong references to temporary listeners in a global bus</strong>: Causes slow, hard-to-debug memory leaks in long-running servers. Use <code>weakref.WeakSet</code> or explicit <code>unsubscribe()</code> in a <code>try/finally</code> or context manager.</li>
+<li><strong>Forgetting <code>threading.excepthook</code></strong>: Background threads that raise unhandled exceptions die quietly without crashing the main process; always wire <code>threading.excepthook</code> (or <code>ThreadPoolExecutor</code> <code>.result()</code> checks) in production.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>Uvicorn &amp; FastAPI Graceful Shutdown</strong>: Uvicorn installs <code>SIGINT</code>/<code>SIGTERM</code> handlers on the main thread, sets a shutdown flag, stops accepting new TCP connections, waits up to <code>--timeout-graceful-shutdown</code> for active requests, and runs FastAPI’s <code>lifespan</code> teardown.</li>
+<li><strong>Flask Extensions &amp; <code>blinker</code></strong>: Flask uses <code>blinker</code> signals (<code>template_rendered</code>, <code>request_finished</code>) so extensions like Flask-Login or Sentry can observe requests without modifying Flask core.</li>
+<li><strong>Security Sandboxes &amp; Compliance</strong>: Enterprise Python environments register <code>sys.addaudithook</code> in <code>sitecustomize.py</code> to log or block unauthorized <code>subprocess</code> spawns and network connections.</li>
+<li><strong>Modern Profilers</strong>: Python 3.12–3.14 debuggers and coverage tools (<code>coverage.py</code>) use <code>sys.monitoring</code> instead of <code>sys.settrace</code> to slash profiling overhead.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept</th><th style="text-align: left">Key API / Idiom</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Thread signaling</td><td style="text-align: left"><code>ev = threading.Event(); ev.set(); ev.wait()</code></td></tr>
+<tr><td style="text-align: left">Async signaling</td><td style="text-align: left"><code>ev = asyncio.Event(); ev.set(); await ev.wait()</code></td></tr>
+<tr><td style="text-align: left">OS signal (sync)</td><td style="text-align: left"><code>signal.signal(signal.SIGTERM, handler)</code> (main thread only)</td></tr>
+<tr><td style="text-align: left">OS signal (asyncio)</td><td style="text-align: left"><code>loop.add_signal_handler(signal.SIGTERM, cb)</code></td></tr>
+<tr><td style="text-align: left">Exit cleanup</td><td style="text-align: left"><code>@atexit.register</code> (LIFO order, normal exit only)</td></tr>
+<tr><td style="text-align: left">Crash hooks</td><td style="text-align: left"><code>sys.excepthook</code> (main) &amp; <code>threading.excepthook</code> (threads)</td></tr>
+<tr><td style="text-align: left">Security audit</td><td style="text-align: left"><code>sys.addaudithook(fn)</code> (append-only, PEP 578)</td></tr>
+<tr><td style="text-align: left">Fast instrumentation</td><td style="text-align: left"><code>sys.monitoring.use_tool_id(...)</code> (PEP 669, 3.12+)</td></tr>
+<tr><td style="text-align: left">Weak listener set</td><td style="text-align: left"><code>weakref.WeakSet()</code> / <code>weakref.WeakMethod(obj.method)</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Graceful Shutdown Loop</strong>: Write a script using <code>signal.signal(signal.SIGTERM, ...)</code> and <code>threading.Event</code> that prints <code>"tick"</code> every 0.5 seconds, and on <code>Ctrl+C</code> (<code>SIGINT</code>) prints <code>"Cleaning up..."</code> and exits with code <code>0</code>.</li>
+<li><strong>Thread Crash Logger</strong>: Spawn a <code>threading.Thread</code> that raises <code>RuntimeError("boom")</code> and verify that your custom <code>threading.excepthook</code> captures and formats the error into a JSON line.</li>
+<li><strong>Audit Hook Guard</strong>: Write a small script that installs a <code>sys.addaudithook</code> blocking any <code>open()</code> call whose path ends with <code>".secret"</code> by raising <code>PermissionError</code>.</li>
+<li><strong>Leak-Free Pub/Sub</strong>: Build a <code>PubSub</code> class using <code>weakref.WeakSet</code> (or <code>WeakMethod</code>) and verify with <code>gc.collect()</code> that deleting a subscriber automatically removes it from the bus.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on, make sure you can answer:</p>
+<ul>
+<li>What is the key difference between <code>threading.Event.wait()</code> and <code>await asyncio.Event.wait()</code>?</li>
+<li>Why can’t <code>signal.signal()</code> be registered inside a worker thread, and why should signal handlers avoid heavy work or locks?</li>
+<li>Why does <code>atexit</code> run after <code>sys.exit(0)</code> but <em>not</em> after an unhandled <code>SIGTERM</code> or <code>SIGKILL</code>?</li>
+<li>How do PEP 578 (<code>sys.addaudithook</code>) and PEP 669 (<code>sys.monitoring</code>) differ in purpose and design?</li>
+<li>Why does FastAPI prefer <code>lifespan</code>, <code>Depends</code>, and <code>BackgroundTasks</code> over global signals, and how does <code>weakref.WeakSet</code> prevent listener leaks?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch06-networking-in-python.html">Chapter 6: Networking in Python →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-08-runtime-stdlib-internals/ch04-streams-io-and-streaming-pipelines.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-08-runtime-stdlib-internals/ch06-networking-in-python.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-08-runtime-stdlib-internals/ch04-streams-io-and-streaming-pipelines.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-08-runtime-stdlib-internals/ch06-networking-in-python.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

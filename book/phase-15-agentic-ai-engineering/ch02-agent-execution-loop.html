@@ -1,0 +1,599 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 2: Agent Execution Loop - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-2-agent-execution-loop"><a class="header" href="#chapter-2-agent-execution-loop">Chapter 2: Agent Execution Loop</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch01-agent-fundamentals.html">← Chapter 1: Agent Fundamentals</a> | <a href="./README.html">Phase 15 Home</a> | <a href="./ch03-tool-engineering.html">Chapter 3: Tool Engineering →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>In Chapter 1, you saw that an AI agent is an LLM placed inside a control loop. That loop is the <strong>heartbeat</strong> of every agentic system. Whether you use raw Python, LangGraph, or the OpenAI Agents SDK (Software Development Kit), the runtime behavior is always the same: take a user goal, assemble context, ask the model for a decision, execute an action, observe the result, feed it back, and repeat until a stopping condition fires.</p>
+<p>Without a well-engineered execution loop, agents spiral out of control—retrying broken tools forever, burning token budgets, or crashing the entire FastAPI request on the first tool exception. In this chapter, you will master every stage of the execution loop, stopping conditions, <code>max_steps</code> caps, repeated-action loop detection, and structured <code>StepTrace</code> logging.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, you should be comfortable with:</p>
+<ul>
+<li><strong>Chapter 1: Agent Fundamentals</strong> (control flow, agent components, guardrails).</li>
+<li><strong>Python <code>async</code>/<code>await</code></strong>: <code>asyncio</code>, <code>dataclasses</code>, <code>hashlib</code>/<code>json</code>, and structured logging.</li>
+<li><strong>FastAPI &amp; Pydantic</strong>: <code>BaseModel</code>, <code>POST</code> endpoints, and dependency injection.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="1-the-nine-stages-of-the-execution-loop"><a class="header" href="#1-the-nine-stages-of-the-execution-loop">1. The Nine Stages of the Execution Loop</a></h3>
+<ul>
+<li><strong>Everyday Analogy:</strong> Imagine troubleshooting a dark room with a flashlight. You have a <strong>goal</strong> (<em>find the circuit breaker</em>), you look around (<strong>context</strong>), decide where to walk (<strong>decision generation &amp; action selection</strong>), take a step (<strong>tool execution</strong>), see what’s in front of you (<strong>observation</strong>), update your mental map (<strong>feedback</strong>), and repeat (<strong>iteration</strong>) until you flip the switch (<strong>completion</strong>).</li>
+<li><strong>In Software Terms:</strong> Every iteration of an agent loop moves through these stages:
+<ol>
+<li><strong>User Goal:</strong> The initial task or question from the caller (e.g., <em>“Check why invoice #882 failed and summarize the cause”</em>).</li>
+<li><strong>Context:</strong> The working state sent to the LLM—system instructions, tool schemas, prior steps, and observations.</li>
+<li><strong>Decision Generation:</strong> The LLM reasons over the context and produces either a tool request or a final answer.</li>
+<li><strong>Action Selection:</strong> Your runtime parses the LLM’s output and identifies the exact tool name and arguments (or final response).</li>
+<li><strong>Tool Execution:</strong> Python runs the selected tool safely (with validation, timeouts, and permissions).</li>
+<li><strong>Observation:</strong> The tool’s return value—or a structured error message—is captured as a string/JSON payload.</li>
+<li><strong>Feedback:</strong> The observation is appended to the agent’s context so the model sees what happened on the next turn.</li>
+<li><strong>Iteration:</strong> The step counter increments, loop/budget checks run, and control returns to <strong>Context → Decision Generation</strong>.</li>
+<li><strong>Completion:</strong> A stopping condition triggers and the loop returns a structured response to FastAPI.</li>
+</ol>
+</li>
+</ul>
+<pre><code class="language-mermaid">flowchart TD
+    G["1. User Goal"] --&gt; C["2. Assemble Context"]
+    C --&gt; D["3. Decision Generation (LLM)"]
+    D --&gt;|"Tool Call Selected"| E["4. Action Selection &amp; Validation"]
+    E --&gt; T["5. Tool Execution"]
+    T --&gt; O["6. Capture Observation"]
+    O --&gt; F["7. Feedback to Context"]
+    F --&gt;|"step &lt; max_steps"| C
+    D --&gt;|"Final Answer / finish Tool"| S["9. Completion"]
+    F --&gt;|"max_steps or Loop Detected"| GD["Graceful Degradation"]
+    GD --&gt; S
+</code></pre>
+<h3 id="2-stopping-conditions"><a class="header" href="#2-stopping-conditions">2. Stopping Conditions</a></h3>
+<p>A production loop needs <strong>explicit, deterministic exit ramps</strong>. Common stopping conditions include:</p>
+<ol>
+<li><strong>Final Answer / No Tool Calls:</strong> The LLM returns plain text (or a structured response) with zero tool calls.</li>
+<li><strong>Explicit <code>finish</code> Tool:</strong> The model calls a dedicated <code>finish(answer=..., citations=...)</code> tool, which forces a clean, typed exit schema.</li>
+<li><strong>Budget or Confidence Reached:</strong> Token usage, wall-clock timeout, or cost exceeds the request’s budget, or the model reports high confidence.</li>
+<li><strong>Hard Cap (<code>max_steps</code>):</strong> A strict integer limit (e.g., <code>max_steps=8</code>) enforced by Python so the loop can <em>never</em> run infinitely.</li>
+</ol>
+<h3 id="3-failure-handling--loop-detection"><a class="header" href="#3-failure-handling--loop-detection">3. Failure Handling &amp; Loop Detection</a></h3>
+<p>Things go wrong in real backends: APIs time out, databases return empty rows, and LLMs get stuck.</p>
+<ul>
+<li><strong>Tool Error Observations:</strong> Never let a tool exception crash the whole agent loop if the model can recover. Catch expected errors, format them as a clear observation (e.g., <code>{"error": "Order ID not found"}</code>), and feed them back so the LLM can try a different approach.</li>
+<li><strong>Repeated-Action Loop Detection:</strong> Sometimes an LLM calls <code>search_docs(query="refund")</code> five times in a row with the exact same arguments. Hash <code>(tool_name, normalized_args)</code> on each step; if the same signature repeats $N$ times (e.g., 2 or 3), break the loop early.</li>
+<li><strong>Graceful Degradation:</strong> When <code>max_steps</code>, a timeout, or a repeated-action loop triggers, return a helpful partial summary and <code>status="incomplete"</code> instead of a generic HTTP 500.</li>
+</ul>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>At runtime, the execution loop maintains two parallel data structures:</p>
+<ol>
+<li><strong>Conversation / Working Context (<code>messages</code> or <code>observations</code>):</strong> What the LLM sees on each turn.</li>
+<li><strong>Execution Trace (<code>list[StepTrace]</code>):</strong> What <em>engineers</em> see—step number, latency in milliseconds, tool name, arguments hash, success/error status, and termination reason.</li>
+</ol>
+<pre><code class="language-mermaid">sequenceDiagram
+    participant API as FastAPI Endpoint
+    participant Loop as AgentLoop
+    participant LLM as LLM Client
+    participant Tool as Python Tool
+
+    API-&gt;&gt;Loop: run(goal, max_steps=5)
+    loop step = 1 .. max_steps
+        Loop-&gt;&gt;LLM: decide(goal, context)
+        LLM--&gt;&gt;Loop: tool_call("get_metrics", {"service": "auth"})
+        Loop-&gt;&gt;Loop: Check repeated-action detector
+        Loop-&gt;&gt;Tool: execute("get_metrics", {"service": "auth"})
+        Tool--&gt;&gt;Loop: Observation (latency_ms=420, errors=12)
+        Loop-&gt;&gt;Loop: Append observation + StepTrace
+    end
+    Loop--&gt;&gt;API: AgentResult(status, answer, traces)
+</code></pre>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong>
+Why use an explicit <code>finish</code> tool instead of relying solely on “no tool calls”? When an LLM is configured with <code>tool_choice="required"</code> or when you want the final answer to strictly match a Pydantic schema (e.g., <code>summary</code>, <code>confidence</code>, <code>sources</code>), making <code>finish</code> a tool forces the model to produce validated JSON on exit rather than free-form prose.</p>
+</blockquote>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-async-agentloop-with-max_steps-loop-detector-and-steptrace"><a class="header" href="#example-1-async-agentloop-with-max_steps-loop-detector-and-steptrace">Example 1: Async <code>AgentLoop</code> with <code>max_steps</code>, Loop Detector, and <code>StepTrace</code></a></h3>
+<p>This self-contained <code>async</code> implementation demonstrates every concept from the chapter: clean <code>StepTrace</code> logging, repeated-action detection via argument hashing, tool error observation recovery, and graceful degradation.</p>
+<pre><code class="language-python">import asyncio
+import hashlib
+import json
+import time
+from collections.abc import Awaitable, Callable
+from dataclasses import dataclass, field
+from typing import Any, Literal
+
+
+@dataclass
+class StepTrace:
+    step: int
+    action: str
+    args: dict[str, Any]
+    status: Literal["ok", "tool_error", "loop_detected", "finished"]
+    duration_ms: float
+    observation_preview: str
+
+
+@dataclass
+class AgentResult:
+    status: Literal["completed", "max_steps_reached", "loop_detected"]
+    answer: str
+    traces: list[StepTrace] = field(default_factory=list)
+
+
+class AgentLoop:
+    def __init__(
+        self,
+        llm_decide: Callable[[str, list[dict[str, Any]]], Awaitable[dict[str, Any]]],
+        tools: dict[str, Callable[..., Awaitable[Any]]],
+        max_steps: int = 6,
+        max_repeats: int = 2,
+    ) -&gt; None:
+        self.llm_decide = llm_decide
+        self.tools = tools
+        self.max_steps = max_steps
+        self.max_repeats = max_repeats
+
+    @staticmethod
+    def _action_signature(tool_name: str, args: dict[str, Any]) -&gt; str:
+        # sort_keys=True ensures identical dicts hash identically regardless of key order
+        payload = json.dumps({"tool": tool_name, "args": args}, sort_keys=True)
+        return hashlib.sha256(payload.encode()).hexdigest()
+
+    async def run(self, goal: str) -&gt; AgentResult:
+        context: list[dict[str, Any]] = []
+        traces: list[StepTrace] = []
+        seen_counts: dict[str, int] = {}
+
+        for step in range(1, self.max_steps + 1):
+            t0 = time.perf_counter()  # High-resolution monotonic timer for measuring step latency
+            decision = await self.llm_decide(goal, context)
+
+            # Stopping condition 1: explicit finish or no tool call
+            if decision.get("type") == "finish":
+                elapsed = (time.perf_counter() - t0) * 1000
+                answer = str(decision.get("answer", ""))
+                traces.append(
+                    StepTrace(
+                        step=step,
+                        action="finish",
+                        args={},
+                        status="finished",
+                        duration_ms=round(elapsed, 2),
+                        observation_preview=answer[:120],
+                    )
+                )
+                return AgentResult(status="completed", answer=answer, traces=traces)
+
+            tool_name = str(decision["tool"])
+            args = dict(decision.get("args", {}))
+
+            # Repeated-action loop detection
+            sig = self._action_signature(tool_name, args)
+            seen_counts[sig] = seen_counts.get(sig, 0) + 1
+            if seen_counts[sig] &gt; self.max_repeats:
+                elapsed = (time.perf_counter() - t0) * 1000
+                traces.append(
+                    StepTrace(
+                        step=step,
+                        action=tool_name,
+                        args=args,
+                        status="loop_detected",
+                        duration_ms=round(elapsed, 2),
+                        observation_preview="Repeated identical tool call blocked.",
+                    )
+                )
+                return AgentResult(
+                    status="loop_detected",
+                    answer="Stopped early because the agent repeated the same action.",
+                    traces=traces,
+                )
+
+            # Tool execution with error-to-observation conversion
+            try:
+                if tool_name not in self.tools:
+                    raise KeyError(f"Unknown tool: {tool_name}")
+                result = await self.tools[tool_name](**args)
+                obs = {"tool": tool_name, "ok": True, "data": result}
+                step_status: Literal["ok", "tool_error"] = "ok"
+            except Exception as exc:
+                obs = {"tool": tool_name, "ok": False, "error": str(exc)}
+                step_status = "tool_error"
+
+            elapsed = (time.perf_counter() - t0) * 1000
+            context.append(obs)
+            traces.append(
+                StepTrace(
+                    step=step,
+                    action=tool_name,
+                    args=args,
+                    status=step_status,
+                    duration_ms=round(elapsed, 2),
+                    observation_preview=json.dumps(obs)[:120],
+                )
+            )
+
+        # Stopping condition 2: max_steps hard cap + graceful degradation
+        return AgentResult(
+            status="max_steps_reached",
+            answer="Reached maximum step limit before finishing. Partial observations recorded.",
+            traces=traces,
+        )
+
+
+# --- Demo Runner ---
+async def mock_llm(goal: str, context: list[dict[str, Any]]) -&gt; dict[str, Any]:
+    if not context:
+        return {"type": "tool", "tool": "fetch_service_health", "args": {"service": "billing"}}
+    if not context[-1]["ok"]:
+        return {"type": "tool", "tool": "fetch_service_health", "args": {"service": "payments"}}
+    return {"type": "finish", "answer": f"Health check result: {context[-1]['data']}"}
+
+
+async def fetch_service_health(service: str) -&gt; dict[str, Any]:
+    if service == "billing":
+        raise ValueError("Service 'billing' was renamed to 'payments'")
+    return {"service": service, "status": "healthy", "p95_ms": 42}  # p95 = 95th-percentile latency
+
+
+async def main() -&gt; None:
+    loop = AgentLoop(
+        llm_decide=mock_llm,
+        tools={"fetch_service_health": fetch_service_health},
+        max_steps=5,
+    )
+    result = await loop.run("Check billing service health")
+    print(result)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+</code></pre>
+<h3 id="example-2-fastapi-runner-endpoint-with-steptrace-response"><a class="header" href="#example-2-fastapi-runner-endpoint-with-steptrace-response">Example 2: FastAPI Runner Endpoint with <code>StepTrace</code> Response</a></h3>
+<pre><code class="language-python">from typing import Any, Literal
+from fastapi import FastAPI
+from pydantic import BaseModel, Field
+
+app = FastAPI(title="Phase 15 Ch2 - Agent Execution Loop")
+
+
+class RunAgentRequest(BaseModel):
+    goal: str = Field(..., min_length=3, max_length=500)
+    max_steps: int = Field(default=5, ge=1, le=12)
+
+
+class StepTraceOut(BaseModel):
+    step: int
+    action: str
+    status: Literal["ok", "tool_error", "loop_detected", "finished"]
+    duration_ms: float
+    observation_preview: str
+
+
+class RunAgentResponse(BaseModel):
+    status: Literal["completed", "max_steps_reached", "loop_detected"]
+    answer: str
+    traces: list[StepTraceOut]
+
+
+@app.post("/agent/run", response_model=RunAgentResponse)
+async def run_agent_endpoint(req: RunAgentRequest) -&gt; RunAgentResponse:
+    async def demo_llm(goal: str, ctx: list[dict[str, Any]]) -&gt; dict[str, Any]:
+        if len(ctx) == 0:
+            return {"type": "tool", "tool": "ping_db", "args": {}}
+        return {"type": "finish", "answer": f"Goal '{goal}' completed. DB={ctx[-1]['data']}"}
+
+    async def ping_db() -&gt; dict[str, Any]:
+        return {"postgres": "connected", "latency_ms": 3}
+
+    loop = AgentLoop(llm_decide=demo_llm, tools={"ping_db": ping_db}, max_steps=req.max_steps)
+    result = await loop.run(req.goal)
+    return RunAgentResponse(
+        status=result.status,
+        answer=result.answer,
+        traces=[
+            StepTraceOut(
+                step=t.step,
+                action=t.action,
+                status=t.status,
+                duration_ms=t.duration_ms,
+                observation_preview=t.observation_preview,
+            )
+            for t in result.traces
+        ],
+    )
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Letting tool exceptions crash the loop:</strong> If a tool raises <code>ValueError</code> or <code>TimeoutError</code> and you don’t catch it into an observation, the agent never gets a chance to self-correct or try another tool.</li>
+<li><strong>No repeated-action detector:</strong> Even with <code>max_steps=10</code>, letting an agent call the exact same broken tool 10 times wastes 9 extra LLM round-trips before stopping.</li>
+<li><strong>Stuffing giant raw payloads into context:</strong> Appending a 50 KB HTML page or 2,000 SQL rows into <code>context</code> on Step 2 blows up token limits and degrades reasoning on Step 3.</li>
+<li><strong>Blocking the FastAPI event loop:</strong> Calling synchronous <code>requests.get()</code> or <code>time.sleep()</code> inside an <code>async def</code> tool stalls the entire FastAPI worker. Always use <code>async</code> clients (<code>httpx.AsyncClient</code>, <code>asyncpg</code>) or <code>asyncio.to_thread(...)</code>.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage-in-fastapi-backends"><a class="header" href="#7-real-world-usage-in-fastapi-backends">7. Real-World Usage in FastAPI Backends</a></h2>
+<p>In production FastAPI services:</p>
+<ul>
+<li><strong>Request-Scoped Budgets:</strong> Pass <code>max_steps</code>, <code>max_wall_seconds</code> (via <code>asyncio.timeout</code>), and <code>max_tokens</code> per request so a single slow user query cannot starve your worker pool.</li>
+<li><strong>Structured Logging:</strong> Emit each <code>StepTrace</code> as a structured JSON log (with <code>request_id</code>, <code>user_id</code>, <code>step</code>, <code>tool</code>, <code>duration_ms</code>) so you can inspect agent trajectories in Datadog, Grafana, or PostgreSQL.</li>
+<li><strong>Background Execution for Long Loops:</strong> If an agent routinely takes &gt;15 seconds, accept the job via <code>POST /agent/jobs</code> (returning <code>202 Accepted</code> + <code>job_id</code>) and stream progress over SSE (Server-Sent Events) or poll <code>GET /agent/jobs/{job_id}</code>.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<ul>
+<li><strong>Loop Flow:</strong> <code>Goal → Context → Decide → Act → Observe → Feedback → Repeat/Stop</code>.</li>
+<li><strong>Stopping Conditions:</strong> Final answer / no tool calls, explicit <code>finish</code> tool, budget/confidence reached, <code>max_steps</code> cap.</li>
+<li><strong>Loop Detection:</strong> Hash <code>(tool_name, sorted_args)</code> and abort if repeated more than <code>max_repeats</code>.</li>
+<li><strong>Error Handling:</strong> Convert recoverable tool errors into structured observations (<code>{"ok": False, "error": "..."}</code>); degrade gracefully on cap/loop.</li>
+<li><strong>Observability:</strong> Record <code>StepTrace</code> (step, action, status, <code>duration_ms</code>, preview) on every iteration.</li>
+</ul>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Add a Wall-Clock Timeout:</strong> Wrap <code>AgentLoop.run()</code> with <code>asyncio.timeout(10.0)</code> (or <code>asyncio.wait_for</code>) and add a <code>"timeout"</code> status for graceful degradation.</li>
+<li><strong>Force a Loop Detection:</strong> Write a <code>mock_llm</code> that always returns <code>{"type": "tool", "tool": "search", "args": {"q": "status"}}</code> and verify <code>AgentLoop</code> stops with <code>status="loop_detected"</code> before hitting <code>max_steps=8</code>.</li>
+<li><strong>Add Token Tracking:</strong> Extend <code>StepTrace</code> with <code>tokens_used: int</code> and stop the loop if cumulative tokens exceed <code>max_tokens</code>.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving to Chapter 3, make sure you can answer:</p>
+<ul>
+<li><input disabled="" type="checkbox"> What are the <strong>9 stages</strong> of an agent execution loop?</li>
+<li><input disabled="" type="checkbox"> What are four distinct <strong>stopping conditions</strong> that terminate an agent loop?</li>
+<li><input disabled="" type="checkbox"> Why should recoverable tool errors become <strong>observations</strong> instead of unhandled exceptions?</li>
+<li><input disabled="" type="checkbox"> How does <strong>repeated-action loop detection</strong> work, and why is <code>max_steps</code> alone not enough?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch03-tool-engineering.html">Chapter 3: Tool Engineering →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-15-agentic-ai-engineering/ch01-agent-fundamentals.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-15-agentic-ai-engineering/ch03-tool-engineering.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-15-agentic-ai-engineering/ch01-agent-fundamentals.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-15-agentic-ai-engineering/ch03-tool-engineering.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

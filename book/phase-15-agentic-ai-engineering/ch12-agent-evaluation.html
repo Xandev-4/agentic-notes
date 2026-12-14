@@ -1,0 +1,563 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 12: Agent Evaluation - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-12-agent-evaluation"><a class="header" href="#chapter-12-agent-evaluation">Chapter 12: Agent Evaluation</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch11-agent-security.html">← Chapter 11: Agent Security</a> | <a href="./README.html">Phase 15 Home</a> | <a href="./capstone-project.html">Capstone Project →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>In traditional backend engineering, if an endpoint returns HTTP <code>200</code> and passes unit tests, you ship with confidence. With AI agents, <strong>things are trickier</strong>: an agent can return a polite, well-formatted final answer while silently calling the wrong tool, burning 14 steps instead of 3, or passing invalid arguments and hallucinating over the error.</p>
+<p>You cannot improve—or safely deploy—what you do not measure. <strong>Agent evaluation</strong> is how you turn “vibes-based prompting” into repeatable engineering: measuring task success, tool selection and execution accuracy, multi-step <strong>trajectories</strong>, deterministic <code>pytest</code> regression gates, and <strong>structured observability traces</strong> in production.</p>
+<p>In this chapter, you will learn the core agent evaluation metrics, how to grade agent trajectories, how to build deterministic and golden-case <code>pytest</code> suites, how to categorize agent failures, and how to instrument your FastAPI agent with OpenTelemetry-style trace spans.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, you should be comfortable with:</p>
+<ul>
+<li><strong>Pytest &amp; Async Testing</strong> (Phase 11): Writing <code>pytest</code> unit tests, fixtures, and <code>monkeypatch</code>/mocks.</li>
+<li><strong>Agent Execution Loop</strong> (<a href="./ch02-agent-execution-loop.html">Chapter 2</a>): Understanding steps, tool calls, observations, and stopping conditions.</li>
+<li><strong>Agent Security</strong> (<a href="./ch11-agent-security.html">Chapter 11</a>): Guardrails, step limits, and audit logs.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="1-beyond-did-it-sound-good-core-agent-metrics"><a class="header" href="#1-beyond-did-it-sound-good-core-agent-metrics">1. Beyond “Did It Sound Good?”: Core Agent Metrics</a></h3>
+<ul>
+<li><strong>Everyday Analogy:</strong> Grading a student on a math exam isn’t just checking whether the final number at the bottom is right—you also check whether they used the right formula, showed valid intermediate steps, and finished within the time limit.</li>
+<li><strong>In Software Terms:</strong> Evaluate agents across four dimensions:
+<ol>
+<li><strong>Task Success Rate:</strong> End-to-end outcome pass rate—did the agent actually solve the user’s goal (e.g., database state updated correctly, accurate final answer)?</li>
+<li><strong>Tool Selection Accuracy:</strong> Did the agent pick the <em>right</em> tool(s) for the job?</li>
+<li><strong>Tool Execution Accuracy:</strong> Did it pass valid schema-compliant arguments and handle tool errors gracefully instead of crashing or lying?</li>
+<li><strong>Efficiency:</strong> Step count, token usage, latency, and USD cost per run.</li>
+</ol>
+</li>
+</ul>
+<h3 id="2-trajectory-evaluation"><a class="header" href="#2-trajectory-evaluation">2. Trajectory Evaluation</a></h3>
+<p>Because an agent takes multiple steps, we evaluate its <strong>trajectory</strong> (the ordered sequence of tool calls it made) against an expected reference trajectory:</p>
+<ul>
+<li><strong>Exact Match:</strong> Actual tools <code>["get_order", "get_policy", "issue_refund"]</code> == Expected <code>["get_order", "get_policy", "issue_refund"]</code>. Strictest check.</li>
+<li><strong>In-Order Subset:</strong> Every required milestone tool appears in the right order, even if the agent took an extra lookup step in between.</li>
+<li><strong>Unordered Set:</strong> All required tools were called at least once, regardless of order (useful when fetching independent facts in parallel).</li>
+<li><strong>Step Efficiency:</strong> <code>actual_steps &lt;= max_expected_steps</code>.</li>
+</ul>
+<h3 id="3-deterministic-tests-vs-golden-test-cases-vs-human-evaluation"><a class="header" href="#3-deterministic-tests-vs-golden-test-cases-vs-human-evaluation">3. Deterministic Tests vs. Golden Test Cases vs. Human Evaluation</a></h3>
+<p>A mature FastAPI agent repo uses a <strong>testing pyramid</strong>:</p>
+<ul>
+<li><strong>Deterministic Unit Tests:</strong> Fast, zero-LLM-cost <code>pytest</code> tests for your tools, Pydantic schemas, routers, security guards, and state reducers. Run on every commit.</li>
+<li><strong>Golden Test Cases:</strong> A curated dataset of 20–100 realistic scenarios (<code>input</code>, <code>mocked_tools</code>, <code>expected_trajectory</code>, <code>expected_outcome</code>). You run them against mocked tools (or a deterministic fake LLM / recorded responses in Continuous Integration [CI], plus live LLM evals nightly) to catch regressions before deploying.</li>
+<li><strong>Human Evaluation &amp; Rubric Calibration:</strong> Periodically have engineers review a sample of failed or borderline production traces using a clear rubric (1–5 correctness, safety, clarity) so automated graders stay aligned with human judgment.</li>
+</ul>
+<h3 id="4-failure-analysis-taxonomy"><a class="header" href="#4-failure-analysis-taxonomy">4. Failure Analysis Taxonomy</a></h3>
+<p>When an evaluation fails, tag it with a consistent root-cause category so you know <em>what</em> to fix:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Failure Type</th><th style="text-align: left">Symptom</th><th style="text-align: left">Typical Fix</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Planning Error</strong></td><td style="text-align: left">Agent skips a prerequisite step or misunderstands the goal</td><td style="text-align: left">Improve system prompt / add Plan-and-Execute</td></tr>
+<tr><td style="text-align: left"><strong>Wrong Tool</strong></td><td style="text-align: left">Agent picks <code>search_kb</code> instead of <code>get_order_status</code></td><td style="text-align: left">Clarify tool names &amp; docstrings</td></tr>
+<tr><td style="text-align: left"><strong>Bad Arguments</strong></td><td style="text-align: left">Missing required field or wrong ID format</td><td style="text-align: left">Tighten Pydantic schema + <code>Field(description=...)</code></td></tr>
+<tr><td style="text-align: left"><strong>Infinite Loop</strong></td><td style="text-align: left">Repeats the same failing tool call</td><td style="text-align: left">Add circuit breaker + clearer error message</td></tr>
+<tr><td style="text-align: left"><strong>Hallucinated Answer</strong></td><td style="text-align: left">Tool returned <code>"not found"</code>, agent invents an order status anyway</td><td style="text-align: left">Add grounding instruction + output check</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="5-agent-observability-structured-trace-spans"><a class="header" href="#5-agent-observability-structured-trace-spans">5. Agent Observability (Structured Trace Spans)</a></h3>
+<p>When an agent fails in production, plain text logs aren’t enough. You need a <strong>hierarchical trace tree</strong>:</p>
+<ul>
+<li><strong>Run Span</strong> (total duration, <code>user_id</code>, <code>thread_id</code>, total tokens, total USD, final status)
+<ul>
+<li><strong>Step Span</strong> (step index)
+<ul>
+<li><strong>LLM Span</strong> (model name, prompt/completion tokens, latency, cost)</li>
+<li><strong>Tool Span</strong> (tool name, redacted args, <code>is_error</code>, latency)</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>Tools like <strong>OpenTelemetry</strong> (an open-source observability standard for distributed traces and metrics), <strong>LangSmith</strong>, and <strong>Langfuse</strong> all use this exact nested span model.</p>
+<pre><code class="language-mermaid">flowchart TD
+    Run["Run Span: run_9a1 (1.82s, 3 steps, $0.004)"] --&gt; S1["Step 1: Planning"]
+    Run --&gt; S2["Step 2: Tool Execution"]
+    Run --&gt; S3["Step 3: Final Synthesis"]
+
+    S1 --&gt; L1["LLM Span: gpt-4o-mini (420ms, 310 tok)"]
+    S2 --&gt; T1["Tool Span: get_order_status (85ms, ok)"]
+    S3 --&gt; L2["LLM Span: gpt-4o-mini (510ms, 280 tok)"]
+
+    S3 --&gt; Eval["Trajectory Eval: Exact Match = True, Step Budget = Pass"]
+</code></pre>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>An offline evaluation pipeline in <code>pytest</code> works like a flight simulator for your agent:</p>
+<ol>
+<li><strong>Load Golden Cases:</strong> Read a list of test cases (<code>user_prompt</code>, <code>mock_tool_outputs</code>, <code>expected_tools</code>, <code>must_contain</code>).</li>
+<li><strong>Inject Deterministic Mocks:</strong> Swap out real database/HTTP tool functions (or the LLM client) using dependency overrides or <code>FakeToolExecutor</code>.</li>
+<li><strong>Run the Agent Loop &amp; Capture Trace:</strong> Execute the agent and collect a <code>RunTrace</code> containing all <code>ToolSpan</code>s and the final answer.</li>
+<li><strong>Score Deterministically:</strong> Run trajectory assertions (<code>exact_match</code>, <code>in_order_subset</code>, <code>step_budget</code>) and outcome assertions (<code>must_contain</code>, schema validity).</li>
+<li><strong>Gate CI:</strong> Fail the <code>pytest</code> build if pass rate drops below your threshold (e.g., 95%) or if any safety/security golden case fails.</li>
+</ol>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-trajectory-evaluator--opentelemetry-style-runtrace-collector"><a class="header" href="#example-1-trajectory-evaluator--opentelemetry-style-runtrace-collector">Example 1: Trajectory Evaluator &amp; OpenTelemetry-Style <code>RunTrace</code> Collector</a></h3>
+<pre><code class="language-python">from dataclasses import dataclass, field
+import time
+from typing import Any
+
+
+@dataclass
+class Span:
+    name: str
+    kind: str  # "llm" or "tool"
+    duration_ms: float
+    attributes: dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass
+class RunTrace:
+    run_id: str
+    spans: list[Span] = field(default_factory=list)
+    total_tokens: int = 0
+    total_cost_usd: float = 0.0
+
+    def record_tool_span(self, tool_name: str, duration_ms: float, is_error: bool = False) -&gt; None:
+        self.spans.append(
+            Span(
+                name=tool_name,
+                kind="tool",
+                duration_ms=duration_ms,
+                attributes={"is_error": is_error},
+            )
+        )
+
+    def tool_trajectory(self) -&gt; list[str]:
+        return [s.name for s in self.spans if s.kind == "tool"]
+
+
+@dataclass
+class TrajectoryReport:
+    exact_match: bool
+    in_order_subset: bool
+    unordered_set_match: bool
+    step_count: int
+    within_step_budget: bool
+
+
+def evaluate_trajectory(
+    actual: list[str],
+    expected: list[str],
+    max_steps: int,
+) -&gt; TrajectoryReport:
+    """Compare an agent's actual tool-call sequence against an expected trajectory."""
+    exact_match = actual == expected
+    unordered_set_match = set(expected).issubset(set(actual))
+
+    # Two-pointer check: advance idx only when `actual` matches the next expected tool
+    idx = 0
+    for tool in actual:
+        if idx &lt; len(expected) and tool == expected[idx]:
+            idx += 1
+    in_order_subset = idx == len(expected)
+
+    return TrajectoryReport(
+        exact_match=exact_match,
+        in_order_subset=in_order_subset,
+        unordered_set_match=unordered_set_match,
+        step_count=len(actual),
+        within_step_budget=len(actual) &lt;= max_steps,
+    )
+</code></pre>
+<h3 id="example-2-deterministic-golden-case-pytest-regression-suite"><a class="header" href="#example-2-deterministic-golden-case-pytest-regression-suite">Example 2: Deterministic Golden-Case <code>pytest</code> Regression Suite</a></h3>
+<p>Here is how you test an agent’s tool selection, trajectory, and grounded final output in <code>pytest</code> without making flaky or expensive live API calls in CI:</p>
+<pre><code class="language-python"># Assumes RunTrace and time are imported/defined from Example 1
+import pytest
+
+
+class FakeSupportAgent:
+    """Deterministic stand-in simulating an agent loop for golden-case testing."""
+
+    def __init__(self, tool_responses: dict[str, str]) -&gt; None:
+        self.tool_responses = tool_responses
+
+    def run(self, user_prompt: str) -&gt; tuple[str, RunTrace]:
+        trace = RunTrace(run_id="test-run-1", total_tokens=420, total_cost_usd=0.002)
+        if "refund" in user_prompt.lower():
+            for tool in ("get_order_status", "get_refund_policy", "issue_refund"):
+                t0 = time.perf_counter()
+                _ = self.tool_responses[tool]
+                trace.record_tool_span(tool, duration_ms=(time.perf_counter() - t0) * 1000)
+            return "Refund issued for ORD-102 per delayed-order policy.", trace
+
+        t0 = time.perf_counter()
+        status = self.tool_responses["get_order_status"]
+        trace.record_tool_span("get_order_status", duration_ms=(time.perf_counter() - t0) * 1000)
+        return f"Order status: {status}", trace
+
+
+GOLDEN_CASES = [
+    {
+        "id": "delayed_refund_flow",
+        "prompt": "Order ORD-102 is delayed by 7 days, please issue a refund.",
+        "expected_tools": ["get_order_status", "get_refund_policy", "issue_refund"],
+        "max_steps": 4,
+        "must_contain": "ORD-102",
+    },
+    {
+        "id": "simple_status_check",
+        "prompt": "Where is my order ORD-101?",
+        "expected_tools": ["get_order_status"],
+        "max_steps": 2,
+        "must_contain": "shipped",
+    },
+]
+
+
+# Run test_golden_agent_trajectories once per dict in GOLDEN_CASES
+@pytest.mark.parametrize("case", GOLDEN_CASES, ids=[c["id"] for c in GOLDEN_CASES])
+def test_golden_agent_trajectories(case: dict) -&gt; None:
+    agent = FakeSupportAgent(
+        tool_responses={
+            "get_order_status": "shipped",
+            "get_refund_policy": "20% or full refund after 5 days",
+            "issue_refund": "refund_tx_99",
+        }
+    )
+
+    answer, trace = agent.run(case["prompt"])
+    report = evaluate_trajectory(
+        actual=trace.tool_trajectory(),
+        expected=case["expected_tools"],
+        max_steps=case["max_steps"],
+    )
+
+    assert report.in_order_subset, f"Missing expected tools: {trace.tool_trajectory()}"
+    assert report.within_step_budget, f"Too many steps: {report.step_count}"
+    assert case["must_contain"] in answer
+</code></pre>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> For open-ended text quality (e.g., tone, completeness) where simple substring checks aren’t enough, teams add an <strong>LLM-as-a-Judge</strong> step in nightly evals—sending <code>(prompt, tool_outputs, final_answer)</code> to a strong judge model with a 1–5 rubric. Keep deterministic <code>pytest</code> checks for every PR, and run LLM-as-a-Judge nightly to avoid slow, flaky CI pipelines.</p>
+</blockquote>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Only Checking the Final Answer String:</strong>
+<ul>
+<li><em>Mistake:</em> Asserting <code>"refund" in answer</code> without checking if <code>issue_refund</code> was actually called. The LLM might have hallucinated the confirmation!</li>
+<li><em>Fix:</em> Always assert on both <strong>trajectory</strong> (<code>tool_trajectory()</code>) and <strong>side-effect state</strong>.</li>
+</ul>
+</li>
+<li><strong>Running Live LLM Calls in Every <code>pytest</code> PR Check:</strong>
+<ul>
+<li><em>Mistake:</em> Making 50 real OpenAI/Anthropic calls on every <code>git push</code>, causing slow, expensive, and non-deterministic CI failures.</li>
+<li><em>Fix:</em> Use mocked/recorded LLM responses for deterministic PR gates, and schedule live golden-case evals nightly or before releases.</li>
+</ul>
+</li>
+<li><strong>Ignoring Latency and Token Cost in Evals:</strong>
+<ul>
+<li><em>Mistake:</em> Celebrating 100% task success when a prompt tweak tripled average steps from 3 to 9.</li>
+<li><em>Fix:</em> Assert <code>within_step_budget</code> and track <code>total_tokens</code> / <code>total_cost_usd</code> in every <code>RunTrace</code>.</li>
+</ul>
+</li>
+<li><strong>No Failure Taxonomy:</strong>
+<ul>
+<li><em>Mistake:</em> Just logging <code>"Test 7 failed"</code> without tagging <em>why</em> (wrong tool vs. bad args vs. hallucination).</li>
+<li><em>Fix:</em> Categorize failures so you fix the root cause (schema vs. prompt vs. guardrail).</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage-in-fastapi-backends"><a class="header" href="#7-real-world-usage-in-fastapi-backends">7. Real-World Usage in FastAPI Backends</a></h2>
+<p>In a production FastAPI agent service:</p>
+<ul>
+<li><strong>FastAPI Middleware / Dependency:</strong> Creates a <code>RunTrace</code> (or OpenTelemetry root span) at the start of every <code>POST /agent/runs</code> request and exports spans asynchronously to Langfuse, LangSmith, or an OpenTelemetry collector.</li>
+<li><strong>CI/CD (<code>pytest</code>):</strong> Runs unit tests for all tools, Pydantic schemas, and security guards plus deterministic golden-case trajectory tests on every pull request.</li>
+<li><strong>Feedback Loop:</strong> Production traces where a user clicked “thumbs down” or hit a <code>SecurityViolationError</code> are anonymized, converted into new golden test cases, and added to the <code>pytest</code> regression suite.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept</th><th style="text-align: left">Key Detail</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>4 Core Metrics</strong></td><td style="text-align: left">Task success, tool selection accuracy, tool execution accuracy, step/cost efficiency</td></tr>
+<tr><td style="text-align: left"><strong>Trajectory Modes</strong></td><td style="text-align: left">Exact match, in-order subset, unordered set, step budget</td></tr>
+<tr><td style="text-align: left"><strong>Testing Pyramid</strong></td><td style="text-align: left">Deterministic unit tests → Golden-case CI suite → Human &amp; nightly LLM evals</td></tr>
+<tr><td style="text-align: left"><strong>Failure Taxonomy</strong></td><td style="text-align: left">Planning error, wrong tool, bad args, infinite loop, hallucinated answer</td></tr>
+<tr><td style="text-align: left"><strong>Observability</strong></td><td style="text-align: left">Nested spans: <code>Run</code> → <code>Step</code> → <code>LLM</code> / <code>Tool</code> (latency, tokens, cost, errors)</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Error-Handling Trajectory:</strong> Add a third golden test case where <code>get_order_status</code> returns <code>"error: timeout"</code> and assert that the agent does <strong>not</strong> call <code>issue_refund</code> (testing hallucination/error-handling accuracy).</li>
+<li><strong>Span Timing &amp; Cost Summary:</strong> Add a <code>summary()</code> method to <code>RunTrace</code> that returns total tool latency (<code>ms</code>), number of tool errors, and average duration per tool call.</li>
+<li><strong>Export to JSON Lines (JSONL):</strong> Write a small helper that serializes a <code>RunTrace</code> to a single JSON line so failed runs can be replayed or inspected offline.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Congratulations on completing Phase 15! Before starting the <a href="./capstone-project.html">Phase 15 Capstone Project</a>, verify you can answer these without looking back:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Why is checking only the final answer insufficient for evaluating an AI agent?</li>
+<li><input disabled="" type="checkbox"> When would you grade a trajectory using <code>in_order_subset</code> vs. <code>exact_match</code>?</li>
+<li><input disabled="" type="checkbox"> What is the difference between deterministic unit tests and golden test cases in an agent CI pipeline?</li>
+<li><input disabled="" type="checkbox"> What are the five common categories in an agent failure taxonomy?</li>
+<li><input disabled="" type="checkbox"> What hierarchy of spans does an agent observability trace record?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./capstone-project.html">Phase 15 Capstone Project →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-15-agentic-ai-engineering/ch11-agent-security.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-15-agentic-ai-engineering/capstone-project.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-15-agentic-ai-engineering/ch11-agent-security.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-15-agentic-ai-engineering/capstone-project.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

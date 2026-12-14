@@ -1,0 +1,894 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 5: Strings and Text - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-5-strings-and-text"><a class="header" href="#chapter-5-strings-and-text">Chapter 5: Strings and Text</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch04-operators.html">← Chapter 4: Operators</a> | <a href="./README.html">Phase 1 README</a> | <a href="./ch06-control-flow.html">Chapter 6: Control Flow →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Imagine a <strong>string of beads</strong> where each bead has a single character painted on it—a letter, a digit, a space, a punctuation mark, or even an emoji like <code>🚀</code>. Once you string those beads together and tie the knot, you have a <strong>Python string (<code>str</code>)</strong>.</p>
+<p>Almost everything a backend program touches starts or ends as text: usernames, passwords, URLs, JSON payloads, SQL queries, log lines, CSV files, and error messages. Yet text in modern computing has a hidden trap: computers only understand numbers (<code>0</code>s and <code>1</code>s), not letters. How does Python store <code>"Hello, 世界! 🌍"</code> in memory, let you slice pieces out of it, format numbers cleanly, and send it safely over a network?</p>
+<p>In this chapter, you will go from creating your first string to understanding Unicode, UTF-8 encoding, and why naive string concatenation inside a loop can slow a server down.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, you should be comfortable with:</p>
+<ul>
+<li><strong>Variables and object references</strong> (<a href="./ch01-variables-names-and-assignment.html">Chapter 1</a>) — knowing that names point to objects in memory, and what <em>immutability</em> means.</li>
+<li><strong>Basic scalar types</strong> (<a href="./ch02-built-in-scalar-types-and-values.html">Chapter 2</a>) — recognizing <code>str</code>, <code>bytes</code>, <code>int</code>, and <code>bool</code>.</li>
+<li><strong>Type conversion</strong> (<a href="./ch03-type-conversion-and-coercion.html">Chapter 3</a>) — using <code>str()</code>, <code>int()</code>, and understanding <code>repr()</code> vs <code>str()</code>.</li>
+<li><strong>Operators</strong> (<a href="./ch04-operators.html">Chapter 4</a>) — using <code>in</code>, <code>+</code>, <code>*</code>, and comparison operators (<code>==</code>, <code>&lt;</code>).</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-string-creation-quotes-triple-quotes-and-raw-strings"><a class="header" href="#31-string-creation-quotes-triple-quotes-and-raw-strings">3.1 String Creation: Quotes, Triple Quotes, and Raw Strings</a></h3>
+<p><strong>Everyday Analogy:</strong> Think of quotes like <strong>bookends</strong> on a shelf. You need matching bookends on the left and right so Python knows where the text starts and where it ends.</p>
+<p><strong>Official Definition:</strong> A Python <code>str</code> literal is an immutable sequence of Unicode code points enclosed in single quotes (<code>'...'</code>), double quotes (<code>"..."</code>), or triple quotes (<code>'''...'''</code> or <code>"""..."""</code>). Prefixing a quote with <code>r</code> or <code>R</code> creates a <strong>raw string</strong>, where backslashes (<code>\</code>) are treated as literal characters rather than escape starters.</p>
+<ol>
+<li>
+<p><strong>Single vs. Double Quotes (<code>'...'</code> vs <code>"..."</code>):</strong>
+They behave identically in Python. Choose whichever avoids awkward escaping when your text contains the other quote:</p>
+<pre><code class="language-python">greeting = 'Hello, world!'
+sentence = "It's a sunny day."        # No need to escape the apostrophe
+quote = 'She said, "Python is fun."'  # No need to escape double quotes
+</code></pre>
+</li>
+<li>
+<p><strong>Triple Quotes (<code>'''...'''</code> or <code>"""..."""</code>):</strong>
+Triple quotes let a string span <strong>multiple lines</strong> and preserve line breaks and indentation literally. They are also the standard way to write <strong>docstrings</strong> (documentation strings for functions and modules).</p>
+<pre><code class="language-python">email_body = """Hi Alex,
+
+Your order #4021 has shipped!
+Thanks,
+The Store Team"""
+</code></pre>
+</li>
+<li>
+<p><strong>Raw Strings (<code>r"..."</code> or <code>R"..."</code>):</strong>
+Normally, <code>\</code> starts a special escape sequence like <code>\n</code> (newline). In Windows file paths or regular expressions, backslashes appear everywhere. A raw string tells Python: <em>“Don’t interpret backslashes—keep them as-is.”</em></p>
+<pre><code class="language-python">normal_path = "C:\\Users\\abhi\\notes.txt"  # Must double every backslash
+raw_path = r"C:\Users\abhi\notes.txt"       # Clean and readable!
+</code></pre>
+<blockquote>
+<p><strong>Edge case:</strong> A raw string <strong>cannot</strong> end with an odd number of backslashes (e.g., <code>r"C:\"</code> is a <code>SyntaxError</code> because <code>\"</code> escapes the closing quote).</p>
+</blockquote>
+</li>
+<li>
+<p><strong>Implicit Literal Concatenation:</strong>
+Two string literals placed next to each other (with only whitespace between them) are automatically joined at compile time—useful for wrapping long strings inside parentheses:</p>
+<pre><code class="language-python">query = (
+    "SELECT id, email "
+    "FROM users "
+    "WHERE active = TRUE;"
+)
+</code></pre>
+</li>
+</ol>
+<hr>
+<h3 id="32-indexing-slicing-negative-indices-and-step-slicing"><a class="header" href="#32-indexing-slicing-negative-indices-and-step-slicing">3.2 Indexing, Slicing, Negative Indices, and Step Slicing</a></h3>
+<p><strong>Everyday Analogy:</strong> Picture a row of numbered lockers in a hallway. Positive numbers count from the front door (<code>0, 1, 2, ...</code>). Negative numbers count backward from the back door (<code>-1</code> is the very last locker). <strong>Slicing</strong> is like saying, <em>“Give me everything from locker 1 up to (but not including) locker 4.”</em></p>
+<p><strong>Official Definition:</strong> Because <code>str</code> is a sequence type, individual characters are accessed with <strong>indexing</strong> (<code>s[i]</code>), and substrings are extracted with <strong>slicing</strong> (<code>s[start:stop:step]</code>). Python uses <strong>0-based indexing</strong>, and slices are <strong>half-open</strong> (<code>[start, stop)</code> — <code>start</code> is included, <code>stop</code> is excluded).</p>
+<p>Let’s map out the string <code>"PYTHON"</code>:</p>
+<pre><code class="language-text">Index (+):    0    1    2    3    4    5
+Characters:   P    Y    T    H    O    N
+Index (-):   -6   -5   -4   -3   -2   -1
+</code></pre>
+<ul>
+<li>
+<p><strong>Single character indexing:</strong></p>
+<pre><code class="language-python">word = "PYTHON"
+word[0]    # 'P' (first character)
+word[2]    # 'T'
+word[-1]   # 'N' (last character)
+word[-2]   # 'O' (second to last)
+# word[99] -&gt; raises IndexError: string index out of range
+</code></pre>
+<blockquote>
+<p><strong>Note:</strong> Unlike some languages, Python has no separate <code>char</code> type. Indexing a <code>str</code> returns a <code>str</code> of length <code>1</code>.</p>
+</blockquote>
+</li>
+<li>
+<p><strong>Basic slicing (<code>s[start:stop]</code>):</strong></p>
+<pre><code class="language-python">word[0:2]   # 'PY' (indices 0 and 1; index 2 is excluded)
+word[:3]    # 'PYT' (omitting start defaults to 0)
+word[3:]    # 'HON' (omitting stop defaults to end of string)
+word[:]     # 'PYTHON' (full copy)
+word[-3:]   # 'HON' (last 3 characters)
+</code></pre>
+<blockquote>
+<p><strong>Safety rule:</strong> Slicing <em>never</em> raises <code>IndexError</code> for out-of-range bounds—it clamps cleanly: <code>"PYTHON"[2:100]</code> returns <code>'THON'</code>.</p>
+</blockquote>
+</li>
+<li>
+<p><strong>Step slicing (<code>s[start:stop:step]</code>):</strong>
+<code>step</code> controls how many characters to jump forward (or backward if negative):</p>
+<pre><code class="language-python">digits = "0123456789"
+digits[::2]    # '02468' (every 2nd character)
+digits[1::2]   # '13579' (odd indices)
+digits[::-1]   # '9876543210' (reverse the string!)
+</code></pre>
+</li>
+</ul>
+<hr>
+<h3 id="33-immutability"><a class="header" href="#33-immutability">3.3 Immutability</a></h3>
+<p><strong>Everyday Analogy:</strong> A Python string is like a <strong>printed postcard</strong>, not a whiteboard. Once printed, you cannot erase one letter and write another in its place. If you want a change, you must print a <strong>new</strong> postcard with the updated text.</p>
+<p><strong>Official Definition:</strong> <code>str</code> objects in Python are <strong>immutable</strong>. Any operation that appears to modify a string (slicing, <code>replace()</code>, <code>upper()</code>, concatenation) actually creates and returns a brand-new <code>str</code> object.</p>
+<pre><code class="language-python">name = "Alice"
+# name[0] = "M"   # TypeError: 'str' object does not support item assignment
+
+# Instead, build a new string:
+new_name = "M" + name[1:]  # 'Malice'
+print(name)                # 'Alice' (original is untouched!)
+</code></pre>
+<p>Why did Python’s designers make strings immutable?</p>
+<ol>
+<li><strong>Safety:</strong> Passing a string to a function guarantees the function cannot secretly mutate your data.</li>
+<li><strong>Dictionary keys &amp; hashing:</strong> Only immutable objects can be hashed reliably, allowing strings to serve as fast <code>dict</code> keys and <code>set</code> elements.</li>
+<li><strong>Memory sharing (interning):</strong> Python can safely reuse identical string objects in memory.</li>
+</ol>
+<hr>
+<h3 id="34-concatenation-and-strjoin"><a class="header" href="#34-concatenation-and-strjoin">3.4 Concatenation and <code>str.join</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Concatenation with <code>+</code> is like <strong>gluing two train cars together</strong> one by one. <code>str.join()</code> is like <strong>laying down all the train cars at once and snapping couplers between them</strong> in a single pass.</p>
+<p><strong>Official Definition:</strong></p>
+<ul>
+<li><code>+</code> concatenates two strings into a new string; <code>*</code> repeats a string an integer number of times.</li>
+<li><code>separator.join(iterable)</code> is a string method that concatenates every string in an iterable, placing <code>separator</code> between each element.</li>
+</ul>
+<pre><code class="language-python">first = "Ada"
+last = "Lovelace"
+full = first + " " + last      # 'Ada Lovelace'
+laugh = "ha" * 3               # 'hahaha'
+
+# Joining a list of strings:
+parts = ["2026", "12", "11"]
+date_str = "-".join(parts)     # '2026-12-11'
+csv_line = ", ".join(["apple", "banana", "cherry"])  # 'apple, banana, cherry'
+</code></pre>
+<blockquote>
+<p><strong>Important:</strong> Every item in the iterable passed to <code>str.join()</code> <strong>must already be a <code>str</code></strong>. Passing <code>[1, 2, 3]</code> raises <code>TypeError: sequence item 0: expected str instance, int found</code>. Convert first if needed: <code>"-".join(str(x) for x in [1, 2, 3])</code>.</p>
+</blockquote>
+<hr>
+<h3 id="35-f-strings-the-format-spec-mini-language-and-the--specifier"><a class="header" href="#35-f-strings-the-format-spec-mini-language-and-the--specifier">3.5 f-strings, the Format-Spec Mini-Language, and the <code>=</code> Specifier</a></h3>
+<p><strong>Everyday Analogy:</strong> An <strong>f-string</strong> (formatted string literal) is like a <strong>fill-in-the-blank form</strong> where Python automatically fills in the blanks with live variables or expressions—and even lets you specify how neat the handwriting should be (decimal places, alignment, currency commas).</p>
+<p><strong>Official Definition (PEP 498 &amp; PEP 701):</strong> Prefixing a string with <code>f</code> or <code>F</code> creates an f-string. Expressions inside <code>{...}</code> are evaluated at runtime and formatted according to an optional <strong>format specification</strong> after a colon (<code>{expr:format_spec}</code>). Since Python 3.12 (PEP 701), f-string expressions can reuse the same quotes as the outer string, span multiple lines, and include comments.</p>
+<pre><code class="language-python">user = "Sam"
+score = 94.5678
+print(f"Player {user} scored {score:.2f} points!")
+# Output: Player Sam scored 94.57 points!
+</code></pre>
+<h4 id="the-format-spec-mini-language-fillalignsign0widthgroupingprecisiontype"><a class="header" href="#the-format-spec-mini-language-fillalignsign0widthgroupingprecisiontype">The Format-Spec Mini-Language (<code>:[[fill]align][sign][#][0][width][grouping][.precision][type]</code>)</a></h4>
+<p>You don’t need to memorize every symbol, just the common patterns:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Pattern</th><th style="text-align: left">Meaning</th><th style="text-align: left">Example</th><th style="text-align: left">Output</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>:.2f</code></td><td style="text-align: left">Fixed-point float, 2 decimals</td><td style="text-align: left"><code>f"{3.14159:.2f}"</code></td><td style="text-align: left"><code>'3.14'</code></td></tr>
+<tr><td style="text-align: left"><code>:,</code></td><td style="text-align: left">Thousands separator (comma)</td><td style="text-align: left"><code>f"{1000000:,}"</code></td><td style="text-align: left"><code>'1,000,000'</code></td></tr>
+<tr><td style="text-align: left"><code>:,.2f</code></td><td style="text-align: left">Comma + 2 decimals (money!)</td><td style="text-align: left"><code>f"{12345.6:,.2f}"</code></td><td style="text-align: left"><code>'12,345.60'</code></td></tr>
+<tr><td style="text-align: left"><code>:.1%</code></td><td style="text-align: left">Multiply by 100, add <code>%</code></td><td style="text-align: left"><code>f"{0.856:.1%}"</code></td><td style="text-align: left"><code>'85.6%'</code></td></tr>
+<tr><td style="text-align: left"><code>:05d</code></td><td style="text-align: left">Zero-padded integer, width 5</td><td style="text-align: left"><code>f"{42:05d}"</code></td><td style="text-align: left"><code>'00042'</code></td></tr>
+<tr><td style="text-align: left"><code>:&lt;10</code></td><td style="text-align: left">Left-align in 10 spaces</td><td style="text-align: left"><code>f"{'hi':&lt;10}"</code></td><td style="text-align: left"><code>'hi        '</code></td></tr>
+<tr><td style="text-align: left"><code>:&gt;10</code></td><td style="text-align: left">Right-align in 10 spaces</td><td style="text-align: left"><code>f"{'hi':&gt;10}"</code></td><td style="text-align: left"><code>'        hi'</code></td></tr>
+<tr><td style="text-align: left"><code>:^10</code></td><td style="text-align: left">Center-align in 10 spaces</td><td style="text-align: left"><code>f"{'hi':^10}"</code></td><td style="text-align: left"><code>'    hi    '</code></td></tr>
+<tr><td style="text-align: left"><code>:*^10</code></td><td style="text-align: left">Center-align, fill with <code>*</code></td><td style="text-align: left"><code>f"{'hi':*^10}"</code></td><td style="text-align: left"><code>'****hi****'</code></td></tr>
+<tr><td style="text-align: left"><code>:x</code> / <code>:b</code></td><td style="text-align: left">Hexadecimal / Binary</td><td style="text-align: left"><code>f"{255:x} {5:04b}"</code></td><td style="text-align: left"><code>'ff 0101'</code></td></tr>
+</tbody>
+</table>
+</div>
+<h4 id="the--debug-specifier-python-38"><a class="header" href="#the--debug-specifier-python-38">The <code>=</code> Debug Specifier (Python 3.8+)</a></h4>
+<p>Adding <code>=</code> right after an expression inside <code>{expr=}</code> prints <strong>both the expression text and its value</strong>—a huge time-saver when debugging:</p>
+<pre><code class="language-python">x = 10
+y = 25
+print(f"{x=}, {y=}, {x + y=}")
+# Output: x=10, y=25, x + y=35
+
+# Works with format specs too!
+ratio = 2 / 3
+print(f"{ratio=:.3f}")
+# Output: ratio=0.667
+</code></pre>
+<hr>
+<h3 id="36-strformat-and--formatting"><a class="header" href="#36-strformat-and--formatting">3.6 <code>str.format</code> and <code>%</code> Formatting</a></h3>
+<p><strong>Everyday Analogy:</strong> If f-strings are modern smartphones, <code>str.format()</code> is a reliable flip phone, and <code>%</code> formatting is a rotary telephone. You’ll still see both in older codebases and logging libraries, so you should know how to read them.</p>
+<ol>
+<li>
+<p><strong><code>str.format()</code> (Python 2.6+):</strong>
+Uses <code>{}</code> placeholders replaced by positional or keyword arguments. Still useful when the template string is stored in a config file or database <em>before</em> the values exist:</p>
+<pre><code class="language-python">template = "Hello, {name}! You have {count} unread messages."
+print(template.format(name="Maya", count=3))
+# Positional:
+print("{} + {} = {}".format(2, 3, 5))
+</code></pre>
+</li>
+<li>
+<p><strong><code>%</code> Formatting (Legacy / C-style <code>printf</code>):</strong>
+Uses <code>%s</code> (string), <code>%d</code> (integer), <code>%f</code> (float):</p>
+<pre><code class="language-python">print("User %s logged in from port %d" % ("abhi", 8080))
+</code></pre>
+<blockquote>
+<p><strong>Where you still see <code>%</code>:</strong> Python’s standard <code>logging</code> module (<code>logging.info("User %s failed", user)</code>) uses <code>%</code> placeholders intentionally so it can skip formatting the string if that log level is disabled! For normal application code, <strong>always prefer f-strings</strong>.</p>
+</blockquote>
+</li>
+</ol>
+<hr>
+<h3 id="37-template-strings-t-strings-pep-750--python-314"><a class="header" href="#37-template-strings-t-strings-pep-750--python-314">3.7 Template Strings (t-strings, PEP 750 — Python 3.14)</a></h3>
+<blockquote>
+<p><strong>Deep Dive / Preview (Skim for Now):</strong> Template strings (<code>t"..."</code>) are a brand-new Python 3.14 feature for safely escaping user input. Skim this to know it exists—you’ll use regular f-strings for everyday coding.</p>
+</blockquote>
+<p><strong>Everyday Analogy:</strong> With an f-string, Python immediately bakes the ingredients into a finished cake (<code>str</code>). If one of those ingredients was user-supplied poison (like SQL injection <code>&lt;script&gt;</code> or <code>'; DROP TABLE users;--</code>), it’s already baked into the cake! A <strong>t-string</strong> (<code>t"..."</code>) hands you a <strong>tray of labeled ingredients</strong> (<code>Template</code> object) <em>before</em> baking, so a library can inspect, escape, or sanitize the user inputs safely.</p>
+<p><strong>Official Definition (PEP 750, Python 3.14):</strong> A template string literal prefixed with <code>t</code> or <code>T</code> (<code>t"Hello {name}"</code>) does <strong>not</strong> evaluate to a <code>str</code>. Instead, it produces a <code>string.templatelib.Template</code> object containing the static string parts and <code>Interpolation</code> objects (with the evaluated value, original expression, conversion, and format spec) separated cleanly.</p>
+<pre><code class="language-python"># Python 3.14+ syntax:
+user_input = "&lt;script&gt;alert('xss')&lt;/script&gt;"
+tmpl = t"&lt;p&gt;Hello, {user_input}!&lt;/p&gt;"
+
+# tmpl is a Template object, NOT a str!
+# An HTML sanitizer library can walk tmpl.strings and tmpl.interpolations
+# and HTML-escape ONLY the interpolated user_input, leaving &lt;p&gt; intact:
+# html(tmpl) -&gt; "&lt;p&gt;Hello, &amp;lt;script&amp;gt;alert('xss')&amp;lt;/script&amp;gt;!&lt;/p&gt;"
+</code></pre>
+<p><strong>Why this matters for you:</strong> As a beginner on Python 3.13 or 3.14, you won’t write custom <code>Template</code> processors on day one, but knowing that <strong><code>t"..."</code> exists in Python 3.14</strong> to prevent SQL injection, XSS, and command injection prevents you from ever blindly interpolating untrusted user input into SQL or HTML with f-strings.</p>
+<hr>
+<h3 id="38-essential-string-methods"><a class="header" href="#38-essential-string-methods">3.8 Essential String Methods</a></h3>
+<p><strong>Everyday Analogy:</strong> Think of string methods as <strong>kitchen gadgets</strong> attached to every string: a knife to chop (<code>split</code>), a peeler to trim edges (<code>strip</code>), a sticker-swapper (<code>replace</code>), and a magnifying glass (<code>find</code>, <code>startswith</code>).</p>
+<p>Remember: because strings are <strong>immutable</strong>, every method below returns a <strong>new</strong> value and leaves the original string unchanged.</p>
+<ol>
+<li>
+<p><strong><code>split(sep=None)</code> — Chop into a list:</strong></p>
+<ul>
+<li>With no arguments, splits on <em>any</em> whitespace (spaces, tabs, newlines) and collapses consecutive spaces:
+<code>"  one   two\nthree  ".split()</code> → <code>['one', 'two', 'three']</code></li>
+<li>With a separator, splits strictly on that separator:
+<code>"a,b,,c".split(",")</code> → <code>['a', 'b', '', 'c']</code></li>
+</ul>
+</li>
+<li>
+<p><strong><code>strip(chars=None)</code> (plus <code>lstrip</code>, <code>rstrip</code>) — Trim edges:</strong>
+Removes leading and trailing whitespace (or any character in <code>chars</code>—note: <code>chars</code> is a <em>set</em> of characters to strip, not a prefix/suffix!):</p>
+<pre><code class="language-python">"  hello \n".strip()       # 'hello'
+"www.example.com".strip("w.")  # 'example.com' (strips any 'w' or '.' from ends!)
+</code></pre>
+<blockquote>
+<p><strong>Tip:</strong> To remove an exact prefix or suffix safely (Python 3.9+), use <code>removeprefix()</code> and <code>removesuffix()</code>:
+<code>"test_data.csv".removesuffix(".csv")</code> → <code>'test_data'</code></p>
+</blockquote>
+</li>
+<li>
+<p><strong><code>replace(old, new, count=-1)</code> — Swap substrings:</strong></p>
+<pre><code class="language-python">"2026/12/11".replace("/", "-")        # '2026-12-11'
+"ha ha ha".replace("ha", "ho", 2)     # 'ho ho ha' (limit to 2 replacements)
+</code></pre>
+</li>
+<li>
+<p><strong><code>startswith(prefix)</code> and <code>endswith(suffix)</code> — Check boundaries:</strong>
+Accepts a single string or a <strong>tuple</strong> of strings:</p>
+<pre><code class="language-python">filename = "report.pdf"
+filename.endswith((".pdf", ".docx"))  # True
+"https://api.dev".startswith("https://")  # True
+</code></pre>
+</li>
+<li>
+<p><strong><code>find(sub)</code> vs <code>index(sub)</code> — Locate a substring:</strong>
+Both return the lowest index where <code>sub</code> starts, or behave differently when not found:</p>
+<pre><code class="language-python">text = "banana"
+text.find("na")    # 2
+text.find("xyz")   # -1 (safe! returns -1 if missing)
+# text.index("xyz")  # raises ValueError: substring not found
+</code></pre>
+<p><em>(If you only need a <code>True</code>/<code>False</code> check, <code>"na" in text</code> is cleaner and more Pythonic than <code>text.find("na") != -1</code>.)</em></p>
+</li>
+<li>
+<p><strong><code>partition(sep)</code> — Split into exactly 3 pieces:</strong>
+Always returns a 3-tuple <code>(before, sep, after)</code>. If <code>sep</code> isn’t found, returns <code>(original, '', '')</code>. Great for parsing <code>key=value</code> pairs even when <code>value</code> itself contains <code>=</code>:</p>
+<pre><code class="language-python">"token=abc=123==".partition("=")
+# ('token', '=', 'abc=123==')
+</code></pre>
+</li>
+<li>
+<p><strong><code>casefold()</code> vs <code>lower()</code> — Case-insensitive comparison:</strong>
+<code>lower()</code> handles basic ASCII/Unicode lowercase, while <strong><code>casefold()</code></strong> is aggressive and designed for caseless matching across all languages (for example, German <code>"ß".casefold()</code> becomes <code>"ss"</code>, whereas <code>"ß".lower()</code> stays <code>"ß"</code>):</p>
+<pre><code class="language-python">"Straße".casefold() == "STRASSE".casefold()  # True!
+</code></pre>
+</li>
+</ol>
+<hr>
+<h3 id="39-unicode-and-code-points-ord-chr"><a class="header" href="#39-unicode-and-code-points-ord-chr">3.9 Unicode and Code Points (<code>ord</code>, <code>chr</code>)</a></h3>
+<p><strong>Everyday Analogy:</strong> Imagine a <strong>giant universal dictionary</strong> maintained by the world (the Unicode Consortium). Every character ever invented—<code>'A'</code>, <code>'é'</code>, <code>'न'</code>, <code>'🚀'</code>—is assigned its own permanent ID number called a <strong>code point</strong> (written like <code>U+0041</code>).</p>
+<p><strong>Official Definition:</strong> A Python <code>str</code> is a sequence of <strong>Unicode code points</strong> (integers from <code>0</code> to <code>0x10FFFF</code>, i.e., <code>1,114,111</code>).</p>
+<ul>
+<li><code>ord(char)</code> takes a 1-character string and returns its integer code point.</li>
+<li><code>chr(code_point)</code> takes an integer code point and returns the 1-character string.</li>
+</ul>
+<pre><code class="language-python">ord("A")      # 65      (U+0041)
+ord("a")      # 97      (U+0061)
+ord("🚀")     # 128640  (U+1F680)
+
+chr(65)       # 'A'
+chr(128640)   # '🚀'
+</code></pre>
+<p>You can also write any code point directly inside a string using <code>\uXXXX</code> (4 hex digits) or <code>\UXXXXXXXX</code> (8 hex digits):</p>
+<pre><code class="language-python">"\u0041"      # 'A'
+"\U0001F680"  # '🚀'
+</code></pre>
+<hr>
+<h3 id="310-str-vs-bytes-encode-and-decode"><a class="header" href="#310-str-vs-bytes-encode-and-decode">3.10 <code>str</code> vs <code>bytes</code>; <code>encode</code> and <code>decode</code></a></h3>
+<p><strong>Everyday Analogy:</strong></p>
+<ul>
+<li><strong><code>str</code> (Text)</strong> is the <strong>music in your head</strong> (abstract characters/code points).</li>
+<li><strong><code>bytes</code> (Binary Data)</strong> is the <strong>MP3 file on your hard drive</strong> (raw 8-bit integers from <code>0</code> to <code>255</code> that can be saved to disk or sent over a network).</li>
+</ul>
+<p>You cannot send abstract “music in your head” directly over a Wi-Fi cable—you must <strong>encode</strong> it into bytes first. And when you receive bytes from the internet, you must <strong>decode</strong> them back into a <code>str</code> to read them as text.</p>
+<pre><code class="language-text">   str ("café")  ──── .encode("utf-8") ────▶  bytes (b'caf\xc3\xa9')
+   str ("café")  ◀─── .decode("utf-8") ────   bytes (b'caf\xc3\xa9')
+</code></pre>
+<p><strong>Official Definition:</strong></p>
+<ul>
+<li><code>str.encode(encoding="utf-8", errors="strict")</code> converts a <code>str</code> to <code>bytes</code>.</li>
+<li><code>bytes.decode(encoding="utf-8", errors="strict")</code> converts <code>bytes</code> to <code>str</code>.</li>
+<li><code>bytes</code> literals are prefixed with <code>b</code> (e.g., <code>b"hello"</code>), and can only contain ASCII characters directly; non-ASCII bytes are shown as <code>\xHH</code> hex escapes.</li>
+</ul>
+<pre><code class="language-python">text = "café"
+raw = text.encode("utf-8")
+print(raw)                # b'caf\xc3\xa9'
+print(type(raw))          # &lt;class 'bytes'&gt;
+print(len(text))          # 4 characters
+print(len(raw))           # 5 bytes! ('é' takes 2 bytes in UTF-8)
+
+recovered = raw.decode("utf-8")
+print(recovered)          # 'café'
+</code></pre>
+<hr>
+<h3 id="311-utf-8-and-error-handlers-errorsreplace"><a class="header" href="#311-utf-8-and-error-handlers-errorsreplace">3.11 UTF-8 and Error Handlers (<code>errors="replace"</code>)</a></h3>
+<p><strong>Everyday Analogy:</strong> Think of <strong>UTF-8</strong> as a smart shipping packer. Small, everyday ASCII items (<code>A-Z</code>, <code>0-9</code>, basic punctuation) go into a tiny <strong>1-byte box</strong>. European accented letters (<code>é</code>, <code>ñ</code>) use a <strong>2-byte box</strong>. Asian scripts (<code>世</code>, <code>अ</code>) use <strong>3-byte boxes</strong>. Emojis (<code>🚀</code>) use <strong>4-byte boxes</strong>. Everyone uses the same 1-byte box for ASCII, so UTF-8 is 100% backward-compatible with old ASCII systems while supporting every language on Earth.</p>
+<p>When decoding corrupted bytes or bytes from a different encoding (like <code>latin-1</code>), Python’s default <code>errors="strict"</code> crashes with <code>UnicodeDecodeError</code>. You can pass an <strong>error handler</strong> to control what happens:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Handler</th><th style="text-align: left">Behavior on invalid byte/char</th><th style="text-align: left">Example (<code>b"caf\xff".decode("utf-8", errors=...)</code>)</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>"strict"</code> (default)</td><td style="text-align: left">Raises <code>UnicodeDecodeError</code> / <code>UnicodeEncodeError</code></td><td style="text-align: left">Crashes!</td></tr>
+<tr><td style="text-align: left"><code>"replace"</code></td><td style="text-align: left">Inserts the Unicode replacement character <code>\ufffd</code> (<code>U+FFFD</code>, )</td><td style="text-align: left"><code>'caf\ufffd'</code> (<code>'caf'</code>)</td></tr>
+<tr><td style="text-align: left"><code>"ignore"</code></td><td style="text-align: left">Silently drops the invalid bytes/characters</td><td style="text-align: left"><code>'caf'</code></td></tr>
+<tr><td style="text-align: left"><code>"backslashreplace"</code></td><td style="text-align: left">Replaces with <code>\xHH</code> escape sequence</td><td style="text-align: left"><code>'caf\\xff'</code></td></tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-python">corrupted = b"Hello \xff World"
+print(corrupted.decode("utf-8", errors="replace"))
+# Output: Hello \ufffd World  (renders as: Hello  World)
+</code></pre>
+<blockquote>
+<p><strong>Rule of Thumb:</strong> In backend services, use <code>"strict"</code> when you want to catch bad input early, and <code>"replace"</code> when parsing messy logs or scraping external data where crashing on one bad byte would halt an entire pipeline.</p>
+</blockquote>
+<hr>
+<h3 id="312-normalization-unicodedata"><a class="header" href="#312-normalization-unicodedata">3.12 Normalization (<code>unicodedata</code>)</a></h3>
+<blockquote>
+<p><strong>Deep Dive / Preview (Skim for Now):</strong> Unicode normalization matters when comparing international text or user-submitted accents. Feel free to skim this on a first read and revisit it when handling real-world text input.</p>
+</blockquote>
+<p><strong>Everyday Analogy:</strong> Suppose two people write the exact same word <code>"café"</code>. One types a single pre-made <code>"é"</code> stamp (<code>U+00E9</code>). The other types <code>"e"</code> (<code>U+0065</code>) followed by a floating accent sticker <code>"´"</code> (<code>U+0301</code>). To human eyes they look <strong>identical</strong>, but to Python <code>==</code> compares their code points and says they are <strong>different</strong>!</p>
+<pre><code class="language-python">s1 = "caf\u00e9"       # 'café' (1 code point for é)
+s2 = "cafe\u0301"      # 'café' (e + combining acute accent)
+
+print(s1, s2)          # café café
+print(s1 == s2)        # False!
+print(len(s1), len(s2))  # 4 5
+</code></pre>
+<p><strong>Official Definition:</strong> <code>unicodedata.normalize(form, unistr)</code> converts Unicode text into a canonical form so equivalent characters compare equal:</p>
+<ul>
+<li><strong><code>NFC</code></strong> (Canonical Composition): Combines base + accent into single precomposed characters where possible (best default for web/API text).</li>
+<li><strong><code>NFD</code></strong> (Canonical Decomposition): Splits characters into base + combining marks (useful for stripping accents).</li>
+<li><strong><code>NFKC</code> / <code>NFKD</code></strong>: Also normalizes compatibility variants (e.g., turning <code>"ﬁ"</code> ligature into <code>"fi"</code>, or <code>"²"</code> into <code>"2"</code>).</li>
+</ul>
+<pre><code class="language-python">import unicodedata
+
+print(unicodedata.normalize("NFC", s1) == unicodedata.normalize("NFC", s2))
+# Output: True!
+</code></pre>
+<hr>
+<h3 id="313-code-points-vs-grapheme-clusters"><a class="header" href="#313-code-points-vs-grapheme-clusters">3.13 Code Points vs. Grapheme Clusters</a></h3>
+<blockquote>
+<p><strong>Deep Dive / Preview (Skim for Now):</strong> Understanding grapheme clusters explains why emoji lengths can surprise you, though most beginner code only needs <code>len()</code>. Skim this for awareness.</p>
+</blockquote>
+<p><strong>Everyday Analogy:</strong> A <strong>code point</strong> is like a single LEGO brick. A <strong>grapheme cluster</strong> is what a human perceives as <em>one visual character</em>—which might be built out of 1, 2, or even 7 LEGO bricks snapped together!</p>
+<p>Consider the family emoji or flag emojis or accented characters:</p>
+<ul>
+<li><code>"e\u0301"</code> (<code>é</code>): <strong>1</strong> visual character (grapheme cluster), <strong>2</strong> code points (<code>len("e\u0301") == 2</code>).</li>
+<li><code>"🇮🇳"</code> (India flag): <strong>1</strong> visual character, <strong>2</strong> regional indicator code points (<code>len("🇮🇳") == 2</code>).</li>
+<li><code>"👨‍👩‍👧"</code> (Family emoji): <strong>1</strong> visual character, <strong>5</strong> code points joined by invisible Zero-Width Joiners (<code>\u200d</code>).</li>
+</ul>
+<pre><code class="language-python">flag = "🇮🇳"
+print(len(flag))       # 2 (code points, NOT 1 visual character!)
+print(flag[0])         # '🇮' (slicing in the middle breaks the emoji!)
+</code></pre>
+<p><strong>Why this matters:</strong> Python’s <code>len()</code> and slicing (<code>s[:10]</code>) operate on <strong>code points</strong>, not grapheme clusters. If you truncate a username at <code>name[:10]</code>, you could accidentally slice an emoji in half! When you need true grapheme-cluster awareness (e.g., counting visual characters in a UI), use the third-party <code>regex</code> library (<code>\X</code>) or <code>grapheme</code> package.</p>
+<hr>
+<h3 id="314-escape-sequences-and-multi-line-text-textwrap"><a class="header" href="#314-escape-sequences-and-multi-line-text-textwrap">3.14 Escape Sequences and Multi-line Text (<code>textwrap</code>)</a></h3>
+<p><strong>Escape Sequences:</strong> Backslash combinations let you represent invisible or special characters inside normal strings:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Escape</th><th style="text-align: left">Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>\n</code></td><td style="text-align: left">Newline (line feed)</td></tr>
+<tr><td style="text-align: left"><code>\t</code></td><td style="text-align: left">Horizontal tab</td></tr>
+<tr><td style="text-align: left"><code>\\</code></td><td style="text-align: left">Literal backslash <code>\</code></td></tr>
+<tr><td style="text-align: left"><code>\'</code> / <code>\"</code></td><td style="text-align: left">Literal single or double quote</td></tr>
+<tr><td style="text-align: left"><code>\r</code></td><td style="text-align: left">Carriage return</td></tr>
+<tr><td style="text-align: left"><code>\xHH</code></td><td style="text-align: left">Character with 2-digit hex value</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Multi-line Text with <code>textwrap</code>:</strong>
+When you write a triple-quoted string inside an indented function or <code>if</code> block, every line picks up unwanted leading spaces! The standard library <code>textwrap</code> module cleans this up:</p>
+<pre><code class="language-python">import textwrap
+
+def get_welcome():
+    msg = textwrap.dedent("""\
+        Welcome to Python!
+        Line 2 aligns cleanly at column 0.
+    """)
+    return msg
+
+print(get_welcome())
+</code></pre>
+<p><em>(Notice the <code>\</code> right after <code>"""</code>—it prevents a leading blank newline at the top of the string.)</em></p>
+<p>Other handy <code>textwrap</code> functions:</p>
+<ul>
+<li><code>textwrap.fill(text, width=70)</code> — wraps a long paragraph to 70 columns.</li>
+<li><code>textwrap.shorten(text, width=30, placeholder="...")</code> — collapses whitespace and truncates cleanly at word boundaries.</li>
+</ul>
+<hr>
+<h3 id="315-performance-of-repeated-string-building"><a class="header" href="#315-performance-of-repeated-string-building">3.15 Performance of Repeated String Building</a></h3>
+<blockquote>
+<p><strong>Deep Dive / Preview (Skim for Now):</strong> Don’t worry about Big-O math like $O(n^2)$ yet—just remember the practical rule: use <code>"".join(parts)</code> instead of <code>+=</code> inside a big loop.</p>
+</blockquote>
+<p><strong>Everyday Analogy:</strong> Imagine building a 10,000-word book by hiring a printer who, every time you add <strong>one new word</strong>, throws away the entire book so far, re-types every previous word plus the new one onto fresh paper, and hands it back. That’s what <code>result += item</code> inside a huge loop can conceptually mean when strings are immutable!</p>
+<ul>
+<li><strong>Slow / Anti-pattern (repeated <code>+</code> in a loop):</strong>
+In the worst case, copying <code>1 + 2 + 3 + ... + n</code> characters takes <strong>$O(n^2)$</strong> time. (CPython has a clever optimization that sometimes resizes a single-referenced string in place, so small loops look fast, but you should <strong>never</strong> rely on a CPython implementation detail for performance.)</li>
+<li><strong>Fast / Pythonic (<code>list.append</code> + <code>"".join</code>):</strong>
+Collect all pieces in a <code>list</code> (appending is $O(1)$ amortized) and call <code>"".join(parts)</code> once at the end. Python calculates the exact total byte size upfront and allocates memory <strong>once</strong>—$O(n)$ total time!</li>
+</ul>
+<pre><code class="language-python"># BAD: Repeated concatenation in a loop
+out = ""
+for i in range(10_000):
+    out += f"item-{i}\n"
+
+# GOOD: Build a list, then join once
+parts = []
+for i in range(10_000):
+    parts.append(f"item-{i}\n")
+out = "".join(parts)
+
+# EVEN BETTER: Generator expression with join
+out = "\n".join(f"item-{i}" for i in range(10_000))
+</code></pre>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>How does Python store <code>"hello"</code> vs <code>"🚀"</code> efficiently in memory without wasting 4 bytes per character on plain English text?</p>
+<p>Starting in Python 3.3 (<strong>PEP 393 — Flexible String Representation</strong>), every <code>str</code> object inspects its highest code point at creation time and chooses the smallest fixed-width storage internally:</p>
+<ol>
+<li><strong>1-byte (Latin-1 / ASCII):</strong> If all characters have code points <code>&lt;= 255</code> (e.g., <code>"hello"</code>), each character uses <strong>1 byte</strong>.</li>
+<li><strong>2-byte (UCS-2):</strong> If the highest code point is <code>&lt;= 65535</code> (e.g., <code>"你好"</code>), every character in <em>that</em> string uses <strong>2 bytes</strong>.</li>
+<li><strong>4-byte (UCS-4):</strong> If any character is <code>&gt; 65535</code> (e.g., <code>"hello 🚀"</code>), every character in that string uses <strong>4 bytes</strong>—which is why indexing <code>s[1000]</code> is always instant <strong>$O(1)$</strong> (Python just multiplies <code>1000 * width</code> bytes), unlike UTF-8 where characters have variable byte lengths!</li>
+</ol>
+<p>Meanwhile, <strong>UTF-8</strong> is used when converting to/from <code>bytes</code> (files, network, terminals) because UTF-8 uses 1–4 bytes per character and is compact for storage and transmission.</p>
+<pre><code class="language-mermaid">flowchart TB
+    subgraph UTF8["UTF-8 bytes (Variable Width: 1 to 4 bytes per char)"]
+        B1["b'hello 🚀' = 10 bytes total\n'h','e','l','l','o',' ' (1B each) + '🚀' (4B)"]
+    end
+
+    subgraph PEP393["Python str in Memory (PEP 393 Fixed Width per String)"]
+        S1["s1 = 'hello' (1-byte ASCII)\n[h][e][l][l][o] -&gt; 5 chars x 1B = 5B payload"]
+        S2["s2 = ' 🚀' (4-byte UCS-4)\n[ ][🚀] -&gt; 2 chars x 4B = 8B payload"]
+        S3["s1 + s2 -&gt; New str Object (4-byte UCS-4)\n[h][e][l][l][o][ ][🚀] -&gt; 7 chars x 4B = 28B payload"]
+    end
+
+    B1 -- ".decode('utf-8')" --&gt; S3
+    S3 -- ".encode('utf-8')" --&gt; B1
+    S1 -- "+ (immutable: cannot resize or widen in place)" --&gt; S3
+    S2 -- "+" --&gt; S3
+</code></pre>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-cleaning-and-parsing-a-messy-log-line"><a class="header" href="#example-1-cleaning-and-parsing-a-messy-log-line">Example 1: Cleaning and Parsing a Messy Log Line</a></h3>
+<pre><code class="language-python">raw_line = "  2026-12-11T08:15:00Z | ERROR | user=Alice_99 | msg=Disk full!  \n"
+
+# Step 1: Trim surrounding whitespace and newline
+clean = raw_line.strip()
+
+# Step 2: Split into 4 fields around " | "
+timestamp, level, user_part, msg_part = clean.split(" | ")
+
+# Step 3: Use partition() to safely split key=value pairs
+_, _, username = user_part.partition("=")
+_, _, message = msg_part.partition("=")
+
+# Step 4: Format a clean alert using an f-string
+alert = f"[{level}] {timestamp} -&gt; {username}: {message}"
+print(alert)
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">[ERROR] 2026-12-11T08:15:00Z -&gt; Alice_99: Disk full!
+</code></pre>
+<h3 id="example-2-unicode-encoding-and-normalization-round-trip"><a class="header" href="#example-2-unicode-encoding-and-normalization-round-trip">Example 2: Unicode, Encoding, and Normalization Round-Trip</a></h3>
+<pre><code class="language-python">import unicodedata
+
+# Two visually identical strings with different code points
+name_composed = "Jos\u00e9"      # 'José' (4 code points)
+name_decomposed = "Jose\u0301"    # 'José' (5 code points)
+
+print(f"Raw equal? {name_composed == name_decomposed}")
+print(f"Lengths: {len(name_composed)} vs {len(name_decomposed)}")
+
+# Normalize both to NFC before comparing or storing
+norm_a = unicodedata.normalize("NFC", name_composed)
+norm_b = unicodedata.normalize("NFC", name_decomposed)
+print(f"Normalized equal? {norm_a == norm_b}")
+
+# Encode to UTF-8 bytes for network/disk, then decode back
+payload = norm_a.encode("utf-8")
+print(f"UTF-8 bytes: {payload!r} ({len(payload)} bytes)")
+print(f"Decoded back: {payload.decode('utf-8')}")
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">Raw equal? False
+Lengths: 4 vs 5
+Normalized equal? True
+UTF-8 bytes: b'Jos\xc3\xa9' (5 bytes)
+Decoded back: José
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li>
+<p><strong>Forgetting strings are immutable (ignoring return values):</strong></p>
+<pre><code class="language-python"># WRONG:
+name = "  alice  "
+name.strip()       # Returns 'alice', then throws it away!
+print(repr(name))  # Still '  alice  '
+
+# RIGHT:
+name = name.strip()
+</code></pre>
+</li>
+<li>
+<p><strong>Misunderstanding <code>str.strip("abc")</code>:</strong>
+<code>strip()</code> removes <strong>any character in the set</strong>, not an exact prefix/suffix!</p>
+<pre><code class="language-python"># WRONG:
+"abacus.py".strip(".py")     # Returns 'abacus' (worked by luck!)
+"happy.py".strip(".py")      # Returns 'ha'!! ('p' and 'y' in 'happy' got stripped!)
+
+# RIGHT:
+"happy.py".removesuffix(".py")  # Returns 'happy'
+</code></pre>
+</li>
+<li>
+<p><strong>Confusing <code>str</code> and <code>bytes</code>:</strong></p>
+<pre><code class="language-python"># WRONG:
+b"hello" + "world"  # TypeError: can't concat str to bytes
+
+# RIGHT:
+b"hello".decode("utf-8") + "world"  # 'helloworld'
+</code></pre>
+</li>
+<li>
+<p><strong>Using <code>==</code> on un-normalized Unicode or ignoring casefolding:</strong>
+Usernames or filenames from macOS (which often uses <code>NFD</code>) vs Linux/Windows (<code>NFC</code>) may look identical but fail <code>==</code> unless normalized with <code>unicodedata.normalize("NFC", s)</code>.</p>
+</li>
+<li>
+<p><strong>Double-escaping regex or Windows paths without raw strings:</strong>
+<code>"C:\new_folder\test.txt"</code> turns <code>\n</code> into a newline and <code>\t</code> into a tab! Always use <code>r"C:\new_folder\test.txt"</code> or forward slashes <code>"C:/new_folder/test.txt"</code>.</p>
+</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>Web APIs &amp; JSON:</strong> HTTP bodies arrive over the wire as <code>bytes</code>. Frameworks decode them using UTF-8 (<code>body.decode("utf-8")</code>), parse JSON into strings, and normalize/strip user input (e.g., <code>email = raw_email.strip().casefold()</code>).</li>
+<li><strong>Safe HTML / SQL Templating:</strong> Modern Python (3.14+) introduces <code>t"..."</code> template strings so database drivers and HTML renderers can separate trusted query structure from untrusted user values.</li>
+<li><strong>CSV / Log Processing:</strong> <code>partition()</code>, <code>split()</code>, <code>startswith()</code>, and <code>"".join()</code> power millions of lines of ETL (Extract, Transform, Load) scripts.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Feature / Method</th><th style="text-align: left">Syntax</th><th style="text-align: left">Result / Notes</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Raw string</td><td style="text-align: left"><code>r"a\nb"</code></td><td style="text-align: left"><code>'a\\nb'</code> (backslash kept literal)</td></tr>
+<tr><td style="text-align: left">Indexing</td><td style="text-align: left"><code>s[0]</code>, <code>s[-1]</code></td><td style="text-align: left">First char, last char</td></tr>
+<tr><td style="text-align: left">Slicing</td><td style="text-align: left"><code>s[1:4]</code>, <code>s[::-1]</code></td><td style="text-align: left">Indices <code>1,2,3</code>; reversed string</td></tr>
+<tr><td style="text-align: left">Join</td><td style="text-align: left"><code>"-".join(["a", "b"])</code></td><td style="text-align: left"><code>'a-b'</code> (O(n) fast!)</td></tr>
+<tr><td style="text-align: left">f-string</td><td style="text-align: left"><code>f"{val:,.2f}"</code></td><td style="text-align: left">Formatted number with commas &amp; 2 decimals</td></tr>
+<tr><td style="text-align: left">Debug f-string</td><td style="text-align: left"><code>f"{x=}"</code></td><td style="text-align: left"><code>'x=42'</code></td></tr>
+<tr><td style="text-align: left">t-string (3.14+)</td><td style="text-align: left"><code>t"Hi {name}"</code></td><td style="text-align: left"><code>Template</code> object (not <code>str</code>)</td></tr>
+<tr><td style="text-align: left">Split</td><td style="text-align: left"><code>"a b c".split()</code></td><td style="text-align: left"><code>['a', 'b', 'c']</code></td></tr>
+<tr><td style="text-align: left">Strip</td><td style="text-align: left"><code>" hi ".strip()</code></td><td style="text-align: left"><code>'hi'</code> (use <code>removeprefix</code>/<code>removesuffix</code> for exact matches)</td></tr>
+<tr><td style="text-align: left">Partition</td><td style="text-align: left"><code>"k=v=2".partition("=")</code></td><td style="text-align: left"><code>('k', '=', 'v=2')</code></td></tr>
+<tr><td style="text-align: left">Casefold</td><td style="text-align: left"><code>"Straße".casefold()</code></td><td style="text-align: left"><code>'strasse'</code></td></tr>
+<tr><td style="text-align: left">Code point ↔ Char</td><td style="text-align: left"><code>ord("A")</code>, <code>chr(65)</code></td><td style="text-align: left"><code>65</code>, <code>'A'</code></td></tr>
+<tr><td style="text-align: left"><code>str</code> ↔ <code>bytes</code></td><td style="text-align: left"><code>s.encode("utf-8")</code>, <code>b.decode("utf-8", errors="replace")</code></td><td style="text-align: left">Converts between text and raw bytes</td></tr>
+<tr><td style="text-align: left">Normalize</td><td style="text-align: left"><code>unicodedata.normalize("NFC", s)</code></td><td style="text-align: left">Canonical Unicode form</td></tr>
+<tr><td style="text-align: left">Dedent</td><td style="text-align: left"><code>textwrap.dedent(s)</code></td><td style="text-align: left">Removes common leading indentation</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Beginner — Slug Generator:</strong>
+Given <code>title = "  Hello, Python World!  "</code>, write code using string methods to produce <code>"hello-python-world"</code> (strip spaces, lowercase/casefold, remove <code>,</code> and <code>!</code>, replace spaces with <code>-</code>).</li>
+<li><strong>Beginner — Receipt Formatter:</strong>
+Given <code>item = "Espresso"</code>, <code>qty = 3</code>, <code>price = 4.5</code>, print a single line using an f-string so <code>item</code> is left-aligned in 12 chars, <code>qty</code> is right-aligned in 3 chars, and the total (<code>qty * price</code>) is formatted as <code>$13.50</code>.</li>
+<li><strong>Intermediate — Safe Key-Value Parser:</strong>
+Given <code>line = "DATABASE_URL=postgres://user:p@ss=word@localhost/db"</code>, extract the key and value cleanly using <code>partition()</code> without breaking on the second <code>=</code>.</li>
+<li><strong>Intermediate — UTF-8 Byte Counter &amp; Error Handler:</strong>
+Write a snippet that encodes <code>"Pythön 🚀"</code> to UTF-8, prints both the character count (<code>len(s)</code>) and byte count (<code>len(b)</code>), and decodes <code>b"bad\xffdata"</code> without crashing.</li>
+<li><strong>Challenge (uses <code>unicodedata.combining()</code> and loops from Ch 7) — Palindrome Checker with Unicode Normalization:</strong>
+Write a snippet that checks if <code>"Ésope reste ici et se repose"</code> (ignoring spaces, accents stripped via <code>NFD</code> + filtering combining marks, and <code>casefold()</code>) is a palindrome.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 6, make sure you can answer <strong>yes</strong> to every question below:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I explain why <code>"hello"[0] = "H"</code> raises a <code>TypeError</code>?</li>
+<li><input disabled="" type="checkbox"> Do I know what <code>s[-3:]</code> and <code>s[::-1]</code> return without running Python?</li>
+<li><input disabled="" type="checkbox"> Can I format a float to 2 decimal places with thousands commas and debug a variable using <code>{var=}</code>?</li>
+<li><input disabled="" type="checkbox"> Do I understand why <code>t"..."</code> (PEP 750 in Python 3.14) returns a <code>Template</code> instead of a <code>str</code>?</li>
+<li><input disabled="" type="checkbox"> Can I explain the difference between a <strong>Unicode code point</strong> (<code>str</code>) and <strong>UTF-8 bytes</strong> (<code>bytes</code>), and when to use <code>encode()</code> vs <code>decode()</code>?</li>
+<li><input disabled="" type="checkbox"> Do I know why <code>"".join(parts)</code> is preferred over <code>+=</code> inside large loops?</li>
+<li><input disabled="" type="checkbox"> Can I explain why two visually identical strings like <code>"caf\u00e9"</code> and <code>"cafe\u0301"</code> might fail <code>==</code> without <code>unicodedata.normalize()</code>?</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-01-programming-fundamentals/ch04-operators.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-01-programming-fundamentals/ch06-control-flow.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-01-programming-fundamentals/ch04-operators.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-01-programming-fundamentals/ch06-control-flow.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

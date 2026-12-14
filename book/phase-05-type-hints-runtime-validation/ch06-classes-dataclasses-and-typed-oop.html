@@ -1,0 +1,726 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 6: Classes, Dataclasses and Typed OOP - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-6-classes-dataclasses-and-typed-oop"><a class="header" href="#chapter-6-classes-dataclasses-and-typed-oop">Chapter 6: Classes, Dataclasses and Typed OOP</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch05-advanced-typing.html">← Chapter 5: Advanced Typing</a> | <a href="./README.html">Phase 5 Home</a> | <a href="./ch07-runtime-validation-with-pydantic.html">Chapter 7: Runtime Validation with Pydantic →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Object-oriented Python is full of subtle traps for static type checkers:</p>
+<ul>
+<li>Is <code>timeout: int = 30</code> on a class a <strong>shared class constant</strong> or an <strong>instance attribute default</strong>?</li>
+<li>How do you make a <code>@dataclass</code> immutable, memory-efficient, keyword-only, or sortable?</li>
+<li>When should you choose an <strong><code>ABC</code></strong> (Abstract Base Class) versus a <strong><code>Protocol</code></strong>?</li>
+<li>How do you type a <strong>mixin</strong> that calls <code>self.id</code> without inheriting from the target class, or a <strong>descriptor</strong> that behaves differently on a class vs. an instance?</li>
+</ul>
+<p>This chapter shows you how to write clean, idiomatic, fully typed object-oriented Python using modern Python 3.13/3.14 features.</p>
+<p>By the end of this chapter, you will know how to:</p>
+<ul>
+<li>Distinguish <strong><code>ClassVar</code></strong> from instance attributes and type <strong><code>__slots__</code></strong>.</li>
+<li>Master <strong><code>@dataclass</code></strong> options: <code>field</code>, <code>frozen</code>, <code>slots</code>, <code>kw_only</code>, <code>InitVar</code>, <code>__post_init__</code>, <code>order</code>, and <code>unsafe_hash</code>.</li>
+<li>Recognize <strong><code>attrs</code></strong> and <strong><code>msgspec.Struct</code></strong> in typed codebases.</li>
+<li>Type <strong><code>Enum</code></strong>, <strong><code>StrEnum</code></strong>, <strong><code>IntEnum</code></strong>, and <strong><code>Literal</code></strong>.</li>
+<li>Choose between <strong>ABCs</strong> (nominal) and <strong>Protocols</strong> (structural) and use <strong>structural subtyping in practice</strong>.</li>
+<li>Write <strong>generic base classes</strong>, <strong><code>typing.NamedTuple</code></strong>, <strong>typed mixins</strong>, <strong>typed <code>__init_subclass__</code></strong>, and <strong>typed properties &amp; descriptors</strong>.</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong>Chapters 1–5 of Phase 5</strong> — <code>Protocol</code>, <code>Self</code>, <code>@override</code>, PEP 695 generics (<code>class Box[T]</code>), and <code>dataclass_transform</code>.</li>
+<li><strong>Object-Oriented Python</strong> (Phase 2) — classes, inheritance, <code>@property</code>, and dunder methods (<code>__init__</code>, <code>__hash__</code>).</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-typing-class-attributes-classvar-vs-instance-attribute"><a class="header" href="#31-typing-class-attributes-classvar-vs-instance-attribute">3.1 Typing Class Attributes (<code>ClassVar</code> vs. Instance Attribute)</a></h3>
+<p><strong>Everyday Analogy: Classroom Whiteboard vs. Student Notebook</strong>
+In a classroom:</p>
+<ul>
+<li>A <strong>class attribute</strong> (<code>ClassVar</code>) is written on the <strong>shared whiteboard</strong> at the front of the room. Every student sees the exact same value, and you shouldn’t overwrite it on an individual student’s notebook.</li>
+<li>An <strong>instance attribute</strong> is written in each student’s <strong>personal notebook</strong> (<code>self.name</code>).</li>
+</ul>
+<p>In Python, writing <code>max_retries: int = 3</code> directly inside a class body is ambiguous:</p>
+<ul>
+<li>In a <strong>regular class</strong>, type checkers treat <code>max_retries: int = 3</code> as an <em>instance attribute with a default</em>, unless you mark it <code>ClassVar[int]</code>.</li>
+<li>In a <strong><code>@dataclass</code></strong>, <code>ClassVar[int]</code> is <strong>excluded</strong> from <code>__init__</code>—it stays on the class only!</li>
+</ul>
+<pre><code class="language-python">from dataclasses import dataclass
+from typing import ClassVar
+
+
+@dataclass
+class RetryPolicy:
+    max_retries: int = 3                   # Instance attribute (in __init__)
+    default_timeout: ClassVar[float] = 5.0 # Shared class constant (NOT in __init__)
+
+
+policy = RetryPolicy(max_retries=5)
+print(RetryPolicy.default_timeout)  # 5.0
+# policy.default_timeout = 10.0     # Type checker error: cannot assign to ClassVar on instance!
+</code></pre>
+<hr>
+<h3 id="32-__slots__-and-typing"><a class="header" href="#32-__slots__-and-typing">3.2 <code>__slots__</code> and Typing</a></h3>
+<p><strong>Everyday Analogy: A Molded Tool Tray vs. a Backpack</strong>
+By default, every Python object carries a flexible <code>dict</code> (<code>__dict__</code>) so you can attach new attributes at any time—like tossing random items into a backpack. <code>__slots__</code> replaces <code>__dict__</code> with a <strong>molded tool tray</strong> that holds <em>only</em> the exact slots you declare, saving significant memory when creating millions of objects.</p>
+<p>To type <code>__slots__</code> on a regular class, annotate the attributes on the class body <em>and</em> list their names in <code>__slots__</code>:</p>
+<pre><code class="language-python">class Point2D:
+    __slots__ = ("x", "y")
+    x: float
+    y: float
+
+    def __init__(self, x: float, y: float) -&gt; None:
+        self.x = x
+        self.y = y
+
+
+p = Point2D(1.5, 2.5)
+# p.z = 3.0  # Blocked by BOTH type checker and runtime AttributeError!
+</code></pre>
+<p>Even better: for <code>@dataclass(slots=True)</code> (Python 3.10+), Python generates <code>__slots__</code> automatically from your typed fields!</p>
+<hr>
+<h3 id="33-dataclasses-field-frozen-slots-kw_only-initvar-__post_init__"><a class="header" href="#33-dataclasses-field-frozen-slots-kw_only-initvar-__post_init__">3.3 Dataclasses: <code>field</code>, <code>frozen</code>, <code>slots</code>, <code>kw_only</code>, <code>InitVar</code>, <code>__post_init__</code></a></h3>
+<p><strong>Everyday Analogy: A Smart Assembly Kit</strong>
+Instead of hand-writing <code>__init__</code>, <code>__repr__</code>, and <code>__eq__</code> for every data class, <code>@dataclass</code> builds them from your type annotations:</p>
+<ul>
+<li><strong><code>field(default_factory=list)</code></strong>: Prevents the classic mutable-default bug (sharing one list across all instances). <code>field(repr=False, compare=False)</code> hides sensitive fields (like tokens) from logs and equality checks.</li>
+<li><strong><code>frozen=True</code></strong>: Makes the instance immutable (raises <code>FrozenInstanceError</code> on mutation) and automatically generates <code>__hash__</code> so you can put instances in a <code>set</code> or use them as <code>dict</code> keys.</li>
+<li><strong><code>slots=True</code></strong>: Uses <code>__slots__</code> under the hood for lower RAM and faster attribute access.</li>
+<li><strong><code>kw_only=True</code></strong>: Forces callers to pass fields by name (<code>Order(id=1, total=50)</code>), preventing positional argument mix-ups and making inheritance with default fields painless.</li>
+<li><strong><code>InitVar[T]</code> + <code>__post_init__</code></strong>: An <code>InitVar</code> is a <strong>setup-only ingredient</strong>—passed into <code>__init__</code> and forwarded to <code>__post_init__</code>, then discarded so it is <em>not</em> stored as an attribute on <code>self</code>.</li>
+</ul>
+<pre><code class="language-python">from dataclasses import InitVar, dataclass, field
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class UserAccount:
+    username: str
+    raw_password: InitVar[str]  # Setup-only: NOT stored on self!
+    password_hash: str = field(init=False, repr=False)
+    roles: list[str] = field(default_factory=list, compare=False)
+
+    def __post_init__(self, raw_password: str) -&gt; None:
+        if len(raw_password) &lt; 8:
+            raise ValueError("Password too short")
+        # Because frozen=True, __post_init__ uses object.__setattr__
+        object.__setattr__(self, "password_hash", f"hashed:{raw_password}")
+
+
+acct = UserAccount(username="alice", raw_password="supersecret")
+print(acct.username)       # "alice"
+# print(acct.raw_password) # AttributeError + Type error: InitVar is not stored!
+</code></pre>
+<hr>
+<h3 id="34-dataclass-ordering-and-hashing-ordertrue-unsafe_hash"><a class="header" href="#34-dataclass-ordering-and-hashing-ordertrue-unsafe_hash">3.4 Dataclass Ordering and Hashing (<code>order=True</code>, <code>unsafe_hash</code>)</a></h3>
+<ul>
+<li><strong><code>order=True</code></strong>: Generates <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code> comparing fields from top to bottom like a tuple. You can use <code>sort_index: int = field(init=False, repr=False)</code> or <code>field(compare=False)</code> to control sort order.</li>
+<li><strong><code>unsafe_hash=True</code></strong>: By default, a mutable dataclass (<code>frozen=False, eq=True</code>) sets <code>__hash__ = None</code> because mutating an object after inserting it into a <code>dict</code> or <code>set</code> corrupts the hash table! Only use <code>unsafe_hash=True</code> in rare cases where you need hashing on a non-frozen class and guarantee you will not mutate its compared fields. Prefer <code>frozen=True</code> whenever possible.</li>
+</ul>
+<pre><code class="language-python">from dataclasses import dataclass, field
+
+
+@dataclass(order=True, frozen=True)
+class PriorityTask:
+    priority: int
+    title: str = field(compare=False)
+
+
+tasks = [PriorityTask(3, "Docs"), PriorityTask(1, "Fix outage")]
+print(sorted(tasks))  # [PriorityTask(priority=1, title='Fix outage'), ...]
+</code></pre>
+<hr>
+<h3 id="35-attrs-and-msgspec-awareness"><a class="header" href="#35-attrs-and-msgspec-awareness">3.5 <code>attrs</code> and <code>msgspec</code> Awareness</a></h3>
+<p>Two popular third-party alternatives to <code>dataclasses</code> are worth recognizing in modern Python backends:</p>
+<ol>
+<li><strong><code>attrs</code> (<code>@attrs.define</code>, <code>@attrs.frozen</code>):</strong> The library that originally inspired Python’s <code>dataclasses</code>. It uses <code>slots=True</code> by default, supports built-in converters/validators, and works with <code>mypy</code>/<code>pyright</code> via PEP 681 (<code>dataclass_transform</code>).</li>
+<li><strong><code>msgspec</code> (<code>msgspec.Struct</code>):</strong> A C-extension library for ultra-fast typed structs and zero-copy JSON/MessagePack parsing &amp; validation—often 5–10x faster than standard <code>dataclasses</code> + <code>json</code> for high-throughput APIs, and also typed natively via <code>dataclass_transform</code>.</li>
+</ol>
+<hr>
+<h3 id="36-enum-typing-enum-strenum-intenum-literal"><a class="header" href="#36-enum-typing-enum-strenum-intenum-literal">3.6 Enum Typing (<code>Enum</code>, <code>StrEnum</code>, <code>IntEnum</code>, <code>Literal</code>)</a></h3>
+<p><strong>Everyday Analogy: Traffic Light Signals</strong>
+A traffic light cannot be <code>"kinda-orange"</code>—it is strictly <code>RED</code>, <code>YELLOW</code>, or <code>GREEN</code>.</p>
+<ul>
+<li><strong><code>Enum</code></strong>: General named constants (members are <em>not</em> equal to raw strings/ints).</li>
+<li><strong><code>StrEnum</code> (Python 3.11+)</strong>: Each member <em>is</em> also a <code>str</code>, making it effortless for JSON/DB serialization while keeping strict Enum type checking!</li>
+<li><strong><code>IntEnum</code></strong>: Each member <em>is</em> also an <code>int</code> (useful for exit codes or bit flags).</li>
+<li><strong><code>Literal["pending", "paid"]</code></strong>: Lighter weight than an <code>Enum</code> when you just want a few allowed string values without creating a class—great for function parameters, though <code>StrEnum</code> is cleaner when you need methods or shared constants across modules.</li>
+</ul>
+<pre><code class="language-python">from enum import StrEnum
+from typing import assert_never
+
+
+class OrderStatus(StrEnum):
+    PENDING = "pending"
+    PAID = "paid"
+    CANCELLED = "cancelled"
+
+
+def status_badge(status: OrderStatus) -&gt; str:
+    match status:
+        case OrderStatus.PENDING:
+            return "Awaiting payment"
+        case OrderStatus.PAID:
+            return "Confirmed"
+        case OrderStatus.CANCELLED:
+            return "Cancelled"
+        case _:
+            assert_never(status)
+</code></pre>
+<hr>
+<h3 id="37-abcs-vs-protocols"><a class="header" href="#37-abcs-vs-protocols">3.7 ABCs vs. Protocols</a></h3>
+<p><strong>Everyday Analogy: Club Membership Card vs. “Can You Do the Job?”</strong></p>
+<ul>
+<li><strong>ABC (Nominal Subtyping):</strong> Like a private club—you only belong if you explicitly signed the membership form (<code>class StripeGateway(PaymentGateway):</code>).</li>
+<li><strong>Protocol (Structural Subtyping):</strong> Like hiring a freelance photographer—you don’t care what school they graduated from, only that they have a <code>.take_photo()</code> method with the right signature.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart TB
+    subgraph Nominal["ABC (Nominal Subtyping)"]
+        A["ABC: PaymentGateway"] --&gt;|"Explicitly inherits"| B["StripeGateway(PaymentGateway)"]
+        C["ThirdPartyPay (no inheritance)"] -.-&gt;|"Rejected by type checker"| A
+    end
+
+    subgraph Structural["Protocol (Structural Subtyping)"]
+        P["Protocol: Chargeable"] -.-&gt;|"Has .charge() method"| S1["StripeGateway"]
+        P -.-&gt;|"Has .charge() method"| S2["ThirdPartyPay (no inheritance)"]
+    end
+</code></pre>
+<p><strong>Rule of thumb:</strong></p>
+<ul>
+<li>Use <strong><code>Protocol</code></strong> for <strong>interfaces</strong> (especially across module boundaries or when working with third-party classes you cannot modify).</li>
+<li>Use <strong><code>ABC</code></strong> when you want to <strong>share concrete helper methods</strong> in the base class or enforce subclassing at runtime when a class is instantiated.</li>
+</ul>
+<hr>
+<h3 id="38-generic-base-classes"><a class="header" href="#38-generic-base-classes">3.8 Generic Base Classes</a></h3>
+<p>With PEP 695 (Python 3.12+), you can define generic base classes cleanly without manually declaring <code>TypeVar</code>:</p>
+<pre><code class="language-python">from abc import ABC, abstractmethod
+
+
+class Repository[T](ABC):
+    @abstractmethod
+    def get(self, item_id: int) -&gt; T | None: ...
+
+    @abstractmethod
+    def save(self, item: T) -&gt; None: ...
+
+
+class User:
+    def __init__(self, user_id: int, name: str) -&gt; None:
+        self.user_id = user_id
+        self.name = name
+
+
+class UserRepository(Repository[User]):
+    def __init__(self) -&gt; None:
+        self._store: dict[int, User] = {}
+
+    def get(self, item_id: int) -&gt; User | None:
+        return self._store.get(item_id)
+
+    def save(self, item: User) -&gt; None:
+        self._store[item.user_id] = item
+</code></pre>
+<p>Notice how <code>UserRepository</code> locks <code>T</code> to <code>User</code>, so <code>repo.get(1)</code> automatically returns <code>User | None</code>!</p>
+<hr>
+<h3 id="39-typed-properties-and-descriptors"><a class="header" href="#39-typed-properties-and-descriptors">3.9 Typed Properties and Descriptors</a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> Most of the time, <code>@property</code> is all you need. Custom descriptors (<code>__get__</code>/<code>__set__</code>) are mainly used in ORMs and validation frameworks, where <code>@overload</code> handles the difference between accessing <code>MyClass.field</code> vs. <code>instance.field</code>.</p>
+</blockquote>
+<p>Typing <code>@property</code> is straightforward—annotate the getter’s return type, and annotate the setter’s <code>value</code> parameter:</p>
+<pre><code class="language-python">class Temperature:
+    def __init__(self, celsius: float) -&gt; None:
+        self._celsius = celsius
+
+    @property
+    def celsius(self) -&gt; float:
+        return self._celsius
+
+    @celsius.setter
+    def celsius(self, value: float) -&gt; None:
+        if value &lt; -273.15:
+            raise ValueError("Below absolute zero")
+        self._celsius = value
+</code></pre>
+<p>For a <strong>typed descriptor</strong>, use <code>@overload</code> on <code>__get__</code>:</p>
+<ul>
+<li>When accessed on the <strong>class</strong> (<code>instance is None</code>), it returns the descriptor itself (<code>Self</code>).</li>
+<li>When accessed on an <strong>instance</strong>, it returns the underlying value type <code>T</code>.</li>
+<li><code>owner: type[object]</code> represents the class object itself (e.g., <code>Product</code>), rather than an instance of it.</li>
+</ul>
+<pre><code class="language-python">from typing import Self, overload
+
+
+class PositiveInt:
+    def __set_name__(self, owner: type[object], name: str) -&gt; None:
+        self._storage_name = f"_{name}"
+
+    @overload
+    def __get__(self, instance: None, owner: type[object]) -&gt; Self: ...
+
+    @overload
+    def __get__(self, instance: object, owner: type[object]) -&gt; int: ...
+
+    def __get__(self, instance: object | None, owner: type[object]) -&gt; Self | int:
+        if instance is None:
+            return self
+        val: int = getattr(instance, self._storage_name)
+        return val
+
+    def __set__(self, instance: object, value: int) -&gt; None:
+        if value &lt;= 0:
+            raise ValueError("Must be positive")
+        setattr(instance, self._storage_name, value)
+
+
+class Product:
+    quantity = PositiveInt()
+
+    def __init__(self, quantity: int) -&gt; None:
+        self.quantity = quantity
+</code></pre>
+<hr>
+<h3 id="310-typingnamedtuple"><a class="header" href="#310-typingnamedtuple">3.10 <code>typing.NamedTuple</code></a></h3>
+<p><code>typing.NamedTuple</code> creates an <strong>immutable tuple subclass</strong> with named attributes, default values, and full type annotations. Unlike <code>@dataclass(frozen=True)</code>, a <code>NamedTuple</code> can be unpacked (<code>x, y = point</code>) and uses minimal memory because it is a tuple at runtime.</p>
+<pre><code class="language-python">from typing import NamedTuple
+
+
+class Coordinate(NamedTuple):
+    lat: float
+    lon: float
+    label: str = "Unknown"
+
+
+hq = Coordinate(37.422, -122.084, "Googleplex")
+lat, lon, label = hq  # Tuple unpacking works!
+</code></pre>
+<hr>
+<h3 id="311-mixins-and-typing"><a class="header" href="#311-mixins-and-typing">3.11 Mixins and Typing</a></h3>
+<p><strong>Everyday Analogy: A Snap-On Bluetooth Module</strong>
+A mixin is a small helper class (like <code>AuditMixin</code> or <code>JsonMixin</code>) that adds extra methods to another class. The catch: the mixin often accesses attributes like <code>self.id</code> that belong to the <em>host</em> class, not the mixin itself!</p>
+<p>If you write <code>self.id</code> inside <code>AuditMixin</code> without telling the type checker, <code>mypy</code> and <code>pyright</code> will complain: <code>"AuditMixin" has no attribute "id"</code>.</p>
+<p><strong>The clean fix:</strong> Use a <code>Protocol</code> (or <code>self: HasId</code> annotation on the mixin method) to declare what the host class must provide:</p>
+<pre><code class="language-python">from typing import Protocol
+
+
+class HasId(Protocol):
+    id: int
+
+
+class AuditMixin:
+    def audit_tag(self: HasId) -&gt; str:
+        return f"record:{self.id}"
+
+
+class Invoice(AuditMixin):
+    def __init__(self, id: int) -&gt; None:
+        self.id = id
+
+
+inv = Invoice(101)
+print(inv.audit_tag())  # "record:101" — type-checked cleanly!
+</code></pre>
+<hr>
+<h3 id="312-typed-__init_subclass__"><a class="header" href="#312-typed-__init_subclass__">3.12 Typed <code>__init_subclass__</code></a></h3>
+<p><strong>Everyday Analogy: A Registration Desk for New Subclasses</strong>
+Whenever someone defines a subclass of <code>Plugin</code>, Python automatically calls <code>Plugin.__init_subclass__</code>—perfect for registering handlers or plugins without complex metaclasses.</p>
+<p>Annotate <code>cls</code> (implicitly <code>type[Self]</code> or <code>type[Plugin]</code>), any custom keyword arguments, and <code>**kwargs: Any</code> forwarded to <code>super().__init_subclass__(**kwargs)</code>. Below, <code>type["EventHandler"]</code> means the class object itself (not an instance), and <code>"EventHandler"</code> is in quotes as a forward reference because <code>EventHandler</code> is still being defined inside its own class body:</p>
+<pre><code class="language-python">from typing import Any
+
+
+class EventHandler:
+    registry: dict[str, type["EventHandler"]] = {}
+
+    def __init_subclass__(cls, *, event_name: str, **kwargs: Any) -&gt; None:
+        super().__init_subclass__(**kwargs)
+        EventHandler.registry[event_name] = cls
+
+
+class UserCreatedHandler(EventHandler, event_name="user.created"):
+    pass
+</code></pre>
+<hr>
+<h3 id="313-structural-subtyping-in-practice"><a class="header" href="#313-structural-subtyping-in-practice">3.13 Structural Subtyping in Practice</a></h3>
+<p>In real backend architectures, <strong>structural subtyping (<code>Protocol</code>)</strong> shines when you want your business logic to stay 100% decoupled from databases, caches, or third-party SDKs. Your service defines the <code>Protocol</code> it needs; any class with matching methods satisfies it—no inheritance required!</p>
+<pre><code class="language-python">from typing import Protocol
+
+
+class KeyValueStore(Protocol):
+    def get(self, key: str) -&gt; str | None: ...
+    def set(self, key: str, value: str) -&gt; None: ...
+
+
+class InMemoryStore:
+    def __init__(self) -&gt; None:
+        self._data: dict[str, str] = {}
+
+    def get(self, key: str) -&gt; str | None:
+        return self._data.get(key)
+
+    def set(self, key: str, value: str) -&gt; None:
+        self._data[key] = value
+
+
+def cache_user_theme(store: KeyValueStore, user_id: int, theme: str) -&gt; None:
+    store.set(f"theme:{user_id}", theme)
+
+
+mem = InMemoryStore()
+cache_user_theme(mem, 42, "dark")  # Works even though InMemoryStore never inherits KeyValueStore!
+</code></pre>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<ul>
+<li><strong><code>@dataclass</code></strong> inspects <code>__annotations__</code> at class creation time and dynamically synthesizes <code>__init__</code>, <code>__repr__</code>, <code>__eq__</code>, and (optionally) <code>__hash__</code> and ordering methods. Because <code>ClassVar[T]</code> and <code>InitVar[T]</code> are special markers in <code>typing</code> / <code>dataclasses</code>, <code>@dataclass</code> skips <code>ClassVar</code> when building <code>__init__</code>, and passes <code>InitVar</code> to <code>__post_init__</code> without storing it as a field.</li>
+<li><strong><code>Protocol</code></strong> checks compatibility <strong>statically</strong> (at type-check time) by comparing method signatures and attribute types. Unless you decorate a <code>Protocol</code> with <code>@runtime_checkable</code>, <code>isinstance(obj, MyProtocol)</code> raises <code>TypeError</code>—and even with <code>@runtime_checkable</code>, Python only checks that method <em>names</em> exist, not their parameter types.</li>
+<li><strong>Descriptors (<code>__get__</code> / <code>__set__</code>)</strong> are the mechanism behind <code>@property</code>, <code>staticmethod</code>, <code>classmethod</code>, and SQLAlchemy columns. Overloading <code>__get__</code> for <code>instance: None</code> vs. <code>instance: object</code> mirrors Python’s own descriptor protocol.</li>
+</ul>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<p>Let’s combine <strong>ABCs/Protocols</strong>, <strong>generic base classes</strong>, <strong><code>@dataclass(frozen=True, slots=True, kw_only=True)</code></strong>, <strong><code>StrEnum</code></strong>, and <strong><code>ClassVar</code></strong> in a clean, decoupled notification system:</p>
+<pre><code class="language-python">from dataclasses import dataclass, field
+from enum import StrEnum
+from typing import ClassVar, Protocol
+
+
+class Channel(StrEnum):
+    EMAIL = "email"
+    SMS = "sms"
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Notification:
+    recipient: str
+    message: str
+    channel: Channel
+    tags: tuple[str, ...] = field(default=())
+
+
+class Notifier(Protocol):
+    def send(self, note: Notification) -&gt; bool: ...
+
+
+class ConsoleNotifier:
+    prefix: ClassVar[str] = "[NOTIFY]"
+
+    def send(self, note: Notification) -&gt; bool:
+        print(f"{self.prefix} ({note.channel}) -&gt; {note.recipient}: {note.message}")
+        return True
+
+
+def dispatch_welcome(notifier: Notifier, email: str) -&gt; bool:
+    note = Notification(
+        recipient=email,
+        message="Welcome aboard!",
+        channel=Channel.EMAIL,
+    )
+    return notifier.send(note)
+
+
+dispatch_welcome(ConsoleNotifier(), "alice@example.com")
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Forgetting <code>ClassVar</code> on class constants:</strong> Writing <code>count: int = 0</code> on a regular class tells type checkers every instance has a <code>count</code> attribute. Use <code>ClassVar[int] = 0</code> for shared class state.</li>
+<li><strong>Using mutable defaults in <code>@dataclass</code>:</strong> <code>items: list[str] = []</code> raises <code>ValueError</code> at runtime. Always use <code>items: list[str] = field(default_factory=list)</code>.</li>
+<li><strong>Mutating a <code>frozen=True</code> dataclass inside <code>__post_init__</code> with <code>self.x = ...</code>:</strong> This raises <code>FrozenInstanceError</code>. Use <code>object.__setattr__(self, "x", value)</code>.</li>
+<li><strong>Assuming <code>@runtime_checkable</code> checks argument types:</strong> <code>isinstance(x, MyProtocol)</code> only checks that attributes/methods exist by name—it never validates their parameter or return types at runtime.</li>
+<li><strong>Accessing <code>self.id</code> in a mixin without typing <code>self</code>:</strong> Annotate <code>self: HasIdProtocol</code> on mixin methods so type checkers know what the host class provides.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>Domain Models &amp; DTOs:</strong> <code>@dataclass(frozen=True, slots=True, kw_only=True)</code> is the gold standard for internal domain events, value objects, and config snapshots in Python 3.10+ services.</li>
+<li><strong>Hexagonal / Clean Architecture:</strong> <code>Protocol</code> defines repository and gateway ports (<code>EmailSender</code>, <code>PaymentGateway</code>), while concrete adapters (<code>SendGridSender</code>, <code>FakeEmailSender</code> in tests) satisfy them structurally without coupling.</li>
+<li><strong>High-Throughput APIs:</strong> <code>msgspec.Struct</code> and <code>attrs</code> appear frequently in performance-critical microservices and async workers.</li>
+<li><strong>Enums &amp; Exhaustiveness:</strong> <code>StrEnum</code> + <code>match</code> + <code>assert_never</code> ensures every status or state transition is handled explicitly.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept</th><th style="text-align: left">Syntax / Tool</th><th style="text-align: left">When to Use</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Shared class constant</td><td style="text-align: left"><code>rate: ClassVar[float] = 1.5</code></td><td style="text-align: left">Value belongs to the class, not instances</td></tr>
+<tr><td style="text-align: left">Memory-efficient class</td><td style="text-align: left"><code>@dataclass(slots=True)</code> or <code>__slots__</code></td><td style="text-align: left">Many instances, prevent dynamic attributes</td></tr>
+<tr><td style="text-align: left">Immutable &amp; hashable dataclass</td><td style="text-align: left"><code>@dataclass(frozen=True)</code></td><td style="text-align: left">Value objects, dict keys, sets</td></tr>
+<tr><td style="text-align: left">Setup-only init argument</td><td style="text-align: left"><code>secret: InitVar[str]</code> + <code>__post_init__</code></td><td style="text-align: left">Validate/transform input without storing it</td></tr>
+<tr><td style="text-align: left">String-compatible enum</td><td style="text-align: left"><code>class Status(StrEnum): ...</code></td><td style="text-align: left">Fixed choices that serialize cleanly to JSON</td></tr>
+<tr><td style="text-align: left">Nominal interface</td><td style="text-align: left"><code>class Base(ABC): ...</code></td><td style="text-align: left">Share concrete methods or enforce inheritance</td></tr>
+<tr><td style="text-align: left">Structural interface</td><td style="text-align: left"><code>class Port(Protocol): ...</code></td><td style="text-align: left">Decouple dependencies, duck typing with safety</td></tr>
+<tr><td style="text-align: left">Typed mixin</td><td style="text-align: left"><code>def helper(self: HasId) -&gt; str:</code></td><td style="text-align: left">Mixin depends on attributes of host class</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Immutable <code>OrderItem</code> Dataclass:</strong> Create a <code>@dataclass(frozen=True, slots=True, kw_only=True, order=True)</code> <code>OrderItem</code> with <code>sku: str = field(compare=False)</code>, <code>unit_price_cents: int</code>, <code>quantity: int</code>, and a computed <code>@property</code> <code>total_cents -&gt; int</code>.</li>
+<li><strong>Typed Mixin:</strong> Create a <code>TimestampedProtocol</code> requiring <code>created_at: str</code>, and a <code>SummaryMixin</code> with <code>def summary(self: TimestampedProtocol) -&gt; str</code>. Attach it to a <code>BlogPost</code> class and verify with <code>mypy</code> or <code>pyright</code>.</li>
+<li><strong>Protocol-Based Storage:</strong> Define a <code>BlobStorage(Protocol)</code> with <code>save(self, key: str, data: bytes) -&gt; None</code> and <code>load(self, key: str) -&gt; bytes | None</code>, and implement two independent classes (<code>MemoryBlobStorage</code> and <code>NullBlobStorage</code>) without inheriting from <code>BlobStorage</code>.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 7, make sure you can answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I explain the difference between <code>ClassVar[T]</code> and an instance attribute annotation?</li>
+<li><input disabled="" type="checkbox"> Do I know how <code>field(default_factory=...)</code>, <code>frozen=True</code>, <code>slots=True</code>, <code>kw_only=True</code>, <code>InitVar</code>, <code>order=True</code>, and <code>unsafe_hash=True</code> work on dataclasses?</li>
+<li><input disabled="" type="checkbox"> Can I choose between <code>StrEnum</code>, <code>IntEnum</code>, <code>Enum</code>, and <code>Literal</code>?</li>
+<li><input disabled="" type="checkbox"> Can I explain when to use an <code>ABC</code> (nominal) vs. a <code>Protocol</code> (structural)?</li>
+<li><input disabled="" type="checkbox"> Can I write a generic base class, a <code>typing.NamedTuple</code>, a typed mixin, and a typed <code>__init_subclass__</code>?</li>
+<li><input disabled="" type="checkbox"> Do I understand how <code>@property</code> and <code>@overload</code>-ed descriptors (<code>__get__</code>) are typed?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch07-runtime-validation-with-pydantic.html">Chapter 7: Runtime Validation with Pydantic →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-05-type-hints-runtime-validation/ch05-advanced-typing.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-05-type-hints-runtime-validation/ch07-runtime-validation-with-pydantic.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-05-type-hints-runtime-validation/ch05-advanced-typing.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-05-type-hints-runtime-validation/ch07-runtime-validation-with-pydantic.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

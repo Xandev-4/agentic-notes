@@ -1,0 +1,656 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 9: Performance Internals and Model Ecosystem - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-9-performance-internals-and-model-ecosystem"><a class="header" href="#chapter-9-performance-internals-and-model-ecosystem">Chapter 9: Performance Internals and Model Ecosystem</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch08-llm-inference-and-sampling.html">← Chapter 8: LLM Inference and Sampling</a> | <a href="./README.html">Phase 12 Home</a> | <a href="./ch10-llm-limitations.html">Chapter 10: LLM Limitations →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>In Chapter 8, you learned <em>how</em> an LLM generates text one token at a time: prefill reads your prompt in parallel, and decode loops autoregressively to sample each next token. If you’ve ever wondered why a 70B model crashes your laptop with an Out-Of-Memory (OOM) error, why <strong>output tokens cost 3–5× more than input tokens</strong> on APIs, or how <strong>vLLM</strong> serves hundreds of concurrent FastAPI users without melting a GPU—this chapter explains the engineering internals behind all of it.</p>
+<p>You’ll also zoom out to map the <strong>modern model ecosystem</strong>: open-weight vs. proprietary models, local vs. hosted inference engines (<strong>Ollama</strong>, <strong><code>llama.cpp</code></strong>, <strong>vLLM</strong>, <strong>SGLang</strong>), the <strong>Hugging Face Hub</strong>, <strong>multimodal</strong> and <strong>reasoning</strong> models (<code>o1</code>/<code>o3</code>/<code>R1</code>), <strong>LoRA/QLoRA</strong> fine-tuning awareness, and practical <strong>cost/latency/quality routing</strong> for production AI backends.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<ul>
+<li><a href="./ch04-nlp-foundations-and-tokenization.html">Chapter 4: NLP Foundations and Tokenization</a> — tokens, token counts, and why API pricing is per-token.</li>
+<li><a href="./ch06-attention-mechanism.html">Chapter 6: Attention Mechanism</a> — Query ($Q$), Key ($K$), Value ($V$), and why attention scales quadratically without caching.</li>
+<li><a href="./ch07-transformer-architecture.html">Chapter 7: Transformer Architecture</a> — layers, hidden dimensions, Grouped-Query Attention (GQA), and Mixture-of-Experts (MoE).</li>
+<li><a href="./ch08-llm-inference-and-sampling.html">Chapter 8: LLM Inference and Sampling</a> — prefill vs. decode phases and streaming tokens.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-context-windows--token-budgets"><a class="header" href="#31-context-windows--token-budgets">3.1 Context Windows &amp; Token Budgets</a></h3>
+<ul>
+<li><strong>Everyday analogy:</strong> Think of a <strong>workbench</strong> with a fixed surface area. Everything you need for the current job—your instructions, past emails, reference binders, tools, and the blank notepad you’re writing on—has to fit on that bench at the same time. If it overflows, older items fall off the edge.</li>
+<li><strong>Technical definition:</strong> A model’s <strong>context window</strong> (e.g., <code>8K</code>, <code>32K</code>, <code>128K</code>, <code>1M</code> tokens) is the hard maximum on <code>input_tokens + output_tokens</code> it can process in a single request.</li>
+<li><strong>The 5-Part Production Token Budget:</strong> When building a FastAPI + RAG backend, your total budget is shared across:
+<ol>
+<li><strong>System Prompt:</strong> Persona, rules, output JSON schema (<code>500–2,000</code> tokens).</li>
+<li><strong>Tool Definitions:</strong> Function names, descriptions, and JSON schemas (<code>500–3,000</code> tokens).</li>
+<li><strong>Conversation History:</strong> Prior user/assistant turns (<code>1,000–10,000+</code> tokens, trimmed or summarized over time).</li>
+<li><strong>Retrieved RAG Chunks:</strong> Top-$k$ relevant document snippets (<code>2,000–8,000</code> tokens).</li>
+<li><strong>Reserved Output (<code>max_tokens</code>):</strong> Space reserved for the model’s reply (<code>500–4,000</code> tokens).</li>
+</ol>
+</li>
+</ul>
+<p>$$\text{Total Budget} = \text{System} + \text{Tools} + \text{History} + \text{RAG Chunks} + \text{Reserved Output} \le \text{Context Window}$$</p>
+<h3 id="32-kv-cache-why-decode-doesnt-re-read-the-whole-book"><a class="header" href="#32-kv-cache-why-decode-doesnt-re-read-the-whole-book">3.2 KV Cache (Why Decode Doesn’t Re-Read the Whole Book)</a></h3>
+<ul>
+<li><strong>Everyday analogy (The Desk Scratchpad):</strong> Imagine writing a 500-word essay one word at a time. Without a scratchpad, to write word #501 you would re-read words #1 through #500 from scratch, re-computing all your notes on every single word. With a <strong>desk scratchpad</strong> (<strong>KV cache</strong>), you write down your Key and Value notes for words #1–#500 <em>once</em>, and for word #501 you only compute notes for the new word and glance at your scratchpad!</li>
+<li><strong>Technical definition:</strong> During decode, the Keys ($K$) and Values ($V$) of all previous tokens <strong>never change</strong> (thanks to causal masking—past tokens cannot attend to future tokens). Caching past $K$ and $V$ tensors in GPU VRAM avoids recomputing them at every step:
+<ul>
+<li><strong>Without KV cache:</strong> Generating $N$ tokens requires $1 + 2 + \dots + N = O(N^2)$ attention projections.</li>
+<li><strong>With KV cache:</strong> Each new token only computes $Q_t, K_t, V_t$ for <strong>1 token</strong>, turning decode into <strong>$O(N)$</strong> per-token work (linear in sequence length) at the cost of extra VRAM!</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): The KV-Cache VRAM Formula</strong></p>
+<p>How much VRAM does the KV cache consume per active request? Every layer stores a <code>K</code> tensor and a <code>V</code> tensor for every token in the sequence:</p>
+<p>$$\text{KV Bytes per Token} = 2 \times n_{\text{layers}} \times n_{\text{kv_heads}} \times d_{\text{head}} \times \text{bytes_per_element}$$</p>
+<ul>
+<li>The factor of <strong><code>2</code></strong> is for <strong>Key + Value</strong>.</li>
+<li><strong>$n_{\text{kv_heads}}$</strong> is why <strong>Grouped-Query Attention (GQA)</strong> from Chapter 7 is such a huge deal: Llama 3 8B uses <code>8</code> KV heads instead of <code>32</code> query heads, shrinking KV cache VRAM by <strong>4×</strong>!</li>
+<li>For Llama 3 8B (<code>32</code> layers, <code>8</code> KV heads, <code>d_head = 128</code>, FP16 = <code>2</code> bytes):
+$2 \times 32 \times 8 \times 128 \times 2 = 131,072\text{ bytes} \approx \mathbf{128\text{ KB per token}}$.</li>
+<li>At a <code>32,768</code>-token context, <strong>one</strong> user’s KV cache alone takes <code>32,768 × 128 KB = 4.0 GB</code> of VRAM! Multiply by 50 concurrent users and you see why KV cache—not model weights—often bottlenecks serving capacity.</li>
+</ul>
+</blockquote>
+<h3 id="33-memory-requirements--model-sizes"><a class="header" href="#33-memory-requirements--model-sizes">3.3 Memory Requirements &amp; Model Sizes</a></h3>
+<ul>
+<li><strong>Everyday analogy:</strong> Moving a piano into an apartment—the piano has a fixed weight (model weights), plus you need hallway clearance for movers and packing blankets (activation memory, KV cache, and CUDA framework overhead).</li>
+<li><strong>Technical rule of thumb:</strong> Multiply the parameter count by the bytes per parameter, then add <strong>~20% overhead</strong> for CUDA kernels, activations, and KV cache headroom:</li>
+</ul>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Precision</th><th style="text-align: center">Bytes / Param</th><th style="text-align: center">7B Model Weights</th><th style="text-align: center">70B Model Weights</th><th style="text-align: left">Typical Use Case</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>FP32</strong> (Full)</td><td style="text-align: center"><code>4 B</code></td><td style="text-align: center"><code>~28 GB</code></td><td style="text-align: center"><code>~280 GB</code></td><td style="text-align: left">Training master weights, CPU fallback</td></tr>
+<tr><td style="text-align: left"><strong>FP16 / BF16</strong> (Half)</td><td style="text-align: center"><code>2 B</code></td><td style="text-align: center"><code>~14 GB</code></td><td style="text-align: center"><code>~140 GB</code></td><td style="text-align: left">Standard GPU inference &amp; LoRA base (<code>BF16</code> preferred on Ampere+)</td></tr>
+<tr><td style="text-align: left"><strong>INT8</strong> (8-bit)</td><td style="text-align: center"><code>1 B</code></td><td style="text-align: center"><code>~7 GB</code></td><td style="text-align: center"><code>~70 GB</code></td><td style="text-align: left">Minimal quality loss, 2× memory savings</td></tr>
+<tr><td style="text-align: left"><strong>INT4</strong> (4-bit)</td><td style="text-align: center"><code>0.5 B</code></td><td style="text-align: center"><code>~3.5 GB</code></td><td style="text-align: center"><code>~35 GB</code></td><td style="text-align: left">Consumer GPUs / laptops (fits 70B on 2×24GB or 1×48GB GPU!)</td></tr>
+</tbody>
+</table>
+</div>
+<p>$$\text{Total VRAM} \approx (\text{Params} \times \text{Bytes per Param}) \times 1.2 + \text{KV Cache}$$</p>
+<h3 id="34-quantization-gguf-gptq-awq-bitsandbytes"><a class="header" href="#34-quantization-gguf-gptq-awq-bitsandbytes">3.4 Quantization (<code>GGUF</code>, <code>GPTQ</code>, <code>AWQ</code>, <code>bitsandbytes</code>)</a></h3>
+<ul>
+<li><strong>Everyday analogy:</strong> Shrinking a raw 4K Blu-ray movie (<code>FP16</code>) down to a crisp 1080p stream (<code>INT4</code>). The file is <strong>4× smaller</strong> and streams much faster, while 99% of viewers can barely tell the difference.</li>
+<li><strong>Technical definition:</strong> Quantization maps high-precision floating-point weights (<code>FP16</code>, 65,536+ levels) into compact low-bit integers (<code>INT8</code> = 256 levels, <code>INT4</code> = 16 levels) using scale and zero-point factors.</li>
+</ul>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): Choosing a Quantization Format</strong></p>
+<ul>
+<li><strong>GGUF (CPU + Apple Silicon + Hybrid GPU):</strong> The standard format for <strong><code>llama.cpp</code></strong> and <strong>Ollama</strong>. Supports flexible mixed-bit recipes like <code>Q4_K_M</code> or <code>Q8_0</code>, allowing you to split layers between RAM and VRAM.</li>
+<li><strong>AWQ (Activation-Aware Weight Quantization):</strong> Protects the top ~1% most important weights (identified by watching activation magnitudes) from aggressive rounding. Fast GPU kernels—a favorite for <strong>vLLM</strong> production serving.</li>
+<li><strong>GPTQ:</strong> Post-training 4-bit GPU quantization using calibration data and layer-wise error correction. Widely supported on Hugging Face.</li>
+<li><strong>bitsandbytes (<code>NF4</code> / <code>LLM.int8()</code>):</strong> On-the-fly quantization inside PyTorch/<code>transformers</code>. Essential for <strong>QLoRA</strong> fine-tuning on a single GPU, though slower for high-throughput serving than AWQ.</li>
+</ul>
+</blockquote>
+<h3 id="35-latency--throughput-and-fastapi-streaming-impact"><a class="header" href="#35-latency--throughput-and-fastapi-streaming-impact">3.5 Latency &amp; Throughput (And FastAPI Streaming Impact)</a></h3>
+<p>When measuring LLM performance, <strong>one number is never enough</strong>. You track four distinct metrics:</p>
+<ol>
+<li><strong>TTFT (Time To First Token):</strong> How long the user stares at a blank screen before the <em>first</em> token arrives. Dominated by the <strong>prefill</strong> phase (processing your entire prompt).</li>
+<li><strong>TPOT / ITL (Time Per Output Token / Inter-Token Latency):</strong> Milliseconds between consecutive generated tokens during <strong>decode</strong> (e.g., <code>20 ms/token</code> = <code>50 tokens/sec</code>, faster than human reading speed!).</li>
+<li><strong>End-to-End Latency:</strong> $\text{TTFT} + (\text{TPOT} \times \text{Output Tokens})$.</li>
+<li><strong>Throughput (tokens/sec):</strong> Total tokens generated per second across <em>all concurrent users</em> on the server (important for GPU cost efficiency).</li>
+</ol>
+<ul>
+<li><strong>Why this matters for FastAPI:</strong> A non-streaming JSON endpoint forces the user to wait for the full End-to-End Latency (e.g., 6 seconds). By returning a <code>StreamingResponse</code> (Server-Sent Events / SSE), the user only feels <strong>TTFT</strong> (~0.3 seconds) and reads tokens smoothly as they arrive!</li>
+</ul>
+<h3 id="36-batch-inference--continuous-batching--pagedattention"><a class="header" href="#36-batch-inference--continuous-batching--pagedattention">3.6 Batch Inference &amp; Continuous Batching (+ PagedAttention)</a></h3>
+<ul>
+<li><strong>Everyday analogy:</strong>
+<ul>
+<li><strong>Static Batching (School Bus):</strong> The bus waits until 4 kids are seated, drives all 4 to school, and <strong>nobody can get off or board</strong> until the kid with the farthest stop finishes. Short requests sit idle waiting for the longest generation!</li>
+<li><strong>Continuous Batching (Subway Train):</strong> At <em>every single station</em> (every decode token step!), finished passengers step off and new waiting passengers step right in—keeping the GPU 100% busy.</li>
+</ul>
+</li>
+<li><strong>Technical definition:</strong>
+<ul>
+<li><strong>Continuous Batching (Iteration-Level Scheduling):</strong> Instead of batching at the <em>request</em> level, the scheduler batches at the <em>token iteration</em> level. As soon as Request A hits <code>&lt;eos&gt;</code>, it exits and Request D joins the batch on the very next forward pass—boosting throughput <strong>5–10×</strong>.</li>
+<li><strong>PagedAttention (vLLM):</strong> Traditional servers pre-allocated one giant contiguous VRAM block per user’s max context (<code>32K</code>), wasting 60–80% of VRAM on unused padding. Inspired by OS <strong>virtual memory paging</strong>, PagedAttention breaks the KV cache into tiny non-contiguous <strong>blocks</strong> (e.g., 16 tokens each) allocated on demand—eliminating fragmentation and enabling prefix sharing!</li>
+</ul>
+</li>
+</ul>
+<h3 id="37-gpu-memory-vram-awareness--safetensors-vs-pickle-security"><a class="header" href="#37-gpu-memory-vram-awareness--safetensors-vs-pickle-security">3.7 GPU Memory (VRAM) Awareness &amp; <code>safetensors</code> vs. <code>pickle</code> Security</a></h3>
+<ul>
+<li><strong>VRAM vs. System RAM:</strong> Model weights must live in <strong>GPU VRAM</strong> (which has ~1 TB/s bandwidth on modern GPUs) rather than CPU RAM (~50 GB/s) for fast token generation. If you exceed VRAM, inference either crashes (<code>CUDA out of memory</code>) or silently spills to CPU/RAM and slows down 10–50×.</li>
+<li><strong><code>safetensors</code> vs. <code>pickle</code> (<code>.bin</code> / <code>.pt</code>) Security:</strong>
+<ul>
+<li>Legacy PyTorch <code>.bin</code>/<code>.pt</code> checkpoints use Python’s <code>pickle</code> module—which can execute <strong>arbitrary Python code</strong> upon <code>torch.load()</code>! Downloading an untrusted <code>.bin</code> model is equivalent to running an unknown <code>.exe</code>.</li>
+<li><strong><code>safetensors</code></strong> (by Hugging Face) stores pure tensor data + a JSON header with <strong>zero code execution</strong>, plus supports zero-copy memory mapping (<code>mmap</code>) for much faster model loading. Always prefer <code>.safetensors</code>!</li>
+</ul>
+</li>
+</ul>
+<h3 id="38-inference-cost-why-output-tokens-cost-35-more-than-input"><a class="header" href="#38-inference-cost-why-output-tokens-cost-35-more-than-input">3.8 Inference Cost: Why Output Tokens Cost 3–5× More Than Input</a></h3>
+<p>Ever noticed API pricing like <code>$0.15 / 1M input tokens</code> vs. <code>$0.60 / 1M output tokens</code> (or <code>$3</code> vs. <code>$15</code>)? That’s not arbitrary markup—it’s hardware physics:</p>
+<ul>
+<li><strong>Prefill (Input tokens) is Compute-Bound:</strong> All prompt tokens are processed <strong>in parallel</strong> in one big General Matrix Multiply (<code>GEMM</code>). The GPU’s tensor cores are 100% utilized, so processing 1,000 input tokens takes almost the same time as 100!</li>
+<li><strong>Decode (Output tokens) is Memory-Bandwidth-Bound:</strong> Generating 1 new token reads <strong>all model weights + the entire KV cache</strong> from VRAM into GPU registers just to multiply a <code>1 × d</code> vector! The GPU’s compute cores sit mostly idle waiting on memory bandwidth, tying up the GPU far longer per token.</li>
+</ul>
+<h3 id="39-open-weight-vs-proprietary-models"><a class="header" href="#39-open-weight-vs-proprietary-models">3.9 Open-Weight vs. Proprietary Models</a></h3>
+<ul>
+<li><strong>Proprietary Models</strong> (OpenAI GPT-4o/o3, Anthropic Claude, Google Gemini): Accessed via hosted APIs. Best frontier intelligence, zero GPU ops, multimodal/tool polish—but you pay per token, send data to a third party (subject to privacy/compliance), and cannot inspect or host the weights.</li>
+<li><strong>Open-Weight Models</strong> (Meta Llama 3/4, Qwen 2.5/3, Mistral, DeepSeek, Gemma): Weights are downloadable on Hugging Face. You control data privacy (VPC/on-prem), can fine-tune with LoRA, avoid vendor lock-in, and achieve lower unit costs at high sustained volume—at the cost of managing GPU infrastructure. <em>(Note: “open-weight” means weights are downloadable; license terms like Llama’s acceptable use policy still apply.)</em></li>
+</ul>
+<h3 id="310-hosted-vs-local-inference-ollama-llamacpp-vllm--sglang"><a class="header" href="#310-hosted-vs-local-inference-ollama-llamacpp-vllm--sglang">3.10 Hosted vs. Local Inference (<code>Ollama</code>, <code>llama.cpp</code>, <code>vLLM</code> / <code>SGLang</code>)</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Tool</th><th style="text-align: left">Best For</th><th style="text-align: left">Key Strength</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong><code>llama.cpp</code></strong></td><td style="text-align: left">C/C++ engine for CPUs, Apple Silicon (Metal), &amp; edge devices</td><td style="text-align: left">Runs GGUF models anywhere with minimal dependencies</td></tr>
+<tr><td style="text-align: left"><strong><code>Ollama</code></strong></td><td style="text-align: left">Local developer laptops &amp; quick prototyping</td><td style="text-align: left">Wraps <code>llama.cpp</code> with a Docker-like CLI (<code>ollama run llama3</code>) &amp; OpenAI-compatible HTTP API</td></tr>
+<tr><td style="text-align: left"><strong><code>vLLM</code></strong></td><td style="text-align: left">Production GPU serving (high concurrency)</td><td style="text-align: left">PagedAttention + continuous batching + OpenAI-compatible server</td></tr>
+<tr><td style="text-align: left"><strong><code>SGLang</code></strong></td><td style="text-align: left">Production GPU serving (structured/agentic workloads)</td><td style="text-align: left">RadixAttention (automatic prefix/system-prompt KV caching) + fast JSON constrained decoding</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="311-hugging-face-hub--transformers-pipelines"><a class="header" href="#311-hugging-face-hub--transformers-pipelines">3.11 Hugging Face Hub &amp; <code>transformers</code> Pipelines</a></h3>
+<ul>
+<li><strong>Hugging Face Hub:</strong> The “GitHub of AI”—hosts hundreds of thousands of open-weight models, tokenizers, datasets, and <code>model_card</code> benchmarks.</li>
+<li><strong><code>transformers</code> library:</strong> Provides <code>AutoTokenizer</code> and <code>AutoModelForCausalLM</code> for full control, plus high-level <code>pipeline("text-generation", model=...)</code> for quick 3-line prototyping. <em>(For production multi-user APIs, prefer <strong>vLLM</strong> or <strong>SGLang</strong> over raw <code>transformers</code> loops.)</em></li>
+</ul>
+<h3 id="312-multimodal-models-vision-audio-native-multimodal"><a class="header" href="#312-multimodal-models-vision-audio-native-multimodal">3.12 Multimodal Models (Vision, Audio, Native Multimodal)</a></h3>
+<ul>
+<li><strong>Everyday analogy:</strong> Instead of hiring a translator to describe a photo in English before handing the description to an LLM, you chop the photo into tiny <strong>puzzle tiles</strong> and translate each tile directly into the LLM’s own vector language.</li>
+<li><strong>Technical definition:</strong>
+<ul>
+<li><strong>Vision Encoders (e.g., ViT/SigLIP):</strong> Split an image into patches (e.g., <code>14×14</code> pixels), project each patch into a <strong>vision token</strong> embedding, and feed those tokens straight into the LLM alongside text tokens (a single high-res image might equal <code>256–1,500</code> tokens!).</li>
+<li><strong>Native Multimodal:</strong> Newer models are trained end-to-end on interleaved text, image, audio, and video tokens in one unified Transformer rather than bolting on separate adapters.</li>
+</ul>
+</li>
+</ul>
+<h3 id="313-reasoning-models--test-time-compute-o1--o3--deepseek-r1"><a class="header" href="#313-reasoning-models--test-time-compute-o1--o3--deepseek-r1">3.13 Reasoning Models &amp; Test-Time Compute (<code>o1</code> / <code>o3</code> / <code>DeepSeek-R1</code>)</a></h3>
+<ul>
+<li><strong>Everyday analogy:</strong> Standard LLMs answer like a trivia contestant buzzing in immediately (System 1 thinking). <strong>Reasoning models</strong> pause to scribble on scratch paper—trying an approach, noticing a mistake, backtracking, and double-checking—before speaking the final answer (System 2 thinking).</li>
+<li><strong>Technical definition:</strong> Trained via Reinforcement Learning (RL) to emit hidden or visible <strong>thinking tokens</strong> (<code>&lt;think&gt;...&lt;/think&gt;</code>) before their final response. Spending more tokens at inference time (<strong>test-time compute</strong>) dramatically improves math, coding, and multi-step logic—at the trade-off of higher <strong>TTFT/latency</strong> and <strong>billing for thinking tokens</strong> as output tokens!</li>
+</ul>
+<h3 id="314-fine-tuning-awareness-lora-qlora-peft"><a class="header" href="#314-fine-tuning-awareness-lora-qlora-peft">3.14 Fine-Tuning Awareness (<code>LoRA</code>, <code>QLoRA</code>, <code>PEFT</code>)</a></h3>
+<ul>
+<li><strong>Prompting vs. RAG vs. Fine-Tuning:</strong>
+<ul>
+<li>Use <strong>Prompting</strong> to change <em>instructions &amp; formatting</em>.</li>
+<li>Use <strong>RAG</strong> to inject <em>fresh or private knowledge</em>.</li>
+<li>Use <strong>Fine-Tuning</strong> to teach <em>consistent style, domain tone, tool-use habits, or distilled speed</em> (via <strong>distillation</strong>—training a smaller “student” model to mimic a larger “teacher” model) when prompting isn’t enough.</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): How <code>PEFT</code>, <code>LoRA</code>, and <code>QLoRA</code> Work</strong></p>
+<ul>
+<li><strong>Everyday analogy:</strong> Attaching small sticky-note adapters onto a frozen textbook instead of reprinting the entire book.</li>
+<li><strong>PEFT (Parameter-Efficient Fine-Tuning):</strong> Updating all 70B weights requires massive GPU clusters. <strong>LoRA (Low-Rank Adaptation)</strong> freezes the original model weights and injects tiny trainable <strong>adapter matrices</strong> ($A$ and $B$, often <code>&lt;1%</code> of total parameters) alongside attention/FFN layers.</li>
+<li><strong>QLoRA:</strong> Combines a <strong>4-bit quantized (<code>NF4</code>) frozen base model</strong> with <strong>16-bit LoRA adapters</strong>—letting you fine-tune a 7B–13B model on a single 16–24 GB consumer GPU!</li>
+</ul>
+</blockquote>
+<h3 id="315-model-selection-cost--latency--quality-routing"><a class="header" href="#315-model-selection-cost--latency--quality-routing">3.15 Model Selection: Cost / Latency / Quality Routing</a></h3>
+<p>You don’t use a sledgehammer to hang a picture frame. Production AI backends use <strong>model routing</strong>:</p>
+<ul>
+<li><strong>Tier 1 — Fast &amp; Cheap (<code>gpt-4o-mini</code>, <code>gemini-flash</code>, <code>llama-3-8b</code>):</strong> Classification, routing, entity extraction, simple summarization, RAG query rewriting.</li>
+<li><strong>Tier 2 — Balanced Frontier (<code>gpt-4o</code>, <code>claude-sonnet</code>, <code>llama-3-70b</code>):</strong> General chat, complex RAG synthesis, standard code generation.</li>
+<li><strong>Tier 3 — Reasoning / Heavy (<code>o3</code>, <code>deepseek-r1</code>, <code>claude-opus</code>):</strong> Hard debugging, architecture design, legal/financial analysis, math proofs.</li>
+</ul>
+<hr>
+<h2 id="4-visual--mental-model"><a class="header" href="#4-visual--mental-model">4. Visual / Mental Model</a></h2>
+<h3 id="how-kv-cache--continuous-batching-work-together"><a class="header" href="#how-kv-cache--continuous-batching-work-together">How KV Cache &amp; Continuous Batching Work Together</a></h3>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph Req["Incoming Requests (FastAPI)"]
+        R1["Req A (Prefill 200 tok)"]
+        R2["Req B (Decoding step 15)"]
+        R3["Req C (Just finished -&gt; exits!)"]
+    end
+
+    subgraph Sched["Continuous Batching Scheduler"]
+        S1["Iteration-Level Queue"]
+    end
+
+    subgraph GPU["GPU VRAM (PagedAttention)"]
+        W["Frozen Model Weights (FP16 / AWQ)"]
+        KV["Paged KV Cache Blocks (16 tok/block)"]
+    end
+
+    R1 --&gt; S1
+    R2 --&gt; S1
+    S1 --&gt;|"1 forward pass for active tokens"| W
+    W &lt;--&gt;|"Read past K,V / Write new K,V"| KV
+    W --&gt;|"Emit 1 token per active req"| S1
+    S1 --&gt;|"Stream SSE token"| R2
+</code></pre>
+<hr>
+<h2 id="5-complete-code-examples"><a class="header" href="#5-complete-code-examples">5. Complete Code Examples</a></h2>
+<h3 id="example-1-context-window-token-budget--vram--kv-cache-calculator"><a class="header" href="#example-1-context-window-token-budget--vram--kv-cache-calculator">Example 1: Context Window Token Budget &amp; VRAM / KV-Cache Calculator</a></h3>
+<pre><code class="language-python">from dataclasses import dataclass
+
+
+@dataclass
+class ModelSpec:
+    name: str
+    params_billions: float
+    bytes_per_param: float
+    num_layers: int
+    num_kv_heads: int
+    head_dim: int
+    kv_bytes_per_elem: int = 2  # FP16/BF16 KV cache
+
+
+def estimate_vram_gb(spec: ModelSpec, context_len: int, concurrent_users: int) -&gt; dict[str, float]:
+    """Estimate model weight VRAM, overhead, and total KV-cache VRAM in GB."""
+    # Note: divides by 1024**3 (GiB, base-2) rather than 1000**3 (GB, base-10)
+    weights_gb = (spec.params_billions * 1e9 * spec.bytes_per_param) / (1024**3)
+    overhead_gb = weights_gb * 0.20
+
+    # KV cache per token = 2 (K &amp; V) * layers * kv_heads * head_dim * bytes
+    kv_bytes_per_tok = (
+        2 * spec.num_layers * spec.num_kv_heads * spec.head_dim * spec.kv_bytes_per_elem
+    )
+    kv_total_gb = (kv_bytes_per_tok * context_len * concurrent_users) / (1024**3)
+
+    return {
+        "weights_gb": round(weights_gb, 2),
+        "overhead_gb": round(overhead_gb, 2),
+        "kv_cache_gb": round(kv_total_gb, 2),
+        "total_vram_gb": round(weights_gb + overhead_gb + kv_total_gb, 2),
+    }
+
+
+def check_token_budget(
+    context_limit: int,
+    system_tokens: int,
+    tools_tokens: int,
+    history_tokens: int,
+    rag_tokens: int,
+    max_output_tokens: int,
+) -&gt; int:
+    """Validate that all 5 prompt components fit inside the context window."""
+    used = system_tokens + tools_tokens + history_tokens + rag_tokens + max_output_tokens
+    remaining = context_limit - used
+    if remaining &lt; 0:
+        raise ValueError(f"Context overflow by {-remaining} tokens! Trim history or RAG chunks.")
+    return remaining
+
+
+if __name__ == "__main__":
+    llama3_8b_fp16 = ModelSpec("Llama-3-8B-FP16", 8.0, 2.0, 32, 8, 128)
+    llama3_8b_int4 = ModelSpec("Llama-3-8B-INT4", 8.0, 0.5, 32, 8, 128)
+
+    print("FP16 (16 users @ 8K ctx):", estimate_vram_gb(llama3_8b_fp16, 8192, 16))
+    print("INT4 (16 users @ 8K ctx):", estimate_vram_gb(llama3_8b_int4, 8192, 16))
+
+    headroom = check_token_budget(
+        context_limit=8192,
+        system_tokens=600,
+        tools_tokens=800,
+        history_tokens=2000,
+        rag_tokens=3000,
+        max_output_tokens=1024,
+    )
+    print(f"Token budget OK! Headroom remaining: {headroom} tokens")
+</code></pre>
+<h3 id="example-2-comparing-decode-speed-with-vs-without-a-kv-cache-simulation"><a class="header" href="#example-2-comparing-decode-speed-with-vs-without-a-kv-cache-simulation">Example 2: Comparing Decode Speed With vs. Without a KV Cache (Simulation)</a></h3>
+<pre><code class="language-python">import time
+import torch
+import torch.nn.functional as F
+
+
+def simulate_decode_no_cache(prompt_len: int, gen_tokens: int, d_model: int = 128) -&gt; float:
+    """Without KV cache: re-compute attention over all T tokens at every step -&gt; O(N^2)."""
+    t0 = time.perf_counter()
+    seq = torch.randn(1, prompt_len, d_model)
+    for _ in range(gen_tokens):
+        # Every step recomputes Q, K, V for the entire growing sequence
+        q = seq
+        k = seq
+        v = seq
+        _ = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+        next_tok = torch.randn(1, 1, d_model)
+        seq = torch.cat([seq, next_tok], dim=1)
+    return time.perf_counter() - t0
+
+
+def simulate_decode_with_cache(prompt_len: int, gen_tokens: int, d_model: int = 128) -&gt; float:
+    """With KV cache: only compute 1 new Q, K, V per step and append to cache -&gt; O(N)."""
+    t0 = time.perf_counter()
+    k_cache = torch.randn(1, prompt_len, d_model)
+    v_cache = torch.randn(1, prompt_len, d_model)
+    for _ in range(gen_tokens):
+        q_new = torch.randn(1, 1, d_model)
+        k_new = torch.randn(1, 1, d_model)
+        v_new = torch.randn(1, 1, d_model)
+        k_cache = torch.cat([k_cache, k_new], dim=1)
+        v_cache = torch.cat([v_cache, v_new], dim=1)
+        _ = F.scaled_dot_product_attention(q_new, k_cache, v_cache, is_causal=False)
+    return time.perf_counter() - t0
+
+
+if __name__ == "__main__":
+    no_cache_s = simulate_decode_no_cache(prompt_len=512, gen_tokens=200)
+    with_cache_s = simulate_decode_with_cache(prompt_len=512, gen_tokens=200)
+    print(f"No KV cache : {no_cache_s:.4f}s")
+    print(f"With KV cache: {with_cache_s:.4f}s ({no_cache_s / max(with_cache_s, 1e-6):.1f}x faster)")
+</code></pre>
+<h3 id="example-3-simple-costlatency-model-router-pattern"><a class="header" href="#example-3-simple-costlatency-model-router-pattern">Example 3: Simple Cost/Latency Model Router Pattern</a></h3>
+<pre><code class="language-python">from typing import Literal
+
+TaskComplexity = Literal["simple", "standard", "reasoning"]
+
+
+def route_model(complexity: TaskComplexity, max_latency_ms: int) -&gt; str:
+    """Select an appropriate model tier based on task complexity and latency SLA."""
+    if complexity == "simple" or max_latency_ms &lt; 800:
+        return "tier-1-fast-mini"  # e.g., gpt-4o-mini / llama-3-8b
+    if complexity == "reasoning" and max_latency_ms &gt;= 5000:
+        return "tier-3-reasoning"  # e.g., o3 / deepseek-r1
+    return "tier-2-balanced"       # e.g., gpt-4o / claude-sonnet / llama-3-70b
+
+
+if __name__ == "__main__":
+    print("Intent classification:", route_model("simple", max_latency_ms=400))
+    print("RAG answer synthesis :", route_model("standard", max_latency_ms=2500))
+    print("Complex SQL debug    :", route_model("reasoning", max_latency_ms=10000))
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Sizing GPU VRAM for weights alone:</strong> Buying a <code>16 GB</code> GPU for a <code>14 GB</code> FP16 7B model leaves almost no room for CUDA overhead (<code>~20%</code>) and multi-user KV cache, causing immediate OOM crashes under load.</li>
+<li><strong>Ignoring <code>max_tokens</code> in the context budget:</strong> Sending <code>7,900</code> input tokens to an <code>8,192</code>-token model leaves only <code>292</code> tokens for the reply—causing truncated JSON or cut-off answers.</li>
+<li><strong>Using raw <code>transformers.pipeline</code> in a FastAPI web server:</strong> Hugging Face <code>pipeline()</code> processes one request at a time without continuous batching or PagedAttention. Under 10 concurrent users, latency skyrockets; use <strong>vLLM</strong>, <strong>SGLang</strong>, or <strong>Ollama</strong> instead.</li>
+<li><strong>Loading untrusted <code>.bin</code>/<code>.pt</code> weights (<code>pickle</code>):</strong> Downloading random legacy PyTorch checkpoints can execute malicious code on your machine. Always check for <code>.safetensors</code> files.</li>
+<li><strong>Defaulting to a reasoning model for everything:</strong> Using <code>o1</code>/<code>o3</code>/<code>R1</code> for simple JSON extraction wastes money on thinking tokens and adds seconds of TTFT latency for zero quality gain.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>Production Self-Hosting Stack:</strong> FastAPI backend (streaming SSE) → <strong>vLLM</strong> or <strong>SGLang</strong> running an <strong>AWQ</strong> 4-bit or <strong>BF16</strong> open-weight model with <strong>PagedAttention</strong> and <strong>continuous batching</strong> → Prometheus monitoring <strong>TTFT</strong>, <strong>TPOT</strong>, and <strong>KV-cache utilization %</strong>.</li>
+<li><strong>Local Development Stack:</strong> <strong>Ollama</strong> (powered by <code>llama.cpp</code> + <strong>GGUF</strong> <code>Q4_K_M</code>) exposed on <code>localhost:11434</code> via an OpenAI-compatible client—letting you test FastAPI endpoints offline for <code>$0</code> before switching base URLs to a hosted API in production.</li>
+<li><strong>Hybrid Routing:</strong> Many startups route 80% of traffic (classification, RAG reranking, simple Q&amp;A) to a fast Tier-1 model and escalate only the hardest 20% to Tier-2/Tier-3 frontier models.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<ul>
+<li><strong>Token Budget:</strong> <code>System + Tools + History + RAG + Reserved Output &lt;= Context Window</code>.</li>
+<li><strong>KV Cache:</strong> Caches past <code>K</code> and <code>V</code> so decode drops from $O(N^2)$ to $O(N)$ compute, trading compute for VRAM (<code>2 * layers * kv_heads * d_head * bytes</code> per token).</li>
+<li><strong>Model VRAM:</strong> <code>FP32 = 4B</code>, <code>FP16/BF16 = 2B</code>, <code>INT8 = 1B</code>, <code>INT4 = 0.5B</code> per param, <code>+ ~20%</code> overhead + KV cache.</li>
+<li><strong>Quantization:</strong> <code>GGUF</code> (CPU/Apple/<code>llama.cpp</code>/Ollama), <code>AWQ</code>/<code>GPTQ</code> (fast GPU/vLLM), <code>bitsandbytes</code> (PyTorch/QLoRA).</li>
+<li><strong>Latency Metrics:</strong> <code>TTFT</code> (prefill wait), <code>TPOT</code> (decode speed per token), <code>Throughput</code> (total tok/s across users).</li>
+<li><strong>Serving Engines:</strong> <strong>Continuous batching</strong> schedules at the token-step level; <strong>PagedAttention</strong> prevents KV-cache VRAM fragmentation.</li>
+<li><strong>Output Cost (3–5× Input):</strong> Prefill is parallel/compute-bound; decode is sequential/memory-bandwidth-bound.</li>
+<li><strong>Security:</strong> Prefer <strong><code>.safetensors</code></strong> (data-only) over legacy <code>pickle</code> (<code>.bin</code>/<code>.pt</code>).</li>
+<li><strong>Fine-Tuning:</strong> <strong>LoRA</strong> trains tiny <code>&lt;1%</code> adapter matrices; <strong>QLoRA</strong> runs LoRA atop a 4-bit base model.</li>
+</ul>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>VRAM Sizing Drill:</strong> Using Example 1, calculate the total VRAM needed to serve a <strong>70B INT4</strong> model (<code>80</code> layers, <code>8</code> GQA KV heads, <code>head_dim = 128</code>) for <code>32</code> concurrent users at <code>4,096</code> context length. Can it fit on a single <code>48 GB</code> GPU, or do you need <code>80 GB</code>?</li>
+<li><strong>Quantization Trade-Off:</strong> Inspect a model repository on Hugging Face Hub (e.g., a Qwen or Llama repo) and compare the file sizes of its <code>BF16</code> <code>.safetensors</code> files vs. a <code>GGUF Q4_K_M</code> or <code>AWQ</code> variant.</li>
+<li><strong>TTFT vs. TPOT Measurement:</strong> If you have Ollama running locally, send a short 20-token prompt vs. a 2,000-token prompt with <code>stream=True</code> and measure how <strong>TTFT</strong> changes while <strong>TPOT</strong> stays roughly constant.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<ul>
+<li><input disabled="" type="checkbox"> What are the 5 components that share a production LLM’s context window budget?</li>
+<li><input disabled="" type="checkbox"> How does the <strong>KV cache</strong> turn autoregressive decode from $O(N^2)$ into $O(N)$ work, and what resource does it trade off?</li>
+<li><input disabled="" type="checkbox"> Roughly how much VRAM do a <strong>7B FP16</strong> model and a <strong>70B INT4</strong> model need for weights alone?</li>
+<li><input disabled="" type="checkbox"> What is the difference between <strong>TTFT</strong> and <strong>TPOT</strong>, and why does FastAPI streaming improve perceived speed?</li>
+<li><input disabled="" type="checkbox"> How do <strong>continuous batching</strong> and <strong>PagedAttention</strong> work together to multiply GPU serving throughput?</li>
+<li><input disabled="" type="checkbox"> Why do <strong>output tokens</strong> typically cost 3–5× more than <strong>input tokens</strong> on LLM APIs?</li>
+<li><input disabled="" type="checkbox"> Why is <strong><code>.safetensors</code></strong> safer and faster than legacy PyTorch <code>pickle</code> (<code>.bin</code>/<code>.pt</code>) files?</li>
+<li><input disabled="" type="checkbox"> When should you reach for <strong>Prompting</strong>, <strong>RAG</strong>, vs. <strong>LoRA/QLoRA</strong> fine-tuning?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch10-llm-limitations.html">Chapter 10: LLM Limitations →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-12-ai-foundations-llm-architecture/ch08-llm-inference-and-sampling.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-12-ai-foundations-llm-architecture/ch10-llm-limitations.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-12-ai-foundations-llm-architecture/ch08-llm-inference-and-sampling.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-12-ai-foundations-llm-architecture/ch10-llm-limitations.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

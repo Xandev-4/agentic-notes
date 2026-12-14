@@ -1,0 +1,575 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 6: Code Quality - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-6-code-quality"><a class="header" href="#chapter-6-code-quality">Chapter 6: Code Quality</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch05-testing.html">← Chapter 5: Testing</a> | <a href="./README.html">Phase 6 Home</a> | <a href="./ch07-git-and-github.html">Chapter 7: Git and GitHub →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Code is read <strong>far more often than it is written</strong>. A script you write in 20 minutes might be read, debugged, and extended by teammates (or your future self six months later) dozens of times. If every developer on a team formats files differently, leaves unused variables lying around, skips type annotations, and writes 200-line tangled functions, the codebase quickly becomes a maze nobody wants to touch.</p>
+<p>Professional teams don’t rely on willpower or manual nitpicking to keep code clean. Instead, they build an <strong>automated quality gate</strong>—linters, formatters, type checkers, security scanners, and <code>pre-commit</code> hooks—that catches style, bug, and security issues <em>before</em> code ever reaches the main branch.</p>
+<p>By the end of this chapter, you will know how to:</p>
+<ul>
+<li>Follow Python’s readability standards (<strong>PEP 8</strong>) and docstring conventions (<strong>PEP 257</strong>).</li>
+<li>Use <strong>Ruff</strong> as an all-in-one ultra-fast <strong>linter and formatter</strong> (and recognize legacy tools: <strong>Black, isort, flake8</strong>).</li>
+<li>Wire <strong>type checking (<code>mypy</code> / <code>pyright</code>)</strong>, <strong>dead-code detection (<code>vulture</code>)</strong>, and <strong>security linting (<code>bandit</code>, <code>semgrep</code>)</strong> into <strong><code>pre-commit</code> hooks</strong> and CI.</li>
+<li>Write <strong>Google, NumPy, or Sphinx docstrings</strong> and generate documentation sites with <strong>MkDocs</strong> or <strong>Sphinx</strong>.</li>
+<li>Measure complexity with <strong><code>radon</code></strong>, practice <strong>safe refactoring</strong>, run constructive <strong>code reviews</strong>, write <strong>Conventional Commits</strong>, and manage <strong>technical debt</strong>.</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong>Type hints</strong> (<code>int</code>, <code>str</code>, <code>list[...]</code>, <code>-&gt; None</code>, Phase 3).</li>
+<li><strong><code>pyproject.toml</code> and virtual environments</strong> (Phase 6 Chapter 2).</li>
+<li><strong>Automated testing (<code>pytest</code>)</strong> so you can refactor safely (Phase 6 Chapter 5).</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-readability-pep-8-and-docstrings-pep-257"><a class="header" href="#31-readability-pep-8-and-docstrings-pep-257">3.1 Readability, PEP 8, and Docstrings (PEP 257)</a></h3>
+<ul>
+<li><strong>PEP 8</strong> is Python’s official style guide for readable code:
+<ul>
+<li><strong>4 spaces</strong> per indentation level (never tabs).</li>
+<li><strong>Naming conventions:</strong> <code>snake_case</code> for functions/variables/modules, <code>PascalCase</code> for classes, <code>UPPER_SNAKE_CASE</code> for constants.</li>
+<li><strong>Blank lines:</strong> 2 blank lines around top-level functions/classes; 1 blank line between methods inside a class.</li>
+<li><strong>Line length:</strong> Historically 79 characters; modern teams commonly use <strong>88</strong> (Black/Ruff default) or <strong>100</strong>.</li>
+<li><strong>Imports:</strong> Grouped into standard library, third-party, and local imports—sorted alphabetically at the top of the file.</li>
+</ul>
+</li>
+<li><strong>PEP 257</strong> is Python’s official convention for <strong>docstrings</strong> (<code>"""..."""</code> placed as the first statement in a module, class, or function):
+<ul>
+<li>Use <strong>triple double quotes</strong> (<code>"""</code>).</li>
+<li><strong>One-line docstrings</strong> fit on a single line as an imperative command: <code>"""Return the user's full name."""</code></li>
+<li><strong>Multi-line docstrings</strong> start with a one-line summary, followed by a blank line, then details (arguments, return values, raised exceptions).</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="32-ruff-for-linting-and-formatting-the-restaurant-health-inspector-analogy"><a class="header" href="#32-ruff-for-linting-and-formatting-the-restaurant-health-inspector-analogy">3.2 Ruff for Linting and Formatting (The “Restaurant Health Inspector” Analogy)</a></h3>
+<p>Think of <strong>Ruff</strong> and <strong><code>pre-commit</code></strong> like a <strong>restaurant health inspector and kitchen checklist</strong>:</p>
+<ul>
+<li>Without an automated checklist, every chef plates dishes differently and occasionally forgets to label allergens.</li>
+<li>A <strong>formatter</strong> (<code>ruff format</code>) is the <strong>plating machine</strong>: it automatically arranges indentation, quotes, and line wrapping so every file looks identical—ending formatting arguments forever.</li>
+<li>A <strong>linter</strong> (<code>ruff check</code>) is the <strong>health inspector</strong>: it scans your code <em>without running it</em> (static analysis) and flags real hazards—unused imports (<code>F401</code>), undefined variables (<code>F821</code>), mutable default arguments (<code>B006</code>), or forgotten <code>breakpoint()</code> calls (<code>T100</code>).</li>
+</ul>
+<p><strong>Ruff</strong> (written in Rust) is 10–100x faster than older Python tools and replaces a whole drawer of separate tools in one binary configured inside <code>pyproject.toml</code>:</p>
+<pre><code class="language-toml">[tool.ruff]
+line-length = 88
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+</code></pre>
+<p><strong>Rule prefix legend:</strong> <code>E</code>/<code>F</code> (pycodestyle/pyflakes style &amp; bugs), <code>I</code> (isort import sorting), <code>UP</code> (pyupgrade modern syntax), <code>B</code> (flake8-bugbear common pitfalls), <code>SIM</code> (flake8-simplify), <code>S</code> (bandit security), and <code>C901</code> (McCabe complexity).</p>
+<ul>
+<li><code>ruff check .</code> — lint the project (<code>--fix</code> auto-fixes safe issues like unused imports or unsorted imports).</li>
+<li><code>ruff format .</code> — format all files deterministically.</li>
+</ul>
+<hr>
+<h3 id="33-black-isort-and-flake8-awareness"><a class="header" href="#33-black-isort-and-flake8-awareness">3.3 Black, isort, and flake8 Awareness</a></h3>
+<p>Before Ruff existed, Python teams had to install and configure three separate tools:</p>
+<ul>
+<li><strong>Black:</strong> “The uncompromising code formatter” (popularized 88-char lines and double quotes). <code>ruff format</code> is intentionally ~99% Black-compatible.</li>
+<li><strong>isort:</strong> Sorted and grouped <code>import</code> statements. Replaced by Ruff’s <code>I</code> rule (<code>select = ["I"]</code>).</li>
+<li><strong>flake8:</strong> Checked PEP 8 style and basic bugs, often needing 10+ plugins. Replaced by Ruff’s <code>E</code>, <code>F</code>, <code>B</code>, <code>UP</code>, etc.</li>
+</ul>
+<p>You will still encounter <code>black</code>, <code>isort</code>, and <code>flake8</code> in older repositories, so knowing what each does helps you read legacy configs.</p>
+<hr>
+<h3 id="34-type-checking-in-the-pipeline"><a class="header" href="#34-type-checking-in-the-pipeline">3.4 Type Checking in the Pipeline</a></h3>
+<p>Python ignores type hints (<code>def add(a: int, b: int) -&gt; int:</code>) at runtime. To actually catch type bugs <em>before</em> production—like passing <code>None</code> where a <code>str</code> is expected—you run a <strong>static type checker</strong> such as <strong><code>mypy</code></strong> or <strong><code>pyright</code></strong> (or Ruff’s companion/IDE checker Pylance):</p>
+<pre><code class="language-bash">mypy src/
+# or
+pyright
+</code></pre>
+<p>Running type checks in your <strong>pre-commit hook and CI pipeline</strong> turns subtle runtime <code>TypeError</code> and <code>AttributeError</code> crashes into instant build-time errors.</p>
+<hr>
+<h3 id="35-pre-commit-hooks--the-automated-code-quality-gate"><a class="header" href="#35-pre-commit-hooks--the-automated-code-quality-gate">3.5 <code>pre-commit</code> Hooks &amp; The Automated Code Quality Gate</a></h3>
+<p>Even the best developers forget to run <code>ruff format</code> or <code>mypy</code> before committing. <strong><code>pre-commit</code></strong> installs a Git hook that automatically runs checks on your <strong>staged files</strong> the moment you type <code>git commit</code>. If a check fails (or auto-formats a file), the commit is paused so you can stage the clean version.</p>
+<p>Together, your <strong>Editor</strong>, <strong><code>pre-commit</code></strong>, and <strong>CI Pipeline</strong> form a three-stage <strong>Automated Code Quality Gate</strong>:</p>
+<pre><code class="language-mermaid">flowchart LR
+    ED["Editor (Instant Red Squiggles &amp; Format on Save)"] --&gt; PC["pre-commit Hook (Runs Ruff, Type Check, Secret Scan on Staged Files)"]
+    PC --&gt; CI["CI Pipeline (Full Test Suite, Coverage, Bandit, Semgrep, Build)"]
+</code></pre>
+<p>Configure <code>.pre-commit-config.yaml</code> in your repo root and activate it once with <code>pre-commit install</code>:</p>
+<pre><code class="language-yaml">repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.9.0
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.14.0
+    hooks:
+      - id: mypy
+</code></pre>
+<hr>
+<h3 id="36-docstring-styles-google-numpy-sphinx--docs-mkdocs--sphinx"><a class="header" href="#36-docstring-styles-google-numpy-sphinx--docs-mkdocs--sphinx">3.6 Docstring Styles (Google, NumPy, Sphinx) &amp; Docs (MkDocs / Sphinx)</a></h3>
+<p>Teams pick one docstring style so documentation generators can parse parameters and return values into clean HTML websites:</p>
+<ol>
+<li><strong>Google Style (Most Popular in Web/App Backends):</strong> Clean, compact, uses <code>Args:</code>, <code>Returns:</code>, <code>Raises:</code>.</li>
+<li><strong>NumPy Style (Popular in Data Science / ML):</strong> Uses underlined section headers (<code>Parameters\n----------</code>)—great for long mathematical descriptions.</li>
+<li><strong>Sphinx / reST Style (Classic Stdlib / Older Libraries):</strong> Uses <code>:param x:</code> and <code>:returns:</code>.</li>
+</ol>
+<pre><code class="language-python">def calculate_discount(price: float, percent: float) -&gt; float:
+    """Apply a percentage discount to a price (Google style).
+
+    Args:
+        price: Original item price in USD.
+        percent: Discount percentage between 0 and 100.
+
+    Returns:
+        Final price rounded to two decimal places.
+
+    Raises:
+        ValueError: If percent is outside 0..100.
+    """
+    if not 0 &lt;= percent &lt;= 100:
+        raise ValueError("percent must be between 0 and 100")
+    return round(price * (1 - percent / 100), 2)
+</code></pre>
+<p>To publish a documentation website directly from your Markdown files and docstrings:</p>
+<ul>
+<li><strong>MkDocs</strong> (especially <strong>Material for MkDocs</strong> + <code>mkdocstrings</code>): Fast, Markdown-first, modern UI—the top choice for most new Python projects.</li>
+<li><strong>Sphinx:</strong> Uses reStructuredText (<code>.rst</code>) or Markdown via <code>MyST</code>; deeply customizable and standard for large scientific/core libraries (NumPy, Django, Python docs themselves).</li>
+</ul>
+<hr>
+<h3 id="37-refactoring"><a class="header" href="#37-refactoring">3.7 Refactoring</a></h3>
+<p><strong>Refactoring</strong> means <strong>improving the internal structure of code without changing its external behavior</strong>.</p>
+<ul>
+<li><strong>Rule #1:</strong> Never refactor and change features at the same time, and <strong>never refactor without tests</strong>! Run <code>pytest</code>, make a small structural improvement (e.g., extract a helper function, replace nested <code>if</code>s with early returns, rename a confusing variable), and re-run <code>pytest</code> immediately.</li>
+<li>Common high-value refactors:
+<ul>
+<li><strong>Extract Function:</strong> Break a 60-line function into 3 clear, single-purpose helpers.</li>
+<li><strong>Guard Clauses (Early Return):</strong> Handle invalid cases at the top and return early instead of nesting 4 levels deep.</li>
+<li><strong>Replace Magic Numbers with Named Constants:</strong> <code>MAX_RETRY_ATTEMPTS = 3</code> instead of <code>3</code>.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="38-maintainability-and-cyclomatic-complexity-radon"><a class="header" href="#38-maintainability-and-cyclomatic-complexity-radon">3.8 Maintainability and Cyclomatic Complexity (<code>radon</code>)</a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): Cyclomatic Complexity &amp; <code>radon</code></strong></p>
+<p><strong>Cyclomatic complexity</strong> counts the number of independent execution paths through a function (roughly: <code>1</code> + each <code>if</code>, <code>elif</code>, <code>for</code>, <code>while</code>, <code>except</code>, <code>and</code>, <code>or</code>).</p>
+<ul>
+<li><strong>1–5:</strong> Simple, easy to test and read.</li>
+<li><strong>6–10:</strong> Moderate; watch closely.</li>
+<li><strong>11+:</strong> High risk—hard to understand and requires many test cases to cover every branch.</li>
+</ul>
+<p>The <strong><code>radon</code></strong> tool measures cyclomatic complexity (<code>radon cc src/ -a</code>) and Maintainability Index (<code>radon mi src/</code>), while Ruff’s <code>C901</code> rule can automatically fail CI if any function exceeds a complexity threshold (e.g., <code>max-complexity = 10</code>).</p>
+</blockquote>
+<hr>
+<h3 id="39-code-reviews"><a class="header" href="#39-code-reviews">3.9 Code Reviews</a></h3>
+<p>A <strong>code review</strong> (via a Pull Request on GitHub/GitLab) is where teammates read your changes before merging. Good reviews catch design flaws, missing edge cases, and unclear naming that automated tools cannot judge.</p>
+<ul>
+<li><strong>As an author:</strong> Keep PRs small (&lt; 300–400 lines), write a clear description explaining <em>why</em> the change exists, and review your own diff first.</li>
+<li><strong>As a reviewer:</strong> Critique the <strong>code, never the person</strong>; ask questions (“Could this raise <code>KeyError</code> if <code>user</code> is missing?”) instead of issuing commands; distinguish <strong>blocking bugs</strong> from <strong>optional nitpicks</strong> (<code>nit:</code>); and let Ruff handle formatting so humans don’t waste time arguing about quotes.</li>
+</ul>
+<hr>
+<h3 id="310-conventional-commits"><a class="header" href="#310-conventional-commits">3.10 Conventional Commits</a></h3>
+<p><strong>Conventional Commits</strong> is a lightweight standard for Git commit messages:</p>
+<pre><code class="language-text">&lt;type&gt;(&lt;optional scope&gt;): &lt;short imperative summary&gt;
+</code></pre>
+<p>Common types:</p>
+<ul>
+<li><code>feat:</code> A new feature (triggers a minor version bump in SemVer).</li>
+<li><code>fix:</code> A bug fix (triggers a patch version bump).</li>
+<li><code>docs:</code>, <code>refactor:</code>, <code>test:</code>, <code>chore:</code>, <code>ci:</code>.</li>
+<li><code>feat!:</code> or <code>BREAKING CHANGE:</code> in the footer signals a breaking change (major version bump).</li>
+</ul>
+<p>Example: <code>feat(auth): add JWT refresh token rotation</code>. Tools can then auto-generate <code>CHANGELOG.md</code> and release versions directly from your Git history!</p>
+<hr>
+<h3 id="311-dead-code-detection-vulture"><a class="header" href="#311-dead-code-detection-vulture">3.11 Dead-Code Detection (<code>vulture</code>)</a></h3>
+<p>Unused functions, unreachable branches, and forgotten feature-flag helpers (“dead code”) confuse new readers and still have to be maintained. <strong><code>vulture</code></strong> scans your codebase using AST analysis and reports functions, classes, variables, and imports that appear never to be used:</p>
+<pre><code class="language-bash">vulture src/ --min-confidence 80
+</code></pre>
+<p><em>(Note: Frameworks like FastAPI or Pytest invoke decorated functions dynamically, so you may occasionally whitelist those in a <code>whitelist.py</code> file.)</em></p>
+<hr>
+<h3 id="312-security-linting-bandit-semgrep"><a class="header" href="#312-security-linting-bandit-semgrep">3.12 Security Linting (<code>bandit</code>, <code>semgrep</code>)</a></h3>
+<p>Standard linters check style and bugs; <strong>security linters (SAST — Static Application Security Testing)</strong> scan for common vulnerabilities:</p>
+<ul>
+<li><strong><code>bandit</code>:</strong> Python-specific security scanner that flags hardcoded passwords (<code>B105</code>), unsafe <code>yaml.load()</code> (<code>B506</code>), <code>pickle</code> deserialization (<code>B301</code>), <code>subprocess(..., shell=True)</code> (<code>B602</code>), and SQL string formatting (<code>B608</code>).</li>
+<li><strong><code>semgrep</code>:</strong> Fast, multi-language pattern-based scanner with rich community rulesets for OWASP Top 10 (<em>the 10 most common web security risks</em>) flaws, framework-specific mistakes (FastAPI/Django), and custom company rules.</li>
+<li><em>(Bonus: Ruff also includes Bandit-inspired rules under the <code>"S"</code> prefix!)</em></li>
+</ul>
+<hr>
+<h3 id="313-managing-technical-debt"><a class="header" href="#313-managing-technical-debt">3.13 Managing Technical Debt</a></h3>
+<p><strong>Technical debt</strong> is the extra future work created when you choose a quick shortcut today (“we’ll hardcode this config for now and clean it up later”) instead of the clean solution. Like financial debt:</p>
+<ul>
+<li><strong>Intentional, small debt</strong> can be smart when shipping an urgent deadline—<em>if</em> you track it.</li>
+<li><strong>Unchecked debt</strong> compounds interest: every new feature takes twice as long because the codebase is brittle.</li>
+</ul>
+<p>Practical ways teams manage it:</p>
+<ol>
+<li><strong>Leave code cleaner than you found it</strong> (the “Boy Scout Rule”) during normal feature work.</li>
+<li><strong>Track real debt in your issue tracker</strong> (not forgotten <code># TODO</code> comments—or enforce <code># TODO(username): ...</code> with Ruff).</li>
+<li><strong>Budget regular cleanup time</strong> (e.g., 10–20% of each sprint or dedicated refactor PRs separate from feature PRs).</li>
+</ol>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>Static analysis tools (<strong>Ruff</strong>, <strong>mypy</strong>, <strong>vulture</strong>, <strong>bandit</strong>) do <strong>not</strong> execute your Python code (so they are safe to run on untrusted PRs!). Instead, they:</p>
+<ol>
+<li><strong>Parse source text into an AST (Abstract Syntax Tree)</strong>—a tree representation of every <code>def</code>, <code>if</code>, <code>import</code>, and function call.</li>
+<li><strong>Walk the tree</strong> checking rules:
+<ul>
+<li><em>Ruff</em> matches AST patterns (like <code>except:</code> without a type, or unused imports) in Rust at ~100,000+ lines per second.</li>
+<li><em>mypy / pyright</em> build a <strong>symbol table and type graph</strong> across modules to verify every variable and return type is consistent.</li>
+<li><em>radon</em> counts branching AST nodes to compute cyclomatic complexity.</li>
+<li><em>bandit</em> looks for dangerous AST call nodes (e.g., <code>eval(...)</code> or <code>hashlib.md5(...)</code>).</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-refactoring-nested-conditionals-with-guard-clauses"><a class="header" href="#example-1-refactoring-nested-conditionals-with-guard-clauses">Example 1: Refactoring Nested Conditionals with Guard Clauses</a></h3>
+<p>Before (deeply nested, high cyclomatic complexity):</p>
+<pre><code class="language-python">def process_order(order: dict | None) -&gt; str:
+    if order is not None:
+        if order.get("paid"):
+            if order.get("items"):
+                return "shipped"
+            else:
+                return "empty"
+        else:
+            return "unpaid"
+    else:
+        return "missing"
+</code></pre>
+<p>After (flat, readable, easy to test):</p>
+<pre><code class="language-python">def process_order_clean(order: dict | None) -&gt; str:
+    """Determine shipment status using early-return guard clauses."""
+    if order is None:
+        return "missing"
+    if not order.get("paid"):
+        return "unpaid"
+    if not order.get("items"):
+        return "empty"
+    return "shipped"
+</code></pre>
+<h3 id="example-2-a-complete-pyprojecttoml-quality-configuration"><a class="header" href="#example-2-a-complete-pyprojecttoml-quality-configuration">Example 2: A Complete <code>pyproject.toml</code> Quality Configuration</a></h3>
+<pre><code class="language-toml">[tool.ruff]
+line-length = 88
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "S", "C901"]  # + S (bandit security), C901 (complexity)
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Disabling linters globally instead of fixing the root cause:</strong> Adding <code># noqa</code> everywhere hides real bugs. Only silence a specific rule with a reason (<code># noqa: S603 - validated command</code>), never bare <code># noqa</code>.</li>
+<li><strong>Mixing formatting changes with logic changes in one PR:</strong> Run <code>ruff format</code> in its own commit or before starting work so reviewers only see your actual logic diff.</li>
+<li><strong>Treating <code>pre-commit</code> as a replacement for CI:</strong> Developers can bypass local hooks with <code>git commit --no-verify</code>. Always run the same checks in CI as the final gate!</li>
+<li><strong>Refactoring without tests:</strong> Changing function signatures or control flow without tests to verify behavior almost always introduces subtle regressions.</li>
+<li><strong>Writing docstrings that repeat the function name:</strong> <code>"""Get user."""</code> adds noise. Explain <em>why</em>, units, edge cases, or return semantics.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<p>In production Python teams:</p>
+<ul>
+<li><strong><code>ruff check</code> + <code>ruff format --check</code> + <code>mypy</code> + <code>pytest</code></strong> run on every pull request in GitHub Actions in under 30 seconds.</li>
+<li><strong><code>pre-commit</code></strong> catches formatting, trailing whitespace, large files, and accidental private keys before code even leaves a developer’s laptop.</li>
+<li><strong><code>bandit</code> / <code>semgrep</code></strong> run in CI to catch security regressions automatically.</li>
+<li><strong>MkDocs Material</strong> builds and deploys internal/open-source API docs automatically whenever <code>main</code> is updated.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Need</th><th style="text-align: left">Tool / Command</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Lint &amp; auto-fix</td><td style="text-align: left"><code>ruff check --fix .</code></td></tr>
+<tr><td style="text-align: left">Format code</td><td style="text-align: left"><code>ruff format .</code></td></tr>
+<tr><td style="text-align: left">Static type check</td><td style="text-align: left"><code>mypy src/</code> or <code>pyright</code></td></tr>
+<tr><td style="text-align: left">Install git hooks</td><td style="text-align: left"><code>pre-commit install</code> (run all: <code>pre-commit run --all-files</code>)</td></tr>
+<tr><td style="text-align: left">Complexity report</td><td style="text-align: left"><code>radon cc src/ -a</code></td></tr>
+<tr><td style="text-align: left">Find dead code</td><td style="text-align: left"><code>vulture src/ --min-confidence 80</code></td></tr>
+<tr><td style="text-align: left">Security scan</td><td style="text-align: left"><code>bandit -r src/</code> or <code>semgrep --config auto</code></td></tr>
+<tr><td style="text-align: left">Build docs site</td><td style="text-align: left"><code>mkdocs serve</code> / <code>mkdocs build</code></td></tr>
+<tr><td style="text-align: left">Commit format</td><td style="text-align: left"><code>feat(scope): short imperative summary</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Ruff Audit:</strong> Run <code>ruff check .</code> and <code>ruff format --check .</code> on an existing Python project (or your Phase 5 exercises) and fix every warning.</li>
+<li><strong>Guard-Clause Refactor:</strong> Take a nested <code>if/else</code> function you wrote earlier, write 3 <code>pytest</code> cases for it, and refactor it using early returns without breaking any test.</li>
+<li><strong>Google Docstring + <code>doctest</code>:</strong> Add a full Google-style docstring (with <code>Args:</code>, <code>Returns:</code>, <code>Raises:</code>, and a <code>&gt;&gt;&gt;</code> example) to a utility function and verify it with <code>pytest --doctest-modules</code>.</li>
+<li><strong>Security &amp; Complexity Check:</strong> Intentionally write a function with <code>subprocess.run("ls", shell=True)</code> and run <code>bandit</code> (or Ruff with <code>"S"</code> rules) to see the security warning it triggers.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 7, make sure you can answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I explain <strong>PEP 8</strong> and <strong>PEP 257</strong>, and write clean <strong>Google/NumPy/Sphinx docstrings</strong>?</li>
+<li><input disabled="" type="checkbox"> Do I know how <strong>Ruff</strong> replaces <strong>Black, isort, and flake8</strong> for linting and formatting?</li>
+<li><input disabled="" type="checkbox"> Can I set up an <strong>Automated Code Quality Gate</strong> combining <strong>Editor → <code>pre-commit</code> → CI Pipeline</strong> (including <strong><code>mypy</code>/<code>pyright</code> type checking</strong>)?</li>
+<li><input disabled="" type="checkbox"> Do I know how <strong>MkDocs</strong> and <strong>Sphinx</strong> turn docstrings and Markdown into documentation sites?</li>
+<li><input disabled="" type="checkbox"> Can I <strong>refactor</strong> safely with tests, measure complexity with <strong><code>radon</code></strong>, and spot dead code with <strong><code>vulture</code></strong>?</li>
+<li><input disabled="" type="checkbox"> Do I know how <strong><code>bandit</code></strong> and <strong><code>semgrep</code></strong> catch security issues, how to give constructive <strong>code reviews</strong>, how to write <strong>Conventional Commits</strong>, and how to manage <strong>technical debt</strong>?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch07-git-and-github.html">Chapter 7: Git and GitHub →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-06-professional-software-engineering/ch05-testing.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-06-professional-software-engineering/ch07-git-and-github.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-06-professional-software-engineering/ch05-testing.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-06-professional-software-engineering/ch07-git-and-github.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

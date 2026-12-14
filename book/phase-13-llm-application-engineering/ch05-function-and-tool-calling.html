@@ -1,0 +1,703 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 5: Function and Tool Calling - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-5-function-and-tool-calling"><a class="header" href="#chapter-5-function-and-tool-calling">Chapter 5: Function and Tool Calling</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch04-structured-outputs.html">← Chapter 4: Structured Outputs</a> | <a href="./README.html">Phase 13 Home</a> | <a href="./ch06-streaming.html">Chapter 6: Streaming →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>An LLM by itself is trapped in a sealed room: it only knows what was in its training data and what you put in the prompt. It cannot query your PostgreSQL database, check today’s inventory, or send a refund request.</p>
+<p><strong>Function and tool calling</strong> solves this by letting the LLM ask your <strong>FastAPI</strong> backend to run functions on its behalf. Crucially, <strong>the LLM never executes code</strong>—it simply outputs a structured JSON request saying <em>“Please call <code>get_order_status</code> with <code>order_id="ORD-123"</code>.”</em> Your FastAPI server validates the arguments, enforces permissions and security checks, executes the Python function, and sends the result back to the model so it can write the final answer.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong>Chapter 4: Structured Outputs</strong> (Pydantic v2 <code>BaseModel</code>, <code>model_json_schema()</code>, <code>model_validate()</code>).</li>
+<li><strong>Python <code>asyncio</code></strong> (<code>async def</code>, <code>await</code>, <code>asyncio.gather()</code>).</li>
+<li><strong>FastAPI</strong> dependency injection (<code>Depends</code>) and user authentication / Role-Based Access Control (RBAC) concepts.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="tool-calling-concepts-the-llm-does-not-execute-code"><a class="header" href="#tool-calling-concepts-the-llm-does-not-execute-code">Tool Calling Concepts: The LLM Does NOT Execute Code</a></h3>
+<p><em>Everyday Analogy:</em> Imagine a chef (the LLM) in a kitchen who cannot leave the stove. When the chef needs fresh tomatoes from the walk-in cooler, they write a ticket (<code>get_ingredients(item="tomatoes")</code>) and hand it to a runner (your FastAPI server). The runner checks if tomatoes are allowed, fetches them, and hands them back to the chef.</p>
+<p>The LLM <strong>only emits text/JSON</strong> describing which tool to call and with what arguments. Your Python code is 100% responsible for deciding whether to run it and how.</p>
+<h3 id="tool-definitions--schemas-from-pydantic-model_json_schema"><a class="header" href="#tool-definitions--schemas-from-pydantic-model_json_schema">Tool Definitions &amp; Schemas from Pydantic (<code>model_json_schema()</code>)</a></h3>
+<p>Every tool you expose to an LLM needs three things:</p>
+<ol>
+<li><strong><code>name</code></strong>: A unique identifier (e.g., <code>lookup_order</code>).</li>
+<li><strong><code>description</code></strong>: Clear instructions telling the LLM <em>when</em> to use it.</li>
+<li><strong><code>parameters</code></strong>: A JSON Schema describing the expected arguments—which you generate automatically from a Pydantic model using <code>ArgsModel.model_json_schema()</code>.</li>
+</ol>
+<h3 id="tool-selection-auto-required-none-specific-tool"><a class="header" href="#tool-selection-auto-required-none-specific-tool">Tool Selection (<code>auto</code>, <code>required</code>, <code>none</code>, Specific Tool)</a></h3>
+<p>You control <em>how</em> the model chooses tools via <code>tool_choice</code>:</p>
+<ul>
+<li><strong><code>"auto"</code> (default):</strong> The model decides whether to reply directly or call one or more tools.</li>
+<li><strong><code>"required"</code>:</strong> The model <em>must</em> call at least one tool (great for forcing structured extraction or routing).</li>
+<li><strong><code>"none"</code>:</strong> The model is forbidden from calling tools and must reply with text (useful on the final turn after <code>max_steps</code>).</li>
+<li><strong>Specific tool</strong> (e.g., <code>{"type": "function", "function": {"name": "lookup_order"}}</code>): Forces the model to call that exact tool.</li>
+</ul>
+<h3 id="arguments--tool-execution-local-registry-dispatch"><a class="header" href="#arguments--tool-execution-local-registry-dispatch">Arguments &amp; Tool Execution (Local Registry Dispatch)</a></h3>
+<p>When the LLM responds with a tool call, it gives you:</p>
+<ul>
+<li><code>id</code> (e.g., <code>"call_abc123"</code>)</li>
+<li><code>function.name</code> (e.g., <code>"lookup_order"</code>)</li>
+<li><code>function.arguments</code> (a JSON string like <code>'{"order_id": "ORD-42"}'</code>)</li>
+</ul>
+<p>Your FastAPI backend looks up <code>"lookup_order"</code> in a <strong>Tool Registry</strong> (a Python dictionary mapping tool names to their Pydantic schema + async handler), validates the arguments with <code>ArgsModel.model_validate_json()</code>, and awaits the handler.</p>
+<h3 id="tool-results-tool_call_id-matching--feeding-back"><a class="header" href="#tool-results-tool_call_id-matching--feeding-back">Tool Results (<code>tool_call_id</code> Matching &amp; Feeding Back)</a></h3>
+<p>After running the tool, you append a message with <code>role: "tool"</code> and the <strong>exact matching <code>tool_call_id</code></strong> (<code>"call_abc123"</code>). Every tool call emitted by the assistant <em>must</em> receive a corresponding <code>tool</code> result message before the next LLM call, or the provider API will reject the request.</p>
+<h3 id="multi-turn-tool-calls-react-loop--max_steps"><a class="header" href="#multi-turn-tool-calls-react-loop--max_steps">Multi-Turn Tool Calls (ReAct Loop + <code>max_steps</code>)</a></h3>
+<p><strong>Everyday Analogy:</strong> A ReAct loop with <code>max_steps</code> is like a <strong>research assistant on a strict 5-errand budget</strong>—they can run a lookup, check follow-up details, and come back with an answer, but after 5 trips they must stop so they don’t wander forever.</p>
+<p>Sometimes one tool call isn’t enough. The model might:</p>
+<ol>
+<li>Call <code>search_customer(email="alice@example.com")</code> -&gt; get <code>customer_id="C-7"</code>.</li>
+<li>Call <code>list_orders(customer_id="C-7")</code> -&gt; get <code>order_id="ORD-99"</code>.</li>
+<li>Finally reply to the user with the order details.</li>
+</ol>
+<p>This is a <strong>ReAct-style loop</strong> (<em>Reason + Act</em>). Always guard it with a <code>max_steps</code> counter (e.g., <code>max_steps=5</code>) so a confused model cannot loop forever and burn your API budget.</p>
+<h3 id="parallel-tool-calls-asynciogather"><a class="header" href="#parallel-tool-calls-asynciogather">Parallel Tool Calls (<code>asyncio.gather</code>)</a></h3>
+<p>Modern LLMs can emit <strong>multiple <code>tool_calls</code> in a single assistant message</strong> (e.g., checking weather in Tokyo, London, and New York at once). Instead of running them one-by-one in a <code>for</code> loop, use <code>asyncio.gather()</code> to execute all tool calls concurrently, then append all <code>tool</code> result messages in order.</p>
+<h3 id="error-handling-return-structured-errors-dont-crash"><a class="header" href="#error-handling-return-structured-errors-dont-crash">Error Handling (Return Structured Errors, Don’t Crash)</a></h3>
+<p>If a tool raises an exception (e.g., <code>OrderNotFound</code> or <code>ValidationError</code> on arguments), <strong>do not crash the FastAPI request with a 500</strong>. Instead, catch the error and return a structured JSON error string as the tool result:
+<code>{"ok": false, "error": "Order ORD-999 not found. Ask the user to double-check the ID."}</code>
+The LLM will read the error and either retry with corrected arguments or politely explain the problem to the user.</p>
+<h3 id="permissions-rbac--user-scoped-allowlists"><a class="header" href="#permissions-rbac--user-scoped-allowlists">Permissions (RBAC / User-Scoped Allowlists)</a></h3>
+<p><strong>Everyday Analogy:</strong> RBAC and tool input validation are like <strong>badge access + airport screening</strong>—only authorized roles can even see admin doors (RBAC), and every argument coming through the door is still scanned for contraband (SQLi, SSRF, path traversal).</p>
+<p>Never expose admin tools (like <code>delete_user</code> or <code>issue_refund</code>) to unauthenticated or standard-role users. Filter the tool list sent to the LLM <strong>and</strong> re-check permissions inside the tool registry before execution based on the authenticated <code>current_user</code>.</p>
+<h3 id="side-effects-read-only-vs-mutating-idempotency-human-confirmation"><a class="header" href="#side-effects-read-only-vs-mutating-idempotency-human-confirmation">Side Effects (Read-Only vs. Mutating, Idempotency, Human Confirmation)</a></h3>
+<p><strong>Everyday Analogy:</strong> An <strong>idempotency key</strong> is like a <strong>unique check number</strong>—if a network retry sends the same payment request twice, the backend sees the same key and only charges the card once.</p>
+<ul>
+<li><strong>Read-only tools</strong> (<code>get_order</code>, <code>search_docs</code>): Safe to run automatically.</li>
+<li><strong>Mutating tools</strong> (<code>charge_card</code>, <code>cancel_subscription</code>, <code>send_email</code>): Require extra safeguards:
+<ul>
+<li><strong>Idempotency keys</strong> (<em>unique per-operation IDs so retries only execute once</em>) so a retry doesn’t charge a customer twice.</li>
+<li><strong>Human-in-the-loop confirmation:</strong> Return a pending action preview to the user’s UI and only execute the mutation after the user clicks <em>Confirm</em>.</li>
+</ul>
+</li>
+</ul>
+<h3 id="security-sqli-ssrf-path-traversal-on-llm-arguments"><a class="header" href="#security-sqli-ssrf-path-traversal-on-llm-arguments">Security (SQLi, SSRF, Path Traversal on LLM Arguments)</a></h3>
+<p>Treat <strong>every argument from an LLM as untrusted user input</strong> (prompt injection can trick an LLM into passing malicious arguments):</p>
+<ul>
+<li><strong>SQL Injection:</strong> Never format LLM strings into raw SQL (<code>f"SELECT * FROM users WHERE id = '{arg}'"</code>). Always use parameterized queries.</li>
+<li><strong>SSRF (Server-Side Request Forgery):</strong> If a tool fetches a URL, block private IP ranges (<code>127.0.0.1</code>, <code>169.254.169.254</code>—<em>cloud provider metadata IP</em>, <code>10.0.0.0/8</code>) and enforce an HTTPS domain allowlist.</li>
+<li><strong>Path Traversal:</strong> If a tool reads files, resolve the path with <code>Path.resolve()</code> and verify <code>resolved.is_relative_to(BASE_DIR)</code> so <code>../../etc/passwd</code> is rejected.</li>
+</ul>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>Here is the complete multi-turn sequence between a <strong>Client</strong>, your <strong>FastAPI</strong> server, the <strong>LLM Provider</strong>, and your <strong>Tool Registry</strong>:</p>
+<pre><code class="language-mermaid">sequenceDiagram
+    participant Client
+    participant FastAPI
+    participant LLM
+    participant Registry as Tool Registry
+
+    Client-&gt;&gt;FastAPI: POST /chat ("Where is my order ORD-42?")
+    FastAPI-&gt;&gt;FastAPI: Filter allowed tools by user RBAC
+    FastAPI-&gt;&gt;LLM: messages + tool schemas (tool_choice="auto")
+    LLM--&gt;&gt;FastAPI: assistant message with tool_calls (id="call_1", lookup_order)
+    FastAPI-&gt;&gt;Registry: Validate args &amp; check permissions/security
+    Registry--&gt;&gt;FastAPI: ToolResult (status="shipped", eta="Tomorrow")
+    FastAPI-&gt;&gt;LLM: messages + assistant(tool_calls) + tool(tool_call_id="call_1")
+    LLM--&gt;&gt;FastAPI: Final assistant text ("Your order ORD-42 shipped...")
+    FastAPI--&gt;&gt;Client: 200 OK (final answer)
+</code></pre>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong>
+Under the hood, tool definitions are serialized into the LLM’s system/developer prompt in a provider-specific format, and the model is fine-tuned to emit special stop tokens and structured JSON when it wants to invoke a tool. When parallel tool calls happen, the assistant message contains a list of <code>tool_calls: [call_1, call_2]</code>. Your server must append <strong>two</strong> separate <code>role: "tool"</code> messages—one with <code>tool_call_id: "call_1"</code> and one with <code>tool_call_id: "call_2"</code>—before calling the LLM again.</p>
+</blockquote>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-pydantic-based-toolregistry-with-rbac--security-checks"><a class="header" href="#example-1-pydantic-based-toolregistry-with-rbac--security-checks">Example 1: Pydantic-Based <code>ToolRegistry</code> with RBAC &amp; Security Checks</a></h3>
+<p>Let’s build a clean, reusable <code>ToolRegistry</code> that generates OpenAI-compatible tool schemas from Pydantic v2 models, enforces role-based allowlists, and validates paths against traversal attacks.</p>
+<pre><code class="language-python">import json
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Awaitable, Callable
+from pydantic import BaseModel, Field, ValidationError
+
+
+@dataclass
+class UserContext:
+    user_id: str
+    role: str  # e.g., "viewer" or "admin"
+
+
+@dataclass
+class RegisteredTool:
+    name: str
+    description: str
+    args_model: type[BaseModel]
+    handler: Callable[[BaseModel, UserContext], Awaitable[dict[str, Any]]]
+    allowed_roles: set[str]
+    is_mutating: bool = False
+
+    def to_openai_schema(self) -&gt; dict[str, Any]:
+        return {
+            "type": "function",
+            "function": {
+                "name": self.name,
+                "description": self.description,
+                "parameters": self.args_model.model_json_schema(),
+            },
+        }
+
+
+class ToolRegistry:
+    def __init__(self) -&gt; None:
+        self._tools: dict[str, RegisteredTool] = {}
+
+    def register(
+        self,
+        *,
+        name: str,
+        description: str,
+        args_model: type[BaseModel],
+        allowed_roles: set[str],
+        is_mutating: bool = False,
+    ) -&gt; Callable:
+        def decorator(  # Decorator factory: captures tool metadata, then registers the wrapped function
+            fn: Callable[[BaseModel, UserContext], Awaitable[dict[str, Any]]],
+        ) -&gt; Callable:
+            self._tools[name] = RegisteredTool(
+                name=name,
+                description=description,
+                args_model=args_model,
+                handler=fn,
+                allowed_roles=allowed_roles,
+                is_mutating=is_mutating,
+            )
+            return fn
+
+        return decorator
+
+    def get_schemas_for_user(self, user: UserContext) -&gt; list[dict[str, Any]]:
+        return [
+            tool.to_openai_schema()
+            for tool in self._tools.values()
+            if user.role in tool.allowed_roles
+        ]
+
+    async def execute(self, name: str, raw_args: str, user: UserContext) -&gt; str:
+        tool = self._tools.get(name)
+        if tool is None:
+            return json.dumps({"ok": False, "error": f"Unknown tool: {name}"})
+
+        if user.role not in tool.allowed_roles:
+            return json.dumps({
+                "ok": False,
+                "error": f"Permission denied: role '{user.role}' cannot call '{name}'",
+            })
+
+        try:
+            parsed_args = tool.args_model.model_validate_json(raw_args)
+        except ValidationError as exc:
+            # include_context=False drops raw ValueError objects in ctx that can crash json.dumps()
+            return json.dumps({
+                "ok": False,
+                "error": f"Invalid arguments for '{name}': {exc.errors(include_context=False)}",
+            })
+
+        try:
+            result = await tool.handler(parsed_args, user)
+            return json.dumps({"ok": True, "data": result})
+        except Exception as exc:
+            # Return structured error to the LLM instead of crashing the server
+            return json.dumps({"ok": False, "error": str(exc)})
+</code></pre>
+<h3 id="example-2-parallel-tool-execution--multi-turn-react-loop-max_steps"><a class="header" href="#example-2-parallel-tool-execution--multi-turn-react-loop-max_steps">Example 2: Parallel Tool Execution + Multi-Turn ReAct Loop (<code>max_steps</code>)</a></h3>
+<p>Now let’s register two tools (one read-only, one security-hardened file reader) and run a complete multi-turn async tool loop with parallel <code>asyncio.gather()</code> execution.</p>
+<pre><code class="language-python">import asyncio
+import json
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+from pydantic import BaseModel, Field
+
+# Re-use UserContext &amp; ToolRegistry concepts in a standalone runnable script
+SAFE_DOCS_DIR = Path("/tmp/safe_docs").resolve()
+
+
+class OrderLookupArgs(BaseModel):
+    order_id: str = Field(description="Order ID such as ORD-100")
+
+
+class ReadDocArgs(BaseModel):
+    filename: str = Field(description="Relative filename inside the docs folder")
+
+
+@dataclass
+class ToolCall:
+    id: str
+    name: str
+    arguments: str
+
+
+@dataclass
+class AssistantTurn:
+    content: str | None
+    tool_calls: list[ToolCall]
+
+
+async def lookup_order(args: OrderLookupArgs) -&gt; dict[str, Any]:
+    await asyncio.sleep(0.05)  # Simulate async DB query
+    fake_db = {"ORD-100": {"status": "shipped", "eta": "2026-12-15"}}
+    if args.order_id not in fake_db:
+        raise ValueError(f"Order {args.order_id} not found")
+    return fake_db[args.order_id]
+
+
+async def read_safe_doc(args: ReadDocArgs) -&gt; dict[str, Any]:
+    # Security: Prevent path traversal (e.g. "../../etc/passwd")
+    target = (SAFE_DOCS_DIR / args.filename).resolve()
+    if not target.is_relative_to(SAFE_DOCS_DIR):
+        raise PermissionError("Access denied: path traversal detected")
+    return {"filename": args.filename, "preview": "Return policy: 30 days."}
+
+
+async def dispatch_single_tool(call: ToolCall) -&gt; dict[str, str]:
+    try:
+        if call.name == "lookup_order":
+            parsed = OrderLookupArgs.model_validate_json(call.arguments)
+            data = await lookup_order(parsed)
+            output = json.dumps({"ok": True, "data": data})
+        elif call.name == "read_safe_doc":
+            parsed = ReadDocArgs.model_validate_json(call.arguments)
+            data = await read_safe_doc(parsed)
+            output = json.dumps({"ok": True, "data": data})
+        else:
+            output = json.dumps({"ok": False, "error": f"Unknown tool: {call.name}"})
+    except Exception as exc:
+        output = json.dumps({"ok": False, "error": str(exc)})
+
+    return {
+        "role": "tool",
+        "tool_call_id": call.id,
+        "content": output,
+    }
+
+
+async def run_agent_loop(user_prompt: str, max_steps: int = 5) -&gt; str:
+    messages: list[dict[str, Any]] = [{"role": "user", "content": user_prompt}]
+    step = 0
+
+    async def fake_llm(msgs: list[dict[str, Any]]) -&gt; AssistantTurn:
+        nonlocal step
+        step += 1
+        if step == 1:
+            # Turn 1: LLM requests TWO tools in parallel!
+            return AssistantTurn(
+                content=None,
+                tool_calls=[
+                    ToolCall(
+                        id="call_1",
+                        name="lookup_order",
+                        arguments='{"order_id": "ORD-100"}',
+                    ),
+                    ToolCall(
+                        id="call_2",
+                        name="read_safe_doc",
+                        arguments='{"filename": "../../etc/passwd"}',  # Malicious!
+                    ),
+                ],
+            )
+        # Turn 2: LLM reads both tool results and replies
+        return AssistantTurn(
+            content="Order ORD-100 is shipped (ETA 2026-12-15). I could not read that file due to security restrictions.",
+            tool_calls=[],
+        )
+
+    for turn in range(max_steps):
+        assistant_msg = await fake_llm(messages)
+
+        if not assistant_msg.tool_calls:
+            return assistant_msg.content or ""
+
+        # Record the assistant's tool_calls message
+        messages.append({
+            "role": "assistant",
+            "content": assistant_msg.content,
+            "tool_calls": [
+                {
+                    "id": tc.id,
+                    "type": "function",
+                    "function": {"name": tc.name, "arguments": tc.arguments},
+                }
+                for tc in assistant_msg.tool_calls
+            ],
+        })
+
+        # Execute all tool calls in parallel and preserve order
+        tool_results = await asyncio.gather(
+            *(dispatch_single_tool(tc) for tc in assistant_msg.tool_calls)  # * unpacks generator items as positional args
+        )
+        messages.extend(tool_results)
+        print(f"[Turn {turn + 1}] Executed {len(tool_results)} tools in parallel.")
+
+    return "Reached maximum tool iterations without a final answer."
+
+
+print(asyncio.run(run_agent_loop("Check ORD-100 and read ../../etc/passwd")))
+</code></pre>
+<h3 id="example-3-fastapi-endpoint-with-user-scoped-tool-calling"><a class="header" href="#example-3-fastapi-endpoint-with-user-scoped-tool-calling">Example 3: FastAPI Endpoint with User-Scoped Tool Calling</a></h3>
+<p>Here is how the <code>ToolRegistry</code> integrates cleanly into a FastAPI route using <code>Depends</code>:</p>
+<pre><code class="language-python">from fastapi import Depends, FastAPI, Header
+from pydantic import BaseModel, Field
+
+app = FastAPI(title="Tool-Calling Assistant API")
+
+
+class ChatRequest(BaseModel):
+    message: str = Field(min_length=1, max_length=2000)
+
+
+class ChatResponse(BaseModel):
+    reply: str
+    available_tools: list[str]
+
+
+def get_current_user(x_user_role: str = Header(default="viewer")) -&gt; dict[str, str]:  # FastAPI maps x_user_role to X-User-Role header
+    # In production, decode a JWT and return user_id + role
+    return {"user_id": "user-42", "role": x_user_role}
+
+
+@app.post("/assistant/chat", response_model=ChatResponse)
+async def assistant_chat(
+    payload: ChatRequest,
+    user: dict[str, str] = Depends(get_current_user),
+) -&gt; ChatResponse:
+    # Filter tools by RBAC before calling the LLM
+    all_tools = {
+        "lookup_order": {"roles": {"viewer", "admin"}},
+        "refund_order": {"roles": {"admin"}},
+    }
+    allowed = [
+        name for name, meta in all_tools.items() if user["role"] in meta["roles"]
+    ]
+    # Next step in production: pass `allowed` schemas to your async tool loop
+    return ChatResponse(
+        reply=f"Processed '{payload.message}' for role '{user['role']}'.",
+        available_tools=allowed,
+    )
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Thinking the LLM runs your Python code:</strong>
+<ul>
+<li>The LLM only returns JSON with <code>name</code> and <code>arguments</code>. You must parse, validate, and execute it in your FastAPI server.</li>
+</ul>
+</li>
+<li><strong>Omitting <code>tool_call_id</code> or dropping a parallel tool result:</strong>
+<ul>
+<li>Every <code>tool_call.id</code> in the assistant message must have a matching <code>{"role": "tool", "tool_call_id": ...}</code> message. Missing even one causes a <code>400 Bad Request</code> from the LLM API.</li>
+</ul>
+</li>
+<li><strong>No <code>max_steps</code> guard on the tool loop:</strong>
+<ul>
+<li>If a tool keeps returning an error and the LLM keeps retrying, an unbounded <code>while True:</code> loop will spin until you hit rate limits or huge bills.</li>
+</ul>
+</li>
+<li><strong>Trusting LLM-supplied arguments in SQL, URLs, or file paths:</strong>
+<ul>
+<li>Prompt injection in an email or webpage can trick the LLM into passing <code>../../etc/passwd</code> or <code>http://169.254.169.254/latest/meta-data/</code> to your tool. Always validate inputs inside the tool!</li>
+</ul>
+</li>
+<li><strong>Crashing the HTTP endpoint when a tool fails:</strong>
+<ul>
+<li>Letting a <code>ValueError</code> bubble out of a tool kills the whole chat turn. Catch expected tool errors and return <code>{"ok": false, "error": "..."}</code> so the LLM can recover.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage-in-fastapi-backends"><a class="header" href="#7-real-world-usage-in-fastapi-backends">7. Real-World Usage in FastAPI Backends</a></h2>
+<p>In production FastAPI services:</p>
+<ul>
+<li><strong>Keep tool execution async and non-blocking:</strong> Use <code>httpx.AsyncClient</code> and async DB drivers (<code>asyncpg</code> / SQLAlchemy async) inside tools so <code>asyncio.gather()</code> truly runs parallel tool calls concurrently.</li>
+<li><strong>Add per-tool timeouts:</strong> Wrap external HTTP/DB tool calls in <code>asyncio.wait_for(..., timeout=5.0)</code> so one slow third-party API doesn’t stall the entire chat request.</li>
+<li><strong>Separate read-only from mutating tools:</strong> Auto-execute read-only tools in the loop, but pause and return a confirmation payload to the frontend for mutating actions (refunds, deletions, emails) with an idempotency key.</li>
+<li><strong>Log every tool call:</strong> Record <code>user_id</code>, <code>tool_name</code>, sanitized arguments, latency, and <code>ok/error</code> status for auditability and debugging.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept</th><th style="text-align: left">Purpose</th><th style="text-align: left">Key Pattern</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Schema Generation</strong></td><td style="text-align: left">Convert Pydantic args to JSON Schema</td><td style="text-align: left"><code>ArgsModel.model_json_schema()</code></td></tr>
+<tr><td style="text-align: left"><strong>Tool Selection</strong></td><td style="text-align: left">Control when LLM calls tools</td><td style="text-align: left"><code>tool_choice="auto"</code> / <code>"required"</code> / <code>"none"</code></td></tr>
+<tr><td style="text-align: left"><strong>Result Matching</strong></td><td style="text-align: left">Link tool output to LLM request</td><td style="text-align: left"><code>{"role": "tool", "tool_call_id": tc.id, "content": ...}</code></td></tr>
+<tr><td style="text-align: left"><strong>Parallel Execution</strong></td><td style="text-align: left">Run multiple tool calls at once</td><td style="text-align: left"><code>await asyncio.gather(*(run(tc) for tc in tool_calls))</code></td></tr>
+<tr><td style="text-align: left"><strong>Loop Safety</strong></td><td style="text-align: left">Prevent infinite ReAct loops</td><td style="text-align: left"><code>for step in range(max_steps):</code></td></tr>
+<tr><td style="text-align: left"><strong>Error Recovery</strong></td><td style="text-align: left">Let LLM self-correct on failure</td><td style="text-align: left">Return <code>json.dumps({"ok": False, "error": ...})</code></td></tr>
+<tr><td style="text-align: left"><strong>Security</strong></td><td style="text-align: left">Block SQLi, SSRF, path traversal</td><td style="text-align: left">Parameterized SQL, IP allowlists, <code>Path.is_relative_to()</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Add a Mutating Tool with Confirmation:</strong> Extend <code>ToolRegistry</code> in Example 1 so that if <code>tool.is_mutating</code> is <code>True</code> and <code>confirmed</code> is <code>False</code>, <code>execute()</code> returns <code>{"ok": False, "requires_confirmation": True, "action": name}</code> instead of running the handler.</li>
+<li><strong>SSRF Guard:</strong> Write an async <code>fetch_url(url: str)</code> tool that parses the hostname with <code>urllib.parse.urlparse</code>, rejects non-<code>https</code> schemes, and blocks <code>localhost</code> / <code>127.0.0.1</code> / <code>169.254.169.254</code>.</li>
+<li><strong>Max-Steps Fallback:</strong> Modify <code>run_agent_loop</code> in Example 2 so that when <code>max_steps</code> is reached, it makes one final LLM call with <code>tool_choice="none"</code> asking the model to summarize what it found so far.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving to Chapter 6, confirm you can answer these questions:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Who actually executes a tool function—the LLM provider or your FastAPI server?</li>
+<li><input disabled="" type="checkbox"> How do you match tool execution results back to parallel <code>tool_calls</code> from the assistant?</li>
+<li><input disabled="" type="checkbox"> Why should tools return structured JSON error strings instead of raising unhandled exceptions?</li>
+<li><input disabled="" type="checkbox"> What security checks are required when a tool accepts SQL filters, URLs, or file paths from an LLM?</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-13-llm-application-engineering/ch04-structured-outputs.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-13-llm-application-engineering/ch06-streaming.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-13-llm-application-engineering/ch04-structured-outputs.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-13-llm-application-engineering/ch06-streaming.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

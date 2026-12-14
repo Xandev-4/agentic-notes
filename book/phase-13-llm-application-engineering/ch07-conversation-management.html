@@ -1,0 +1,736 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 7: Conversation Management - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-7-conversation-management"><a class="header" href="#chapter-7-conversation-management">Chapter 7: Conversation Management</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch06-streaming.html">← Chapter 6: Streaming</a> | <a href="./README.html">Phase 13 Home</a> | <a href="./ch08-reliability-and-cost.html">Chapter 8: Reliability and Cost →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>LLMs are completely <strong>stateless</strong>: every time you call an API, the model has zero memory of what you asked five seconds ago. To build a multi-turn chat assistant, <em>your FastAPI backend</em> must store the conversation history, load it on each request, fit it inside the model’s finite <strong>context window</strong>, and save the new turn.</p>
+<p>If you naively append every message forever, your app will eventually crash with <code>context_length_exceeded</code>, blow up your token bill on 50-turn chats, or break when a naive slice orphans a <code>tool</code> result from its <code>tool_calls</code> message. In this chapter, you will design a production-grade conversation layer with SQLAlchemy 2.0, token-budgeted trimming, rolling summarization, and multi-tenant ownership checks.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong>Chapter 1 &amp; 2:</strong> Message roles (<code>system</code>, <code>user</code>, <code>assistant</code>, <code>tool</code>) and provider APIs.</li>
+<li><strong>Chapter 5: Function and Tool Calling:</strong> <code>tool_calls</code> and <code>tool_call_id</code> pairing rules.</li>
+<li><strong>SQLAlchemy 2.0 Async:</strong> <code>DeclarativeBase</code>, <code>Mapped</code>, <code>mapped_column</code>, <code>AsyncSession</code>, and <code>select()</code>.</li>
+<li><strong>FastAPI:</strong> Path parameters, <code>Depends</code>, and <code>HTTPException</code>.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="conversation-ids-uuidsulids--multi-tenant-ownership"><a class="header" href="#conversation-ids-uuidsulids--multi-tenant-ownership">Conversation IDs (UUIDs/ULIDs &amp; Multi-Tenant Ownership)</a></h3>
+<p><em>Everyday Analogy:</em> A conversation ID is like a medical chart number at a clinic. Using <code>1, 2, 3</code> lets anyone guess another patient’s chart (<code>GET /conversations/4</code>). Using a random <strong>UUID</strong> (<em>Universally Unique Identifier</em>)—or time-sortable <strong>ULID</strong> (<em>Universally Unique Lexicographically Sortable Identifier</em>) / UUIDv7—makes IDs unguessable, and checking <code>conversation.user_id == current_user.id</code> ensures nobody can access another tenant’s history.</p>
+<p>Always:</p>
+<ul>
+<li>Generate <code>conversation_id</code> on the server using UUID/ULID.</li>
+<li>Scope every query by <strong>both</strong> <code>conversation_id</code> and <code>user_id</code> (or <code>tenant_id</code>).</li>
+</ul>
+<h3 id="message-history--sequence_num"><a class="header" href="#message-history--sequence_num">Message History &amp; <code>sequence_num</code></a></h3>
+<p>Each message record needs more than just <code>role</code> and <code>content</code>:</p>
+<ul>
+<li><code>role</code>: <code>"system"</code>, <code>"user"</code>, <code>"assistant"</code>, or <code>"tool"</code>.</li>
+<li><code>content</code>: Text content (nullable when an assistant message only emits tool calls).</li>
+<li><code>tool_calls</code>: JSON list of tool call objects (on <code>assistant</code> messages).</li>
+<li><code>tool_call_id</code>: Matching ID (on <code>tool</code> messages).</li>
+<li><code>sequence_num</code>: A strictly increasing integer (<code>1, 2, 3, ...</code>) per conversation.</li>
+<li><code>created_at</code>: Timestamp for UI display.</li>
+</ul>
+<p>Why <code>sequence_num</code>? When your backend saves a user message, a tool call, and a tool result within the same millisecond, <code>created_at</code> timestamps can tie. <code>ORDER BY sequence_num ASC</code> guarantees deterministic replay order.</p>
+<h3 id="context-windows--token-budgeting"><a class="header" href="#context-windows--token-budgeting">Context Windows &amp; Token Budgeting</a></h3>
+<p><em>Everyday Analogy:</em> Think of the context window as a fixed-size suitcase before a flight. Everything—your clothes (system prompt), toiletries (tool schemas), souvenirs (history), and space left for items you buy at your destination (<code>max_output_tokens</code>)—has to fit inside the same bag.</p>
+<p>A model’s <strong>context window</strong> (e.g., 128k tokens) is a shared bucket that must hold <strong>everything</strong> in a single request:</p>
+<ol>
+<li>System prompt + tool definitions</li>
+<li>Rolling summary of older turns (if any)</li>
+<li>Recent verbatim messages</li>
+<li>Current user message</li>
+<li><strong>Reserved output budget</strong> (<code>max_output_tokens</code>)</li>
+</ol>
+<p>If you leave zero room for <code>max_output_tokens</code>, the API will either truncate the reply or reject the request. Always budget <code>available_history_tokens = context_limit - system_tokens - tool_tokens - user_tokens - max_output_tokens</code>.</p>
+<h3 id="conversation-storage-postgresql--optional-redis-hot-cache"><a class="header" href="#conversation-storage-postgresql--optional-redis-hot-cache">Conversation Storage: PostgreSQL + Optional Redis Hot Cache</a></h3>
+<ul>
+<li><strong>PostgreSQL (Source of Truth):</strong> Stores every <code>Conversation</code> and <code>Message</code> durably for UI history, auditing, billing, and search.</li>
+<li><strong>Redis (Optional Hot Cache):</strong> Caches the most recent <em>N</em> messages (or pre-trimmed window) for active conversations with a short TTL (<em>Time-To-Live</em>, e.g., 15 minutes) to shave off DB reads on rapid back-and-forth chats. Always fall back to PostgreSQL on a cache miss.</li>
+</ul>
+<h3 id="message-truncation-sliding-window--fifo--without-breaking-tool-pairs"><a class="header" href="#message-truncation-sliding-window--fifo--without-breaking-tool-pairs">Message Truncation (Sliding Window / FIFO) — Without Breaking Tool Pairs!</a></h3>
+<p><em>Everyday Analogy:</em> Imagine cleaning out a stack of question-and-answer index cards. If you throw away a question card (<code>assistant(tool_calls)</code>) but leave its answer card (<code>tool</code> result) on the desk, anyone reading the stack will have no idea what the answer refers to.</p>
+<p>When history exceeds your token budget, the simplest strategy is <strong>FIFO (<em>First-In, First-Out</em>) sliding-window truncation</strong> (drop the oldest messages first), while:</p>
+<ol>
+<li><strong>Pinning the system prompt</strong> so instructions are never evicted.</li>
+<li><strong>Keeping <code>assistant(tool_calls)</code> + <code>tool</code> result messages together as an atomic group.</strong> If you drop the <code>assistant</code> message that requested <code>call_1</code> but keep the <code>tool</code> message answering <code>call_1</code>, OpenAI and Anthropic will return a <code>400 Bad Request</code>.</li>
+</ol>
+<h3 id="context-summarization-rolling-summary-for-50-turn-chats"><a class="header" href="#context-summarization-rolling-summary-for-50-turn-chats">Context Summarization (Rolling Summary for 50+ Turn Chats)</a></h3>
+<p><em>Everyday Analogy:</em> Instead of carrying every single page of a 500-page notebook to a meeting, you write a 1-page executive summary of older chapters and only bring the last few pages verbatim.</p>
+<p>Truncation alone causes “amnesia” after 20–30 turns. <strong>Rolling summarization</strong> solves this:</p>
+<ul>
+<li>Keep the most recent <em>K</em> turns verbatim (e.g., last 10–16 messages).</li>
+<li>Periodically summarize older turns into a compact <code>summary</code> paragraph stored on the <code>Conversation</code> row (along with <code>summary_upto_seq</code>).</li>
+<li>Inject that summary right after the system prompt (<code>"Summary of earlier conversation: ..."</code>).</li>
+</ul>
+<h3 id="token-budgeting-tiktoken--provider-counting"><a class="header" href="#token-budgeting-tiktoken--provider-counting">Token Budgeting (<code>tiktoken</code> / Provider Counting)</a></h3>
+<p>Never guess token counts by counting words alone in production. Use <strong><code>tiktoken</code></strong> (for OpenAI models) or the provider’s token-counting endpoint (e.g., Anthropic <code>messages.count_tokens</code>) <em>before</em> sending the request so you trim deterministically and avoid unexpected <code>400</code> errors.</p>
+<h3 id="server-managed-vs-client-managed-state-and-previous_response_id"><a class="header" href="#server-managed-vs-client-managed-state-and-previous_response_id">Server-Managed vs. Client-Managed State (and <code>previous_response_id</code>)</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Approach</th><th style="text-align: left">How It Works</th><th style="text-align: left">Pros</th><th style="text-align: left">Cons</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Client-Managed</strong></td><td style="text-align: left">Browser sends full <code>messages[]</code> every request</td><td style="text-align: left">Zero DB needed</td><td style="text-align: left">Easy to tamper with system/assistant history; huge payloads; no multi-device sync</td></tr>
+<tr><td style="text-align: left"><strong>Server-Managed (DB)</strong></td><td style="text-align: left">Client sends only <code>conversation_id</code> + new <code>content</code></td><td style="text-align: left">Tamper-proof, auditable, provider-agnostic, multi-device</td><td style="text-align: left">Requires PostgreSQL schema &amp; trimming logic</td></tr>
+<tr><td style="text-align: left"><strong>Provider-Managed (<code>previous_response_id</code>)</strong></td><td style="text-align: left">Pass OpenAI’s <code>previous_response_id</code> on next turn</td><td style="text-align: left">Minimal boilerplate for single-provider flows</td><td style="text-align: left">Vendor lock-in; you still need your own DB for UI history, search, and fallbacks</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>Here is how a production FastAPI backend assembles the prompt inside a strict token budget:</p>
+<pre><code class="language-mermaid">flowchart TD
+    A["Load Conversation + Messages from PostgreSQL"] --&gt; B["Pin System Prompt and Tool Schemas"]
+    B --&gt; C["Include Rolling Summary if summary_upto_seq &gt; 0"]
+    C --&gt; D["Group remaining messages: keep tool_calls + tool results atomic"]
+    D --&gt; E["Reserve max_output_tokens + new user message"]
+    E --&gt; F{"Fits in context window?"}
+    F -- Yes --&gt; G["Send to LLM Provider"]
+    F -- No --&gt; H["Drop oldest atomic group FIFO"]
+    H --&gt; F
+    G --&gt; I["Save user + assistant messages with next sequence_num"]
+    I --&gt; J{"History &gt; summarize threshold?"}
+    J -- Yes --&gt; K["Trigger background rolling summarization"]
+    J -- No --&gt; L["Done"]
+</code></pre>
+<p>And here is the relational database design for <code>Conversation</code> and <code>Message</code>:</p>
+<pre><code class="language-mermaid">erDiagram
+    CONVERSATION {
+        uuid id PK
+        uuid user_id
+        string title
+        text summary
+        int summary_upto_seq
+        datetime updated_at
+    }
+    MESSAGE {
+        uuid id PK
+        uuid conversation_id FK
+        int sequence_num
+        string role
+        text content
+        json tool_calls
+        string tool_call_id
+        int token_count
+        string status
+        datetime created_at
+    }
+    CONVERSATION ||--o{ MESSAGE : contains
+</code></pre>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong>
+<strong>Concurrency &amp; <code>sequence_num</code> Race Conditions:</strong> What if a user double-clicks “Send” and two requests hit FastAPI for the same <code>conversation_id</code> simultaneously? If both read <code>MAX(sequence_num) = 4</code>, both will try to insert <code>sequence_num = 5</code>. A <strong>unique constraint</strong> on <code>(conversation_id, sequence_num)</code> prevents silent corruption—and locking the <code>Conversation</code> row with <code>SELECT ... FOR UPDATE</code> (or using a per-conversation Redis lock) serializes turns cleanly.</p>
+</blockquote>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-token-budgeted-history-trimmer-preserving-system-prompt--tool-pairs"><a class="header" href="#example-1-token-budgeted-history-trimmer-preserving-system-prompt--tool-pairs">Example 1: Token-Budgeted History Trimmer (Preserving System Prompt &amp; Tool Pairs)</a></h3>
+<p>This trimmer pins the system prompt, groups <code>assistant(tool_calls)</code> with their <code>tool</code> responses into atomic units, and trims oldest groups FIFO until the token budget is satisfied.</p>
+<pre><code class="language-python">from typing import Any
+
+
+def estimate_tokens(message: dict[str, Any]) -&gt; int:
+    """Count tokens using tiktoken when available, with a safe fallback."""
+    text = str(message.get("content") or "")
+    if message.get("tool_calls"):
+        text += str(message["tool_calls"])
+
+    try:
+        import tiktoken
+
+        enc = tiktoken.get_encoding("cl100k_base")
+        return len(enc.encode(text)) + 4  # +4 per-message framing overhead
+    except ImportError:
+        return max(1, len(text) // 4) + 4
+
+
+def group_atomic_turns(messages: list[dict[str, Any]]) -&gt; list[list[dict[str, Any]]]:
+    """Group assistant(tool_calls) with their following tool result messages."""
+    groups: list[list[dict[str, Any]]] = []
+    i = 0
+    while i &lt; len(messages):
+        msg = messages[i]
+        if msg.get("role") == "assistant" and msg.get("tool_calls"):
+            group = [msg]
+            i += 1
+            while i &lt; len(messages) and messages[i].get("role") == "tool":
+                group.append(messages[i])
+                i += 1
+            groups.append(group)
+        else:
+            groups.append([msg])
+            i += 1
+    return groups
+
+
+def trim_messages_to_budget(
+    messages: list[dict[str, Any]],
+    max_context_tokens: int,
+    reserved_output_tokens: int = 1024,
+) -&gt; list[dict[str, Any]]:
+    """Pin system prompt(s) and trim oldest atomic groups to fit token budget."""
+    budget = max_context_tokens - reserved_output_tokens
+    if budget &lt;= 0:
+        raise ValueError("reserved_output_tokens exceeds max_context_tokens")
+
+    pinned = [m for m in messages if m.get("role") == "system"]
+    conversational = [m for m in messages if m.get("role") != "system"]
+
+    pinned_tokens = sum(estimate_tokens(m) for m in pinned)
+    remaining_budget = budget - pinned_tokens
+    if remaining_budget &lt;= 0:
+        return pinned
+
+    # Walk newest-to-oldest so we keep the most recent context
+    groups = group_atomic_turns(conversational)
+    kept_groups: list[list[dict[str, Any]]] = []
+    used_tokens = 0
+
+    for group in reversed(groups):
+        group_tokens = sum(estimate_tokens(m) for m in group)
+        if used_tokens + group_tokens &lt;= remaining_budget:
+            kept_groups.append(group)
+            used_tokens += group_tokens
+        else:
+            break
+
+    kept_groups.reverse()
+    # Flatten list of message groups back into a single ordered list of messages
+    flattened = [msg for group in kept_groups for msg in group]
+    return pinned + flattened
+</code></pre>
+<h3 id="example-2-sqlalchemy-20-conversation--message-models"><a class="header" href="#example-2-sqlalchemy-20-conversation--message-models">Example 2: SQLAlchemy 2.0 <code>Conversation</code> &amp; <code>Message</code> Models</a></h3>
+<p>Notice the composite indexes on <code>(user_id, updated_at)</code> for fast sidebar listing and the unique index on <code>(conversation_id, sequence_num)</code> for deterministic ordering.</p>
+<pre><code class="language-python">import uuid
+from datetime import datetime, timezone
+from typing import Any
+
+from sqlalchemy import (
+    JSON,
+    DateTime,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+)
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
+
+
+def utcnow() -&gt; datetime:
+    return datetime.now(timezone.utc)
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+class Conversation(Base):
+    __tablename__ = "conversations"
+    __table_args__ = (
+        Index("ix_conversations_user_updated", "user_id", "updated_at"),
+    )
+
+    id: Mapped[str] = mapped_column(
+        # Call uuid4() per new row instead of once at class definition time
+        String(36), primary_key=True, default=lambda: str(uuid.uuid4())
+    )
+    user_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    title: Mapped[str] = mapped_column(String(200), default="New Chat")
+    summary: Mapped[str | None] = mapped_column(Text, nullable=True)
+    summary_upto_seq: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, onupdate=utcnow
+    )
+
+    messages: Mapped[list["Message"]] = relationship(
+        back_populates="conversation",
+        order_by="Message.sequence_num",
+        # Automatically delete child Message rows when a Conversation is deleted
+        cascade="all, delete-orphan",
+    )
+
+
+class Message(Base):
+    __tablename__ = "messages"
+    __table_args__ = (
+        UniqueConstraint(
+            "conversation_id", "sequence_num", name="uq_conv_sequence"
+        ),
+        Index("ix_messages_conv_seq", "conversation_id", "sequence_num"),
+    )
+
+    id: Mapped[str] = mapped_column(
+        # Call uuid4() per new row instead of once at class definition time
+        String(36), primary_key=True, default=lambda: str(uuid.uuid4())
+    )
+    conversation_id: Mapped[str] = mapped_column(
+        ForeignKey("conversations.id", ondelete="CASCADE"), nullable=False
+    )
+    sequence_num: Mapped[int] = mapped_column(Integer, nullable=False)
+    role: Mapped[str] = mapped_column(String(20), nullable=False)
+    content: Mapped[str | None] = mapped_column(Text, nullable=True)
+    tool_calls: Mapped[list[dict[str, Any]] | None] = mapped_column(
+        JSON, nullable=True
+    )
+    tool_call_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    token_count: Mapped[int] = mapped_column(Integer, default=0)
+    status: Mapped[str] = mapped_column(String(20), default="completed")
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow
+    )
+
+    conversation: Mapped[Conversation] = relationship(back_populates="messages")
+</code></pre>
+<h3 id="example-3-fastapi-conversation-turn-endpoint"><a class="header" href="#example-3-fastapi-conversation-turn-endpoint">Example 3: FastAPI Conversation Turn Endpoint</a></h3>
+<p>This endpoint verifies multi-tenant ownership, loads messages after <code>summary_upto_seq</code>, injects any rolling summary, trims to the token budget, calls the LLM, and persists both turns atomically.</p>
+<pre><code class="language-python">from collections.abc import AsyncIterator
+from typing import Annotated, Any
+
+from fastapi import APIRouter, Depends, HTTPException, status
+from pydantic import BaseModel, Field
+from sqlalchemy import func, select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+router = APIRouter(prefix="/conversations", tags=["conversations"])
+
+SYSTEM_PROMPT = "You are a concise, helpful backend engineering assistant."
+
+
+class TurnRequest(BaseModel):
+    content: str = Field(min_length=1, max_length=16000)
+
+
+class TurnResponse(BaseModel):
+    conversation_id: str
+    assistant_message: str
+    sequence_num: int
+
+
+# Placeholder dependencies for illustration ('pragma: no cover' skips coverage checks)
+async def get_db() -&gt; AsyncIterator[AsyncSession]:  # pragma: no cover
+    # In production: async with async_session_factory() as session: yield session
+    raise NotImplementedError
+    yield  # Makes this an async generator for FastAPI Depends()
+
+
+async def get_current_user_id() -&gt; str:  # pragma: no cover
+    return "user_123"
+
+
+async def call_llm(messages: list[dict[str, Any]]) -&gt; str:
+    """Replace with real async provider call."""
+    last_user = messages[-1]["content"]
+    return f"Echoing with {len(messages)} messages in context: {last_user}"
+
+
+@router.post("/{conversation_id}/messages", response_model=TurnResponse)
+async def send_message(
+    conversation_id: str,
+    body: TurnRequest,
+    db: Annotated[AsyncSession, Depends(get_db)],
+    user_id: Annotated[str, Depends(get_current_user_id)],
+) -&gt; TurnResponse:
+    # 1. Enforce multi-tenant ownership
+    stmt = select(Conversation).where(
+        Conversation.id == conversation_id,
+        Conversation.user_id == user_id,
+    )
+    # Return the single matching Conversation or None if not found
+    conv = (await db.execute(stmt)).scalar_one_or_none()
+    if conv is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Conversation not found",
+        )
+
+    # 2. Load unsummarized messages in deterministic order
+    msg_stmt = (
+        select(Message)
+        .where(
+            Message.conversation_id == conv.id,
+            Message.sequence_num &gt; conv.summary_upto_seq,
+        )
+        .order_by(Message.sequence_num.asc())
+    )
+    rows = (await db.execute(msg_stmt)).scalars().all()
+
+    # 3. Assemble prompt: pinned system + rolling summary + recent history + new user turn
+    prompt_messages: list[dict[str, Any]] = [
+        {"role": "system", "content": SYSTEM_PROMPT}
+    ]
+    if conv.summary:
+        prompt_messages.append(
+            {
+                "role": "system",
+                "content": f"Summary of earlier conversation:\n{conv.summary}",
+            }
+        )
+
+    for row in rows:
+        item: dict[str, Any] = {"role": row.role, "content": row.content}
+        if row.tool_calls is not None:
+            item["tool_calls"] = row.tool_calls
+        if row.tool_call_id is not None:
+            item["tool_call_id"] = row.tool_call_id
+        prompt_messages.append(item)
+
+    prompt_messages.append({"role": "user", "content": body.content})
+
+    # 4. Trim to model context budget before calling the provider
+    trimmed = trim_messages_to_budget(
+        prompt_messages, max_context_tokens=16000, reserved_output_tokens=1024
+    )
+
+    # 5. Call LLM
+    reply_text = await call_llm(trimmed)
+
+    # 6. Lock parent Conversation row to serialize concurrent turns, then persist
+    await db.execute(
+        select(Conversation.id).where(Conversation.id == conv.id).with_for_update()
+    )
+    # Coalesce returns 0 instead of NULL when the conversation has no messages yet
+    max_seq_stmt = select(func.coalesce(func.max(Message.sequence_num), 0)).where(
+        Message.conversation_id == conv.id
+    )
+    next_seq = (await db.execute(max_seq_stmt)).scalar_one() + 1
+
+    user_msg = Message(
+        conversation_id=conv.id,
+        sequence_num=next_seq,
+        role="user",
+        content=body.content,
+        token_count=estimate_tokens({"role": "user", "content": body.content}),
+    )
+    assistant_msg = Message(
+        conversation_id=conv.id,
+        sequence_num=next_seq + 1,
+        role="assistant",
+        content=reply_text,
+        token_count=estimate_tokens({"role": "assistant", "content": reply_text}),
+    )
+    db.add_all([user_msg, assistant_msg])
+    await db.commit()
+
+    return TurnResponse(
+        conversation_id=conv.id,
+        assistant_message=reply_text,
+        sequence_num=assistant_msg.sequence_num,
+    )
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Accepting full <code>messages[]</code> from the client:</strong>
+A malicious user can edit the JSON payload in DevTools to inject fake <code>system</code> or <code>assistant</code> messages. Keep conversation history on the server.</li>
+<li><strong>Slicing <code>messages[-10:]</code> blindly:</strong>
+If <code>messages[-10]</code> happens to be a <code>role: "tool"</code> message, its parent <code>assistant(tool_calls)</code> message was cut off—causing an immediate <code>400 Bad Request</code> from OpenAI/Anthropic.</li>
+<li><strong>Sorting only by <code>created_at</code>:</strong>
+Two messages inserted in the same transaction can share the exact same timestamp, scrambling tool-call order. Always use <code>sequence_num</code>.</li>
+<li><strong>Forgetting to reserve <code>max_output_tokens</code>:</strong>
+Filling 100% of the context window with input leaves zero tokens for the model’s reply.</li>
+<li><strong>Missing ownership checks (<code>user_id == current_user.id</code>):</strong>
+Looking up <code>Conversation</code> by <code>id</code> alone creates an IDOR (<em>Insecure Direct Object Reference</em>) vulnerability where any logged-in user can read anyone else’s chats.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage-in-fastapi-backends"><a class="header" href="#7-real-world-usage-in-fastapi-backends">7. Real-World Usage in FastAPI Backends</a></h2>
+<p>In production FastAPI applications:</p>
+<ul>
+<li><strong>Background Summarization:</strong> Never run the summarization LLM call synchronously inside the user’s <code>POST /messages</code> request—it adds 1–3 seconds of latency. Trigger it in a background worker (Arq/Celery — <em>async/distributed background job queues</em>, covered in Chapter 9) whenever <code>max_seq - summary_upto_seq &gt;= 20</code>.</li>
+<li><strong>Redis Hot Cache:</strong> Store the last 20 serialized messages in Redis under <code>conv:{id}:recent</code> with a 15-minute TTL. On a cache hit, skip the PostgreSQL <code>SELECT</code> on <code>messages</code>, append the new turn, and write-through (<em>updating both the cache and database together</em>) to both PostgreSQL and Redis.</li>
+<li><strong>OpenAI <code>previous_response_id</code>:</strong> Useful for rapid internal prototypes or stateless tool chains, but still mirror every turn into your own <code>Message</code> table if you need chat UI pagination, full-text search, or multi-provider fallback.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept</th><th style="text-align: left">Best Practice</th><th style="text-align: left">Why</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>IDs</strong></td><td style="text-align: left">UUID / ULID + <code>user_id</code> check</td><td style="text-align: left">Prevents enumeration &amp; IDOR attacks</td></tr>
+<tr><td style="text-align: left"><strong>Ordering</strong></td><td style="text-align: left"><code>sequence_num</code> (<code>UNIQUE(conversation_id, sequence_num)</code>)</td><td style="text-align: left">Deterministic order even on same-ms inserts</td></tr>
+<tr><td style="text-align: left"><strong>Trimming</strong></td><td style="text-align: left">Pin <code>system</code> + group <code>tool_calls</code> with <code>tool</code> results</td><td style="text-align: left">Prevents orphaned tool messages (<code>400</code> errors)</td></tr>
+<tr><td style="text-align: left"><strong>Budgeting</strong></td><td style="text-align: left"><code>max_context - reserved_output - system - summary</code></td><td style="text-align: left">Guarantees room for model response</td></tr>
+<tr><td style="text-align: left"><strong>50+ Turns</strong></td><td style="text-align: left">Rolling <code>summary</code> + <code>summary_upto_seq</code></td><td style="text-align: left">Preserves long-term context at bounded cost</td></tr>
+<tr><td style="text-align: left"><strong>Storage</strong></td><td style="text-align: left">PostgreSQL source of truth (+ optional Redis cache)</td><td style="text-align: left">Durable, auditable, fast</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Tool-Pair Safety Test:</strong> Write a unit test for <code>trim_messages_to_budget</code> with a 10-message conversation containing two <code>assistant(tool_calls)</code> + <code>tool</code> pairs. Set <code>max_context_tokens</code> tight enough to force trimming and assert that no <code>tool</code> message appears without its matching <code>assistant</code> <code>tool_calls</code> message.</li>
+<li><strong>Rolling Summarizer:</strong> Write an <code>async def summarize_old_turns(conv_id, keep_recent=10)</code> function that loads messages between <code>summary_upto_seq</code> and <code>max_seq - keep_recent</code>, asks a cheap/fast model to update <code>conv.summary</code>, and advances <code>conv.summary_upto_seq</code>.</li>
+<li><strong>Redis Read-Through Cache:</strong> Add a Redis helper around Step 2 of Example 3 that checks <code>redis.get(f"conv:{conversation_id}:msgs")</code> before querying PostgreSQL, and invalidates/updates the key after <code>db.commit()</code>.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 8, make sure you can answer:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Why is <code>sequence_num</code> more reliable than <code>created_at</code> for ordering LLM messages?</li>
+<li><input disabled="" type="checkbox"> Why must <code>assistant(tool_calls)</code> and <code>tool</code> messages be treated as an atomic group during FIFO truncation?</li>
+<li><input disabled="" type="checkbox"> How do you calculate the available token budget for conversation history?</li>
+<li><input disabled="" type="checkbox"> What are the security and operational trade-offs between client-managed history, DB-backed server history, and OpenAI’s <code>previous_response_id</code>?</li>
+<li><input disabled="" type="checkbox"> How does rolling summarization keep 50+ turn conversations both coherent and affordable?</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-13-llm-application-engineering/ch06-streaming.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-13-llm-application-engineering/ch08-reliability-and-cost.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-13-llm-application-engineering/ch06-streaming.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-13-llm-application-engineering/ch08-reliability-and-cost.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

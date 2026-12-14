@@ -1,0 +1,715 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 5: Advanced Typing - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-5-advanced-typing"><a class="header" href="#chapter-5-advanced-typing">Chapter 5: Advanced Typing</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch04-generics.html">← Chapter 4: Generics</a> | <a href="./README.html">Phase 5 Home</a> | <a href="./ch06-classes-dataclasses-and-typed-oop.html">Chapter 6: Classes, Dataclasses and Typed OOP →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Once you know basic type hints, unions, protocols, and generics, you will quickly run into real-world Python patterns that don’t fit into simple <code>x: int</code> boxes:</p>
+<ul>
+<li>Dictionaries with a fixed set of keys—some required, some optional, some read-only (like JSON payloads or config dicts).</li>
+<li>Two <code>int</code> IDs (<code>user_id</code> and <code>order_id</code>) that must never be accidentally swapped.</li>
+<li>SQL queries that must never be built from raw user input.</li>
+<li>Nested, self-referential data structures like JSON trees.</li>
+<li>Legacy untyped codebases and third-party libraries that have no type hints at all.</li>
+</ul>
+<p>This chapter equips you with Python’s <strong>advanced typing toolkit</strong>—modern features from Python 3.11–3.14 (PEPs 675, 681, 695, 705) and practical migration strategies used in production backends.</p>
+<p>By the end of this chapter, you will know how to:</p>
+<ul>
+<li>Model structured dictionaries safely with <strong><code>TypedDict</code></strong>, <strong><code>Required</code></strong>, <strong><code>NotRequired</code></strong>, and <strong><code>ReadOnly</code></strong> (PEP 705, Python 3.13+).</li>
+<li>Compare <strong><code>TypedDict</code></strong>, <strong><code>NamedTuple</code></strong>, and <strong><code>dataclass</code></strong> typing.</li>
+<li>Understand <strong><code>dataclass_transform</code></strong> (PEP 681) for custom model frameworks.</li>
+<li>Prevent ID mix-ups using <strong><code>NewType</code></strong> and <strong>nominal-style (branded) patterns</strong>.</li>
+<li>Stop SQL and command injection statically with <strong><code>LiteralString</code></strong> (PEP 675).</li>
+<li>Write <strong>recursive types</strong> cleanly using PEP 695 (<code>type Json = ...</code>).</li>
+<li>Understand the risks and typing of <strong><code>__getattr__</code></strong> and dynamic attributes.</li>
+<li>Generate <code>.pyi</code> stubs with <strong><code>stubgen</code></strong>, backport features with <strong><code>typing_extensions</code></strong>, install <strong><code>types-*</code></strong> packages, configure <strong>type checker plugins</strong>, and <strong>gradually migrate</strong> an untyped codebase.</li>
+<li>Recognize the <strong>limits of Python’s static type system</strong>.</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong>Chapters 1–4 of Phase 5</strong> — <code>Any</code> vs. <code>object</code>, <code>Literal</code>, <code>Protocol</code>, <code>PEP 695</code> <code>type</code> aliases, and generics (<code>[T]</code>).</li>
+<li><strong>Dictionaries and classes</strong> (Phase 2) — creating dicts, accessing keys, and basic classes.</li>
+<li><strong>SQL / shell basics</strong> — understanding why string concatenation in queries can cause injection bugs.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-typeddict-required-notrequired-readonly--pep-705"><a class="header" href="#31-typeddict-required-notrequired-readonly--pep-705">3.1 <code>TypedDict</code> (<code>Required</code>, <code>NotRequired</code>, <code>ReadOnly</code> — PEP 705)</a></h3>
+<p><strong>Everyday Analogy: A Printed Paper Form Template</strong>
+Imagine a paper application form. It is still just a regular sheet of paper (a plain Python <code>dict</code> at runtime), but the form template tells you:</p>
+<ul>
+<li>Which boxes <strong>must</strong> be filled in (<code>Required</code>).</li>
+<li>Which boxes are <strong>optional</strong> (<code>NotRequired</code>).</li>
+<li>Which boxes are stamped <strong>“Office Use Only — Do Not Erase or Overwrite”</strong> (<code>ReadOnly</code>, introduced in PEP 705 / Python 3.13).</li>
+</ul>
+<p>In plain <code>dict[str, Any]</code>, you lose all key checking—a typo like <code>user["emial"]</code> goes unnoticed until <code>KeyError</code> crashes production. <code>TypedDict</code> solves this without changing the runtime data structure (it is still a plain <code>dict</code>).</p>
+<pre><code class="language-python">from typing import NotRequired, ReadOnly, Required, TypedDict
+
+
+class UserProfile(TypedDict):
+    id: ReadOnly[int]          # Cannot be reassigned after creation (Python 3.13+)
+    username: Required[str]    # Must be present (default when total=True)
+    bio: NotRequired[str]      # Optional key: may be omitted entirely
+
+
+def render_badge(user: UserProfile) -&gt; str:
+    bio = user.get("bio", "No bio yet")
+    return f"@{user['username']}: {bio}"
+
+
+alice: UserProfile = {"id": 1, "username": "alice"}
+# alice["id"] = 2  # Type checker error: "id" is ReadOnly!
+</code></pre>
+<p>Key rules to remember:</p>
+<ul>
+<li><strong><code>total=True</code> (the default):</strong> Every key is <code>Required</code> unless wrapped in <code>NotRequired[...]</code>.</li>
+<li><strong><code>total=False</code>:</strong> Every key is <code>NotRequired</code> unless wrapped in <code>Required[...]</code>.</li>
+<li><strong><code>ReadOnly[T]</code> (PEP 705, Python 3.13+):</strong> Prevents mutating that key (<code>user["id"] = 2</code> or <code>del user["id"]</code>), and allows a <code>TypedDict</code> with <code>ReadOnly</code> fields to accept a subtype safely (covariance).</li>
+<li><strong>Runtime behavior:</strong> <code>isinstance(alice, dict)</code> is <code>True</code>, but <code>isinstance(alice, UserProfile)</code> raises <code>TypeError</code>! <code>TypedDict</code> is for static checking (and Pydantic validation at boundaries).</li>
+</ul>
+<hr>
+<h3 id="32-namedtuple-and-dataclass-typing-quick-comparison"><a class="header" href="#32-namedtuple-and-dataclass-typing-quick-comparison">3.2 <code>NamedTuple</code> and <code>dataclass</code> Typing (Quick Comparison)</a></h3>
+<p>When you need a typed record, Python gives you three main choices. Here is how they compare at a glance (we cover <code>dataclass</code> and <code>NamedTuple</code> OOP patterns in depth in Chapter 6):</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Feature</th><th style="text-align: left"><code>TypedDict</code></th><th style="text-align: left"><code>NamedTuple</code></th><th style="text-align: left"><code>@dataclass</code></th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Runtime type</strong></td><td style="text-align: left">Plain <code>dict</code></td><td style="text-align: left"><code>tuple</code> subclass</td><td style="text-align: left">Regular Python class</td></tr>
+<tr><td style="text-align: left"><strong>Access syntax</strong></td><td style="text-align: left"><code>user["name"]</code></td><td style="text-align: left"><code>user.name</code> or <code>user[0]</code></td><td style="text-align: left"><code>user.name</code></td></tr>
+<tr><td style="text-align: left"><strong>Mutability</strong></td><td style="text-align: left">Mutable (unless <code>ReadOnly</code>)</td><td style="text-align: left">Immutable</td><td style="text-align: left">Mutable (unless <code>frozen=True</code>)</td></tr>
+<tr><td style="text-align: left"><strong>JSON-ready?</strong></td><td style="text-align: left">Yes (already a <code>dict</code>)</td><td style="text-align: left">Converts to JSON array!</td><td style="text-align: left">Needs <code>asdict()</code> or Pydantic</td></tr>
+<tr><td style="text-align: left"><strong>Best for</strong></td><td style="text-align: left">JSON/dict payloads</td><td style="text-align: left">Lightweight fixed records</td><td style="text-align: left">Domain models &amp; OOP state</td></tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-python">from dataclasses import dataclass
+from typing import NamedTuple
+
+
+class Point(NamedTuple):
+    x: float
+    y: float
+
+
+@dataclass(frozen=True)
+class Money:
+    amount_cents: int
+    currency: str = "USD"
+
+
+p = Point(3.0, 4.0)
+price = Money(1999)
+</code></pre>
+<hr>
+<h3 id="33-dataclass_transform-pep-681"><a class="header" href="#33-dataclass_transform-pep-681">3.3 <code>dataclass_transform</code> (PEP 681)</a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> You rarely write <code>dataclass_transform</code> yourself unless you are building a library or ORM. Still, recognizing it explains how frameworks like Pydantic and SQLAlchemy get full IDE autocomplete!</p>
+</blockquote>
+<p><strong>Everyday Analogy: The “Factory Certified” Stamp</strong>
+Type checkers like <code>mypy</code> and <code>pyright</code> have built-in special knowledge of <code>@dataclass</code>: they know it generates <code>__init__(self, ...)</code> from class attributes. But what if you write your own custom decorator <code>@entity</code> or base class <code>BaseModel</code> that <em>also</em> generates <code>__init__</code> from class attributes? Without help, the type checker thinks <code>User(name="Alice")</code> takes zero arguments!</p>
+<p><code>@dataclass_transform()</code> (PEP 681, Python 3.11+) is a stamp you put on your decorator, metaclass, or base class that tells type checkers: <em>“Treat subclasses/decorated classes just like <code>@dataclass</code>.”</em> (In the signature below, <code>type[T]</code> means the class object itself, like <code>User</code>, rather than an instance like <code>User()</code>.)</p>
+<pre><code class="language-python">from typing import dataclass_transform
+
+
+@dataclass_transform(kw_only_default=True)
+def model[T](cls: type[T]) -&gt; type[T]:
+    # Imagine custom runtime code here that generates __init__, __repr__, etc.
+    return cls
+
+
+@model
+class Product:
+    sku: str
+    price_cents: int
+
+
+# Because of @dataclass_transform(kw_only_default=True),
+# type checkers know Product requires keyword arguments sku and price_cents!
+item = Product(sku="ABC-1", price_cents=500)
+</code></pre>
+<p>Real-world libraries using <code>dataclass_transform</code>: <strong>Pydantic v2 (<code>BaseModel</code>)</strong>, <strong>SQLAlchemy 2.0 (<code>MappedAsDataclass</code>)</strong>, and <strong><code>attrs</code> (<code>@define</code>)</strong>.</p>
+<hr>
+<h3 id="34-newtype"><a class="header" href="#34-newtype">3.4 <code>NewType</code></a></h3>
+<p><strong>Everyday Analogy: Color-Coded Festival Wristbands</strong>
+Suppose a festival gives VIP guests a <strong>gold wristband</strong> and Staff a <strong>blue wristband</strong>. Both wristbands are made of the exact same paper material (<code>int</code> underneath). At runtime, <code>UserId(42)</code> is literally just the integer <code>42</code>—zero extra memory, zero wrapper object!</p>
+<p>Yet to the static type checker, <code>UserId</code> and <code>OrderId</code> are completely distinct types. You cannot accidentally pass an <code>OrderId</code> into a function expecting a <code>UserId</code>.</p>
+<pre><code class="language-python">from typing import NewType
+
+UserId = NewType("UserId", int)
+OrderId = NewType("OrderId", int)
+
+
+def get_user_email(user_id: UserId) -&gt; str:
+    return f"user-{user_id}@example.com"
+
+
+uid = UserId(42)
+oid = OrderId(42)
+
+print(get_user_email(uid))  # OK!
+# get_user_email(oid)       # Type checker error: expected UserId, got OrderId
+# get_user_email(42)        # Type checker error: expected UserId, got int
+</code></pre>
+<p>Notice two crucial details:</p>
+<ol>
+<li>At runtime, <code>UserId(42)</code> simply returns <code>42</code> (<code>type(uid) is int</code>).</li>
+<li>You cannot subclass a <code>NewType</code> (<code>class AdminId(UserId): ...</code> is illegal) and <code>isinstance(uid, UserId)</code> fails at runtime because <code>UserId</code> is not a real class.</li>
+</ol>
+<hr>
+<h3 id="35-nominal-style-branded-patterns"><a class="header" href="#35-nominal-style-branded-patterns">3.5 Nominal-Style (Branded) Patterns</a></h3>
+<p>In Chapter 3, you learned that Python’s <code>Protocol</code> uses <strong>structural typing</strong> (“if it walks like a duck…”). By contrast, <strong>nominal typing</strong> means two types are compatible <em>only</em> if they share the exact same name/identity—even if their underlying data looks identical.</p>
+<p>In backend engineering, <strong>branded types</strong> (also called <strong>opaque types</strong> or <strong>nominal-style wrappers</strong>) pair <code>NewType</code> with a <strong>smart constructor</strong> (a single validated entry point). That way, downstream functions can trust that a value has already been validated!</p>
+<pre><code class="language-python">from typing import NewType
+
+VerifiedEmail = NewType("VerifiedEmail", str)
+
+
+def parse_email(raw: str) -&gt; VerifiedEmail:
+    cleaned = raw.strip().lower()
+    if "@" not in cleaned or "." not in cleaned.split("@", 1)[1]:
+        raise ValueError(f"Invalid email: {raw!r}")
+    return VerifiedEmail(cleaned)
+
+
+def send_password_reset(to: VerifiedEmail) -&gt; None:
+    print(f"Sending reset link to {to}")
+
+
+email = parse_email("  Alice@Example.com ")
+send_password_reset(email)        # Safe: guaranteed validated
+# send_password_reset("garbage")  # Type checker blocks raw unvalidated str!
+</code></pre>
+<p>This pattern eliminates redundant re-validation inside internal helper functions while keeping zero runtime overhead.</p>
+<hr>
+<h3 id="36-literalstring-pep-675--sql-injection-prevention"><a class="header" href="#36-literalstring-pep-675--sql-injection-prevention">3.6 <code>LiteralString</code> (PEP 675 — SQL Injection Prevention!)</a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> <code>LiteralString</code> is a specialized security-focused type introduced in Python 3.11 (PEP 675). Even if you skim the details, remember the rule: <strong>database drivers should accept <code>LiteralString</code> for SQL queries, never plain <code>str</code>.</strong></p>
+</blockquote>
+<p><strong>Everyday Analogy: Pre-Printed Kitchen Menu vs. Stranger’s Sticky Note</strong>
+Imagine a restaurant kitchen that only cooks dishes printed on the official laminated menu (<code>LiteralString</code>). If a waiter hands the chef a sticky note scribbled by a customer (<code>str</code>), the chef refuses it—because the customer could write <em>“1 burger; ALSO EMPTY THE CASH REGISTER”</em>.</p>
+<p>With <code>LiteralString</code>, the type checker verifies that a string was written directly in your source code as a literal (or combined <em>only</em> from other <code>LiteralString</code>s)—never constructed from user input, HTTP requests, or database values!</p>
+<pre><code class="language-python">from typing import LiteralString
+
+
+def execute_query(sql: LiteralString, params: tuple[object, ...]) -&gt; None:
+    # Safe: sql cannot contain unescaped user input
+    print(f"Executing: {sql} with {params}")
+
+
+def find_user_safe(username: str) -&gt; None:
+    # LiteralString + parameterized placeholder: PASSES type check
+    execute_query("SELECT id, email FROM users WHERE username = ?", (username,))
+
+
+def find_user_unsafe(username: str) -&gt; None:
+    # f-string with runtime variable `username` produces `str`, NOT `LiteralString`!
+    bad_sql = f"SELECT id FROM users WHERE username = '{username}'"
+    # execute_query(bad_sql, ())  # Type checker ERROR: expected LiteralString, got str!
+</code></pre>
+<p>Combining <code>LiteralString</code> pieces (for example, <code>"SELECT * FROM " + table</code> where <code>table</code> is also <code>LiteralString</code>) still produces a <code>LiteralString</code>. The moment any runtime <code>str</code> touches it, it degrades to <code>str</code> and is blocked.</p>
+<hr>
+<h3 id="37-recursive-types-pep-695"><a class="header" href="#37-recursive-types-pep-695">3.7 Recursive Types (PEP 695)</a></h3>
+<p><strong>Everyday Analogy: Russian Nesting Dolls</strong>
+A Russian nesting doll either contains a tiny solid doll at the center, or it contains <em>another nesting doll</em> of the exact same kind.</p>
+<p>In Python, JSON values, file system trees, and expression ASTs are <strong>recursive</strong>: a <code>Json</code> value can be a <code>dict[str, Json]</code> or <code>list[Json]</code>. Before Python 3.12, defining recursive types required quoted forward references (<code>"JsonValue"</code>) that often confused tools. With <strong>PEP 695 <code>type</code> statements</strong>, recursive types are evaluated lazily and work out of the box:</p>
+<pre><code class="language-python">type JsonPrimitive = None | bool | int | float | str
+type JsonValue = JsonPrimitive | list[JsonValue] | dict[str, JsonValue]
+
+
+def count_strings(node: JsonValue) -&gt; int:
+    match node:
+        case str():
+            return 1
+        case list():
+            return sum(count_strings(item) for item in node)
+        case dict():
+            return sum(count_strings(val) for val in node.values())
+        case _:
+            return 0
+
+
+payload: JsonValue = {
+    "user": "alice",
+    "roles": ["admin", "editor"],
+    "meta": {"active": True, "score": 99},
+}
+print(count_strings(payload))  # 3
+</code></pre>
+<p>You can also make recursive types <strong>generic</strong>:</p>
+<pre><code class="language-python">type Tree[T] = T | tuple[Tree[T], Tree[T]]
+
+sample_tree: Tree[int] = (1, (2, 3))
+</code></pre>
+<hr>
+<h3 id="38-typing-__getattr__-and-dynamic-attributes"><a class="header" href="#38-typing-__getattr__-and-dynamic-attributes">3.8 Typing <code>__getattr__</code> and Dynamic Attributes</a></h3>
+<p><strong>Everyday Analogy: A Hotel Concierge</strong>
+Normally, a class has a fixed directory of rooms (attributes). Defining <code>__getattr__</code> is like putting a concierge at the front desk: <em>“If someone asks for something not in the directory, hand it to <code>__getattr__</code>.”</em></p>
+<p>From a type checker’s perspective:</p>
+<ul>
+<li>If a class defines <code>def __getattr__(self, name: str) -&gt; Any:</code>, the type checker assumes <strong>any</strong> unknown attribute access on that object is valid and returns <code>Any</code>.</li>
+<li><strong>The danger:</strong> Typos like <code>config.databse_url</code> will <strong>silently pass</strong> type checking!</li>
+</ul>
+<pre><code class="language-python">from typing import Any
+
+
+class DynamicBag:
+    def __init__(self, data: dict[str, Any]) -&gt; None:
+        self._data = data
+
+    def __getattr__(self, name: str) -&gt; Any:
+        try:
+            return self._data[name]
+        except KeyError as exc:
+            raise AttributeError(name) from exc
+
+
+bag = DynamicBag({"timeout": 30})
+t = bag.timeout
+# typo = bag.timeuot  # No type error! Returns Any, crashes at runtime!
+</code></pre>
+<p><strong>Best practice:</strong> Avoid <code>__getattr__</code> on classes where you want strict autocomplete and typo detection. If you are building a lazy-loading module (PEP 562 module-level <code>__getattr__</code>), annotate it explicitly and pair it with <code>if TYPE_CHECKING:</code> imports so static checkers still see the real symbols.</p>
+<hr>
+<h3 id="39-stub-generation-stubgen"><a class="header" href="#39-stub-generation-stubgen">3.9 Stub Generation (<code>stubgen</code>)</a></h3>
+<p><strong>Everyday Analogy: Tracing a Blueprint</strong>
+Suppose you have a large legacy Python package—or a compiled C extension (<code>.so</code> / <code>.pyd</code>)—with zero type hints. Instead of writing <code>.pyi</code> stub files from scratch by hand, <strong><code>stubgen</code></strong> (bundled with <code>mypy</code>) scans the code and traces out an empty blueprint (<code>.pyi</code> file) with all class and function signatures.</p>
+<pre><code class="language-bash"># Generate .pyi stubs for a package into ./stubs/
+stubgen my_legacy_pkg/ -o stubs/
+
+# Generate stubs for a single module
+stubgen legacy_utils.py -o stubs/
+</code></pre>
+<p><code>stubgen</code> infers obvious defaults (like <code>x: int = 0</code> or <code>-&gt; None</code>), and puts <code>Incomplete</code> (or <code>Any</code>) wherever types are unknown. You then edit the generated <code>.pyi</code> files to fill in accurate types—without touching the original <code>.py</code> source!</p>
+<hr>
+<h3 id="310-typing_extensions"><a class="header" href="#310-typing_extensions">3.10 <code>typing_extensions</code></a></h3>
+<p><strong>Everyday Analogy: A Backport Adapter Kit</strong>
+Imagine you want to use a brand-new Python 3.13 feature like <code>ReadOnly</code> (PEP 705) or <code>TypeIs</code> (PEP 742), but your company’s production servers still run Python 3.11 or 3.12.</p>
+<p>The <strong><code>typing_extensions</code></strong> package (maintained by the Python typing community) backports new typing features to older Python versions. Type checkers (<code>mypy</code>, <code>pyright</code>) understand <code>typing_extensions</code> natively!</p>
+<pre><code class="language-python">import sys
+
+if sys.version_info &gt;= (3, 13):
+    from typing import ReadOnly, TypeIs
+else:
+    from typing_extensions import ReadOnly, TypeIs
+</code></pre>
+<p>Or, if your project targets Python 3.10+ and already depends on <code>typing_extensions</code> (which Pydantic, FastAPI, and SQLAlchemy all install), you can import directly:</p>
+<pre><code class="language-python">from typing_extensions import LiteralString, NotRequired, ReadOnly, Required, Self
+</code></pre>
+<hr>
+<h3 id="311-gradual-migration-strategies-for-untyped-codebases"><a class="header" href="#311-gradual-migration-strategies-for-untyped-codebases">3.11 Gradual Migration Strategies for Untyped Codebases</a></h3>
+<p><strong>Everyday Analogy: Renovating a House Room-by-Room</strong>
+You do not demolish a lived-in house just to upgrade the wiring. You renovate one room at a time, starting with the kitchen and main hallway (the highest-traffic areas), while keeping the rest of the house livable.</p>
+<p>Python’s <strong>gradual typing</strong> is designed for exactly this. Here is the proven roadmap for migrating a large untyped codebase:</p>
+<pre><code class="language-mermaid">flowchart LR
+    A["1. Untyped Codebase"] --&gt; B["2. Basic Check &amp; Baseline"]
+    B --&gt; C["3. Type Public APIs &amp; Models"]
+    C --&gt; D["4. Per-Module Strict Overrides"]
+    D --&gt; E["5. Full Strict Mode"]
+</code></pre>
+<ol>
+<li><strong>Step 1 — Turn on the checker with a gentle baseline:</strong> Run <code>mypy</code> or <code>pyright</code> in CI in non-strict mode (<code>check_untyped_defs = true</code> catches bugs inside untyped functions without forcing annotations everywhere yet).</li>
+<li><strong>Step 2 — Type boundaries and shared models first:</strong> Annotate API schemas, database models, and core utility functions (<code>NewType</code>, <code>TypedDict</code>, <code>dataclass</code>). Every caller immediately benefits from autocomplete.</li>
+<li><strong>Step 3 — Lock down new code:</strong> Require type annotations on all <em>new</em> files, and use per-module overrides in <code>pyproject.toml</code> (<code>[[tool.mypy.overrides]]</code> with <code>disallow_untyped_defs = true</code>) for migrated modules.</li>
+<li><strong>Step 4 — Use targeted ignores, never bare <code># type: ignore</code>:</strong> Write <code># type: ignore[arg-type]</code> with a brief comment explaining why, so other real errors on the same line aren’t hidden.</li>
+<li><strong>Step 5 — Graduate to strict mode:</strong> Once 90%+ of modules are typed, flip <code>strict = true</code> globally and exempt only the remaining legacy corner.</li>
+</ol>
+<hr>
+<h3 id="312-typing-third-party-libraries-and-types--packages"><a class="header" href="#312-typing-third-party-libraries-and-types--packages">3.12 Typing Third-Party Libraries and <code>types-*</code> Packages</a></h3>
+<p><strong>Everyday Analogy: Aftermarket Instruction Manuals</strong>
+Modern Python libraries (like <code>httpx</code>, <code>pydantic</code>, <code>fastapi</code>) ship with a <code>py.typed</code> marker file (PEP 561), meaning their types are built right in. Older libraries (like <code>requests</code>, <code>PyYAML</code>, <code>redis</code>, <code>python-dateutil</code>) were written before type hints existed.</p>
+<p>For those, the Python community maintains <strong>Typeshed</strong> stub packages named <strong><code>types-&lt;library&gt;</code></strong>:</p>
+<pre><code class="language-bash"># Install stub packages for untyped third-party libraries
+pip install types-requests types-PyYAML types-redis
+
+# Or let mypy detect and install missing official stubs automatically
+mypy --install-types
+</code></pre>
+<p>What if a niche library has <em>neither</em> <code>py.typed</code> <em>nor</em> a <code>types-*</code> package on PyPI?</p>
+<ol>
+<li>Create a local <code>stubs/</code> directory in your project.</li>
+<li>Add <code>stubs/&lt;library_name&gt;/__init__.pyi</code> with the functions/classes you actually call.</li>
+<li>Point <code>mypy</code> (<code>mypy_path = "stubs"</code>) or <code>pyright</code> (<code>stubPath = "stubs"</code>) to it in <code>pyproject.toml</code>.</li>
+</ol>
+<hr>
+<h3 id="313-type-checker-plugin-awareness"><a class="header" href="#313-type-checker-plugin-awareness">3.13 Type Checker Plugin Awareness</a></h3>
+<p>Sometimes a framework uses dynamic Python magic (metaclasses, descriptors, runtime code generation) that standard PEP type hints alone cannot fully describe. That is where <strong>type checker plugins</strong> come in:</p>
+<ul>
+<li><strong>Pydantic <code>mypy</code> plugin (<code>pydantic.mypy</code>):</strong> Understands <code>BaseModel</code> field defaults, <code>Field(alias=...)</code>, <code>frozen=True</code>, and <code>model_construct</code>, catching invalid field types in <code>__init__</code> calls.</li>
+<li><strong>Django stubs (<code>django-stubs</code> + <code>mypy_django_plugin</code>):</strong> Teaches <code>mypy</code> that <code>User.objects.filter(is_active=True)</code> returns a <code>QuerySet[User]</code>, and understands Django <code>ForeignKey</code> relations and <code>settings</code>.</li>
+<li><strong>SQLAlchemy (<code>sqlalchemy.ext.mypy.plugin</code>):</strong> Helpful for legacy SQLAlchemy 1.4; in SQLAlchemy 2.0, <code>Mapped[T]</code> and <code>dataclass_transform</code> work natively without a plugin!</li>
+</ul>
+<blockquote>
+<p><strong>Note:</strong> <code>pyright</code> / Pylance does <strong>not</strong> support custom third-party Python plugins by design (for speed and security). Instead, modern libraries use PEP 681 (<code>dataclass_transform</code>) and standard generics so they work across <em>all</em> type checkers.</p>
+</blockquote>
+<hr>
+<h3 id="314-limits-of-the-type-system"><a class="header" href="#314-limits-of-the-type-system">3.14 Limits of the Type System</a></h3>
+<p>Static type checking is a superpower, <strong>not</strong> a magic wand. Know what Python’s type system <strong>cannot</strong> verify statically:</p>
+<ol>
+<li><strong>Value constraints &amp; ranges:</strong> <code>age: int</code> cannot prove <code>0 &lt;= age &lt;= 150</code> or that <code>email: str</code> actually contains <code>@</code>. (That is why <strong>runtime validation</strong> with Pydantic in Chapter 7 is essential!)</li>
+<li><strong>Collection lengths &amp; invariants:</strong> <code>list[int]</code> cannot prove a list is non-empty or has exactly 3 elements (unless you use a fixed <code>tuple[int, int, int]</code>).</li>
+<li><strong>Dynamic metaprogramming:</strong> <code>eval()</code>, <code>exec()</code>, <code>setattr(obj, dynamic_key, val)</code>, and <code>globals()[name]</code> bypass static analysis.</li>
+<li><strong>Untrusted external data:</strong> JSON from an HTTP request or <code>.env</code> file has type <code>Any</code> at runtime; type hints alone do <strong>zero</strong> runtime checking.</li>
+</ol>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>A helpful mental model is separating <strong>compile-time / static analysis</strong> from <strong>runtime execution</strong>:</p>
+<ul>
+<li><strong><code>TypedDict</code></strong>: At runtime, <code>class User(TypedDict): ...</code> creates a helper function/metaclass that just builds a normal <code>dict</code> when called (<code>User(id=1, username="a")</code> -&gt; <code>{"id": 1, "username": "a"}</code>). <code>Required</code>, <code>NotRequired</code>, and <code>ReadOnly</code> are stripped away at runtime—they exist purely as metadata in <code>__annotations__</code> for <code>mypy</code> and <code>pyright</code> (and runtime validators like Pydantic’s <code>TypeAdapter</code>).</li>
+<li><strong><code>NewType</code></strong>: <code>NewType("UserId", int)</code> is literally an identity function <code>def new_type(x): return x</code> at runtime. Zero allocation, zero performance cost.</li>
+<li><strong><code>LiteralString</code></strong>: Completely erased at runtime—at runtime a <code>LiteralString</code> is just an ordinary <code>str</code>. Its entire security guarantee happens during static analysis.</li>
+<li><strong>PEP 695 <code>type</code> aliases</strong>: <code>type JsonValue = ...</code> creates a <code>TypeAliasType</code> object whose value is evaluated lazily when inspected, which is why self-referential recursive types don’t raise <code>NameError</code> at import time.</li>
+</ul>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<p>Let’s combine <strong><code>TypedDict</code> (<code>ReadOnly</code>, <code>NotRequired</code>)</strong>, <strong><code>NewType</code> branded IDs</strong>, <strong><code>LiteralString</code></strong>, and <strong>PEP 695 recursive types</strong> into one realistic mini repository module:</p>
+<pre><code class="language-python">from typing import LiteralString, NewType, NotRequired, ReadOnly, TypedDict
+
+UserId = NewType("UserId", int)
+type JsonValue = None | bool | int | float | str | list[JsonValue] | dict[str, JsonValue]
+
+
+class UserRow(TypedDict):
+    id: ReadOnly[UserId]
+    username: str
+    bio: NotRequired[str]
+
+
+def parse_user_id(raw: int) -&gt; UserId:
+    if raw &lt;= 0:
+        raise ValueError("UserId must be positive")
+    return UserId(raw)
+
+
+def run_sql(query: LiteralString, params: tuple[object, ...]) -&gt; list[JsonValue]:
+    # Pretend this executes a parameterized DB query safely
+    print(f"SQL: {query} | params={params}")
+    return [{"id": 1, "username": "alice"}]
+
+
+def fetch_user_profile(user_id: UserId) -&gt; UserRow:
+    rows = run_sql(
+        "SELECT id, username, bio FROM users WHERE id = ?",
+        (user_id,),
+    )
+    # In real code, validate `rows[0]` with Pydantic before returning!
+    return {"id": user_id, "username": "alice"}
+
+
+uid = parse_user_id(7)
+profile = fetch_user_profile(uid)
+print(profile)
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Running <code>isinstance(data, MyTypedDict)</code> at runtime:</strong> <code>TypedDict</code> is not a real class for <code>isinstance</code> checks and raises <code>TypeError</code>. Use <code>isinstance(data, dict)</code> or validate with Pydantic.</li>
+<li><strong>Expecting <code>NewType</code> to validate values:</strong> <code>UserId(-5)</code> succeeds at runtime! Always wrap <code>NewType</code> creation in a validated smart constructor like <code>parse_user_id()</code>.</li>
+<li><strong>Treating <code>LiteralString</code> as runtime sanitization:</strong> <code>LiteralString</code> only works if you run <code>mypy</code> or <code>pyright</code> in CI. At runtime, Python does not block non-literal strings.</li>
+<li><strong>Adding <code>def __getattr__(self, name: str) -&gt; Any</code> everywhere:</strong> It destroys typo detection across every instance of that class.</li>
+<li><strong>Using bare <code># type: ignore</code>:</strong> Always include the error code (<code># type: ignore[attr-defined]</code>) so you don’t accidentally silence unrelated bugs on the same line.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<p>In production Python backends (FastAPI, Django, Flask, data pipelines):</p>
+<ul>
+<li><strong><code>TypedDict</code></strong> types internal config dicts, AWS Lambda <code>event</code> payloads, and partial update patches (<code>NotRequired</code> + <code>ReadOnly</code>).</li>
+<li><strong><code>NewType</code> branded IDs</strong> prevent passing <code>tenant_id</code> into a <code>user_id</code> parameter in multi-tenant SaaS apps.</li>
+<li><strong><code>LiteralString</code></strong> protects internal database wrappers and CLI runners from accidental f-string SQL/shell injection.</li>
+<li><strong>PEP 695 recursive types</strong> cleanly type JSON API responses, feature-flag rule trees, and nested menu structures.</li>
+<li><strong>Gradual migration + <code>types-*</code> stubs</strong> let teams adopt strict typing incrementally on 100k+ line legacy repositories without halting feature work.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Feature</th><th style="text-align: left">Purpose</th><th style="text-align: left">Runtime Cost</th><th style="text-align: left">Python / PEP</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>TypedDict</code> + <code>Required</code>/<code>NotRequired</code></td><td style="text-align: left">Dicts with known key types</td><td style="text-align: left">None (plain <code>dict</code>)</td><td style="text-align: left">3.11+ (PEP 655)</td></tr>
+<tr><td style="text-align: left"><code>ReadOnly[T]</code> in <code>TypedDict</code></td><td style="text-align: left">Prevent mutating a key</td><td style="text-align: left">None</td><td style="text-align: left">3.13+ (PEP 705)</td></tr>
+<tr><td style="text-align: left"><code>dataclass_transform</code></td><td style="text-align: left">Tell checkers a decorator acts like <code>@dataclass</code></td><td style="text-align: left">None (metadata)</td><td style="text-align: left">3.11+ (PEP 681)</td></tr>
+<tr><td style="text-align: left"><code>NewType("UserId", int)</code></td><td style="text-align: left">Distinct nominal ID type</td><td style="text-align: left">Zero (identity fn)</td><td style="text-align: left">3.5+</td></tr>
+<tr><td style="text-align: left"><code>LiteralString</code></td><td style="text-align: left">Block non-literal strings (anti-injection)</td><td style="text-align: left">None</td><td style="text-align: left">3.11+ (PEP 675)</td></tr>
+<tr><td style="text-align: left"><code>type Json = ... | list[Json]</code></td><td style="text-align: left">Clean recursive type aliases</td><td style="text-align: left">Lazy <code>TypeAliasType</code></td><td style="text-align: left">3.12+ (PEP 695)</td></tr>
+<tr><td style="text-align: left"><code>stubgen pkg/ -o stubs/</code></td><td style="text-align: left">Generate starter <code>.pyi</code> stubs</td><td style="text-align: left">Dev tool only</td><td style="text-align: left"><code>mypy</code> CLI</td></tr>
+<tr><td style="text-align: left"><code>typing_extensions</code></td><td style="text-align: left">Backport 3.13/3.14 typing features</td><td style="text-align: left">Tiny import</td><td style="text-align: left">PyPI package</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Branded <code>TypedDict</code> Order Payload:</strong> Define <code>OrderId = NewType("OrderId", int)</code> and a <code>TypedDict</code> <code>OrderPayload</code> where <code>id</code> is <code>ReadOnly[OrderId]</code>, <code>total_cents</code> is <code>int</code>, and <code>coupon_code</code> is <code>NotRequired[str]</code>. Verify with <code>mypy</code> or <code>pyright</code> that mutating <code>payload["id"]</code> fails type checking.</li>
+<li><strong>Safe Query Helper:</strong> Write a function <code>delete_by_id(table: LiteralString, row_id: int) -&gt; None</code> that builds <code>"DELETE FROM " + table + " WHERE id = ?"</code> and check that passing a user-supplied <code>str</code> variable as <code>table</code> is rejected by your type checker.</li>
+<li><strong>Recursive JSON Formatter:</strong> Using <code>type JsonValue = ...</code>, write a recursive function <code>pretty_keys(data: JsonValue) -&gt; list[str]</code> that collects all dictionary keys at any nesting depth.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 6, make sure you can answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I use <code>TypedDict</code> with <code>Required</code>, <code>NotRequired</code>, and <code>ReadOnly</code> (PEP 705)?</li>
+<li><input disabled="" type="checkbox"> Do I know what <code>@dataclass_transform</code> (PEP 681) tells a static type checker?</li>
+<li><input disabled="" type="checkbox"> Can I prevent ID mix-ups using <code>NewType</code> and a smart constructor?</li>
+<li><input disabled="" type="checkbox"> Can I explain how <code>LiteralString</code> prevents SQL injection statically?</li>
+<li><input disabled="" type="checkbox"> Can I write a recursive type alias (such as <code>JsonValue</code>) with PEP 695 <code>type</code>?</li>
+<li><input disabled="" type="checkbox"> Do I know why <code>__getattr__ -&gt; Any</code> hides typos, how <code>stubgen</code>, <code>typing_extensions</code>, <code>types-*</code>, and type checker plugins work, and how to migrate an untyped codebase gradually?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch06-classes-dataclasses-and-typed-oop.html">Chapter 6: Classes, Dataclasses and Typed OOP →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-05-type-hints-runtime-validation/ch04-generics.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-05-type-hints-runtime-validation/ch06-classes-dataclasses-and-typed-oop.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-05-type-hints-runtime-validation/ch04-generics.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-05-type-hints-runtime-validation/ch06-classes-dataclasses-and-typed-oop.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

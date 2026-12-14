@@ -1,0 +1,786 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 9: Date, Time, Internationalisation and Utilities - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-9-date-time-internationalisation-and-utilities"><a class="header" href="#chapter-9-date-time-internationalisation-and-utilities">Chapter 9: Date, Time, Internationalisation and Utilities</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch08-regular-expressions.html">← Chapter 8: Regular Expressions</a> | <a href="./README.html">Phase 3 Home</a> | <a href="./capstone-project.html">Phase 3 Capstone →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>In real-world backend engineering, bugs rarely come from forgetting how a <code>for</code> loop works—they come from <strong>timezones</strong>, <strong>money rounding</strong>, <strong>predictable random tokens</strong>, and <strong>shell-injection vulnerabilities</strong>.</p>
+<p>Consider these classic production disasters:</p>
+<ul>
+<li>A scheduled email fires an hour early or an hour late during a Daylight Saving Time (DST) switch, or crashes because <code>2:30 AM</code> did not exist on “spring forward” day.</li>
+<li>A billing service uses <code>float</code> for dollars and cents, and <code>0.1 + 0.2 == 0.30000000000000004</code> causes an accounting audit to fail by a penny.</li>
+<li>A password-reset link uses <code>random.randint()</code> instead of <code>secrets</code>, letting an attacker predict the next token.</li>
+<li>A database slows to a crawl because random UUIDv4 primary keys scatter B-tree index inserts across disk pages instead of appending in time order.</li>
+</ul>
+<p>This chapter equips you with Python’s standard-library toolkit (and key third-party awareness) for handling <strong>dates and times</strong>, <strong>internationalisation (i18n)</strong>, <strong>exact decimal arithmetic</strong>, <strong>identifiers and cryptography</strong>, and <strong>safe text/shell utilities</strong>.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong>Basic Python types and OOP</strong> (Phase 1 &amp; Phase 2) — classes, methods, immutability, and exceptions.</li>
+<li><strong>Modules and imports</strong> (<a href="./ch04-modules-packages-and-import-system.html">Chapter 4</a>) — importing from the standard library and third-party packages.</li>
+<li><strong>File I/O and strings</strong> (Phase 1, Chapters 6 &amp; 13) — f-strings, bytes vs <code>str</code>, and reading files.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-datetime-date-time-datetime-timedelta"><a class="header" href="#31-datetime-date-time-datetime-timedelta">3.1 <code>datetime</code>: <code>date</code>, <code>time</code>, <code>datetime</code>, <code>timedelta</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Think of a <strong>wall calendar</strong> (<code>date</code>), a <strong>stopwatch/clock face</strong> (<code>time</code>), a <strong>calendar page with a clock drawn on it</strong> (<code>datetime</code>), and a <strong>duration coupon</strong> like “valid for 7 days” (<code>timedelta</code>). You can add a duration coupon to a calendar date to get a new date, or subtract two dates to find out how many days lie between them.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong> The <code>datetime</code> module provides four core immutable value classes:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Class</th><th style="text-align: left">What It Represents</th><th style="text-align: left">Key Attributes</th><th style="text-align: left">Example</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>datetime.date</code></td><td style="text-align: left">A calendar date (year, month, day)</td><td style="text-align: left"><code>.year</code>, <code>.month</code>, <code>.day</code></td><td style="text-align: left"><code>date(2026, 12, 11)</code></td></tr>
+<tr><td style="text-align: left"><code>datetime.time</code></td><td style="text-align: left">A time of day (no date)</td><td style="text-align: left"><code>.hour</code>, <code>.minute</code>, <code>.second</code>, <code>.microsecond</code></td><td style="text-align: left"><code>time(14, 30, 0)</code></td></tr>
+<tr><td style="text-align: left"><code>datetime.datetime</code></td><td style="text-align: left">Combined date and time</td><td style="text-align: left">All of the above + <code>.tzinfo</code></td><td style="text-align: left"><code>datetime(2026, 12, 11, 14, 30)</code></td></tr>
+<tr><td style="text-align: left"><code>datetime.timedelta</code></td><td style="text-align: left">A duration / difference between two points</td><td style="text-align: left"><code>.days</code>, <code>.seconds</code>, <code>.microseconds</code></td><td style="text-align: left"><code>timedelta(days=7, hours=2)</code></td></tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-python">from datetime import date, time, datetime, timedelta
+
+today = date.today()
+meeting_time = time(14, 30)
+meeting = datetime.combine(today, meeting_time)
+
+in_two_weeks = meeting + timedelta(weeks=2)
+diff = in_two_weeks - meeting
+print(diff.days)             # 14
+print(diff.total_seconds())  # 1209600.0
+</code></pre>
+<blockquote>
+<p><strong>Note:</strong> <code>timedelta</code> supports addition (<code>+</code>), subtraction (<code>-</code>), multiplication/division by numbers, and <code>.total_seconds()</code>. You cannot add two <code>datetime</code> objects together (adding Tuesday to Friday makes no sense!), only subtract them to get a <code>timedelta</code>.</p>
+</blockquote>
+<hr>
+<h3 id="32-naive-vs-aware-datetimes"><a class="header" href="#32-naive-vs-aware-datetimes">3.2 Naive vs Aware Datetimes</a></h3>
+<p><strong>Everyday Analogy:</strong> A <strong>naive datetime</strong> is a sticky note that says <code>"Meet at 3:00 PM"</code>—without saying <em>which city</em>! Is that 3:00 PM in Tokyo, London, or New York? Nobody knows without guessing. An <strong>aware datetime</strong> is a sticky note with a <strong>timezone sticker</strong> attached: <code>"Meet at 3:00 PM (America/New_York)"</code>. It pinpoints an exact, unambiguous moment in human history.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong></p>
+<ul>
+<li>A <strong>naive</strong> <code>datetime</code> (or <code>time</code>) has <code>dt.tzinfo is None</code>. Python does not know its offset from UTC.</li>
+<li>An <strong>aware</strong> <code>datetime</code> has <code>dt.tzinfo is not None</code> and <code>dt.tzinfo.utcoffset(dt) is not None</code>.</li>
+<li>Python raises <code>TypeError: can't compare offset-naive and offset-aware datetimes</code> if you try to compare or subtract a naive <code>datetime</code> and an aware <code>datetime</code>.</li>
+</ul>
+<pre><code class="language-python">from datetime import datetime, UTC
+
+naive = datetime(2026, 12, 11, 15, 0)
+aware = datetime(2026, 12, 11, 15, 0, tzinfo=UTC)
+
+print(naive.tzinfo)  # None (naive)
+print(aware.tzinfo)  # datetime.timezone.utc (aware)
+
+# aware - naive  -&gt; TypeError!
+</code></pre>
+<hr>
+<h3 id="33-utc-vs-local-time"><a class="header" href="#33-utc-vs-local-time">3.3 UTC vs Local Time</a></h3>
+<p><strong>Everyday Analogy:</strong> <strong>UTC (Coordinated Universal Time)</strong> is like a <strong>universal airport clock</strong> that every air-traffic controller on Earth agrees on, regardless of which country they live in. Local time is the wristwatch a passenger wears when they land. Pilots and backend servers always speak in <strong>UTC</strong> so schedules never collide; passengers only convert to local time when looking at the arrivals board.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong></p>
+<ul>
+<li><strong>Always store and compute timestamps in UTC</strong> as aware datetimes. Convert to a user’s local timezone only at the display boundary (UI, email, PDF report).</li>
+<li>In modern Python (3.11+), use <code>datetime.now(UTC)</code> (importing <code>UTC</code> from <code>datetime</code>, or <code>datetime.timezone.utc</code>).</li>
+<li><strong>Avoid <code>datetime.utcnow()</code> and <code>datetime.utcfromtimestamp()</code>!</strong> Both return <strong>naive</strong> datetimes (no timezone sticker!) and are <strong>deprecated</strong> starting in Python 3.12 (slated for removal in a future Python release).</li>
+</ul>
+<pre><code class="language-python">from datetime import datetime, UTC
+
+# Modern, recommended (aware UTC datetime)
+now_utc = datetime.now(UTC)
+print(now_utc)        # 2026-12-11 08:45:00+00:00
+print(now_utc.tzinfo) # UTC
+
+# Deprecated! Returns a NAIVE datetime — do not use in new code
+# bad = datetime.utcnow()
+</code></pre>
+<hr>
+<h3 id="34-zoneinfo-and-the-iana-time-zone-database"><a class="header" href="#34-zoneinfo-and-the-iana-time-zone-database">3.4 <code>zoneinfo</code> and the IANA Time Zone Database</a></h3>
+<p><strong>Everyday Analogy:</strong> Fixed offsets like <code>+05:30</code> or <code>-05:00</code> are just numbers, but cities change their rules—some observe Daylight Saving Time, and governments occasionally move clocks permanently. The <strong>IANA Time Zone Database</strong> (often called the Olson database) is the world’s official rulebook mapping <code>"Area/Location"</code> names (like <code>"America/New_York"</code>, <code>"Asia/Kolkata"</code>, <code>"Europe/London"</code>) to every historical and future clock change. Python’s <code>zoneinfo</code> module reads that rulebook directly.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong> Added in Python 3.9, <code>zoneinfo.ZoneInfo</code> wraps the system’s IANA time zone database (falling back to the <code>tzdata</code> PyPI package on systems without a system database, such as Windows or minimal Docker images).</p>
+<pre><code class="language-python">from datetime import datetime, UTC
+from zoneinfo import ZoneInfo
+
+utc_now = datetime.now(UTC)
+
+ny_tz = ZoneInfo("America/New_York")
+tokyo_tz = ZoneInfo("Asia/Tokyo")
+kolkata_tz = ZoneInfo("Asia/Kolkata")
+
+print("UTC:    ", utc_now)
+print("New York:", utc_now.astimezone(ny_tz))
+print("Tokyo:  ", utc_now.astimezone(tokyo_tz))
+print("Kolkata:", utc_now.astimezone(kolkata_tz))
+</code></pre>
+<blockquote>
+<p><strong>Tip:</strong> If your app runs on Windows or inside a minimal <code>python:3.13-slim</code> / <code>alpine</code> container, add <code>tzdata</code> to your <code>pyproject.toml</code> dependencies so <code>ZoneInfo("America/New_York")</code> never raises <code>ZoneInfoNotFoundError</code>.</p>
+</blockquote>
+<hr>
+<h3 id="35-iso-8601-and-fromisoformat"><a class="header" href="#35-iso-8601-and-fromisoformat">3.5 ISO 8601 and <code>fromisoformat</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Different countries write dates differently—<code>11/12/2026</code> means November 12 in the US and December 11 in Europe! <strong>ISO 8601</strong> is the international truce: biggest unit to smallest (<code>YYYY-MM-DDTHH:MM:SS+00:00</code>), so strings sort chronologically and never confuse humans or APIs.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong></p>
+<ul>
+<li><code>.isoformat()</code> serializes a <code>date</code>, <code>time</code>, or <code>datetime</code> into an ISO 8601 string.</li>
+<li><code>.fromisoformat(s)</code> parses ISO 8601 strings back into objects. Since <strong>Python 3.11+</strong>, <code>fromisoformat()</code> supports virtually the full ISO 8601 specification, including the <code>'Z'</code> suffix for UTC (which older Python versions rejected).</li>
+</ul>
+<pre><code class="language-python">from datetime import datetime, UTC
+
+dt = datetime(2026, 12, 11, 8, 45, 0, tzinfo=UTC)
+iso_str = dt.isoformat()
+print(iso_str)  # '2026-12-11T08:45:00+00:00'
+
+# Parse from an API payload using 'Z' (Zulu / UTC)
+parsed = datetime.fromisoformat("2026-12-11T08:45:00Z")
+print(parsed, parsed.tzinfo)  # 2026-12-11 08:45:00+00:00 UTC
+</code></pre>
+<hr>
+<h3 id="36-timetime-vs-timemonotonic-vs-timeperf_counter"><a class="header" href="#36-timetime-vs-timemonotonic-vs-timeperf_counter">3.6 <code>time.time</code> vs <code>time.monotonic</code> vs <code>time.perf_counter</code></a></h3>
+<p><strong>Everyday Analogy:</strong></p>
+<ul>
+<li><code>time.time()</code> is a <strong>wall clock</strong>: it tells you the current calendar time, <em>but</em> if NTP (network time sync) or a user nudges the clock backward by 2 seconds, the wall clock can jump backward!</li>
+<li><code>time.monotonic()</code> is a <strong>sealed kitchen timer</strong> that only ever ticks forward—ideal for measuring timeouts and durations.</li>
+<li><code>time.perf_counter()</code> is a <strong>high-precision lab stopwatch</strong> (nanosecond resolution where available)—ideal for benchmarking how fast a function runs.</li>
+</ul>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong></p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Function</th><th style="text-align: left">What It Measures</th><th style="text-align: left">Can Jump Backward?</th><th style="text-align: left">Best Used For</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>time.time()</code></td><td style="text-align: left">Seconds since Unix epoch (<code>1970-01-01T00:00:00Z</code>)</td><td style="text-align: left"><strong>Yes</strong> (NTP / system clock adjustments)</td><td style="text-align: left">Timestamps, logging wall-clock time</td></tr>
+<tr><td style="text-align: left"><code>time.monotonic()</code></td><td style="text-align: left">Seconds from an arbitrary starting point</td><td style="text-align: left"><strong>No</strong> (strictly non-decreasing)</td><td style="text-align: left">Timeouts, rate limiters, retry backoff, elapsed durations</td></tr>
+<tr><td style="text-align: left"><code>time.perf_counter()</code></td><td style="text-align: left">Highest-resolution monotonic clock</td><td style="text-align: left"><strong>No</strong></td><td style="text-align: left">Micro-benchmarking, profiling code execution</td></tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-python">import time
+
+start = time.perf_counter()
+total = sum(range(100_000))
+elapsed = time.perf_counter() - start
+print(f"Computed {total} in {elapsed:.6f}s")
+
+# For a 5-second timeout loop, always use monotonic():
+deadline = time.monotonic() + 5.0
+</code></pre>
+<hr>
+<h3 id="37-strftime-and-strptime"><a class="header" href="#37-strftime-and-strptime">3.7 <code>strftime</code> and <code>strptime</code></a></h3>
+<p><strong>Everyday Analogy:</strong> <code>strftime</code> (<strong>str</strong>ing <strong>f</strong>ormat <strong>time</strong>) is a <strong>printer</strong> that stamps a <code>datetime</code> object onto paper in any human-readable layout you choose. <code>strptime</code> (<strong>str</strong>ing <strong>p</strong>arse <strong>time</strong>) is a <strong>scanner</strong> that reads a custom text string back into a <code>datetime</code> object using a template.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong></p>
+<ul>
+<li><code>dt.strftime(fmt)</code> formats a <code>date</code>/<code>time</code>/<code>datetime</code> into a <code>str</code> (you can also use format specifiers directly inside f-strings: <code>f"{dt:%Y-%m-%d}"</code>).</li>
+<li><code>datetime.strptime(text, fmt)</code> parses <code>text</code> according to <code>fmt</code>, raising <code>ValueError</code> if it doesn’t match.</li>
+</ul>
+<p>Common format codes: <code>%Y</code> (4-digit year), <code>%m</code> (month <code>01</code>-<code>12</code>), <code>%d</code> (day <code>01</code>-<code>31</code>), <code>%H</code> (24h hour), <code>%M</code> (minute), <code>%S</code> (second), <code>%z</code> (UTC offset like <code>+0000</code>), <code>%Z</code> (timezone name).</p>
+<pre><code class="language-python">from datetime import datetime, UTC
+
+now = datetime.now(UTC)
+formatted = now.strftime("%Y-%m-%d %H:%M %Z")
+# Equivalent f-string shortcut:
+formatted_f = f"{now:%Y-%m-%d %H:%M %Z}"
+
+parsed = datetime.strptime("2026-12-11 08:45", "%Y-%m-%d %H:%M")
+</code></pre>
+<blockquote>
+<p><strong>Rule of thumb:</strong> Use <strong>ISO 8601</strong> (<code>isoformat()</code> / <code>fromisoformat()</code>) for machine-to-machine APIs and databases; save <code>strftime</code>/<code>strptime</code> for human-facing displays or legacy file formats.</p>
+</blockquote>
+<hr>
+<h3 id="38-daylight-saving-time-dst-pitfalls"><a class="header" href="#38-daylight-saving-time-dst-pitfalls">3.8 Daylight Saving Time (DST) Pitfalls</a></h3>
+<p><strong>Everyday Analogy:</strong> Twice a year in DST regions, the local clock plays tricks:</p>
+<ol>
+<li><strong>Spring Forward (Nonexistent Time):</strong> At 1:59 AM, the clock jumps straight to 3:00 AM. <code>2:30 AM</code> <strong>never happened</strong>!</li>
+<li><strong>Fall Back (Ambiguous Time):</strong> At 1:59 AM, the clock jumps back to 1:00 AM. <code>1:30 AM</code> happens <strong>twice</strong>!</li>
+</ol>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong></p>
+<ul>
+<li>Python uses the <code>fold</code> attribute (<code>0</code> = first occurrence before fallback, <code>1</code> = second occurrence after fallback) to disambiguate repeated local times.</li>
+<li><strong>Arithmetic trap:</strong> In Python’s <code>datetime</code>, <code>dt + timedelta(hours=24)</code> adds 24 hours to the wall-clock fields (ignoring DST jumps) and keeps the same <code>tzinfo</code>. On a 23-hour spring-forward day or 25-hour fall-back day, arithmetic on local <code>ZoneInfo</code> datetimes can silently produce the wrong physical elapsed time or land on a nonexistent time—so convert to UTC (<code>dt.astimezone(UTC)</code>) before doing elapsed-time math.</li>
+<li><strong>The Golden Rule:</strong> Convert to <strong>UTC</strong> first, do all <code>timedelta</code> arithmetic in UTC, and convert back to <code>ZoneInfo</code> only at the end.</li>
+</ul>
+<pre><code class="language-python">from datetime import datetime, timedelta, UTC
+from zoneinfo import ZoneInfo
+
+ny = ZoneInfo("America/New_York")
+
+# Fall back: 2026-11-01 01:30 happens twice in New York
+first = datetime(2026, 11, 1, 1, 30, tzinfo=ny, fold=0)
+second = datetime(2026, 11, 1, 1, 30, tzinfo=ny, fold=1)
+
+print(first.astimezone(UTC))   # 2026-11-01 05:30:00+00:00 (EDT)
+print(second.astimezone(UTC))  # 2026-11-01 06:30:00+00:00 (EST)
+
+# Safe arithmetic: convert to UTC, add 2 hours, convert back
+two_hours_later = (first.astimezone(UTC) + timedelta(hours=2)).astimezone(ny)
+print(two_hours_later)         # 2026-11-01 02:30:00-05:00
+</code></pre>
+<hr>
+<h3 id="39-dateutil-arrow-and-pendulum-awareness"><a class="header" href="#39-dateutil-arrow-and-pendulum-awareness">3.9 <code>dateutil</code>, <code>arrow</code>, and <code>pendulum</code> Awareness</a></h3>
+<p><strong>Everyday Analogy:</strong> The standard library <code>datetime</code> + <code>zoneinfo</code> is a reliable <strong>manual-transmission car</strong>—it gets you anywhere safely. Third-party libraries are <strong>automatic cars with GPS</strong>:</p>
+<ul>
+<li><code>python-dateutil</code>: Great for <strong>fuzzy human date parsing</strong> (<code>"Next Friday"</code>, <code>"Dec 11, 2026"</code>) and <strong>calendar-aware recurrences</strong> (<code>relativedelta(months=1)</code> handles Feb 28/29 properly, unlike <code>timedelta</code>).</li>
+<li><code>arrow</code>: A friendly wrapper offering fluent chaining (<code>arrow.utcnow().shift(days=3).humanize()</code> → <code>"in 3 days"</code>).</li>
+<li><code>pendulum</code>: A drop-in <code>datetime</code> subclass that enforces timezone awareness by default, provides <code>in_timezone()</code>, <code>diff_for_humans()</code>, and smooth calendar arithmetic.</li>
+</ul>
+<blockquote>
+<p><strong>When to use what:</strong> For modern Python 3.13/3.14 backends, <code>datetime</code> + <code>zoneinfo</code> covers 90% of needs with zero dependencies. Reach for <code>python-dateutil</code> (<code>relativedelta</code>, <code>rrule</code>) for recurring billing/calendar rules, or <code>pendulum</code> when you want ergonomic humanization and strict timezone-aware APIs.</p>
+</blockquote>
+<hr>
+<h3 id="310-locale-gettext-and-babel-awareness"><a class="header" href="#310-locale-gettext-and-babel-awareness">3.10 <code>locale</code>, <code>gettext</code>, and <code>Babel</code> Awareness</a></h3>
+<p><strong>Everyday Analogy:</strong> Building an app for one country is like printing a menu only in English with <code>$</code> prices. <strong>Internationalisation (i18n)</strong> is designing your kitchen so the menu can be swapped into French, Japanese, or Hindi (<code>l10n</code>, localization) without rewriting the recipes.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong></p>
+<ul>
+<li><code>locale</code> (stdlib): Formats numbers, dates, and currency according to the <em>process-wide</em> OS locale (<code>locale.setlocale()</code>). <strong>Warning:</strong> Because <code>locale.setlocale()</code> mutates global process state, it is <strong>not thread-safe or async-safe</strong> for multi-tenant web servers where User A wants <code>en_US</code> and User B wants <code>de_DE</code> simultaneously!</li>
+<li><code>gettext</code> (stdlib): The standard GNU translation system (<code>_("Hello")</code> / <code>.po</code> and <code>.mo</code> files) for translating UI strings and handling pluralization (<code>ngettext</code>).</li>
+<li><code>Babel</code> (third-party, <code>pip install Babel</code>): The production standard for Python web backends. It formats dates, numbers, and currencies <strong>per request</strong> without touching global <code>locale</code> state, and integrates with <code>gettext</code> catalogs.</li>
+</ul>
+<pre><code class="language-python">import gettext
+
+# Minimal gettext setup (falls back to original string if no .mo file found)
+t = gettext.translation("messages", localedir="locales", languages=["es"], fallback=True)
+_ = t.gettext
+print(_("Welcome back!"))
+</code></pre>
+<hr>
+<h3 id="311-decimal-for-money"><a class="header" href="#311-decimal-for-money">3.11 <code>decimal</code> for Money</a></h3>
+<p><strong>Everyday Analogy:</strong> Binary floating-point numbers (<code>float</code>) are like trying to write <code>1/3</code> (<code>0.3333...</code>) on paper—you always have to round off somewhere. In base-2 (binary), <code>0.1</code> (<code>1/10</code>) is a repeating fraction! Using <code>float</code> for money is like paying cashiers with approximations. <code>decimal.Decimal</code> does <strong>exact base-10 arithmetic</strong>, just like a human accountant with a ledger.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong></p>
+<ul>
+<li>Always construct <code>Decimal</code> from a <strong>string</strong> or <strong>integer</strong> (<code>Decimal("19.99")</code>), <strong>never</strong> from a <code>float</code> (<code>Decimal(0.1)</code> captures the already-inaccurate binary float!).</li>
+<li>Use <code>.quantize(Decimal("0.01"), rounding=ROUND_HALF_EVEN)</code> (banker’s rounding, the default) or <code>ROUND_HALF_UP</code> to round to cents cleanly.</li>
+</ul>
+<pre><code class="language-python">from decimal import Decimal, ROUND_HALF_UP
+
+# Why float fails for money:
+print(0.1 + 0.2)  # 0.30000000000000004
+
+# Exact base-10 arithmetic:
+price = Decimal("19.99")
+tax_rate = Decimal("0.0825")
+tax = (price * tax_rate).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+total = price + tax
+print(f"Tax: ${tax}, Total: ${total}")  # Tax: $1.65, Total: $21.64
+</code></pre>
+<hr>
+<h3 id="312-uuid-including-time-ordered-uuids--uuidv7-in-python-314"><a class="header" href="#312-uuid-including-time-ordered-uuids--uuidv7-in-python-314">3.12 <code>uuid</code> (Including Time-Ordered UUIDs — UUIDv7 in Python 3.14!)</a></h3>
+<p><strong>Everyday Analogy:</strong> A <strong>UUID (Universally Unique Identifier)</strong> is a 128-bit ID badge so astronomically large that two servers can generate IDs independently without ever colliding.</p>
+<ul>
+<li><strong>UUIDv4</strong> is completely random—like throwing darts blindfolded at a filing cabinet. Great for unpredictability, but terrible for database <strong>B-tree indexes</strong> (the sorted tree structure databases use to look up rows quickly on disk) because every new row lands in a random spot.</li>
+<li><strong>UUIDv7</strong> (RFC 9562, built into <strong>Python 3.14</strong> as <code>uuid.uuid7()</code>) puts a <strong>millisecond timestamp at the front</strong> and random bits at the back—like filing folders by today’s date first, then adding a random tag. You get global uniqueness <strong>and</strong> sequential, cache-friendly database inserts!</li>
+</ul>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong></p>
+<ul>
+<li><code>uuid.uuid4()</code>: Cryptographically random 122-bit ID.</li>
+<li><code>uuid.uuid5(namespace, name)</code>: Deterministic SHA-1 hash of a namespace + name (same input → same UUID).</li>
+<li><code>uuid.uuid7()</code> (<strong>new in Python 3.14</strong>, RFC 9562): 48-bit Unix epoch millisecond timestamp + version/variant bits + random bits. Monotonically sortable! (On Python 3.13 or earlier, use the <code>uuid6</code> PyPI package or <code>uuid4()</code>.)</li>
+</ul>
+<pre><code class="language-python">import uuid
+
+# Random UUID (v4) - good for opaque external IDs
+id_v4 = uuid.uuid4()
+print("v4:", id_v4)
+
+# Deterministic UUID (v5) - good for idempotency keys
+id_v5 = uuid.uuid5(uuid.NAMESPACE_DNS, "example.com")
+print("v5:", id_v5)
+
+# Time-ordered UUID (v7) in Python 3.14+
+if hasattr(uuid, "uuid7"):
+    id_v7 = uuid.uuid7()
+    print("v7:", id_v7)
+</code></pre>
+<hr>
+<h3 id="313-secrets-vs-random"><a class="header" href="#313-secrets-vs-random">3.13 <code>secrets</code> vs <code>random</code></a></h3>
+<p><strong>Everyday Analogy:</strong> <code>random</code> is a <strong>board-game spinner</strong>—great for shuffling a deck of cards or picking a game enemy, because it’s fast and you can even replay the same game with <code>random.seed(42)</code>. <code>secrets</code> is a <strong>casino vault</strong>: it asks the operating system’s hardware/kernel entropy pool for numbers that no attacker can ever predict, even if they see thousands of past outputs.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong></p>
+<ul>
+<li><code>random</code> uses the <strong>Mersenne Twister</strong> PRNG (<em>Pseudo-Random Number Generator</em>). It is <strong>not cryptographically secure</strong>—an attacker observing ~624 outputs can reconstruct its internal state and predict future outputs.</li>
+<li><code>secrets</code> uses the OS CSPRNG (<em>Cryptographically Secure PRNG</em>, via <code>os.urandom()</code>). Always use <code>secrets</code> for <strong>API keys, session tokens, password-reset tokens, CSRF tokens, and OTPs</strong>.</li>
+<li>Use <code>secrets.compare_digest(a, b)</code> instead of <code>a == b</code> when comparing secret tokens to prevent <strong>timing attacks</strong> (where <code>==</code> returns faster on an early mismatch).</li>
+</ul>
+<pre><code class="language-python">import secrets
+
+api_key = secrets.token_urlsafe(32)   # 32 random bytes, URL-safe base64
+hex_token = secrets.token_hex(16)     # 32 hex characters
+otp = f"{secrets.randbelow(1_000_000):06d}"  # 6-digit code, zero-padded
+
+# Constant-time comparison
+is_valid = secrets.compare_digest(api_key, api_key)  # True
+</code></pre>
+<hr>
+<h3 id="314-hashlib"><a class="header" href="#314-hashlib">3.14 <code>hashlib</code></a></h3>
+<p><strong>Everyday Analogy:</strong> A cryptographic hash function is a <strong>one-way blender</strong> (or digital fingerprint): you can drop a 10 GB movie into it and get a fixed 64-character fingerprint (<code>SHA-256</code>). Change a single pixel in the movie, and the fingerprint changes completely—but you can never reconstruct the movie from the fingerprint.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong></p>
+<ul>
+<li><code>hashlib.sha256(data_bytes).hexdigest()</code> computes a SHA-256 digest (requires <code>bytes</code>, not <code>str</code>).</li>
+<li><code>hashlib.file_digest(file_obj, "sha256")</code> (<strong>added in Python 3.11</strong>) streams a binary file in chunks without loading the whole file into RAM.</li>
+<li><strong>Important security note:</strong> Fast hashes like <code>sha256</code> or <code>blake2b</code> are for <strong>data integrity / checksums</strong>, <strong>not</strong> for storing user passwords! For passwords, use a slow, salted key-derivation function such as <code>hashlib.scrypt()</code> (or <code>argon2-cffi</code> / <code>bcrypt</code>).</li>
+</ul>
+<pre><code class="language-python">import hashlib
+
+digest = hashlib.sha256(b"hello world").hexdigest()
+print(digest)  # 'b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9'
+
+# Streaming a file safely in Python 3.11+
+# with open("archive.tar.gz", "rb") as f:
+#     file_hash = hashlib.file_digest(f, "sha256").hexdigest()
+</code></pre>
+<hr>
+<h3 id="315-textwrap-stringtemplate-shlex"><a class="header" href="#315-textwrap-stringtemplate-shlex">3.15 <code>textwrap</code>, <code>string.Template</code>, <code>shlex</code></a></h3>
+<p><strong>Everyday Analogy:</strong></p>
+<ul>
+<li><code>textwrap</code> is a <strong>typesetter</strong>: it trims accidental indentation from multi-line docstrings (<code>dedent</code>), wraps long paragraphs to 80 columns (<code>fill</code>), and truncates previews with <code>"..."</code> (<code>shorten</code>).</li>
+<li><code>string.Template</code> is a <strong>fill-in-the-blanks postcard</strong> (<code>Hello $name</code>) that is safe to let untrusted users edit—unlike <code>.format()</code> or <code>eval()</code>, it cannot access object attributes like <code>{user.__class__.__init__.__globals__}</code>.</li>
+<li><code>shlex</code> is a <strong>shell-command translator</strong>: <code>shlex.split()</code> parses quoted CLI strings the way Bash does, and <code>shlex.quote()</code> wraps untrusted strings safely so spaces or <code>; rm -rf /</code> cannot escape into shell commands.</li>
+</ul>
+<pre><code class="language-python">import shlex
+import string
+import textwrap
+
+# 1. textwrap
+raw = """
+    Line one
+    Line two
+"""
+print(textwrap.dedent(raw).strip())
+print(textwrap.shorten("Python backend engineering is fun", width=22, placeholder="..."))
+
+# 2. string.Template (safe for user-supplied templates)
+tmpl = string.Template("Hello, $user! Your balance is $$50.")
+print(tmpl.substitute(user="Asha"))
+
+# 3. shlex
+args = shlex.split('git commit -m "Initial commit"')
+print(args)  # ['git', 'commit', '-m', 'Initial commit']
+
+unsafe_filename = "report; rm -rf /"
+print(shlex.quote(unsafe_filename))  # "'report; rm -rf /'"
+</code></pre>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<h3 id="naive-vs-aware-datetime--utc-storage--local-display-flow"><a class="header" href="#naive-vs-aware-datetime--utc-storage--local-display-flow">Naive vs Aware Datetime &amp; UTC Storage → Local Display Flow</a></h3>
+<p>In production backends, your system should enforce a clean boundary: <strong>reject or attach timezone info at the edge, store and compute exclusively in UTC, and localize only at the presentation layer.</strong></p>
+<pre><code class="language-mermaid">flowchart LR
+    A["User Input or API Payload"] --&gt; B{"Has Timezone Info?"}
+    B -- "No (Naive Datetime)" --&gt; C["Attach User or System ZoneInfo"]
+    B -- "Yes (Aware Datetime)" --&gt; D["Convert via .astimezone(UTC)"]
+    C --&gt; D
+    D --&gt; E["UTC Aware Datetime (Database &amp; Business Logic)"]
+    E --&gt; F["Convert via .astimezone(ZoneInfo)"]
+    F --&gt; G["Local Display (UI, Email, Report)"]
+</code></pre>
+<h3 id="deep-dive-optional--skim-for-now-why-decimal-uuidv7-and-secrets-behave-differently"><a class="header" href="#deep-dive-optional--skim-for-now-why-decimal-uuidv7-and-secrets-behave-differently">Deep Dive (Optional / Skim for Now): Why <code>Decimal</code>, <code>UUIDv7</code>, and <code>secrets</code> Behave Differently</a></h3>
+<ul>
+<li><strong>How <code>Decimal</code> avoids binary rounding error:</strong> A <code>float</code> stores <code>sign × mantissa × 2^exponent</code> in 64 IEEE-754 bits. <code>1/10</code> is <code>0.0001100110011...₂</code> in base 2—infinite, so it truncates. <code>Decimal</code> stores <code>sign</code>, an integer coefficient of arbitrary precision, and a <strong>base-10 exponent</strong> (<code>10^-2</code>), so <code>Decimal("0.1") + Decimal("0.2")</code> is exact (<code>Decimal("0.3")</code>).</li>
+<li><strong>How <code>UUIDv7</code> stays sortable:</strong> The 128 bits are laid out as <code>[48-bit Unix ms timestamp][4-bit version=7][12-bit rand_a][2-bit variant][62-bit rand_b]</code>. Because the most-significant 48 bits increase over time, lexicographical sorting of UUIDv7 strings matches chronological order.</li>
+<li><strong>How <code>secrets</code> gets randomness:</strong> On Linux, <code>secrets</code> reads from <code>getrandom(2)</code> / <code>/dev/urandom</code>, which mixes hardware interrupts and CPU jitter into a kernel CSPRNG (ChaCha20-based in modern Linux kernels).</li>
+</ul>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-safe-event-scheduler-utc-storage--local-display-across-dst"><a class="header" href="#example-1-safe-event-scheduler-utc-storage--local-display-across-dst">Example 1: Safe Event Scheduler (UTC Storage + Local Display Across DST)</a></h3>
+<p>Let’s build a small helper that schedules an event in UTC and formats it for any attendee’s timezone without DST bugs:</p>
+<pre><code class="language-python">from datetime import datetime, timedelta, UTC
+from zoneinfo import ZoneInfo
+
+def schedule_reminder(
+    local_start_iso: str,
+    host_tz_name: str,
+    reminder_minutes_before: int,
+) -&gt; datetime:
+    """Parse a local ISO time, compute reminder in UTC, and return UTC datetime."""
+    host_tz = ZoneInfo(host_tz_name)
+    # 1. Parse and ensure timezone awareness
+    dt = datetime.fromisoformat(local_start_iso)
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=host_tz)
+
+    # 2. Convert to UTC BEFORE doing arithmetic
+    utc_start = dt.astimezone(UTC)
+    return utc_start - timedelta(minutes=reminder_minutes_before)
+
+reminder_utc = schedule_reminder("2026-11-01T01:30:00", "America/New_York", 45)
+print("Send reminder at (UTC):", reminder_utc.isoformat())
+print("Host local time:       ", reminder_utc.astimezone(ZoneInfo("America/New_York")).isoformat())
+</code></pre>
+<h3 id="example-2-invoice-calculator-with-decimal-uuid-and-secrets"><a class="header" href="#example-2-invoice-calculator-with-decimal-uuid-and-secrets">Example 2: Invoice Calculator with <code>Decimal</code>, <code>UUID</code>, and <code>secrets</code></a></h3>
+<pre><code class="language-python">from decimal import Decimal, ROUND_HALF_UP
+import secrets
+import uuid
+
+def create_invoice_line(unit_price: str, quantity: int, discount_pct: str) -&gt; dict:
+    """Compute an exact monetary line item with a unique ID and receipt token."""
+    price = Decimal(unit_price)
+    qty = Decimal(quantity)
+    discount = Decimal(discount_pct) / Decimal("100")
+
+    subtotal = price * qty
+    net_total = (subtotal * (Decimal("1") - discount)).quantize(
+        Decimal("0.01"), rounding=ROUND_HALF_UP
+    )
+
+    invoice_id = uuid.uuid7() if hasattr(uuid, "uuid7") else uuid.uuid4()
+    return {
+        "invoice_id": str(invoice_id),
+        "receipt_token": secrets.token_urlsafe(16),
+        "net_total": str(net_total),
+    }
+
+print(create_invoice_line("49.95", 3, "15"))
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Using <code>datetime.utcnow()</code> or <code>datetime.now()</code> without a timezone:</strong>
+<ul>
+<li><em>Fix:</em> Always use <code>datetime.now(UTC)</code> so every timestamp carries <code>tzinfo=UTC</code>.</li>
+</ul>
+</li>
+<li><strong>Comparing naive and aware datetimes:</strong>
+<ul>
+<li><em>Fix:</em> Normalize all datetimes to aware UTC as soon as they enter your system.</li>
+</ul>
+</li>
+<li><strong>Using <code>time.time()</code> to measure elapsed duration:</strong>
+<ul>
+<li><em>Fix:</em> Use <code>time.monotonic()</code> for timeouts/durations and <code>time.perf_counter()</code> for benchmarks.</li>
+</ul>
+</li>
+<li><strong>Passing a <code>float</code> to <code>Decimal(0.1)</code>:</strong>
+<ul>
+<li><em>Fix:</em> Pass a string <code>Decimal("0.1")</code>. <code>Decimal(0.1)</code> evaluates to <code>Decimal('0.1000000000000000055511151231257827021181583404541015625')</code>!</li>
+</ul>
+</li>
+<li><strong>Using <code>random</code> for passwords, tokens, or API keys:</strong>
+<ul>
+<li><em>Fix:</em> Use <code>secrets.token_urlsafe()</code> / <code>secrets.token_hex()</code> and <code>secrets.compare_digest()</code>.</li>
+</ul>
+</li>
+<li><strong>Using <code>hashlib.sha256()</code> directly for user passwords:</strong>
+<ul>
+<li><em>Fix:</em> SHA-256 is designed to be <em>fast</em> (billions of guesses per second on GPUs). Use <code>hashlib.scrypt()</code>, <code>argon2</code>, or <code>bcrypt</code>.</li>
+</ul>
+</li>
+<li><strong>Passing <code>shell=True</code> with f-strings instead of <code>shlex</code> / argument lists:</strong>
+<ul>
+<li><em>Fix:</em> Prefer <code>subprocess.run(shlex.split(cmd))</code> without <code>shell=True</code>, or quote untrusted values with <code>shlex.quote()</code>.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>Databases (PostgreSQL / SQLAlchemy):</strong> Store <code>TIMESTAMPTZ</code> (always UTC), <code>NUMERIC(12, 2)</code> (mapped to Python <code>Decimal</code>), and <code>UUID</code> (increasingly <code>UUIDv7</code> for indexed primary keys).</li>
+<li><strong>Web APIs (FastAPI / Pydantic):</strong> Exchange timestamps as ISO 8601 strings ending in <code>Z</code> or <code>+00:00</code>, validate with <code>datetime.fromisoformat()</code>, and localize in the frontend or via <code>Babel</code>.</li>
+<li><strong>Auth &amp; Security:</strong> Generate session tokens with <code>secrets.token_urlsafe(32)</code>, verify webhooks with <code>hmac.compare_digest</code> / <code>secrets.compare_digest</code>, and verify file downloads with <code>hashlib.file_digest()</code>.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Task</th><th style="text-align: left">Recommended Tool</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Current UTC timestamp</td><td style="text-align: left"><code>datetime.now(UTC)</code></td></tr>
+<tr><td style="text-align: left">Convert to a city timezone</td><td style="text-align: left"><code>dt.astimezone(ZoneInfo("Europe/London"))</code></td></tr>
+<tr><td style="text-align: left">Parse / format API timestamp</td><td style="text-align: left"><code>datetime.fromisoformat(s)</code> / <code>dt.isoformat()</code></td></tr>
+<tr><td style="text-align: left">Measure timeout / benchmark</td><td style="text-align: left"><code>time.monotonic()</code> / <code>time.perf_counter()</code></td></tr>
+<tr><td style="text-align: left">Exact money math</td><td style="text-align: left"><code>Decimal("12.34").quantize(Decimal("0.01"))</code></td></tr>
+<tr><td style="text-align: left">Unique ID (sortable in 3.14+)</td><td style="text-align: left"><code>uuid.uuid7()</code> (or <code>uuid.uuid4()</code> for random)</td></tr>
+<tr><td style="text-align: left">Secure token / constant-time check</td><td style="text-align: left"><code>secrets.token_urlsafe(32)</code> / <code>secrets.compare_digest(a, b)</code></td></tr>
+<tr><td style="text-align: left">File checksum (Python 3.11+)</td><td style="text-align: left"><code>hashlib.file_digest(f, "sha256").hexdigest()</code></td></tr>
+<tr><td style="text-align: left">Multi-tenant i18n formatting</td><td style="text-align: left"><code>Babel</code> + <code>gettext</code> (avoid global <code>locale.setlocale</code>)</td></tr>
+<tr><td style="text-align: left">Safe user templates &amp; shell parsing</td><td style="text-align: left"><code>string.Template</code> / <code>shlex.split()</code> &amp; <code>shlex.quote()</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li>
+<p><strong>Timezone Converter CLI Helper:</strong>
+Write a function <code>convert_meeting(iso_str: str, target_tz: str) -&gt; str</code> that parses an ISO 8601 timestamp (raising a clear <code>ValueError</code> if it is naive), converts it to <code>target_tz</code> using <code>ZoneInfo</code>, and returns a human-readable string formatted with <code>strftime</code> (e.g., <code>"2026-12-11 19:30 EST"</code>).</p>
+</li>
+<li>
+<p><strong>DST Elapsed-Time Trap:</strong>
+Create two <code>ZoneInfo("America/New_York")</code> datetimes: <code>2026-03-08 01:30</code> (just before spring-forward) and <code>2026-03-08 03:30</code> (just after). Convert both to <code>UTC</code> and compute the difference. Verify that only <strong>1 hour</strong> elapsed, not 2!</p>
+</li>
+<li>
+<p><strong>Exact Split-Bill Calculator:</strong>
+Write a function <code>split_bill(total_str: str, people: int) -&gt; list[Decimal]</code> using <code>Decimal</code> so that splitting <code>"100.00"</code> among <code>3</code> people returns <code>[Decimal("33.34"), Decimal("33.33"), Decimal("33.33")]</code> (the sum of the parts must equal the exact total).</p>
+</li>
+<li>
+<p><strong>Secure Token &amp; Hash Verifier:</strong>
+Generate a 32-byte URL-safe token with <code>secrets</code>, compute its SHA-256 hex digest with <code>hashlib</code>, and write a verification function that hashes a candidate token and compares digests using <code>secrets.compare_digest()</code>.</p>
+</li>
+<li>
+<p><strong>Safe Shell &amp; Template Formatter:</strong>
+Use <code>textwrap.dedent</code>, <code>string.Template</code>, and <code>shlex.quote</code> to generate a safe shell command string from a user-supplied filename like <code>"my report; ls.txt"</code> without allowing command injection.</p>
+</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to the Phase 3 Capstone, make sure you can answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I explain the difference between <code>date</code>, <code>time</code>, <code>datetime</code>, and <code>timedelta</code>?</li>
+<li><input disabled="" type="checkbox"> Do I know the difference between naive and aware datetimes, and why <code>datetime.now(UTC)</code> replaces <code>datetime.utcnow()</code>?</li>
+<li><input disabled="" type="checkbox"> Can I use <code>ZoneInfo</code> to convert UTC timestamps to local timezones and handle DST safely?</li>
+<li><input disabled="" type="checkbox"> Can I parse and format dates using <code>fromisoformat()</code>, <code>isoformat()</code>, <code>strftime()</code>, and <code>strptime()</code>?</li>
+<li><input disabled="" type="checkbox"> Do I know when to use <code>time.time()</code>, <code>time.monotonic()</code>, and <code>time.perf_counter()</code>?</li>
+<li><input disabled="" type="checkbox"> Do I understand when to reach for <code>dateutil</code>, <code>pendulum</code>, <code>gettext</code>, and <code>Babel</code> (and why <code>locale.setlocale</code> is unsafe in servers)?</li>
+<li><input disabled="" type="checkbox"> Can I use <code>Decimal</code> for exact monetary calculations and <code>uuid.uuid4()</code> / <code>uuid.uuid7()</code> for identifiers?</li>
+<li><input disabled="" type="checkbox"> Do I know why <code>secrets</code> must replace <code>random</code> for security tokens, how to hash safely with <code>hashlib</code>, and how to use <code>textwrap</code>, <code>string.Template</code>, and <code>shlex</code>?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> Put everything from Phase 3 together in the <a href="./capstone-project.html">Phase 3 Capstone: Reusable Python Utility Library →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-03-advanced-python/ch08-regular-expressions.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-03-advanced-python/capstone-project.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-03-advanced-python/ch08-regular-expressions.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-03-advanced-python/capstone-project.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

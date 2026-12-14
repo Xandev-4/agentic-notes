@@ -1,0 +1,741 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 2: Type System Basics - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-2-type-system-basics"><a class="header" href="#chapter-2-type-system-basics">Chapter 2: Type System Basics</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch01-why-type-hints.html">← Chapter 1: Why Type Hints</a> | <a href="./README.html">Phase 5 Home</a> | <a href="./ch03-functions-type-narrowing-and-protocols.html">Chapter 3: Functions, Type Narrowing and Protocols →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>In Chapter 1, you learned <em>why</em> type hints exist: they are the permanent-marker labels on your moving boxes that let static checkers spot mismatches before your code ever runs. Now it is time to learn the <strong>vocabulary</strong> printed on those labels.</p>
+<p>If you only know <code>int</code> and <code>str</code>, you will quickly get stuck when you need to describe a function that:</p>
+<ul>
+<li>takes a read-only list of user IDs (or <em>any</em> iterable of them),</li>
+<li>returns either a <code>User</code> or <code>None</code> when a database row is missing,</li>
+<li>accepts only <code>"GET"</code> or <code>"POST"</code> for an HTTP method,</li>
+<li>takes another function as a callback, or</li>
+<li>attaches validation rules like <code>"must be &gt; 0"</code> right onto a type.</li>
+</ul>
+<p>By the end of this chapter, you will know every core building block of Python’s modern (3.12–3.14) type system:</p>
+<ul>
+<li><strong>Annotating variables and functions</strong>, and when <strong>type inference</strong> makes annotations optional.</li>
+<li><strong>Built-in generics</strong>: <code>list[int]</code>, <code>dict[str, int]</code>, <code>set[str]</code>, fixed tuples <code>tuple[int, str]</code>, and variable-length tuples <code>tuple[int, ...]</code>.</li>
+<li>The special boundary types: <strong><code>Any</code></strong>, <strong><code>object</code></strong>, <strong><code>Never</code></strong>, <strong><code>NoReturn</code></strong>, and <strong><code>None</code></strong>.</li>
+<li><strong>Unions and optionals</strong> using modern <code>X | None</code> and <code>int | str</code> syntax.</li>
+<li><strong><code>Literal</code></strong> for exact allowed values.</li>
+<li><strong><code>Final</code></strong> and <strong><code>ClassVar</code></strong> for constants and class-level attributes.</li>
+<li><strong><code>TypeAlias</code></strong> vs. the modern <strong><code>type</code> statement (PEP 695)</strong>.</li>
+<li><strong><code>Callable</code></strong> for typing functions and callbacks.</li>
+<li><strong><code>Annotated</code></strong> for attaching runtime metadata to types.</li>
+<li><strong><code>cast()</code></strong>, <strong><code>TYPE_CHECKING</code></strong>, and <strong><code># type: ignore</code></strong> (and their hidden costs).</li>
+<li><strong>Abstract types in function signatures</strong>: <code>Sequence</code>, <code>Mapping</code>, and <code>Iterable</code>.</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong>Static vs. dynamic type checking and gradual typing</strong> (<a href="./ch01-why-type-hints.html">Chapter 1</a>).</li>
+<li><strong>Lists, tuples, dicts, sets, and functions</strong> (Phase 1).</li>
+<li><strong>Classes, instance attributes vs. class attributes</strong> (Phase 2).</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-annotating-variables-and-functions"><a class="header" href="#31-annotating-variables-and-functions">3.1 Annotating Variables and Functions</a></h3>
+<p><strong>Everyday Analogy: Labeling Both the Box and the Shipping Manifest</strong></p>
+<ul>
+<li>A <strong>variable annotation</strong> labels a single box: <code>retries: int = 3</code>.</li>
+<li>A <strong>function annotation</strong> is a shipping manifest: it states what must go <em>into</em> the function (parameters) and what comes <em>out</em> (<code>-&gt; return_type</code>).</li>
+</ul>
+<pre><code class="language-python"># Variable annotations (PEP 526)
+port: int = 8080
+host: str = "127.0.0.1"
+is_debug: bool = False
+
+# Declaration without an initial value (useful before if/else branches)
+greeting: str
+if is_debug:
+    greeting = "Debug mode active"
+else:
+    greeting = "Production mode"
+
+# Function annotations
+def format_price(amount_cents: int, currency: str = "USD") -&gt; str:
+    return f"{currency} {amount_cents / 100:.2f}"
+</code></pre>
+<p>If a function does not return a meaningful value (like <code>print()</code> or a procedure that writes to a log), annotate its return type as <strong><code>-&gt; None</code></strong>:</p>
+<pre><code class="language-python">def log_event(message: str) -&gt; None:
+    print(f"[EVENT] {message}")
+</code></pre>
+<hr>
+<h3 id="32-type-inference"><a class="header" href="#32-type-inference">3.2 Type Inference</a></h3>
+<p><strong>Everyday Analogy: Transparent Glass Jars</strong>
+If you pour bright orange juice into a <strong>clear glass jar</strong>, you do not need a sticker saying “Orange Juice” for everyone to see what is inside. You only need labels on opaque boxes—or on <em>empty</em> jars before anything is poured in.</p>
+<p>Static type checkers perform <strong>type inference</strong> automatically:</p>
+<pre><code class="language-python">count = 10            # Inferred as `int`
+ratio = 0.75          # Inferred as `float`
+name = "fastapi"      # Inferred as `str`
+tags = ["api", "v2"]  # Inferred as `list[str]`
+</code></pre>
+<p><strong>When SHOULD you still annotate a variable?</strong></p>
+<ol>
+<li><strong>Empty containers:</strong> <code>items = []</code> is ambiguous—is it <code>list[int]</code> or <code>list[str]</code>? Write <code>items: list[str] = []</code>.</li>
+<li><strong>Wider types than the initial value:</strong> <code>user_id: int | None = None</code> (otherwise the checker might infer <code>None</code> only).</li>
+<li><strong>Function parameters and return types:</strong> Most teams require explicit annotations on <strong>all function signatures</strong> (<code>--disallow-untyped-defs</code>), because signatures are public contracts between modules.</li>
+</ol>
+<hr>
+<h3 id="33-built-in-generics-listint-dictstr-int-tupleint-"><a class="header" href="#33-built-in-generics-listint-dictstr-int-tupleint-">3.3 Built-in Generics: <code>list[int]</code>, <code>dict[str, int]</code>, <code>tuple[int, ...]</code></a></h3>
+<p><strong>Everyday Analogy: Egg Cartons vs. Bento Boxes</strong></p>
+<ul>
+<li>A <strong><code>list[int]</code></strong> is an <strong>egg carton</strong>: every slot holds the same kind of item (<code>int</code>), and it can grow or shrink.</li>
+<li>A <strong><code>tuple[int, str]</code></strong> is a <strong>bento box</strong>: each compartment has a fixed position and its own specific type (slot 0 is an <code>int</code>, slot 1 is a <code>str</code>).</li>
+<li>A <strong><code>tuple[int, ...]</code></strong> is an <strong>immutable egg carton</strong>: any number of items, <em>all</em> of type <code>int</code>.</li>
+</ul>
+<p>Since Python 3.9 (<strong>PEP 585</strong>), built-in collection types accept square brackets directly—you do <strong>not</strong> import <code>List</code>, <code>Dict</code>, <code>Set</code>, or <code>Tuple</code> from <code>typing</code>:</p>
+<pre><code class="language-python">scores: list[int] = [95, 88, 72]
+unique_roles: set[str] = {"admin", "editor"}
+word_counts: dict[str, int] = {"python": 12, "typing": 9}
+
+# Fixed-length tuple: exact number and type of each position
+point: tuple[float, float] = (37.7749, -122.4194)
+user_row: tuple[int, str, bool] = (42, "alice", True)
+
+# Variable-length homogeneous tuple: 0 or more ints
+ids: tuple[int, ...] = (101, 102, 103)
+
+# Empty tuple
+empty: tuple[()] = ()
+</code></pre>
+<p>Notice the difference: <code>tuple[int]</code> means a <strong>1-element tuple</strong> containing one <code>int</code>, whereas <code>tuple[int, ...]</code> (with literal <code>...</code> Ellipsis) means <strong>zero or more <code>int</code>s</strong>.</p>
+<hr>
+<h3 id="34-any-object-never-noreturn-and-none"><a class="header" href="#34-any-object-never-noreturn-and-none">3.4 <code>Any</code>, <code>object</code>, <code>Never</code>, <code>NoReturn</code>, and <code>None</code></a></h3>
+<p>These five types form the <strong>top and bottom</strong> of Python’s type hierarchy. Beginners often confuse <code>Any</code> and <code>object</code>, or <code>None</code> and <code>Never</code>. Here is the exact mental model:</p>
+<pre><code class="language-mermaid">flowchart TD
+    Top["object (Top Type: every value is an object)"]
+    AnyNode["Any (Escape Hatch: compatible with everything in both directions)"]
+    Mid1["int / str / User / list[int]"]
+    NoneNode["None (Value representing nothing returned)"]
+    Bottom["Never / NoReturn (Bottom Type: impossible / never returns)"]
+
+    Top --&gt;|"supertype of"| Mid1
+    Top --&gt;|"supertype of"| NoneNode
+    Mid1 --&gt;|"supertype of"| Bottom
+    NoneNode --&gt;|"supertype of"| Bottom
+    AnyNode -.-&gt;|"Bypasses checks"| Mid1
+</code></pre>
+<ol>
+<li><strong><code>object</code> (The Top Type — Safe &amp; Strict):</strong>
+Every Python value is an <code>object</code>. If a parameter is <code>x: object</code>, you can pass <em>anything</em> (<code>42</code>, <code>"hi"</code>, <code>User()</code>), <strong>but inside the function you can only call operations that exist on every <code>object</code></strong> (like <code>str(x)</code>, <code>id(x)</code>, <code>isinstance(x, ...)</code>). Trying <code>x.upper()</code> is a static error until you narrow the type.</li>
+<li><strong><code>Any</code> (The Escape Hatch — Unsafe):</strong>
+<code>Any</code> disables static type checking for that value. A checker lets you pass <code>Any</code> anywhere <em>and</em> call <code>.anything_at_all()</code> on it without complaint. Use <code>Any</code> sparingly—it pokes a hole in your type safety net.</li>
+<li><strong><code>None</code> (The Absence of a Value):</strong>
+<code>None</code> is a real runtime singleton object (<code>type(None)</code>). In type annotations, writing <code>None</code> means <code>NoneType</code> (for example, <code>-&gt; None</code> means the function finishes normally and returns <code>None</code>).</li>
+<li><strong><code>NoReturn</code> and <code>Never</code> (The Bottom Type — Impossible / Unreachable):</strong>
+<ul>
+<li><strong><code>NoReturn</code></strong> (Python 3.5+): Used as a <strong>function return type</strong> when the function <em>never</em> finishes normally—it always raises an exception, calls <code>sys.exit()</code>, or loops forever.</li>
+<li><strong><code>Never</code></strong> (Python 3.11+): The general bottom type meaning <strong>“no value can ever exist here”</strong> (useful for return types, empty collections, or exhaustiveness checks with <code>assert_never()</code>). For return types, <code>-&gt; Never</code> and <code>-&gt; NoReturn</code> mean the same thing.</li>
+</ul>
+</li>
+</ol>
+<pre><code class="language-python">from typing import Any, Never, NoReturn
+
+def accept_anything_safely(x: object) -&gt; str:
+    # x.upper()  # Static error! `object` has no `.upper()`
+    if isinstance(x, str):
+        return x.upper()
+    return str(x)
+
+def accept_anything_unchecked(x: Any) -&gt; Any:
+    return x.totally_made_up_method()  # Allowed by checker, may crash at runtime!
+
+def crash_now(reason: str) -&gt; NoReturn:
+    raise RuntimeError(reason)
+
+def stop_forever() -&gt; Never:
+    while True:
+        pass
+</code></pre>
+<hr>
+<h3 id="35-optional-and-union-syntax-x--none"><a class="header" href="#35-optional-and-union-syntax-x--none">3.5 Optional and Union Syntax (<code>X | None</code>)</a></h3>
+<p><strong>Everyday Analogy: “Cash or Card” and “Receipt or Nothing”</strong>
+A <strong>union type</strong> says: “This box holds <em>either</em> an <code>int</code> <em>or</em> a <code>str</code>.”
+An <strong>optional type</strong> is simply a union with <code>None</code>: “This box holds a <code>User</code>, <em>or</em> it is empty (<code>None</code>).”</p>
+<p>Since Python 3.10 (<strong>PEP 604</strong>), use the pipe operator <code>|</code> instead of legacy <code>Union[int, str]</code> or <code>Optional[User]</code>:</p>
+<pre><code class="language-python">def parse_id(raw: int | str) -&gt; int:
+    return int(raw)
+
+def find_username(user_id: int) -&gt; str | None:
+    if user_id == 1:
+        return "alice"
+    return None
+</code></pre>
+<p>Important gotcha: <code>str | None</code> does <strong>not</strong> mean “the argument is optional to omit in the call.” To make an argument optional to omit, you still need a default value (<code>= None</code>):</p>
+<pre><code class="language-python"># Caller MUST pass an argument, though it may be None:
+def send_email(cc: str | None) -&gt; None: ...
+
+# Caller MAY omit `cc`, defaulting to None:
+def send_email_opt(cc: str | None = None) -&gt; None: ...
+</code></pre>
+<hr>
+<h3 id="36-literal"><a class="header" href="#36-literal">3.6 <code>Literal</code></a></h3>
+<p><strong>Everyday Analogy: A Multiple-Choice Bubble Sheet</strong>
+Sometimes <code>str</code> is too broad. If an HTTP helper only supports <code>"GET"</code> and <code>"POST"</code>, typing <code>method: str</code> lets someone pass <code>"DELETE"</code> or <code>"get"</code> by mistake. <strong><code>Literal</code></strong> restricts a type to <strong>exact constant values</strong>:</p>
+<pre><code class="language-python">from typing import Literal
+
+HttpMethod = Literal["GET", "POST", "PUT", "DELETE"]
+
+def request(url: str, method: HttpMethod = "GET") -&gt; None:
+    print(f"{method} {url}")
+
+request("/users", "POST")   # OK
+# request("/users", "PATCH")  # Static error! "PATCH" is not in Literal[...]
+</code></pre>
+<p><code>Literal</code> works with strings, <code>bytes</code>, ints, bools, <code>None</code>, and <code>Enum</code> members (not floats or arbitrary objects).</p>
+<hr>
+<h3 id="37-final-and-classvar"><a class="header" href="#37-final-and-classvar">3.7 <code>Final</code> and <code>ClassVar</code></a></h3>
+<ol>
+<li><strong><code>Final</code> (PEP 591) — “Do Not Reassign This Name”:</strong>
+Python has no <code>const</code> keyword at runtime, so <code>MAX_RETRIES = 3</code> can accidentally be overwritten later. Annotating with <strong><code>Final</code></strong> tells the static checker: <em>this variable must never be reassigned</em> (and in classes, a <code>Final</code> attribute cannot be overridden by subclasses):</li>
+</ol>
+<pre><code class="language-python">from typing import Final
+
+MAX_RETRIES: Final[int] = 3
+API_VERSION: Final = "v2"  # Type `str` is inferred automatically!
+
+# MAX_RETRIES = 5  # Static error: Cannot assign to final name "MAX_RETRIES"
+</code></pre>
+<ol start="2">
+<li><strong><code>ClassVar</code> (PEP 526) — “Shared by the Class, Not Per Instance”:</strong>
+Inside a class body, an annotation like <code>count: int = 0</code> normally declares an <strong>instance attribute</strong> (<code>self.count</code>). Use <strong><code>ClassVar</code></strong> to declare that an attribute belongs to the <strong>class itself</strong> (<code>MyClass.count</code>) and should not be set on <code>self</code>:</li>
+</ol>
+<pre><code class="language-python">from typing import ClassVar
+
+class Connection:
+    max_pool_size: ClassVar[int] = 20  # Class-level shared setting
+    host: str                          # Instance-level attribute
+
+    def __init__(self, host: str) -&gt; None:
+        self.host = host
+</code></pre>
+<hr>
+<h3 id="38-typealias-and-the-type-statement-pep-695"><a class="header" href="#38-typealias-and-the-type-statement-pep-695">3.8 <code>TypeAlias</code> and the <code>type</code> Statement (PEP 695)</a></h3>
+<p><strong>Everyday Analogy: Giving a Nickname to a Long Address</strong>
+Writing <code>dict[str, list[tuple[int, str]]]</code> in five different function signatures is noisy and error-prone. A <strong>type alias</strong> gives that complex type a clear, domain-meaningful name.</p>
+<p>Python has two ways to define one:</p>
+<ul>
+<li><strong>Python 3.10–3.11 (<code>TypeAlias</code>):</strong> Explicitly marks a variable as a type alias (instead of a runtime value).</li>
+<li><strong>Python 3.12+ (<code>type</code> statement, PEP 695 — Recommended):</strong> Clean keyword syntax that also supports lazy evaluation and generics out of the box.</li>
+</ul>
+<pre><code class="language-python">from typing import TypeAlias
+
+# Legacy / Python 3.10-3.11 style:
+HeadersLegacy: TypeAlias = dict[str, str]
+
+# Modern Python 3.12+ style (PEP 695):
+type UserId = int
+type Headers = dict[str, str]
+type JsonValue = str | int | float | bool | None | list[JsonValue] | dict[str, JsonValue]
+
+def fetch(url: str, headers: Headers) -&gt; UserId:
+    return 42
+</code></pre>
+<p>Notice how PEP 695’s <code>type</code> statement even lets <code>JsonValue</code> reference itself cleanly!</p>
+<hr>
+<h3 id="39-callable"><a class="header" href="#39-callable">3.9 <code>Callable</code></a></h3>
+<p><strong>Everyday Analogy: Describing a Vending Machine by Its Slot and Tray</strong>
+When a function takes <em>another function</em> as an argument (a callback, sorter key, or middleware), you don’t care what the function’s name is—you only care about <strong>what arguments it takes</strong> and <strong>what it returns</strong>.</p>
+<p>Use <strong><code>Callable[[Arg1Type, Arg2Type], ReturnType]</code></strong> imported from <strong><code>collections.abc</code></strong> (preferred in Python 3.9+ over <code>typing.Callable</code>):</p>
+<pre><code class="language-python">from collections.abc import Callable
+
+def apply_twice(fn: Callable[[int], int], value: int) -&gt; int:
+    return fn(fn(value))
+
+def add_one(x: int) -&gt; int:
+    return x + 1
+
+print(apply_twice(add_one, 10))  # Output: 12
+</code></pre>
+<ul>
+<li>Zero arguments: <code>Callable[[], str]</code> (a function taking no args and returning <code>str</code>).</li>
+<li>Any arguments (when you don’t restrict parameters): <code>Callable[..., bool]</code> (uses literal <code>...</code>).</li>
+</ul>
+<hr>
+<h3 id="310-annotated"><a class="header" href="#310-annotated">3.10 <code>Annotated</code></a></h3>
+<p><strong>Everyday Analogy: A Shipping Label + a Fragile Sticker</strong>
+Sometimes the static type (<code>int</code> or <code>str</code>) is not enough—you want to attach <strong>extra runtime metadata</strong> (like “minimum value is 1”, “max length is 50”, or “inject this from FastAPI’s dependency system”) without changing what the static type checker sees.</p>
+<p><strong><code>Annotated[BaseType, metadata1, metadata2, ...]</code></strong> (PEP 593) wraps a base type with arbitrary metadata:</p>
+<ul>
+<li><strong>Static type checkers</strong> look <em>only</em> at the first argument (<code>BaseType</code>) and ignore the rest.</li>
+<li><strong>Runtime tools</strong> (Pydantic, FastAPI, Typer) read the metadata via <code>get_type_hints(..., include_extras=True)</code>.</li>
+</ul>
+<pre><code class="language-python">from typing import Annotated
+
+PositiveInt = Annotated[int, "must be &gt; 0"]
+
+def set_workers(count: PositiveInt) -&gt; None:
+    print(f"Starting {count} workers")
+
+# To mypy/pyright, `count` is simply `int`:
+set_workers(4)
+</code></pre>
+<hr>
+<h3 id="311-cast-and-type_checking"><a class="header" href="#311-cast-and-type_checking">3.11 <code>cast</code> and <code>TYPE_CHECKING</code></a></h3>
+<ol>
+<li><strong><code>typing.cast(TargetType, value)</code> — “Trust Me, Checker”:</strong>
+Sometimes you know more than the type checker (for example, <code>json.loads()</code> returns <code>Any</code>, or a legacy untyped library returns <code>object</code>). <strong><code>cast(T, val)</code></strong> tells the static checker <em>“treat <code>val</code> as type <code>T</code> from here on.”</em>
+<strong>Critical warning:</strong> <code>cast()</code> is a <strong>no-op at runtime</strong>—it returns <code>val</code> unchanged without converting or checking anything! Never use <code>cast()</code> as a substitute for <code>int(...)</code> or Pydantic validation.</li>
+</ol>
+<pre><code class="language-python">from typing import Any, cast
+
+def get_port(config: dict[str, Any]) -&gt; int:
+    # We already validated config earlier; tell mypy this is an int
+    return cast(int, config["port"])
+</code></pre>
+<ol start="2">
+<li><strong><code>typing.TYPE_CHECKING</code> — “Import Only for the Type Checker”:</strong>
+This boolean constant is <strong><code>True</code> when <code>mypy</code>/<code>pyright</code> runs</strong>, and <strong><code>False</code> at runtime</strong>. Use it to break circular imports or avoid importing heavy modules purely for type annotations (especially when paired with <code>from __future__ import annotations</code> or string quotes):</li>
+</ol>
+<pre><code class="language-python">from __future__ import annotations
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from httpx import AsyncClient  # Never imported at runtime!
+
+def build_service(client: AsyncClient) -&gt; None:
+    pass
+</code></pre>
+<hr>
+<h3 id="312--type-ignore-and-its-cost"><a class="header" href="#312--type-ignore-and-its-cost">3.12 <code># type: ignore</code> and Its Cost</a></h3>
+<p>When a type checker reports an error you cannot fix immediately (e.g., a bug in a third-party stub), you can silence that line with <code># type: ignore</code>.</p>
+<p><strong>The Cost:</strong></p>
+<ul>
+<li>A bare <code># type: ignore</code> silences <strong>all</strong> type errors on that line—including real bugs you might introduce on the same line six months later!</li>
+<li><strong>Best practice:</strong> Always attach the <strong>specific error code</strong> (e.g., <code># type: ignore[arg-type]</code> for <code>mypy</code>, or <code># pyright: ignore[reportArgumentType]</code> for <code>pyright</code>) and add a brief comment explaining <em>why</em> it is needed. Enable <code>--warn-unused-ignores</code> in CI so stale ignores are deleted automatically.</li>
+</ul>
+<hr>
+<h3 id="313-abstract-types-in-signatures-sequence-mapping-iterable"><a class="header" href="#313-abstract-types-in-signatures-sequence-mapping-iterable">3.13 Abstract Types in Signatures: <code>Sequence</code>, <code>Mapping</code>, <code>Iterable</code></a></h3>
+<p><strong>Everyday Analogy: “Any Vehicle with Four Wheels” vs. “Specifically a Red Honda Civic”</strong>
+If your function only needs to <em>loop over</em> items, why demand a <code>list[str]</code>? What if the caller has a <code>tuple[str, ...]</code> or a generator?</p>
+<p>Follow <strong>Postel’s Law</strong> for type signatures:</p>
+<blockquote>
+<p><strong>Accept abstract types (<code>Iterable</code>, <code>Sequence</code>, <code>Mapping</code>) in parameters; return concrete types (<code>list</code>, <code>tuple</code>, <code>dict</code>) from functions.</strong></p>
+</blockquote>
+<p>Import these abstract collection types from <strong><code>collections.abc</code></strong> (never <code>typing</code> in Python 3.9+):</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Abstract Type</th><th style="text-align: left">What It Supports</th><th style="text-align: left">Accepts at Call Site</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong><code>Iterable[T]</code></strong></td><td style="text-align: left"><code>for x in items:</code> (one-pass iteration)</td><td style="text-align: left"><code>list</code>, <code>tuple</code>, <code>set</code>, <code>dict</code> keys, generators</td></tr>
+<tr><td style="text-align: left"><strong><code>Sequence[T]</code></strong></td><td style="text-align: left">Indexing (<code>items[0]</code>), <code>len()</code>, slicing, read-only</td><td style="text-align: left"><code>list</code>, <code>tuple</code>, <code>str</code>, <code>range</code> (NOT <code>set</code> or generator)</td></tr>
+<tr><td style="text-align: left"><strong><code>Mapping[K, V]</code></strong></td><td style="text-align: left">Read-only key lookup (<code>d[k]</code>, <code>.get()</code>, <code>in</code>)</td><td style="text-align: left"><code>dict</code>, <code>MappingProxyType</code>, custom read-only maps</td></tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-python">from collections.abc import Iterable, Mapping, Sequence
+
+def sum_positive(numbers: Iterable[int]) -&gt; int:
+    return sum(n for n in numbers if n &gt; 0)
+
+def first_and_last(items: Sequence[str]) -&gt; tuple[str, str]:
+    return (items[0], items[-1])
+
+def get_timeout(config: Mapping[str, int]) -&gt; int:
+    return config.get("timeout", 30)
+
+# All of these work cleanly:
+print(sum_positive([1, -2, 3]))
+print(sum_positive((1, 2, 3)))
+print(sum_positive(x for x in range(4)))
+print(first_and_last(("a", "b", "c")))
+print(get_timeout({"timeout": 10}))
+</code></pre>
+<p>Bonus safety benefit: because <code>Sequence</code> and <code>Mapping</code> are <strong>read-only</strong>, the type checker prevents your function from accidentally mutating the caller’s <code>list</code> (<code>.append()</code>) or <code>dict</code> (<code>.pop()</code>)!</p>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<ol>
+<li><strong>Structural vs. Nominal Matching in <code>collections.abc</code>:</strong>
+When you annotate <code>items: Sequence[str]</code>, <code>mypy</code> and <code>pyright</code> check whether the argument implements the <code>Sequence</code> interface (<code>__getitem__</code>, <code>__len__</code>, etc.). Both <code>list[str]</code> and <code>tuple[str, ...]</code> satisfy it; <code>set[str]</code> does not because sets have no index order.</li>
+<li><strong>Runtime Cost of <code>Annotated</code>, <code>Final</code>, <code>ClassVar</code>, <code>cast</code>, <code>type</code>:</strong>
+<ul>
+<li><code>cast(T, x)</code> is literally <code>def cast(typ, val): return val</code> in CPython’s <code>typing.py</code>.</li>
+<li><code>Final</code> and <code>ClassVar</code> are wrapper objects inspected only by static checkers (and <code>dataclasses</code>).</li>
+<li><code>type Alias = ...</code> (PEP 695) creates a lightweight <code>typing.TypeAliasType</code> object at runtime whose target expression is evaluated lazily.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-putting-modern-python-312-basics-together"><a class="header" href="#example-1-putting-modern-python-312-basics-together">Example 1: Putting Modern Python 3.12+ Basics Together</a></h3>
+<pre><code class="language-python">from collections.abc import Callable, Mapping, Sequence
+from typing import Annotated, Final, Literal
+
+type UserId = int
+type Role = Literal["admin", "member", "guest"]
+type AuditHook = Callable[[UserId, str], None]
+
+DEFAULT_ROLE: Final[Role] = "guest"
+
+def assign_roles(
+    user_ids: Sequence[UserId],
+    existing_roles: Mapping[UserId, Role],
+    on_assign: AuditHook | None = None,
+) -&gt; dict[UserId, Role]:
+    updated: dict[UserId, Role] = dict(existing_roles)
+    for uid in user_ids:
+        if uid not in updated:
+            updated[uid] = DEFAULT_ROLE
+            if on_assign is not None:
+                on_assign(uid, DEFAULT_ROLE)
+    return updated
+
+def print_audit(uid: UserId, role: str) -&gt; None:
+    print(f"Assigned {role} to user {uid}")
+
+result = assign_roles((1, 2, 3), {1: "admin"}, on_assign=print_audit)
+print(result)
+</code></pre>
+<h3 id="example-2-annotated-with-runtime-metadata-inspection"><a class="header" href="#example-2-annotated-with-runtime-metadata-inspection">Example 2: <code>Annotated</code> with Runtime Metadata Inspection</a></h3>
+<pre><code class="language-python">from typing import Annotated, get_type_hints
+
+NonEmptyStr = Annotated[str, "min_length=1"]
+
+class Config:
+    service_name: NonEmptyStr
+    retries: Annotated[int, "ge=0", "le=5"] = 3
+
+print("Without extras:", get_type_hints(Config))
+print("With extras:", get_type_hints(Config, include_extras=True))
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Using <code>list[int]</code> in a parameter when <code>Sequence[int]</code> or <code>Iterable[int]</code> is better:</strong>
+Demanding <code>list[int]</code> unnecessarily blocks callers who have a <code>tuple</code> or generator.</li>
+<li><strong>Confusing <code>Any</code> with <code>object</code>:</strong>
+Use <code>object</code> when a function accepts any value and you want the checker to force <code>isinstance()</code> checks before using it. Use <code>Any</code> only as a last resort when opting out of type checking.</li>
+<li><strong>Writing <code>tuple[int]</code> instead of <code>tuple[int, ...]</code>:</strong>
+<code>tuple[int]</code> means a tuple of <strong>exactly one</strong> <code>int</code>. Add <code>, ...</code> for variable-length tuples.</li>
+<li><strong>Assuming <code>cast(int, val)</code> converts <code>val</code> to an <code>int</code> at runtime:</strong>
+<code>cast</code> does zero runtime conversion or checking. <code>cast(int, "hello")</code> returns <code>"hello"</code>!</li>
+<li><strong>Using bare <code># type: ignore</code> instead of <code># type: ignore[code]</code>:</strong>
+Bare ignores hide future bugs on the same line.</li>
+<li><strong>Forgetting <code>= None</code> with <code>X | None</code>:</strong>
+<code>def f(x: str | None)</code> still makes <code>x</code> a <strong>required</strong> argument; add <code>= None</code> to make it optional to pass.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<p>In a production FastAPI + Pydantic backend:</p>
+<ul>
+<li><strong>Route parameters &amp; schemas</strong> rely heavily on <code>X | None</code>, <code>Literal["asc", "desc"]</code>, and <code>Annotated[int, Field(gt=0)]</code>.</li>
+<li><strong>Service &amp; utility functions</strong> accept <code>Sequence[...]</code> and <code>Mapping[...]</code> so callers can pass tuples, lists, or read-only mappings without copying, and return concrete <code>list[...]</code> or <code>dict[...]</code> objects.</li>
+<li><strong>Constants &amp; configuration</strong> use <code>Final</code> and <code>type</code> aliases (<code>type TenantId = str</code>) for self-documenting domain models.</li>
+<li><strong>Circular imports</strong> between SQLAlchemy models and service layers are cleanly avoided with <code>if TYPE_CHECKING:</code>.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Type / Construct</th><th style="text-align: left">Meaning</th><th style="text-align: left">Example</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong><code>x: T = val</code></strong></td><td style="text-align: left">Variable annotation (often inferred)</td><td style="text-align: left"><code>items: list[str] = []</code></td></tr>
+<tr><td style="text-align: left"><strong><code>list[T]</code> / <code>dict[K, V]</code></strong></td><td style="text-align: left">Mutable homogeneous list / dict</td><td style="text-align: left"><code>scores: dict[str, int]</code></td></tr>
+<tr><td style="text-align: left"><strong><code>tuple[A, B]</code> / <code>tuple[T, ...]</code></strong></td><td style="text-align: left">Fixed-shape vs. variable-length tuple</td><td style="text-align: left"><code>tuple[int, str]</code> / <code>tuple[int, ...]</code></td></tr>
+<tr><td style="text-align: left"><strong><code>X | None</code></strong></td><td style="text-align: left">Value of type <code>X</code> or <code>None</code></td><td style="text-align: left"><code>user: User | None = None</code></td></tr>
+<tr><td style="text-align: left"><strong><code>object</code> vs. <code>Any</code></strong></td><td style="text-align: left">Safe top type vs. unchecked escape hatch</td><td style="text-align: left"><code>x: object</code> (must narrow)</td></tr>
+<tr><td style="text-align: left"><strong><code>Never</code> / <code>NoReturn</code></strong></td><td style="text-align: left">Unreachable / function never returns</td><td style="text-align: left"><code>def fail() -&gt; Never:</code></td></tr>
+<tr><td style="text-align: left"><strong><code>Literal[...]</code></strong></td><td style="text-align: left">Exact allowed constant values</td><td style="text-align: left"><code>Literal["GET", "POST"]</code></td></tr>
+<tr><td style="text-align: left"><strong><code>Final</code> / <code>ClassVar</code></strong></td><td style="text-align: left">No reassignment / class-level attribute</td><td style="text-align: left"><code>MAX: Final = 5</code></td></tr>
+<tr><td style="text-align: left"><strong><code>type Name = ...</code></strong></td><td style="text-align: left">PEP 695 type alias (Python 3.12+)</td><td style="text-align: left"><code>type Matrix = list[list[float]]</code></td></tr>
+<tr><td style="text-align: left"><strong><code>Callable[[A, B], R]</code></strong></td><td style="text-align: left">Function taking <code>(A, B)</code> returning <code>R</code></td><td style="text-align: left"><code>Callable[[int], str]</code></td></tr>
+<tr><td style="text-align: left"><strong><code>Annotated[T, meta]</code></strong></td><td style="text-align: left">Type <code>T</code> plus runtime metadata</td><td style="text-align: left"><code>Annotated[int, "gt=0"]</code></td></tr>
+<tr><td style="text-align: left"><strong><code>cast(T, x)</code> / <code>TYPE_CHECKING</code></strong></td><td style="text-align: left">Static-only cast / type-only import guard</td><td style="text-align: left"><code>if TYPE_CHECKING:</code></td></tr>
+<tr><td style="text-align: left"><strong><code>Sequence</code> / <code>Mapping</code> / <code>Iterable</code></strong></td><td style="text-align: left">Read-only / abstract input signatures</td><td style="text-align: left"><code>def f(xs: Sequence[int]) -&gt; list[int]:</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Fix the Overly Strict Signature:</strong> Rewrite the function signature below using <code>collections.abc</code> abstract types so it accepts any iterable of numbers (including generators and tuples) and a read-only mapping of weights, while returning a concrete <code>dict[str, float]</code>:</li>
+</ol>
+<pre><code class="language-python">def weighted_scores(names: list[str], weights: dict[str, float]) -&gt; dict[str, float]:
+    return {name: weights.get(name, 1.0) for name in names}
+</code></pre>
+<ol start="2">
+<li><strong>Choose Between <code>Any</code>, <code>object</code>, <code>None</code>, and <code>Never</code>:</strong> For each scenario, pick the most accurate type:
+<ul>
+<li>(a) A function that always raises <code>SystemExit(1)</code> and never returns.</li>
+<li>(b) A function that logs any value using <code>repr(val)</code> without calling any type-specific methods.</li>
+<li>(c) A function that writes a row to a database and returns nothing meaningful.</li>
+</ul>
+</li>
+<li><strong>Spot the <code>cast()</code> Trap:</strong> Why is <code>port = cast(int, os.environ["PORT"])</code> a bug waiting to happen in production? What should you write instead?</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 3, make sure you can answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I annotate variables, functions, and empty containers, and explain when <strong>type inference</strong> handles it for me?</li>
+<li><input disabled="" type="checkbox"> Do I know the difference between <code>tuple[int, str]</code>, <code>tuple[int]</code>, and <code>tuple[int, ...]</code>?</li>
+<li><input disabled="" type="checkbox"> Can I explain the exact difference between <strong><code>Any</code></strong>, <strong><code>object</code></strong>, <strong><code>Never</code>/<code>NoReturn</code></strong>, and <strong><code>None</code></strong>?</li>
+<li><input disabled="" type="checkbox"> Can I use <strong><code>X | None</code></strong>, <strong><code>Literal</code></strong>, <strong><code>Final</code></strong>, <strong><code>ClassVar</code></strong>, and <strong><code>type</code> aliases (PEP 695)</strong>?</li>
+<li><input disabled="" type="checkbox"> Can I type a callback function with <strong><code>Callable[[...], ...]</code></strong> and attach metadata with <strong><code>Annotated</code></strong>?</li>
+<li><input disabled="" type="checkbox"> Do I understand why <strong><code>cast()</code></strong> and <strong><code># type: ignore</code></strong> are dangerous if overused, and how <strong><code>TYPE_CHECKING</code></strong> prevents circular imports?</li>
+<li><input disabled="" type="checkbox"> Do I know why <strong><code>Sequence</code></strong>, <strong><code>Mapping</code></strong>, and <strong><code>Iterable</code></strong> belong in function parameters instead of <code>list</code> and <code>dict</code>?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch03-functions-type-narrowing-and-protocols.html">Chapter 3: Functions, Type Narrowing and Protocols →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-05-type-hints-runtime-validation/ch01-why-type-hints.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-05-type-hints-runtime-validation/ch03-functions-type-narrowing-and-protocols.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-05-type-hints-runtime-validation/ch01-why-type-hints.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-05-type-hints-runtime-validation/ch03-functions-type-narrowing-and-protocols.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

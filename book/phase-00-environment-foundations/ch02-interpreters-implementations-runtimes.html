@@ -1,0 +1,548 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 2: Interpreters, Implementations, and Runtimes - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-2-interpreters-implementations-and-runtimes"><a class="header" href="#chapter-2-interpreters-implementations-and-runtimes">Chapter 2: Interpreters, Implementations, and Runtimes</a></h1>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>In <a href="./ch01-introduction-to-python.html">Chapter 1</a>, you learned that Python is a programming language with clean rules and a bytecode-compiled execution model. Here is a secret that surprises almost every beginner: <strong>“Python” is actually a set of rules—not just one single program.</strong></p>
+<p>Think about it: you can read the same sheet music on a grand piano, an electric keyboard, or a violin. Similarly, the exact same Python code can be executed by several different engines—called <strong>Python implementations</strong>—depending on whether you are building a cloud API, running code on a tiny $4 microcontroller chip, or running Python right inside a web browser.</p>
+<p>In this chapter, you will learn the difference between the Python <em>language</em> and its <em>implementations</em>, meet the major Python runtimes (including CPython’s exciting new free-threaded and JIT capabilities), and understand how operating systems affect how Python behaves.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<ul>
+<li>Completion of <a href="./ch01-introduction-to-python.html">Chapter 1: Introduction to Python</a> (especially understanding what bytecode, a virtual machine, and the standard library are).</li>
+<li>No local Python installation is required yet—we will install and configure Python in <a href="./ch03-installing-and-configuring-python.html">Chapter 3</a>.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-language-specification-vs-implementation"><a class="header" href="#31-language-specification-vs-implementation">3.1 Language Specification vs Implementation</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Think of <strong>chess</strong>. The <em>rules of chess</em> (the specification) state that a bishop moves diagonally and a knight moves in an L-shape. Those rules are abstract—you cannot hold them in your hand. To actually <em>play</em> chess, you need a physical wooden board, a plastic travel set, or a smartphone chess app (the implementations). Different boards look and feel different, and one might be faster or more portable than another, but they all obey the same rules of chess.</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong>Language Specification (The Python Language Reference):</strong> The official written rules defining Python’s syntax (how code is written), semantics (what code means), built-in types, and standard library behavior.</li>
+<li><strong>Implementation:</strong> The actual software program (interpreter/runtime) that reads your <code>.py</code> files and executes them according to the language specification.</li>
+</ul>
+<hr>
+<h3 id="32-cpython-as-the-reference-implementation"><a class="header" href="#32-cpython-as-the-reference-implementation">3.2 CPython as the Reference Implementation</a></h3>
+<p><strong>Everyday Analogy:</strong>
+If Python were a recipe book, <strong>CPython</strong> is the test kitchen run by the authors themselves. Whenever there is any debate about how a dish is supposed to taste, everyone checks how the test kitchen makes it.</p>
+<p><strong>Technical Definition:</strong>
+<strong>CPython</strong> is the <strong>default and reference implementation</strong> of Python, maintained by the Python core developers and written in <strong>C</strong> (and Python).</p>
+<ul>
+<li>When someone says <em>“I installed Python 3.13,”</em> they almost always mean <strong>CPython 3.13</strong> from <code>python.org</code>.</li>
+<li><strong>How it runs code:</strong> Compiles <code>.py</code> source files to CPython bytecode (<code>.pyc</code>) and executes it on a stack-based virtual machine.</li>
+<li><strong>Memory &amp; Concurrency:</strong> Uses <strong>reference counting</strong> plus a cyclic garbage collector, and historically uses the <strong>GIL (Global Interpreter Lock)</strong> to protect internal memory structures.</li>
+<li><strong>Superpower:</strong> Because CPython is written in C, it has unmatched compatibility with high-performance C/C++ extensions like <strong>NumPy</strong>, <strong>PyTorch</strong>, <strong>pandas</strong>, and <strong>cryptography</strong>.</li>
+</ul>
+<hr>
+<h3 id="33-pypy-and-tracing-jit-compilation"><a class="header" href="#33-pypy-and-tracing-jit-compilation">3.3 PyPy and Tracing JIT Compilation</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Imagine a tour guide translating a museum plaque every single time a visitor walks by (CPython’s standard bytecode loop). Now imagine a clever tour guide (<strong>PyPy</strong>) who notices: <em>“Wait, 10,000 people have asked about this exact painting today!”</em> So the guide memorizes a super-fast, direct explanation for that painting and delivers it 5x–10x faster from then on.</p>
+<p><strong>Technical Definition:</strong>
+<strong>PyPy</strong> is an alternative Python implementation (written in <strong>RPython</strong>, a restricted subset of Python) featuring a <strong>Tracing Just-In-Time (JIT) compiler</strong> (a smart engine that speeds up repeated code while it runs).</p>
+<ul>
+<li><strong>Tracing JIT:</strong> While your program runs, PyPy watches which loops execute frequently (“hot loops”), traces the exact types flowing through them, and compiles those hot paths directly into <strong>native machine code</strong> on the fly.</li>
+<li><strong>Trade-offs:</strong> Pure-Python CPU-heavy code can run dramatically faster on PyPy than on standard CPython. However, PyPy uses more memory upfront, has a brief “warmup” delay, and can be slower or incompatible with C extensions designed specifically for CPython’s internal C API.</li>
+</ul>
+<hr>
+<h3 id="34-micropython-and-circuitpython-for-embedded-devices"><a class="header" href="#34-micropython-and-circuitpython-for-embedded-devices">3.4 MicroPython and CircuitPython for Embedded Devices</a></h3>
+<p><strong>Everyday Analogy:</strong>
+A full desktop Python installation is like a commercial moving truck—great for highways, impossible to park inside a tiny bicycle shed. If you want to program a smart thermostat, a weather sensor, or a blinking LED badge on a tiny $4 chip, you need a miniature bicycle version of Python.</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong>MicroPython:</strong> A lean, efficient implementation of Python 3 written in C, specifically built to run on <strong>microcontrollers</strong> (such as the Raspberry Pi Pico, ESP32, or STM32) with as little as a few dozen kilobytes of RAM and no full operating system. It includes a trimmed-down standard library plus hardware-control modules (like <code>machine</code> for pins, and <strong>I2C/SPI</strong>—standard hardware sensor wires).</li>
+<li><strong>CircuitPython:</strong> A beginner-friendly fork of MicroPython created by <strong>Adafruit</strong> for hardware education and rapid prototyping. When you plug a CircuitPython board into your computer, it appears like a normal USB flash drive (<code>CIRCUITPY</code>); you save <code>code.py</code> and the board automatically restarts and runs it.</li>
+</ul>
+<hr>
+<h3 id="35-graalpy-jython-and-ironpython-overview"><a class="header" href="#35-graalpy-jython-and-ironpython-overview">3.5 GraalPy, Jython, and IronPython Overview</a></h3>
+<p>Sometimes a company already has massive systems built in <strong>Java</strong> or <strong>C#/.NET</strong>, and wants Python code to talk directly to those ecosystems without network calls.</p>
+<ul>
+<li><strong>Jython:</strong> A classic Python implementation written in <strong>Java</strong> that runs on the <strong>Java Virtual Machine (JVM)</strong> (the Java engine), allowing Python code to import and use Java classes directly. <em>(Important note: Jython stalled at Python 2.7 and does not support modern Python 3.)</em></li>
+<li><strong>GraalPy:</strong> Oracle’s modern <strong>Python 3</strong> implementation built on <strong>GraalVM</strong> (the Truffle polyglot runtime). It runs on the JVM, uses Graal’s advanced JIT compiler for high speed, and lets Python seamlessly interoperate with Java, JavaScript, and other GraalVM languages.</li>
+<li><strong>IronPython:</strong> A Python implementation targeting Microsoft’s <strong>.NET Common Language Runtime (CLR)</strong> (the .NET engine), enabling Python scripts to call <code>.NET</code> libraries and C# objects directly.</li>
+</ul>
+<hr>
+<h3 id="36-pyodide-and-python-on-webassembly"><a class="header" href="#36-pyodide-and-python-on-webassembly">3.6 Pyodide and Python on WebAssembly</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Normally, web browsers only speak JavaScript natively. If you wanted to run Python on a website, you had to send the user’s request to a backend server, run Python there, and send the answer back. <strong>WebAssembly (Wasm)</strong> is like adding a universal translator box inside every modern browser—letting languages like C, Rust, and Python run <em>safely right inside your browser tab</em> with no server required.</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong>WebAssembly (Wasm):</strong> A portable, sandboxed binary instruction format supported by all major web browsers (Chrome, Firefox, Safari, Edge) and edge runtimes.</li>
+<li><strong>Pyodide:</strong> A port of <strong>CPython compiled to WebAssembly</strong> (using Emscripten). Pyodide lets you run real Python—and even compiled scientific packages like <strong>NumPy</strong>, <strong>pandas</strong>, and <strong>scikit-learn</strong>—directly in the browser. It powers interactive browser notebooks, educational coding sites, and client-side data tools.</li>
+</ul>
+<hr>
+<h3 id="37-free-threaded-cpython-builds-pep-703-overview"><a class="header" href="#37-free-threaded-cpython-builds-pep-703-overview">3.7 Free-Threaded CPython Builds (PEP 703) Overview</a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional for Now):</strong> You don’t need to memorize these engine internals today—skim for the big picture and come back later!</p>
+</blockquote>
+<p><strong>Everyday Analogy:</strong>
+Imagine a busy restaurant kitchen with 8 chefs (8 CPU cores), but only <strong>one shared chef’s knife</strong> (the <strong>GIL</strong> — Global Interpreter Lock). Even if all 8 chefs are standing ready to chop vegetables (threads), only one chef can hold the knife and chop Python code at a time.</p>
+<p><strong>Technical Definition:</strong>
+Historically, CPython used the <strong>GIL</strong>—a global mutex ensuring only one thread executes Python bytecode at any instant, which kept CPython’s reference counting simple and safe, but prevented multi-threaded Python code from using multiple CPU cores simultaneously for CPU-bound work.</p>
+<ul>
+<li><strong>PEP 703 (“Making the Global Interpreter Lock Optional in CPython”):</strong> Introduced an experimental <strong>free-threaded</strong> build of CPython (first available as an optional build in <strong>Python 3.13</strong>, e.g., <code>python3.13t</code>, and continuing to mature in 3.14+).</li>
+<li><strong>How it helps:</strong> By using fine-grained locking and biased reference counting, free-threaded CPython lets multiple threads execute Python bytecode <strong>truly in parallel</strong> across multiple CPU cores. <em>(Note: It is still opt-in as the ecosystem updates C extensions for thread safety.)</em></li>
+</ul>
+<hr>
+<h3 id="38-the-experimental-cpython-jit-pep-744-overview"><a class="header" href="#38-the-experimental-cpython-jit-pep-744-overview">3.8 The Experimental CPython JIT (PEP 744) Overview</a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional for Now):</strong> You don’t need to memorize these engine internals today—skim for the big picture and come back later!</p>
+</blockquote>
+<p><strong>Everyday Analogy:</strong>
+Remember how PyPy speeds up hot loops by compiling them to native machine code? For decades, CPython did not have a JIT compiler at all. Starting in Python 3.13, CPython began adding its own lightweight turbocharger right under the hood.</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong>PEP 744 (“JIT Compilation”):</strong> Introduced an experimental <strong>copy-and-patch JIT compiler</strong> directly into CPython (starting in <strong>Python 3.13</strong>, disabled by default). Setting <code>PYTHON_JIT=1</code> only activates it if your CPython binary was compiled with <code>--enable-experimental-jit=yes-off</code>—many standard builds do not compile the JIT in at all.</li>
+<li><strong>How it fits:</strong> It builds on <strong>PEP 659</strong> (CPython 3.11’s specializing adaptive interpreter) by stitching together pre-compiled machine code templates for frequently executed bytecode sequences, laying the groundwork for faster CPython without needing an external runtime.</li>
+</ul>
+<hr>
+<h3 id="39-standard-library-vs-third-party-packages"><a class="header" href="#39-standard-library-vs-third-party-packages">3.9 Standard Library vs Third-Party Packages</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Think of buying a new smartphone:</p>
+<ul>
+<li><strong>Standard Library:</strong> The apps already installed out of the box—Clock, Calculator, Camera, Settings. They are tested by the phone maker and guaranteed to work.</li>
+<li><strong>Third-Party Packages:</strong> The millions of apps in the App Store—Spotify, Instagram, Notion. You install only what you need for your specific project.</li>
+</ul>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong>Standard Library:</strong> Modules and packages bundled with every Python installation (e.g., <code>sys</code>, <code>os</code>, <code>pathlib</code>, <code>json</code>, <code>math</code>, <code>datetime</code>, <code>unittest</code>). Maintained by the Python core team and documented at <code>docs.python.org</code>.</li>
+<li><strong>Third-Party Packages:</strong> Libraries created by the wider Python community and hosted on <strong>PyPI</strong> (the Python Package Index), such as <code>fastapi</code>, <code>requests</code>, <code>numpy</code>, <code>pydantic</code>, and <code>pytest</code>. Installed into project environments using tools like <code>pip</code> or <code>uv</code> (covered in <a href="./ch06-packages-virtual-environments-package-managers.html">Chapter 6</a>).</li>
+</ul>
+<hr>
+<h3 id="310-language-features-vs-implementation-specific-behaviour-sysimplementation"><a class="header" href="#310-language-features-vs-implementation-specific-behaviour-sysimplementation">3.10 Language Features vs Implementation-Specific Behaviour (<code>sys.implementation</code>)</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Every car sold in your country must have a steering wheel, brake pedal, and turn signals (language features). Whether the dashboard displays speed with a physical needle or a digital screen is up to the car maker (implementation-specific behavior).</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong>Language Features:</strong> Guaranteed by the Python Language Reference across all compliant implementations (e.g., <code>if</code>/<code>else</code>, <code>for</code> loops, <code>def</code>, <code>class</code>, dictionaries preserving insertion order since Python 3.7).</li>
+<li><strong>Implementation-Specific Behaviour:</strong> Details that <em>can</em> vary between CPython, PyPy, MicroPython, etc.:
+<ul>
+<li><strong>Garbage collection timing:</strong> CPython destroys objects <em>immediately</em> when their reference count hits zero; PyPy uses a tracing garbage collector that cleans up objects later in batches.</li>
+<li><strong>Internal C API / bytecode format:</strong> Bytecode instructions (<code>dis</code>) and C-level memory layout are CPython-specific.</li>
+</ul>
+</li>
+<li><strong>Inspecting at runtime:</strong> Python provides <code>sys.implementation</code> in the standard library so your code can check which implementation is currently running it (<code>cpython</code>, <code>pypy</code>, <code>micropython</code>, etc.).</li>
+</ul>
+<hr>
+<h3 id="311-platform-differences-linux-macos-windows-wsl"><a class="header" href="#311-platform-differences-linux-macos-windows-wsl">3.11 Platform Differences: Linux, macOS, Windows, WSL</a></h3>
+<p>Python is cross-platform, meaning your <code>.py</code> code usually runs anywhere—but the underlying operating system still shapes a few important details:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Platform</th><th style="text-align: left">File Paths &amp; Case Sensitivity</th><th style="text-align: left">Key Quirks for Python Beginners</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Linux</strong></td><td style="text-align: left">Forward slashes <code>/</code> (<code>Case-Sensitive</code>: <code>App.py</code> ≠ <code>app.py</code>)</td><td style="text-align: left">Native home of most cloud servers &amp; Docker containers. Often ships with a “system Python” used by the OS—never modify it with <code>pip</code>!</td></tr>
+<tr><td style="text-align: left"><strong>macOS</strong></td><td style="text-align: left">Forward slashes <code>/</code> (Case-Insensitive by default)</td><td style="text-align: left">Unix-based (<strong>POSIX</strong> — a shared Unix standard), similar to Linux. Apple Silicon (<code>arm64</code>) vs Intel (<code>x86_64</code>) (two different CPU chip families) matters for compiled wheels.</td></tr>
+<tr><td style="text-align: left"><strong>Windows</strong></td><td style="text-align: left">Backslashes <code>\</code> (Case-Insensitive: <code>app.py</code> == <code>App.py</code>)</td><td style="text-align: left">Uses the <code>py</code> launcher (<code>py -3.13</code>). Different line endings (<code>\r\n</code> vs Linux/macOS <code>\n</code> — how newlines are stored in text files). Some Unix-only stdlib modules (like <code>termios</code>, <code>pwd</code>, <code>os.fork()</code>) are unavailable.</td></tr>
+<tr><td style="text-align: left"><strong>WSL (Windows Subsystem for Linux)</strong></td><td style="text-align: left">Linux <code>/</code> inside Windows</td><td style="text-align: left">Runs a genuine Linux environment inside Windows! Ideal for Windows users who want production-matching Linux backend tooling.</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Pro Tip:</strong> Always use Python’s <code>pathlib.Path</code> instead of hardcoding <code>/</code> or <code>\</code> in file paths—it automatically handles Windows and Unix path separators for you!</p>
+<hr>
+<h3 id="312-choosing-an-implementation"><a class="header" href="#312-choosing-an-implementation">3.12 Choosing an Implementation</a></h3>
+<p>How do you pick the right one? Follow this simple decision guide:</p>
+<ol>
+<li><strong>Default Choice (99% of developers): Standard CPython</strong>
+Use CPython for backend APIs, AI/ML, data science, automation, and learning. Best library support, best tooling, official reference.</li>
+<li><strong>Pure-Python CPU Bottleneck (no incompatible C extensions): PyPy</strong>
+If you have a pure-Python simulation, parser, or algorithm that runs for minutes, test it on PyPy for a potential 3x–10x speedup.</li>
+<li><strong>Microcontrollers &amp; IoT Hardware: MicroPython / CircuitPython</strong>
+Use MicroPython for tight RAM/flash budgets or advanced hardware control; use CircuitPython for beginner-friendly USB-drive hardware prototyping.</li>
+<li><strong>In-Browser Interactive Python: Pyodide</strong>
+Use Pyodide when Python must execute inside a user’s browser tab without a backend server.</li>
+<li><strong>Deep JVM or .NET Integration: GraalPy / IronPython</strong>
+Use only when you must embed Python directly inside an existing Java (GraalPy) or .NET (IronPython) application.</li>
+</ol>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>Here is how the <strong>same Python source file</strong> (<code>app.py</code>) takes different paths depending on the runtime you choose:</p>
+<pre><code>                   +------------------+
+                   |     app.py       |
+                   |  (Python Code)   |
+                   +--------+---------+
+                            |
+       +--------------------+--------------------+
+       |                    |                    |
+       v                    v                    v
++-------------+      +-------------+      +-------------+
+|   CPython   |      |    PyPy     |      |   Pyodide   |
+| (C runtime) |      | (RPython)   |      |   (Wasm)    |
++------+------+      +------+------+      +------+------+
+       |                    |                    |
+       v                    v                    v
+  Bytecode VM          Tracing JIT          CPython VM
+  (or PEP 744 JIT)   -&gt; Native Code       inside Browser
+  + C Extensions                          (WebAssembly)
+</code></pre>
+<ul>
+<li>Notice that <strong>your Python code stays the same</strong> at the top. What changes underneath is the engine translating and executing it—and whether that engine talks to Linux/macOS/Windows directly, a microcontroller’s GPIO pins, or a browser’s WebAssembly sandbox.</li>
+</ul>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-inspecting-your-current-python-implementation-sysimplementation"><a class="header" href="#example-1-inspecting-your-current-python-implementation-sysimplementation">Example 1: Inspecting Your Current Python Implementation (<code>sys.implementation</code>)</a></h3>
+<pre><code class="language-python">import platform
+import sys
+
+# 1. Which Python implementation is running this code?
+print("Implementation:", sys.implementation.name)  # e.g., 'cpython'
+print("Version:", sys.implementation.version)    # e.g., sys.version_info(...)
+
+# 2. Which operating system and CPU architecture?
+print("OS:", platform.system())                  # e.g., 'Linux', 'Darwin' (macOS), 'Windows'
+print("Architecture:", platform.machine())       # e.g., 'x86_64', 'arm64'
+</code></pre>
+<h3 id="example-2-writing-cross-platform-file-paths-standard-library-pathlib"><a class="header" href="#example-2-writing-cross-platform-file-paths-standard-library-pathlib">Example 2: Writing Cross-Platform File Paths (Standard Library <code>pathlib</code>)</a></h3>
+<pre><code class="language-python"># Import just the Path tool from the built-in pathlib module
+from pathlib import Path
+
+# BAD: Hardcoded Windows backslash (breaks on Linux/macOS)
+# config_path = "configs\\settings.json"
+
+# GOOD: pathlib works identically on Linux, macOS, Windows, and WSL
+config_path = Path("configs") / "settings.json"
+print(config_path)
+</code></pre>
+<h3 id="example-3-checking-if-you-are-on-a-free-threaded-build-python-313"><a class="header" href="#example-3-checking-if-you-are-on-a-free-threaded-build-python-313">Example 3: Checking if You Are on a Free-Threaded Build (Python 3.13+)</a></h3>
+<pre><code class="language-python">import sys
+
+# hasattr(obj, "name") checks if an object has a given attribute/function
+# sys._is_gil_enabled() exists in Python 3.13+
+if hasattr(sys, "_is_gil_enabled"):
+    print("GIL enabled:", sys._is_gil_enabled())
+else:
+    print("GIL enabled: True (standard pre-3.13 CPython)")
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Assuming “Python” and “CPython” are two completely different languages:</strong>
+<ul>
+<li><em>Mistake:</em> Thinking you have to learn a different syntax for CPython vs PyPy.</li>
+<li><em>Reality:</em> They run the <strong>same Python language</strong>! CPython is simply the official, default implementation of Python.</li>
+</ul>
+</li>
+<li><strong>Depending on CPython’s immediate garbage collection in portable code:</strong>
+<ul>
+<li><em>Mistake:</em> Opening a file without a <code>with</code> block and assuming Python will close it immediately when a variable goes out of scope.</li>
+<li><em>Reality:</em> CPython’s reference counting often closes it right away, but PyPy or MicroPython might not! Always use <code>with open(...) as f:</code> so your code works reliably on <em>every</em> implementation.</li>
+</ul>
+</li>
+<li><strong>Hardcoding <code>/</code> or <code>\</code> in file paths:</strong>
+<ul>
+<li><em>Mistake:</em> Writing <code>"folder\\file.txt"</code> on Windows and wondering why it fails in a Linux Docker container.</li>
+<li><em>Reality:</em> Use <code>pathlib.Path</code> from the standard library.</li>
+</ul>
+</li>
+<li><strong>Assuming Python runs natively in a web browser like JavaScript:</strong>
+<ul>
+<li><em>Mistake:</em> Putting <code>&lt;script type="text/python"&gt;</code> in plain HTML and expecting Chrome to understand it.</li>
+<li><em>Reality:</em> Browsers only run JavaScript and WebAssembly natively—to run Python in a browser, you need a Wasm runtime like <strong>Pyodide</strong>.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>Cloud Backends &amp; AI Pipelines:</strong> Nearly 100% of production FastAPI, Django, and PyTorch services run on <strong>CPython inside Linux containers</strong>—even when developers write the code on macOS laptops or Windows + <strong>WSL</strong>.</li>
+<li><strong>Hardware &amp; IoT Products:</strong> Makers and robotics teams deploy <strong>MicroPython</strong> and <strong>CircuitPython</strong> onto $4–$10 microcontroller boards to read sensors, drive motors, and control LEDs without needing a full Linux computer.</li>
+<li><strong>Browser-Based Data Tools &amp; Playgrounds:</strong> Interactive Python learning platforms and client-side data notebooks use <strong>Pyodide</strong> on WebAssembly so users can run Python code safely in their browser with zero server cost.</li>
+<li><strong>High-Throughput Concurrency (The Future):</strong> Backend engineers are actively testing <strong>PEP 703 free-threaded CPython</strong> and <strong>PEP 744’s JIT</strong> to unlock multi-core CPU parallelism and faster execution in future Python releases.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Implementation / Concept</th><th style="text-align: left">Written In / Runs On</th><th style="text-align: left">Best For</th><th style="text-align: left">Key Trade-off</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>CPython</strong></td><td style="text-align: left">C / OS Native</td><td style="text-align: left">Everything (default, AI, web, data)</td><td style="text-align: left">Historically GIL-bound for CPU threads</td></tr>
+<tr><td style="text-align: left"><strong>PyPy</strong></td><td style="text-align: left">RPython / Tracing JIT</td><td style="text-align: left">Pure-Python CPU-heavy loops</td><td style="text-align: left">Memory overhead; C-API extension quirks</td></tr>
+<tr><td style="text-align: left"><strong>MicroPython</strong></td><td style="text-align: left">C / Microcontrollers</td><td style="text-align: left">IoT, ESP32, Raspberry Pi Pico</td><td style="text-align: left">Tiny stdlib; no full OS</td></tr>
+<tr><td style="text-align: left"><strong>CircuitPython</strong></td><td style="text-align: left">C (MicroPython fork)</td><td style="text-align: left">Beginners, USB-drive hardware prototyping</td><td style="text-align: left">Slightly slower than raw MicroPython</td></tr>
+<tr><td style="text-align: left"><strong>GraalPy</strong></td><td style="text-align: left">Java / GraalVM</td><td style="text-align: left">Polyglot JVM + Python 3 apps</td><td style="text-align: left">Heavier JVM startup</td></tr>
+<tr><td style="text-align: left"><strong>Jython</strong></td><td style="text-align: left">Java / JVM</td><td style="text-align: left">Legacy Java + Python 2.7 integration</td><td style="text-align: left">Stuck on Python 2.7</td></tr>
+<tr><td style="text-align: left"><strong>IronPython</strong></td><td style="text-align: left">C# / .NET CLR</td><td style="text-align: left">Calling .NET / C# libraries</td><td style="text-align: left">Niche ecosystem</td></tr>
+<tr><td style="text-align: left"><strong>Pyodide</strong></td><td style="text-align: left">CPython compiled to Wasm</td><td style="text-align: left">Running Python inside web browsers</td><td style="text-align: left">Initial download size in browser</td></tr>
+<tr><td style="text-align: left"><strong>PEP 703</strong></td><td style="text-align: left">CPython (3.13+ optional)</td><td style="text-align: left">True multi-core Python threads (no GIL)</td><td style="text-align: left">Opt-in; ecosystem still adapting</td></tr>
+<tr><td style="text-align: left"><strong>PEP 744</strong></td><td style="text-align: left">CPython (3.13+ experimental)</td><td style="text-align: left">Copy-and-patch JIT speedup</td><td style="text-align: left">Experimental, disabled by default</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Analogy Practice:</strong> Explain the difference between the <em>Python Language Specification</em> and <em>CPython</em> using your own analogy (different from chess and recipes).</li>
+<li><strong>Choose the Runtime:</strong> Which Python implementation would you pick for each scenario below?
+<ul>
+<li>A) Building a FastAPI backend that uses PyTorch for AI inference.</li>
+<li>B) Blinking an LED and reading a temperature sensor on a Raspberry Pi Pico.</li>
+<li>C) Running a Python data-analysis playground inside a user’s Chrome tab with no backend server.</li>
+<li>D) Speeding up a pure-Python mathematical simulation that has zero C extensions.</li>
+</ul>
+</li>
+<li><strong>Cross-Platform Check:</strong> Why should a Windows developer building a Linux-deployed backend consider <strong>WSL</strong>, and why should they use <code>pathlib.Path</code> instead of string paths with <code>\\</code>?</li>
+<li><strong>Stdlib vs Third-Party:</strong> Classify each of the following as <strong>Standard Library</strong> or <strong>Third-Party (PyPI)</strong>: <code>json</code>, <code>fastapi</code>, <code>sys</code>, <code>numpy</code>, <code>pathlib</code>, <code>pytest</code>.</li>
+</ol>
+<p><em>(Answers: 2A: CPython; 2B: MicroPython or CircuitPython; 2C: Pyodide; 2D: PyPy. 4: Stdlib = <code>json</code>, <code>sys</code>, <code>pathlib</code>; Third-Party = <code>fastapi</code>, <code>numpy</code>, <code>pytest</code>.)</em></p>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to <a href="./ch03-installing-and-configuring-python.html">Chapter 3: Installing and Configuring Python</a>, verify that you can confidently answer <strong>yes</strong> to every item below:</p>
+<ul>
+<li><input disabled="" type="checkbox"> I understand the difference between the <strong>Python language specification</strong> and an <strong>implementation</strong>.</li>
+<li><input disabled="" type="checkbox"> I know why <strong>CPython</strong> is the reference implementation and when <strong>PyPy</strong>, <strong>MicroPython/CircuitPython</strong>, <strong>GraalPy/Jython/IronPython</strong>, or <strong>Pyodide</strong> are used.</li>
+<li><input disabled="" type="checkbox"> I have a high-level understanding of <strong>PEP 703</strong> (free-threaded CPython) and <strong>PEP 744</strong> (experimental CPython JIT).</li>
+<li><input disabled="" type="checkbox"> I can distinguish <strong>standard library</strong> modules from <strong>third-party packages</strong> on PyPI.</li>
+<li><input disabled="" type="checkbox"> I know how to inspect the runtime with <code>sys.implementation</code> and handle <strong>Linux, macOS, Windows, and WSL</strong> differences cleanly.</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-00-environment-foundations/ch01-introduction-to-python.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-00-environment-foundations/ch03-installing-and-configuring-python.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-00-environment-foundations/ch01-introduction-to-python.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-00-environment-foundations/ch03-installing-and-configuring-python.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

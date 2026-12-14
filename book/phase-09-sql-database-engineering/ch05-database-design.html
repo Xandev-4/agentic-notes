@@ -1,0 +1,613 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 5: Database Design - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-5-database-design"><a class="header" href="#chapter-5-database-design">Chapter 5: Database Design</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch04-advanced-sql.html">← Chapter 4: Advanced SQL</a> | <a href="./README.html">Phase 9 Home</a> | <a href="./ch06-postgresql-internals.html">Chapter 6: PostgreSQL Internals →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Knowing SQL syntax is only half of database engineering. The other half is <strong>designing tables and relationships</strong> so your data stays accurate, fast to query, and painless to evolve as your FastAPI app grows.</p>
+<p>Poor schema design causes subtle production bugs: duplicate customer addresses that get out of sync, orphan order items pointing to deleted orders, slow <code>UUIDv4</code> B-tree indexes fragmenting your SSD, or <code>deleted_at</code> soft-delete flags breaking every <code>UNIQUE</code> constraint.</p>
+<p>In this chapter, you will learn:</p>
+<ul>
+<li><strong>Entity-Relationship (ER) modeling</strong> and how <strong>1:1, 1:N, and M:N</strong> relationships map to tables and junction tables.</li>
+<li><strong>Normalization (1NF, 2NF, 3NF)</strong> with clear <em>bad-table → good-table</em> transformations.</li>
+<li><strong>Denormalization</strong>—when and how to break normal forms safely (e.g., cached counters or read replicas).</li>
+<li><strong>Production Schema Design:</strong> naming conventions, <code>created_at</code>/<code>updated_at</code> (<code>TIMESTAMPTZ</code>), and soft-delete (<code>deleted_at</code>) trade-offs.</li>
+<li><strong>Data Integrity:</strong> database constraints vs. application logic, and preventing orphan records.</li>
+<li><strong>Choosing Primary Keys:</strong> <code>SERIAL</code> / <code>IDENTITY</code>, <code>UUIDv4</code> (and why random UUIDs fragment B-trees), and time-ordered identifiers (<strong><code>UUIDv7</code></strong> in PostgreSQL 18 / Python 3.14, and <strong>ULID</strong>).</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, you should be comfortable with:</p>
+<ul>
+<li>Primary keys, foreign keys, <code>NOT NULL</code>, <code>UNIQUE</code>, and <code>CHECK</code> constraints (<a href="./ch01-database-fundamentals.html">Chapter 1</a>).</li>
+<li>Joining tables with <code>INNER JOIN</code> and <code>LEFT JOIN</code> (<a href="./ch03-joins.html">Chapter 3</a>).</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-entity-relationship-er-modeling--cardinality-11-1n-mn"><a class="header" href="#31-entity-relationship-er-modeling--cardinality-11-1n-mn">3.1 Entity-Relationship (ER) Modeling &amp; Cardinality (1:1, 1:N, M:N)</a></h3>
+<p><strong>Analogy:</strong> Before building a house, an architect draws a blueprint showing rooms and doorways. An <strong>ER diagram</strong> is your database blueprint: <strong>entities</strong> are nouns (tables like <code>users</code>, <code>orders</code>, <code>tags</code>), <strong>attributes</strong> are columns, and <strong>relationships</strong> are the lines connecting them.</p>
+<pre><code class="language-mermaid">erDiagram
+    USERS ||--o| USER_PROFILES : "1:1 has"
+    USERS ||--o{ ORDERS : "1:N places"
+    ORDERS ||--|{ ORDER_ITEMS : "1:N contains"
+    PRODUCTS ||--o{ ORDER_ITEMS : "1:N referenced by"
+</code></pre>
+<ol>
+<li>
+<p><strong>One-to-One (1:1):</strong> One row in <code>users</code> matches at most one row in <code>user_profiles</code>.</p>
+<ul>
+<li><em>How to build it:</em> Put a <code>user_id</code> foreign key on <code>user_profiles</code> with a <strong><code>UNIQUE</code></strong> constraint (or make <code>user_id</code> the primary key of <code>user_profiles</code>).</li>
+<li><em>When to use:</em> Separating rarely-read heavy columns (bio, avatar blob, preferences) or sensitive PII from the main <code>users</code> table.</li>
+</ul>
+</li>
+<li>
+<p><strong>One-to-Many (1:N):</strong> The most common relationship. One <code>user</code> can place many <code>orders</code>, but each <code>order</code> belongs to one <code>user</code>.</p>
+<ul>
+<li><em>How to build it:</em> Put <code>user_id</code> (the foreign key) on the <strong>“many” side</strong> (<code>orders</code>).</li>
+</ul>
+</li>
+<li>
+<p><strong>Many-to-Many (M:N):</strong> A <code>post</code> can have many <code>tags</code>, and a <code>tag</code> can be on many <code>posts</code>.</p>
+<ul>
+<li><em>How to build it:</em> Relational databases cannot store a list of IDs cleanly in one column. Instead, create a <strong>junction table</strong> (also called a bridge or associative table) like <code>post_tags(post_id, tag_id)</code> with a composite primary key <code>(post_id, tag_id)</code> and foreign keys to both tables.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 id="32-normalization-1nf-2nf-3nf"><a class="header" href="#32-normalization-1nf-2nf-3nf">3.2 Normalization (1NF, 2NF, 3NF)</a></h3>
+<p><strong>Analogy:</strong> Normalization is like <strong>organizing a messy filing cabinet so every fact lives in exactly one place</strong>. If a customer’s email is copied onto 500 invoice sheets, changing their email means updating 500 sheets—and missing one creates contradictory data (<strong>update anomaly</strong>).</p>
+<h4 id="first-normal-form-1nf-atomic-values-no-repeating-groups"><a class="header" href="#first-normal-form-1nf-atomic-values-no-repeating-groups">First Normal Form (1NF): Atomic Values, No Repeating Groups</a></h4>
+<ul>
+<li><strong>Rule:</strong> Every cell holds <strong>one single value</strong> (no comma-separated lists like <code>'python,sql'</code>), and every row is uniquely identifiable.</li>
+<li><strong>Bad table (<code>users_bad</code>):</strong>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">id</th><th style="text-align: left">name</th><th style="text-align: left">skills</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">1</td><td style="text-align: left">Alice</td><td style="text-align: left"><code>python, sql</code></td></tr>
+</tbody>
+</table>
+</div>
+</li>
+<li><strong>Good tables (1NF):</strong>
+<ul>
+<li><code>users(id, name)</code></li>
+<li><code>user_skills(user_id, skill)</code> → <code>(1, 'python')</code>, <code>(1, 'sql')</code></li>
+</ul>
+</li>
+</ul>
+<h4 id="second-normal-form-2nf-no-partial-dependencies-on-a-composite-key"><a class="header" href="#second-normal-form-2nf-no-partial-dependencies-on-a-composite-key">Second Normal Form (2NF): No Partial Dependencies on a Composite Key</a></h4>
+<ul>
+<li><strong>Rule:</strong> Must be in 1NF, <em>and</em> every non-key column must depend on the <strong>entire</strong> primary key (only relevant when you have a composite PK like <code>(order_id, product_id)</code>).</li>
+<li><strong>Bad table (<code>order_items_bad</code>, PK = <code>(order_id, product_id)</code>):</strong>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">order_id</th><th style="text-align: left">product_id</th><th style="text-align: left">product_name</th><th style="text-align: left">quantity</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">101</td><td style="text-align: left">5</td><td style="text-align: left">Mechanical Keyboard</td><td style="text-align: left">2</td></tr>
+<tr><td style="text-align: left"><em>(Here <code>product_name</code> depends only on <code>product_id</code>, not on <code>order_id</code>!)</em></td><td style="text-align: left"></td><td style="text-align: left"></td><td style="text-align: left"></td></tr>
+</tbody>
+</table>
+</div>
+</li>
+<li><strong>Good tables (2NF):</strong>
+<ul>
+<li><code>products(product_id, product_name)</code></li>
+<li><code>order_items(order_id, product_id, quantity)</code></li>
+</ul>
+</li>
+</ul>
+<h4 id="third-normal-form-3nf-no-transitive-dependencies"><a class="header" href="#third-normal-form-3nf-no-transitive-dependencies">Third Normal Form (3NF): No Transitive Dependencies</a></h4>
+<ul>
+<li><strong>Rule:</strong> Must be in 2NF, <em>and</em> non-key columns must depend <strong>only on the primary key</strong>, not on another non-key column (<em>“the key, the whole key, and nothing but the key”</em>).</li>
+<li><strong>Bad table (<code>employees_bad</code>, PK = <code>id</code>):</strong>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">id</th><th style="text-align: left">name</th><th style="text-align: left">dept_id</th><th style="text-align: left">dept_name</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">1</td><td style="text-align: left">Bob</td><td style="text-align: left">10</td><td style="text-align: left">Engineering</td></tr>
+<tr><td style="text-align: left"><em>(Here <code>dept_name</code> depends on <code>dept_id</code>, which depends on <code>id</code>—a transitive dependency!)</em></td><td style="text-align: left"></td><td style="text-align: left"></td><td style="text-align: left"></td></tr>
+</tbody>
+</table>
+</div>
+</li>
+<li><strong>Good tables (3NF):</strong>
+<ul>
+<li><code>departments(dept_id, dept_name)</code></li>
+<li><code>employees(id, name, dept_id)</code></li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="33-denormalization-when--how-safely"><a class="header" href="#33-denormalization-when--how-safely">3.3 Denormalization (When &amp; How Safely)</a></h3>
+<p><strong>Analogy:</strong> Normalization eliminates duplicate data for safe writes; <strong>denormalization</strong> intentionally keeps a <strong>controlled copy</strong> for fast reads—like keeping a sticky note with the total count on the front of a folder so you don’t have to count 10,000 pages every time someone asks.</p>
+<ul>
+<li><strong>When to denormalize:</strong> Only <em>after</em> you have a proven read bottleneck that indexes cannot fix (e.g., <code>SELECT COUNT(*)</code> on millions of likes/comments per post).</li>
+<li><strong>How to do it safely:</strong>
+<ol>
+<li><strong>Cached counts / summaries</strong> updated atomically inside the same database transaction (or via a trigger/materialized view).</li>
+<li><strong>Historical snapshots:</strong> Copying <code>unit_price_cents</code> onto <code>order_items</code> at checkout time isn’t “bad normalization”—it’s a <em>business fact</em> (the price you paid in 2026 shouldn’t change if the product price changes in 2027!).</li>
+<li><strong>Read replicas / Materialized Views:</strong> Offload heavy reporting queries instead of polluting your core transactional tables.</li>
+</ol>
+</li>
+</ul>
+<hr>
+<h3 id="34-schema-design-naming-timestamps-and-soft-deletes"><a class="header" href="#34-schema-design-naming-timestamps-and-soft-deletes">3.4 Schema Design: Naming, Timestamps, and Soft Deletes</a></h3>
+<ol>
+<li><strong>Naming Conventions:</strong>
+<ul>
+<li>Use <strong><code>snake_case</code></strong> everywhere (PostgreSQL folds unquoted identifiers to lowercase anyway).</li>
+<li>Plural table names (<code>users</code>, <code>orders</code>, <code>order_items</code>), singular column names (<code>email</code>, <code>created_at</code>), and <code>&lt;referenced_table_singular&gt;_id</code> for foreign keys (<code>user_id</code>).</li>
+</ul>
+</li>
+<li><strong>Timestamps (<code>TIMESTAMPTZ</code>):</strong>
+<ul>
+<li>Always use <strong><code>TIMESTAMPTZ</code></strong> (<code>TIMESTAMP WITH TIME ZONE</code>), never bare <code>TIMESTAMP</code>. PostgreSQL stores <code>TIMESTAMPTZ</code> in UTC and converts on display; bare <code>TIMESTAMP</code> silently drops timezone context.</li>
+<li>Include <code>created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()</code> and <code>updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()</code> on core tables.</li>
+</ul>
+</li>
+<li><strong>Soft Deletes (<code>deleted_at TIMESTAMPTZ NULL</code>) Trade-offs:</strong>
+<ul>
+<li><strong>Pros:</strong> Easy “undo”, preserves audit trails and foreign-key history.</li>
+<li><strong>Cons:</strong>
+<ul>
+<li>Every query must remember <code>WHERE deleted_at IS NULL</code> (easy to forget and leak deleted data!).</li>
+<li><strong>Breaks <code>UNIQUE</code> constraints:</strong> If Alice deletes her account and re-registers with <code>alice@example.com</code>, a normal <code>UNIQUE (email)</code> constraint blocks her! Fix this with a <strong>partial unique index</strong>:
+<pre><code class="language-sql">CREATE UNIQUE INDEX idx_users_active_email
+ON users (email)
+WHERE deleted_at IS NULL;
+</code></pre>
+</li>
+<li>Tables grow forever unless you periodically archive or purge old soft-deleted rows.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 id="35-data-integrity-constraints-triggers-vs-app-logic-orphan-records"><a class="header" href="#35-data-integrity-constraints-triggers-vs-app-logic-orphan-records">3.5 Data Integrity (Constraints, Triggers vs. App Logic, Orphan Records)</a></h3>
+<ul>
+<li><strong>Never trust app logic alone:</strong> FastAPI/Pydantic validation protects <em>one</em> endpoint, but scripts, migrations, admin tools, and concurrent requests can bypass it. Put truth in the database:
+<ul>
+<li><code>NOT NULL</code>, <code>UNIQUE</code>, <code>CHECK (price_cents &gt;= 0)</code></li>
+<li><code>FOREIGN KEY ... ON DELETE RESTRICT</code> (blocks deleting a user who still has orders—prevents <strong>orphan records</strong>) or <code>ON DELETE CASCADE</code> (automatically deletes child rows like <code>post_tags</code> when a <code>post</code> is deleted).</li>
+</ul>
+</li>
+<li><strong>Triggers vs. App Logic:</strong> Keep business workflows (sending emails, calling Stripe) in Python/FastAPI. Reserve database triggers for pure data invariants (e.g., auto-updating <code>updated_at</code> or maintaining an audit log table).</li>
+</ul>
+<hr>
+<h3 id="36-choosing-primary-keys-identity-vs-uuidv4-vs-uuidv7--ulid"><a class="header" href="#36-choosing-primary-keys-identity-vs-uuidv4-vs-uuidv7--ulid">3.6 Choosing Primary Keys: <code>IDENTITY</code> vs. <code>UUIDv4</code> vs. <code>UUIDv7</code> / ULID</a></h3>
+<p><strong>Analogy:</strong> Imagine filing numbered folders into a library shelf:</p>
+<ul>
+<li><strong><code>IDENTITY</code> / <code>BIGSERIAL</code> (1, 2, 3, …):</strong> Sequential. Every new folder goes neatly at the <strong>right end</strong> of the shelf.</li>
+<li><strong><code>UUIDv4</code> (completely random 128-bit):</strong> Every new folder goes into a <strong>random spot</strong> in the middle of the shelf, forcing the librarian to constantly split and rearrange pages (<strong>B-tree page splits &amp; index fragmentation</strong>), ruining cache locality and slowing down inserts at scale!</li>
+<li><strong><code>UUIDv7</code> / ULID (time-ordered 128-bit):</strong> Starts with a <strong>48-bit millisecond timestamp</strong> followed by random bits. Every new folder goes at the <strong>right end</strong> of the shelf (just like <code>BIGINT</code>), while still being globally unique and unguessable in API URLs!</li>
+</ul>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Key Type</th><th style="text-align: left">Size</th><th style="text-align: left">Sequential (B-tree friendly)?</th><th style="text-align: left">Unguessable in URLs?</th><th style="text-align: left">Notes</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>BIGINT GENERATED ALWAYS AS IDENTITY</code></td><td style="text-align: left">8 bytes</td><td style="text-align: left">Yes (best)</td><td style="text-align: left">No (leaks count)</td><td style="text-align: left">Prefer <code>IDENTITY</code> over legacy <code>SERIAL</code></td></tr>
+<tr><td style="text-align: left"><code>UUIDv4</code></td><td style="text-align: left">16 bytes</td><td style="text-align: left"><strong>No (random writes)</strong></td><td style="text-align: left">Yes</td><td style="text-align: left">Causes B-tree fragmentation on large tables</td></tr>
+<tr><td style="text-align: left"><code>UUIDv7</code></td><td style="text-align: left">16 bytes</td><td style="text-align: left"><strong>Yes (time-ordered)</strong></td><td style="text-align: left">Yes</td><td style="text-align: left">Built-in <code>uuidv7()</code> in <strong>PostgreSQL 18</strong> &amp; <code>uuid.uuid7()</code> in <strong>Python 3.14</strong></td></tr>
+<tr><td style="text-align: left"><code>ULID</code></td><td style="text-align: left">16 bytes</td><td style="text-align: left"><strong>Yes (time-ordered)</strong></td><td style="text-align: left">Yes</td><td style="text-align: left">26-char Crockford Base32 string; great if on older Postgres/Python</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<ul>
+<li><strong>Why <code>UUIDv4</code> Hurts B-Tree Indexes:</strong> Sequential keys (<code>IDENTITY</code> or <code>UUIDv7</code>) append cleanly at the right edge of the B-tree, whereas random <code>UUIDv4</code> keys scatter writes across the entire index and cause fragmentation.
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> PostgreSQL B-tree index pages are 8 KB. When keys arrive sequentially (<code>IDENTITY</code> or <code>UUIDv7</code>), PostgreSQL only modifies the <strong>rightmost leaf page</strong>, which stays hot in <code>shared_buffers</code>. When <code>UUIDv4</code> keys arrive randomly, each <code>INSERT</code> lands on a random leaf page across the entire index—causing <strong>cache misses</strong> (reading cold pages from disk), <strong>50/50 page splits</strong>, and massive <strong>WAL write amplification</strong> (full-page images). <em>(We’ll cover <code>shared_buffers</code>, 8 KB pages, and WAL in detail in Chapter 6.)</em></p>
+</blockquote>
+</li>
+<li><strong>Partial Unique Indexes for Soft Deletes:</strong> <code>CREATE UNIQUE INDEX ... WHERE deleted_at IS NULL</code> only indexes active rows, keeping the index smaller and allowing deleted emails to be re-registered.</li>
+</ul>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="51-production-postgresql-schema-11-1n-mn-timestamptz-check-partial-unique-index"><a class="header" href="#51-production-postgresql-schema-11-1n-mn-timestamptz-check-partial-unique-index">5.1 Production PostgreSQL Schema (1:1, 1:N, M:N, <code>TIMESTAMPTZ</code>, <code>CHECK</code>, Partial Unique Index)</a></h3>
+<pre><code class="language-sql">CREATE TABLE users (
+    id UUID PRIMARY KEY DEFAULT uuidv7(), -- PostgreSQL 18+ (or app-generated UUIDv7)
+    email TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    deleted_at TIMESTAMPTZ NULL
+);
+
+-- Allow re-registration after soft delete
+CREATE UNIQUE INDEX idx_users_active_email
+    ON users (email)
+    WHERE deleted_at IS NULL;
+
+-- 1:1 profile
+CREATE TABLE user_profiles (
+    user_id UUID PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    display_name TEXT NOT NULL,
+    bio TEXT NOT NULL DEFAULT ''
+);
+
+-- 1:N orders (RESTRICT prevents deleting a user with financial history)
+CREATE TABLE orders (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id UUID NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
+    total_cents INTEGER NOT NULL CHECK (total_cents &gt;= 0),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- M:N tags via junction table
+CREATE TABLE tags (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE order_tags (
+    order_id BIGINT NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+    tag_id BIGINT NOT NULL REFERENCES tags(id) ON DELETE CASCADE,
+    PRIMARY KEY (order_id, tag_id)
+);
+</code></pre>
+<h3 id="52-generating-time-ordered-keys-in-python-uuidv7--sqlite-verification"><a class="header" href="#52-generating-time-ordered-keys-in-python-uuidv7--sqlite-verification">5.2 Generating Time-Ordered Keys in Python (<code>UUIDv7</code> / <code>SQLite</code> Verification)</a></h3>
+<pre><code class="language-python">import os
+import sqlite3
+import time
+import uuid
+
+
+def make_uuidv7() -&gt; uuid.UUID:
+    """Return a RFC 9562 UUIDv7 (uses stdlib uuid.uuid7 on Python 3.14+)."""
+    if hasattr(uuid, "uuid7"):
+        return uuid.uuid7()
+    ms = int(time.time() * 1000) &amp; ((1 &lt;&lt; 48) - 1)
+    rand_a = int.from_bytes(os.urandom(2), "big") &amp; 0x0FFF
+    rand_b = int.from_bytes(os.urandom(8), "big") &amp; 0x3FFFFFFFFFFFFFFF
+    value = (ms &lt;&lt; 80) | (0x7 &lt;&lt; 76) | (rand_a &lt;&lt; 64) | (0x2 &lt;&lt; 62) | rand_b
+    return uuid.UUID(int=value)
+
+
+ids = [make_uuidv7() for _ in range(3)]
+assert ids == sorted(ids), "UUIDv7 values must sort in creation order!"
+print("Time-ordered UUIDv7s:", [str(x) for x in ids])
+
+# Verify 3NF + junction table + FK integrity in SQLite
+conn = sqlite3.connect(":memory:")
+conn.execute("PRAGMA foreign_keys = ON;")
+conn.executescript(
+    """
+    CREATE TABLE users (id TEXT PRIMARY KEY, email TEXT NOT NULL);
+    CREATE TABLE tags (id INTEGER PRIMARY KEY, name TEXT UNIQUE NOT NULL);
+    CREATE TABLE user_tags (
+        user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        tag_id INTEGER NOT NULL REFERENCES tags(id) ON DELETE CASCADE,
+        PRIMARY KEY (user_id, tag_id)
+    );
+    """
+)
+uid = str(ids[0])
+conn.execute("INSERT INTO users (id, email) VALUES (?, ?)", (uid, "a@b.com"))
+conn.execute("INSERT INTO tags (id, name) VALUES (1, 'pro')")
+conn.execute("INSERT INTO user_tags (user_id, tag_id) VALUES (?, 1)", (uid,))
+conn.commit()
+print("User tags:", conn.execute("SELECT * FROM user_tags").fetchall())
+conn.close()
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Storing comma-separated IDs in a single column (<code>tag_ids = "1,4,9"</code>):</strong>
+Violates 1NF, makes foreign keys impossible, and forces slow string-matching queries. Always use a junction table.</li>
+<li><strong>Using <code>SERIAL</code> instead of <code>GENERATED ALWAYS AS IDENTITY</code>:</strong>
+<code>IDENTITY</code> is SQL-standard, prevents accidental manual ID overrides, and avoids permission quirks with sequence ownership.</li>
+<li><strong>Using <code>TIMESTAMP</code> instead of <code>TIMESTAMPTZ</code>:</strong>
+You lose timezone awareness, leading to subtle off-by-N-hours bugs when servers or users span timezones.</li>
+<li><strong>Adding <code>UNIQUE (email)</code> alongside <code>deleted_at</code>:</strong>
+Soft-deleted rows still occupy the unique index, blocking re-signup. Use <code>CREATE UNIQUE INDEX ... WHERE deleted_at IS NULL</code>.</li>
+<li><strong>Defaulting every public table to <code>UUIDv4</code>:</strong>
+On tables with millions of rows, random <code>UUIDv4</code> primary keys thrash the B-tree cache. Use <code>BIGINT IDENTITY</code> internally or <code>UUIDv7</code> / <code>ULID</code> for public-facing IDs.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>E-Commerce (<code>orders</code> + <code>order_items</code>):</strong> <code>order_items</code> stores a <em>snapshot</em> of <code>unit_price_cents</code> and <code>product_title</code> (intentional denormalization for historical accuracy) alongside <code>product_id REFERENCES products(id) ON DELETE RESTRICT</code>.</li>
+<li><strong>Public APIs (FastAPI):</strong> Expose <code>UUIDv7</code> (or <code>ULID</code>) in URLs like <code>/v1/invoices/{invoice_id}</code> so competitors cannot guess your daily invoice count (<code>/invoices/1042</code> → <code>/invoices/1043</code>), while keeping B-tree inserts sequential.</li>
+<li><strong>RBAC (Role-Based Access Control):</strong> Users ↔ Roles ↔ Permissions modeled as two clean M:N junction tables (<code>user_roles</code>, <code>role_permissions</code>).</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept</th><th style="text-align: left">Rule / Best Practice</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>1:1</strong></td><td style="text-align: left">FK with <code>UNIQUE</code> (or shared PK) on the extension table</td></tr>
+<tr><td style="text-align: left"><strong>1:N</strong></td><td style="text-align: left">FK on the “many” side; choose <code>ON DELETE RESTRICT</code> or <code>CASCADE</code> deliberately</td></tr>
+<tr><td style="text-align: left"><strong>M:N</strong></td><td style="text-align: left">Junction table with composite PK <code>(a_id, b_id)</code></td></tr>
+<tr><td style="text-align: left"><strong>1NF / 2NF / 3NF</strong></td><td style="text-align: left">Atomic cells / full PK dependency / no transitive dependencies</td></tr>
+<tr><td style="text-align: left"><strong>Timestamps</strong></td><td style="text-align: left">Always <code>TIMESTAMPTZ NOT NULL DEFAULT NOW()</code></td></tr>
+<tr><td style="text-align: left"><strong>Soft Delete</strong></td><td style="text-align: left"><code>deleted_at TIMESTAMPTZ NULL</code> + partial unique index <code>WHERE deleted_at IS NULL</code></td></tr>
+<tr><td style="text-align: left"><strong>Primary Keys</strong></td><td style="text-align: left"><code>BIGINT GENERATED ALWAYS AS IDENTITY</code> or <code>UUIDv7</code> (avoid <code>UUIDv4</code> on huge tables)</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Normalize a Messy Table:</strong> Take <code>invoices(invoice_id, customer_name, customer_email, item_names_csv, item_prices_csv)</code> and decompose it into 3NF tables (<code>customers</code>, <code>invoices</code>, <code>products</code>, <code>invoice_items</code>).</li>
+<li><strong>Soft-Delete Unique Index:</strong> Write the <code>CREATE TABLE</code> and <code>CREATE UNIQUE INDEX</code> statements for a <code>workspaces(id, slug, deleted_at)</code> table so two active workspaces cannot share a <code>slug</code>, but a deleted workspace’s <code>slug</code> can be reused.</li>
+<li><strong>Orphan Prevention:</strong> Design a <code>comments</code> table referencing both <code>users</code> and <code>posts</code> where deleting a <code>post</code> deletes its comments, but deleting a <code>user</code> is blocked if they have comments.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 6, make sure you can answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I draw and implement 1:1, 1:N, and M:N relationships (including junction tables)?</li>
+<li><input disabled="" type="checkbox"> Can I walk a messy table through <strong>1NF</strong>, <strong>2NF</strong>, and <strong>3NF</strong>?</li>
+<li><input disabled="" type="checkbox"> Do I know when denormalization (cached counts, price snapshots) is safe vs. dangerous?</li>
+<li><input disabled="" type="checkbox"> Do I know why <code>TIMESTAMPTZ</code> is preferred over <code>TIMESTAMP</code>, and the trade-offs of <code>deleted_at</code>?</li>
+<li><input disabled="" type="checkbox"> Can I explain why <code>UUIDv4</code> fragments B-tree indexes and how <code>UUIDv7</code> / <code>ULID</code> / <code>IDENTITY</code> solve it?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch06-postgresql-internals.html">Chapter 6: PostgreSQL Internals →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-09-sql-database-engineering/ch04-advanced-sql.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-09-sql-database-engineering/ch06-postgresql-internals.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-09-sql-database-engineering/ch04-advanced-sql.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-09-sql-database-engineering/ch06-postgresql-internals.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

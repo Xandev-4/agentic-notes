@@ -1,0 +1,681 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 2: Dependency Management and Packaging - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-2-dependency-management-and-packaging"><a class="header" href="#chapter-2-dependency-management-and-packaging">Chapter 2: Dependency Management and Packaging</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch01-project-architecture.html">← Chapter 1: Project Architecture</a> | <a href="./README.html">Phase 6 Home</a> | <a href="./ch03-configuration-and-environment-variables.html">Chapter 3: Configuration and Environment Variables →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Imagine baking a cake from a recipe card that says: <em>“Add flour, sugar, and eggs.”</em> If you give that vague card to ten different bakers, one uses almond flour, another uses brown sugar, and a third uses duck eggs—and every cake tastes different. Now imagine instead you ship a <strong>sealed meal kit</strong> with exact brand-name, gram-weighed ingredients, a tamper-evident lock, and step-by-step instructions. Every kitchen produces the exact same cake.</p>
+<p>In Python, <strong>“works on my machine”</strong> happens when projects rely on vague <code>pip install requests</code> commands without pinned versions, lock files, or a clean package definition. Modern Python solves this with <strong><code>pyproject.toml</code></strong>, <strong>lock files</strong>, <strong>wheels</strong>, and fast unified tools like <strong><code>uv</code></strong>.</p>
+<p>By the end of this chapter, you will clearly understand:</p>
+<ul>
+<li><strong><code>pip</code>, <code>uv</code>, Poetry, PDM, and Hatch</strong> compared—and when to choose which.</li>
+<li><strong><code>pyproject.toml</code> in depth</strong> (<code>[project]</code>, <code>[build-system]</code>, tool configs).</li>
+<li><strong>Lock files and reproducible installs</strong> (<code>uv sync --frozen</code>, <code>uv.lock</code>, <code>pip-compile</code>).</li>
+<li><strong>Version specifiers (PEP 440)</strong>, <strong>Semantic Versioning (SemVer)</strong> vs. <strong>Calendar Versioning (CalVer)</strong>.</li>
+<li><strong>Optional dependencies</strong> (<code>[project.optional-dependencies]</code>) and <strong>dependency groups</strong> (<code>[dependency-groups]</code>, PEP 735).</li>
+<li><strong>Workspaces (<code>uv</code> workspaces)</strong> and <strong>monorepos</strong> for multi-package projects.</li>
+<li><strong>Dependency conflicts and resolvers</strong> (how PubGrub/backtracking solves version graphs).</li>
+<li><strong>Security scanning</strong> with <strong><code>pip-audit</code></strong>, <strong>Dependabot</strong>, and <strong>Renovate</strong>.</li>
+<li><strong>Build backends</strong>, <strong>wheels (<code>.whl</code>) vs. source distributions (sdists <code>.tar.gz</code>)</strong>.</li>
+<li><strong>Building and publishing</strong> (<code>uv build</code>, <code>twine</code>, and <strong>PyPI Trusted Publishing</strong> via OIDC).</li>
+<li><strong>Private package indexes</strong> (AWS CodeArtifact, GCP Artifact Registry, DevPI, <code>--extra-index-url</code> pitfalls).</li>
+<li><strong>Namespace packages</strong> (PEP 420) for splitting a brand namespace across multiple distributions.</li>
+<li><strong>Versioning and changelogs</strong> (<code>CHANGELOG.md</code>, Keep a Changelog, automated releases).</li>
+<li><strong>Entry points and plugins</strong> (<code>[project.scripts]</code> and <code>[project.entry-points]</code>).</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong>Virtual environments and <code>uv</code> basics</strong> (Phase 0) — creating a <code>.venv</code>, activating it, and running <code>uv run</code>.</li>
+<li><strong><code>src/</code> project layout and <code>__init__.py</code></strong> (Chapter 1) — knowing how packages are structured on disk.</li>
+<li><strong>Basic Git/GitHub workflow</strong> — understanding commits, tags, and CI pipelines at a high level.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-pip-uv-poetry-pdm-and-hatch-compared"><a class="header" href="#31-pip-uv-poetry-pdm-and-hatch-compared">3.1 <code>pip</code>, <code>uv</code>, Poetry, PDM, and Hatch Compared</a></h3>
+<p><strong>Everyday Analogy: Hand Tools vs. A Modern All-in-One Workshop</strong></p>
+<ul>
+<li><strong><code>pip</code> + <code>venv</code></strong> is like owning a separate hammer and screwdriver: built into Python, universal, and reliable, but it does not manage Python versions, lock files, or project scaffolding on its own.</li>
+<li><strong><code>uv</code></strong> (written in Rust by Astral) is like a <strong>high-speed electric multi-tool</strong>: 10–100x faster than <code>pip</code>, manages Python versions, virtualenvs, <code>uv.lock</code> lock files, workspaces, builds, and publishing in one single binary.</li>
+<li><strong>Poetry</strong> is an early pioneer that popularized <code>pyproject.toml</code> + <code>poetry.lock</code> + publishing, though it historically used custom <code>[tool.poetry]</code> metadata before adopting PEP 621.</li>
+<li><strong>PDM</strong> pioneered PEP 621 (<code>[project]</code>) and lock files, staying close to Python standards (it also experimented with PEP 582, which was later rejected in favor of standard <code>.venv</code>).</li>
+<li><strong>Hatch</strong> (the PyPA-backed manager) shines at managing multiple test environments/matrices and uses <code>hatchling</code> as a clean build backend.</li>
+</ul>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Tool</th><th style="text-align: left">Speed</th><th style="text-align: left">Lock File</th><th style="text-align: left">Standards (<code>[project]</code>)</th><th style="text-align: left">Best For</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong><code>pip</code> + <code>pip-tools</code></strong></td><td style="text-align: left">Moderate</td><td style="text-align: left"><code>requirements.txt</code> (via <code>pip-compile</code>)</td><td style="text-align: left">Reads <code>pyproject.toml</code></td><td style="text-align: left">Legacy repos, minimal environments</td></tr>
+<tr><td style="text-align: left"><strong><code>uv</code></strong></td><td style="text-align: left">Blazing fast (Rust)</td><td style="text-align: left"><code>uv.lock</code> (universal, cross-platform)</td><td style="text-align: left">Full PEP 621 / 735</td><td style="text-align: left"><strong>Default choice</strong> for new apps, libraries &amp; monorepos</td></tr>
+<tr><td style="text-align: left"><strong>Poetry</strong></td><td style="text-align: left">Moderate</td><td style="text-align: left"><code>poetry.lock</code></td><td style="text-align: left">Supported (Poetry 2.0+)</td><td style="text-align: left">Existing Poetry teams &amp; legacy workflows</td></tr>
+<tr><td style="text-align: left"><strong>PDM</strong></td><td style="text-align: left">Fast</td><td style="text-align: left"><code>pdm.lock</code></td><td style="text-align: left">Full PEP 621 / 735</td><td style="text-align: left">Pure-Python standards-first workflows</td></tr>
+<tr><td style="text-align: left"><strong>Hatch</strong></td><td style="text-align: left">Fast</td><td style="text-align: left">Optional (via plugins)</td><td style="text-align: left">Full PEP 621</td><td style="text-align: left">Library authors needing multi-Python test matrices</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h3 id="32-pyprojecttoml-in-depth"><a class="header" href="#32-pyprojecttoml-in-depth">3.2 <code>pyproject.toml</code> in Depth</a></h3>
+<p><strong>Everyday Analogy: The Passport + Blueprint of Your Project</strong>
+Before <code>pyproject.toml</code> (PEP 518 &amp; PEP 621), Python projects scattered metadata across <code>setup.py</code>, <code>setup.cfg</code>, <code>MANIFEST.in</code>, <code>requirements.txt</code>, <code>.flake8</code>, and <code>pytest.ini</code>. <strong><code>pyproject.toml</code></strong> unifies all of them into one readable TOML file:</p>
+<pre><code class="language-toml">[build-system]
+requires = ["hatchling&gt;=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "acme-billing"
+version = "0.4.0"
+description = "Invoice and tax engine for Acme Corp"
+readme = "README.md"
+requires-python = "&gt;=3.12"
+license = "MIT"
+authors = [{ name = "Ada Lovelace", email = "ada@example.com" }]
+dependencies = [
+    "httpx&gt;=0.27,&lt;1.0",
+    "pydantic&gt;=2.9,&lt;3.0",
+]
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]&gt;=3.2"]
+
+[project.scripts]
+acme-bill = "acme_billing.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest&gt;=8.3",
+    "ruff&gt;=0.8",
+    "mypy&gt;=1.13",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+</code></pre>
+<p>Three core sections to recognize:</p>
+<ol>
+<li><strong><code>[build-system]</code> (PEP 517/518):</strong> Tells tools <em>which</em> builder turns your code into a package (e.g., <code>hatchling</code>, <code>uv_build</code>, <code>setuptools</code>, <code>flit_core</code>).</li>
+<li><strong><code>[project]</code> (PEP 621):</strong> Standard metadata—name, version, Python version floor, runtime <code>dependencies</code>, optional extras, and CLI scripts.</li>
+<li><strong><code>[tool.&lt;name&gt;]</code>:</strong> Tool-specific settings (<code>[tool.ruff]</code>, <code>[tool.mypy]</code>, <code>[tool.pytest.ini_options]</code>, <code>[tool.uv]</code>).</li>
+</ol>
+<hr>
+<h3 id="33-lock-files-and-reproducible-installs-uv-sync---frozen-pip-compile"><a class="header" href="#33-lock-files-and-reproducible-installs-uv-sync---frozen-pip-compile">3.3 Lock Files and Reproducible Installs (<code>uv sync --frozen</code>, <code>pip-compile</code>)</a></h3>
+<p><strong>Everyday Analogy: A Grocery List vs. A Timestamped Receipt</strong></p>
+<ul>
+<li><code>pyproject.toml</code> says: <em>“I need <code>httpx&gt;=0.27,&lt;1.0</code>.”</em> That is a <strong>grocery list</strong>—today it buys <code>0.27.2</code>, next month it might buy <code>0.28.1</code> (and silently pull a new sub-dependency <code>anyio 4.7</code>).</li>
+<li>A <strong>lock file</strong> (<code>uv.lock</code>, <code>poetry.lock</code>, or compiled <code>requirements.txt</code>) is the <strong>exact itemized receipt</strong>: <em>“Install <code>httpx==0.27.2</code> with SHA-256 hash <code>abc123...</code>, <code>anyio==4.6.2</code> with hash <code>def456...</code>.”</em></li>
+</ul>
+<p><strong>Key commands:</strong></p>
+<ul>
+<li><strong><code>uv lock</code> / <code>uv sync</code>:</strong> Resolves <code>pyproject.toml</code>, writes <code>uv.lock</code>, and installs into <code>.venv</code>.</li>
+<li><strong><code>uv sync --frozen</code> (CI &amp; Docker):</strong> Refuses to update <code>uv.lock</code>! If <code>pyproject.toml</code> and <code>uv.lock</code> disagree, it fails loudly instead of silently installing unreviewed versions.</li>
+<li><strong><code>pip-compile</code> (from <code>pip-tools</code>):</strong> For <code>pip</code>-only teams, compiles <code>pyproject.toml</code> or <code>requirements.in</code> into a pinned <code>requirements.txt</code> with hashes (<code>--generate-hashes</code>), installed via <code>pip install --require-hashes -r requirements.txt</code>.</li>
+</ul>
+<p>Always <strong>commit your lock file</strong> to Git for applications/services. (For reusable libraries, you typically do <em>not</em> force lock files onto downstream users, though committing <code>uv.lock</code> for your own CI is great practice.)</p>
+<hr>
+<h3 id="34-version-specifiers-pep-440-semantic-versioning-vs-calendar-versioning"><a class="header" href="#34-version-specifiers-pep-440-semantic-versioning-vs-calendar-versioning">3.4 Version Specifiers (PEP 440), Semantic Versioning vs. Calendar Versioning</a></h3>
+<p><strong>Everyday Analogy: Clothing Sizes vs. Release Dates</strong>
+When you specify dependencies, Python uses <strong>PEP 440</strong> version specifiers:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Specifier</th><th style="text-align: left">Meaning</th><th style="text-align: left">Example</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>==1.4.2</code></td><td style="text-align: left">Exact match</td><td style="text-align: left">Only <code>1.4.2</code></td></tr>
+<tr><td style="text-align: left"><code>&gt;=1.4,&lt;2.0</code></td><td style="text-align: left">Lower bound + upper bound</td><td style="text-align: left"><code>1.4.0</code> through <code>1.99.x</code>, never <code>2.0.0</code></td></tr>
+<tr><td style="text-align: left"><code>~=1.4.2</code></td><td style="text-align: left">Compatible release</td><td style="text-align: left">Same as <code>&gt;=1.4.2, ==1.4.*</code> (allows <code>1.4.3</code>, not <code>1.5.0</code>)</td></tr>
+<tr><td style="text-align: left"><code>~=1.4</code></td><td style="text-align: left">Compatible minor</td><td style="text-align: left">Same as <code>&gt;=1.4, ==1.*</code> (allows <code>1.9</code>, not <code>2.0</code>)</td></tr>
+<tr><td style="text-align: left"><code>!=1.4.5</code></td><td style="text-align: left">Exclude a buggy release</td><td style="text-align: left">Any matching version except <code>1.4.5</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>Two major versioning philosophies:</p>
+<ul>
+<li><strong>Semantic Versioning (SemVer — <code>MAJOR.MINOR.PATCH</code>, e.g., <code>2.4.1</code>):</strong>
+<ul>
+<li><code>MAJOR</code>: Breaking API changes (<code>2.0.0</code> → <code>3.0.0</code>).</li>
+<li><code>MINOR</code>: New backwards-compatible features (<code>2.4.0</code> → <code>2.5.0</code>).</li>
+<li><code>PATCH</code>: Backwards-compatible bug fixes (<code>2.4.1</code> → <code>2.4.2</code>).</li>
+<li>Best for <strong>libraries and public APIs</strong> where callers need to know if an upgrade might break their code.</li>
+</ul>
+</li>
+<li><strong>Calendar Versioning (CalVer — <code>YYYY.MM.DD</code> or <code>YY.MM</code>, e.g., <code>2026.12.1</code> or <code>24.10</code>):</strong>
+<ul>
+<li>Tells users <em>when</em> a release shipped (used by Ubuntu, <code>pip</code>, <code>certifi</code>, <code>tzdata</code>).</li>
+<li>Best for <strong>time-based apps, datasets, or rolling tools</strong> where “breaking vs. feature” matters less than freshness.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="35-optional-dependencies-and-dependency-groups"><a class="header" href="#35-optional-dependencies-and-dependency-groups">3.5 Optional Dependencies and Dependency Groups</a></h3>
+<p><strong>Everyday Analogy: Car Base Model vs. Tow Package vs. Mechanic’s Diagnostic Tools</strong></p>
+<ol>
+<li><strong>Core <code>dependencies</code>:</strong> The engine and wheels—every user needs them.</li>
+<li><strong>Optional dependencies (<code>[project.optional-dependencies]</code>):</strong> The <strong>tow hitch</strong> or <strong>roof rack</strong>—published to PyPI so end users can opt in via <code>pip install acme-billing[postgres]</code> or <code>uv add "acme-billing[postgres,redis]"</code>.</li>
+<li><strong>Dependency groups (<code>[dependency-groups]</code>, PEP 735):</strong> The <strong>mechanic’s lift and torque wrench</strong>—tools like <code>pytest</code>, <code>ruff</code>, <code>mypy</code>, and <code>docs</code> builders that developers need in the repo, <strong>not</strong> published as runtime extras on PyPI!</li>
+</ol>
+<p>Use <code>[project.optional-dependencies]</code> for <strong>user-facing optional features</strong>, and <code>[dependency-groups]</code> for <strong>internal dev/test/lint/docs tools</strong>.</p>
+<hr>
+<h3 id="36-workspaces-uv-workspaces-and-monorepos"><a class="header" href="#36-workspaces-uv-workspaces-and-monorepos">3.6 Workspaces (<code>uv</code> Workspaces) and Monorepos</a></h3>
+<p><strong>Everyday Analogy: One Campus with Multiple Specialized Buildings</strong>
+Instead of putting <code>acme-core</code>, <code>acme-api</code>, and <code>acme-worker</code> in three separate Git repositories (where changing a shared schema requires 3 PRs and 3 releases), a <strong>monorepo</strong> keeps them in one repo.</p>
+<p><strong><code>uv</code> workspaces</strong> let multiple packages share <strong>one single <code>uv.lock</code></strong> and <strong>one <code>.venv</code></strong>, so editing <code>acme-core</code> is immediately visible to <code>acme-api</code> in editable mode:</p>
+<pre><code class="language-toml"># Root pyproject.toml
+[tool.uv.workspace]
+members = ["packages/*"]
+</code></pre>
+<pre><code class="language-text">acme-monorepo/
+├── pyproject.toml          # Defines [tool.uv.workspace]
+├── uv.lock                 # Single shared lock file for the whole repo
+└── packages/
+    ├── acme-core/
+    │   └── pyproject.toml
+    └── acme-api/
+        └── pyproject.toml  # Depends on "acme-core"
+</code></pre>
+<hr>
+<h3 id="37-dependency-conflicts-and-resolvers"><a class="header" href="#37-dependency-conflicts-and-resolvers">3.7 Dependency Conflicts and Resolvers</a></h3>
+<p><strong>Everyday Analogy: Scheduling a Dinner Party with Dietary Restrictions</strong>
+Alice will only eat if Bob brings salad (<code>&gt;=2.0</code>), while Charlie is allergic to anything Bob makes after version <code>1.9</code> (<code>&lt;2.0</code>). No single menu satisfies everyone—that is a <strong>dependency conflict</strong>.</p>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> Modern resolvers (<code>pip</code>’s backtracking resolver and <code>uv</code>’s <strong>PubGrub</strong> resolver) treat dependency resolution as a constraint-satisfaction problem (SAT/CDCL-style — <em>boolean logic solver</em>). Instead of blindly downloading every version of every package, PubGrub tracks <em>incompatibilities</em> (“<code>libA 2.0</code> requires <code>pydantic &gt;=2.9</code>, which conflicts with <code>libB 1.0</code> requiring <code>pydantic &lt;2.0</code>”) and backtracks smartly, producing human-readable conflict trees instead of hanging for 10 minutes.</p>
+</blockquote>
+<p>When you hit a conflict:</p>
+<ol>
+<li>Check if one package is outdated and has a newer compatible release.</li>
+<li>Avoid overly tight upper bounds (<code>==</code>) in libraries—leave exact pins to lock files.</li>
+</ol>
+<hr>
+<h3 id="38-pip-audit-vulnerability-scanning-dependabot-and-renovate"><a class="header" href="#38-pip-audit-vulnerability-scanning-dependabot-and-renovate">3.8 <code>pip-audit</code>, Vulnerability Scanning, Dependabot, and Renovate</a></h3>
+<p><strong>Everyday Analogy: Food Recall Alerts for Your Pantry</strong>
+Even if your recipe worked yesterday, a security researcher might discover a critical vulnerability (CVE — <em>Common Vulnerabilities and Exposures</em>) in <code>urllib3</code> or <code>cryptography</code> tomorrow.</p>
+<ul>
+<li><strong><code>pip-audit</code>:</strong> Scans your installed environment or lock file against the PyPA Advisory Database (OSV — <em>Open Source Vulnerabilities</em>) and flags known CVEs (<code>uvx pip-audit</code> or <code>pip-audit -r requirements.txt</code>).</li>
+<li><strong>Dependabot (GitHub built-in) &amp; Renovate:</strong> Automated bots that watch your <code>pyproject.toml</code> and <code>uv.lock</code> and open pull requests whenever a dependency has a security patch or new release.</li>
+<li>Running <code>pip-audit</code> in CI ensures a vulnerable package never ships silently to production.</li>
+</ul>
+<hr>
+<h3 id="39-build-backends-wheels-vs-sdists"><a class="header" href="#39-build-backends-wheels-vs-sdists">3.9 Build Backends: Wheels vs. Sdists</a></h3>
+<p><strong>Everyday Analogy: Ready-to-Eat Frozen Pizza vs. Raw Flour, Yeast, and Tomatoes</strong>
+When you publish a Python package, <code>uv build</code> produces two files in <code>dist/</code>:</p>
+<ol>
+<li><strong>Source Distribution (sdist — <code>.tar.gz</code>):</strong> Raw source code (<code>src/</code>, <code>pyproject.toml</code>, <code>README.md</code>). If the package contains C/Rust extensions, the user’s machine must have a compiler to build it from scratch!</li>
+<li><strong>Wheel (<code>.whl</code> — PEP 427):</strong> A pre-built ZIP archive ready to unpack directly into <code>site-packages</code> in milliseconds—no <code>setup.py</code> execution, no compiler needed.
+<ul>
+<li>Pure-Python wheel: <code>acme_billing-0.4.0-py3-none-any.whl</code> (works on any OS/Python 3).</li>
+<li>Platform wheel: <code>pydantic_core-2.27.0-cp313-cp313-manylinux_2_17_x86_64.whl</code> (compiled for CPython 3.13 on Linux x86_64).</li>
+</ul>
+</li>
+</ol>
+<p><strong>Build backends</strong> (<code>hatchling</code>, <code>uv_build</code>, <code>flit_core</code>, <code>setuptools</code>, <code>maturin</code> for Rust) read <code>[build-system]</code> and <code>[project]</code> to produce these <code>.whl</code> and <code>.tar.gz</code> files.</p>
+<hr>
+<h3 id="310-building-and-publishing-uv-build-twine-pypi-trusted-publishing"><a class="header" href="#310-building-and-publishing-uv-build-twine-pypi-trusted-publishing">3.10 Building and Publishing (<code>uv build</code>, <code>twine</code>, PyPI Trusted Publishing)</a></h3>
+<pre><code class="language-mermaid">flowchart LR
+    Src["Source + pyproject.toml"] --&gt;|"uv build"| Dist["dist/ (.whl and .tar.gz)"]
+    Dist --&gt;|"twine check"| Check["Verify Metadata &amp; README"]
+    Check --&gt;|"GitHub Actions OIDC"| PyPI["PyPI Trusted Publishing"]
+    Check --&gt;|"uv publish / twine upload"| TestPyPI["TestPyPI or Private Index"]
+</code></pre>
+<ul>
+<li><strong>Local build &amp; check:</strong>
+<ul>
+<li><code>uv build</code> creates both <code>.whl</code> and <code>.tar.gz</code> in <code>dist/</code>.</li>
+<li><code>uvx twine check dist/*</code> validates README rendering and metadata before uploading.</li>
+<li><code>uv publish</code> (or <code>twine upload dist/*</code>) uploads artifacts.</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> <strong>PyPI Trusted Publishing (OIDC — <em>OpenID Connect</em>)</strong> eliminates long-lived API tokens (<code>PYPI_API_TOKEN</code>) from GitHub Secrets. Instead, you register your GitHub repository + workflow filename on PyPI. When GitHub Actions runs a release workflow, GitHub mints a short-lived <strong>OIDC identity token</strong> that PyPI verifies cryptographically—zero static secrets to leak or rotate!</p>
+</blockquote>
+<hr>
+<h3 id="311-private-package-indexes"><a class="header" href="#311-private-package-indexes">3.11 Private Package Indexes</a></h3>
+<p><strong>Everyday Analogy: A Company Intranet Store vs. The Public App Store</strong>
+Companies do not publish internal proprietary libraries (<code>acme-auth-internal</code>) to public PyPI. Instead, they host a <strong>private package index</strong> (AWS CodeArtifact, Google Artifact Registry, JFrog Artifactory, Sonatype Nexus, or <code>devpi</code>).</p>
+<p><strong>Security warning — Dependency Confusion:</strong>
+Never blindly combine <code>--extra-index-url</code> with public PyPI for private package names! If <code>pip</code> checks both indexes and sees <code>acme-auth-internal 99.0.0</code> uploaded by an attacker on public PyPI, <code>pip</code> may install the malicious public version. In <code>uv</code>, use explicit <code>[[tool.uv.index]]</code> with <code>explicit = true</code> and <code>[tool.uv.sources]</code> to pin private packages strictly to your private index.</p>
+<hr>
+<h3 id="312-namespace-packages"><a class="header" href="#312-namespace-packages">3.12 Namespace Packages</a></h3>
+<p><strong>Everyday Analogy: One Brand Umbrella, Multiple Separate Boxes</strong>
+Companies like Google (<code>google-cloud-storage</code>, <code>google-cloud-pubsub</code>) or OpenTelemetry (<code>opentelemetry-api</code>, <code>opentelemetry-sdk</code>) ship <strong>independent packages</strong> that all import under one shared prefix:</p>
+<pre><code class="language-python">from google.cloud import storage
+from google.cloud import pubsub_v1
+</code></pre>
+<p>In modern Python (PEP 420), <strong>implicit namespace packages</strong> work automatically when a parent directory (like <code>src/google/</code>) <strong>intentionally omits <code>__init__.py</code></strong>. Python merges every installed <code>google/</code> folder across <code>site-packages</code> into a single virtual namespace!</p>
+<hr>
+<h3 id="313-versioning-and-changelogs"><a class="header" href="#313-versioning-and-changelogs">3.13 Versioning and Changelogs</a></h3>
+<p><strong>Everyday Analogy: Release Notes on a Software Update</strong>
+Bumping a version number without explaining <em>what changed</em> leaves teammates guessing whether upgrading is safe.</p>
+<ul>
+<li>Maintain a <strong><code>CHANGELOG.md</code></strong> (following <a href="https://keepachangelog.com/">Keep a Changelog</a>: <code>Added</code>, <code>Changed</code>, <code>Deprecated</code>, <code>Removed</code>, <code>Fixed</code>, <code>Security</code>).</li>
+<li>Combine <strong>Conventional Commits</strong> (<code>feat:</code>, <code>fix:</code>, <code>feat!:</code>) with tools like <code>release-please</code> or <code>python-semantic-release</code> to bump versions, update <code>CHANGELOG.md</code>, and tag Git releases automatically.</li>
+</ul>
+<hr>
+<h3 id="314-entry-points-and-plugins"><a class="header" href="#314-entry-points-and-plugins">3.14 Entry Points and Plugins</a></h3>
+<p><strong>Everyday Analogy: Power Strip Outlets &amp; Plug-and-Play Extensions</strong>
+How does <code>pytest</code> automatically discover <code>pytest-cov</code> or <code>pytest-asyncio</code> the moment you <code>pip install</code> them—without you editing <code>pytest</code>’s source code? <strong>Entry points!</strong></p>
+<p>In <code>pyproject.toml</code>, a package can advertise two kinds of entry points:</p>
+<ol>
+<li><strong>Console scripts (<code>[project.scripts]</code>):</strong> Creates an executable command in <code>.venv/bin/</code> pointing to <code>module:function</code>.</li>
+<li><strong>Plugin entry points (<code>[project.entry-points."group.name"]</code>):</strong> Registers a class or function under a named group that a host app discovers at runtime using <code>importlib.metadata.entry_points()</code>.</li>
+</ol>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<ol>
+<li><strong>PEP 517 Isolated Builds:</strong> When you run <code>uv build</code> or <code>python -m build</code>, the tool creates a temporary clean virtual environment, installs <strong>only</strong> the <code>[build-system].requires</code> backend (e.g., <code>hatchling</code>), and asks it to produce <code>.whl</code> and <code>.tar.gz</code>. This guarantees your local messy environment does not leak into the build.</li>
+<li><strong>How <code>.whl</code> Installs Work:</strong> A <code>.whl</code> is a standard ZIP archive containing your code plus a <code>&lt;pkg&gt;-&lt;ver&gt;.dist-info/</code> folder (<code>METADATA</code>, <code>WHEEL</code>, <code>RECORD</code>, <code>entry_points.txt</code>). Installing a wheel is literally unzipping files into <code>site-packages/</code> and generating tiny wrapper scripts in <code>.venv/bin/</code> for <code>[project.scripts]</code>.</li>
+<li><strong>How <code>importlib.metadata</code> Discovers Plugins:</strong> When Python starts, <code>importlib.metadata.entry_points(group="...")</code> scans every <code>*.dist-info/entry_points.txt</code> file in <code>site-packages</code>—no importing of plugins occurs until you call <code>.load()</code>!</li>
+</ol>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-reading-package-metadata--entry-points-at-runtime"><a class="header" href="#example-1-reading-package-metadata--entry-points-at-runtime">Example 1: Reading Package Metadata &amp; Entry Points at Runtime</a></h3>
+<p>You can inspect installed packages, versions, and plugins from Python’s standard library (<code>importlib.metadata</code>)—no third-party tools needed:</p>
+<pre><code class="language-python">from importlib import metadata
+
+
+def inspect_installed_distribution(dist_name: str) -&gt; None:
+    try:
+        version = metadata.version(dist_name)
+    except metadata.PackageNotFoundError:
+        print(f"Distribution '{dist_name}' is not installed.")
+        return
+
+    meta = metadata.metadata(dist_name)
+    print(f"Name: {meta['Name']}")
+    print(f"Version: {version}")
+    print(f"Summary: {meta.get('Summary', 'N/A')}")
+
+
+def list_entry_points(group: str) -&gt; list[str]:
+    eps = metadata.entry_points(group=group)
+    return [f"{ep.name} -&gt; {ep.value}" for ep in eps]
+
+
+inspect_installed_distribution("pip")
+console_scripts = list_entry_points("console_scripts")
+print(f"Found {len(console_scripts)} console scripts; first 3:", console_scripts[:3])
+</code></pre>
+<h3 id="example-2-designing-a-mini-plugin-registry-using-entry-points"><a class="header" href="#example-2-designing-a-mini-plugin-registry-using-entry-points">Example 2: Designing a Mini Plugin Registry Using Entry Points</a></h3>
+<p>Here is how a real CLI or framework loads third-party plugins cleanly via <code>importlib.metadata</code>:</p>
+<pre><code class="language-python">from importlib import metadata
+from typing import Protocol
+
+
+class ExporterPlugin(Protocol):
+    def export(self, data: dict[str, object]) -&gt; str: ...
+
+
+def load_exporter_plugins(group: str = "acme.exporters") -&gt; dict[str, ExporterPlugin]:
+    """Discover and load all registered exporter plugins from installed packages."""
+    plugins: dict[str, ExporterPlugin] = {}
+    for ep in metadata.entry_points(group=group):
+        plugin_cls = ep.load()
+        plugins[ep.name] = plugin_cls()
+    return plugins
+
+
+# In a plugin package's pyproject.toml, the author would write:
+# [project.entry-points."acme.exporters"]
+# csv = "acme_csv_plugin.exporter:CsvExporter"
+discovered = load_exporter_plugins()
+print("Discovered exporter plugins:", list(discovered.keys()))
+</code></pre>
+<h3 id="example-3-validating-pep-440-version-strings-safely"><a class="header" href="#example-3-validating-pep-440-version-strings-safely">Example 3: Validating PEP 440 Version Strings Safely</a></h3>
+<p>If you build tooling or check library compatibility in Python, <code>packaging.version</code> (or simple tuple checks for demos) handles PEP 440 rules accurately. Here is a pure-stdlib check for <code>requires-python</code> compatibility:</p>
+<pre><code class="language-python">import sys
+
+
+def check_min_python(major: int, minor: int) -&gt; None:
+    current = (sys.version_info.major, sys.version_info.minor)
+    required = (major, minor)
+    if current &lt; required:
+        raise RuntimeError(
+            f"Python {major}.{minor}+ is required, but found {current[0]}.{current[1]}."
+        )
+    print(f"Python version OK: {current[0]}.{current[1]} &gt;= {major}.{minor}")
+
+
+check_min_python(3, 10)
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Using <code>pip freeze &gt; requirements.txt</code> for everything:</strong>
+<code>pip freeze</code> dumps <strong>all</strong> transitive and dev dependencies (<code>pytest</code>, <code>ruff</code>, <code>iniconfig</code>) into one flat list without separating direct dependencies from sub-dependencies. Use <code>pyproject.toml</code> + <code>uv.lock</code> (or <code>pip-compile</code>).</li>
+<li><strong>Pinning exact <code>==</code> versions in a reusable library’s <code>pyproject.toml</code>:</strong>
+If your library sets <code>pydantic==2.9.1</code>, anyone whose app needs <code>pydantic==2.9.2</code> hits an immediate dependency conflict. Use compatible ranges (<code>&gt;=2.9,&lt;3.0</code>) in libraries, and pin exact versions in lock files.</li>
+<li><strong>Forgetting <code>--frozen</code> in Docker / CI:</strong>
+Running <code>uv sync</code> without <code>--frozen</code> in CI can silently resolve newer versions if <code>uv.lock</code> wasn’t kept in sync, breaking reproducibility.</li>
+<li><strong>Publishing dev tools inside <code>[project.dependencies]</code>:</strong>
+Never put <code>pytest</code> or <code>ruff</code> in <code>[project.dependencies]</code>. Put them in <code>[dependency-groups]</code> (<code>dev</code>) so downstream users do not download your linter in production.</li>
+<li><strong>Using <code>--extra-index-url</code> for private packages without scoping:</strong>
+This exposes your builds to <strong>dependency confusion</strong> attacks from public PyPI. Use explicit index pinning (<code>[tool.uv.sources]</code>) or a single private proxy index.</li>
+<li><strong>Uploading to PyPI with long-lived personal tokens in CI:</strong>
+Prefer <strong>PyPI Trusted Publishing (OIDC)</strong> in GitHub Actions so no API token ever sits in repository secrets.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<p>In a production Python team using <code>uv</code> and GitHub Actions:</p>
+<ul>
+<li><strong>Local development:</strong> Engineers run <code>uv sync</code> to get the exact Python version and locked <code>.venv</code>, and <code>uv add httpx</code> / <code>uv add --group dev pytest</code> to update both <code>pyproject.toml</code> and <code>uv.lock</code>.</li>
+<li><strong>Pull Request CI:</strong> Runs <code>uv sync --frozen</code>, <code>ruff check</code>, <code>mypy</code>, <code>pytest</code>, and <code>uvx pip-audit</code> to block broken or vulnerable dependencies before merge.</li>
+<li><strong>Release CI:</strong> On a Git tag (<code>v1.2.0</code>), GitHub Actions runs <code>uv build</code>, verifies with <code>twine check dist/*</code>, and publishes directly to PyPI via <strong>OIDC Trusted Publishing</strong>—or to AWS CodeArtifact/GCP Artifact Registry for internal company packages.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Task / Concept</th><th style="text-align: left">Command / Config</th><th style="text-align: left">Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Init &amp; sync project</strong></td><td style="text-align: left"><code>uv init</code>, <code>uv sync</code></td><td style="text-align: left">Create <code>pyproject.toml</code> + <code>.venv</code> + <code>uv.lock</code></td></tr>
+<tr><td style="text-align: left"><strong>Reproducible CI install</strong></td><td style="text-align: left"><code>uv sync --frozen</code></td><td style="text-align: left">Install exact locked versions; fail if out of sync</td></tr>
+<tr><td style="text-align: left"><strong>Legacy lock workflow</strong></td><td style="text-align: left"><code>pip-compile pyproject.toml</code></td><td style="text-align: left">Generate pinned <code>requirements.txt</code></td></tr>
+<tr><td style="text-align: left"><strong>Add dev tool (PEP 735)</strong></td><td style="text-align: left"><code>uv add --group dev pytest</code></td><td style="text-align: left">Saved in <code>[dependency-groups]</code>, not published</td></tr>
+<tr><td style="text-align: left"><strong>Add optional extra</strong></td><td style="text-align: left"><code>[project.optional-dependencies]</code></td><td style="text-align: left">Installed via <code>pkg[extra]</code></td></tr>
+<tr><td style="text-align: left"><strong>Workspace monorepo</strong></td><td style="text-align: left"><code>[tool.uv.workspace]</code></td><td style="text-align: left">Share one <code>uv.lock</code> across <code>packages/*</code></td></tr>
+<tr><td style="text-align: left"><strong>Vulnerability scan</strong></td><td style="text-align: left"><code>uvx pip-audit</code></td><td style="text-align: left">Check installed/locked packages for CVEs (<em>Common Vulnerabilities and Exposures</em>)</td></tr>
+<tr><td style="text-align: left"><strong>Build <code>.whl</code> &amp; <code>.tar.gz</code></strong></td><td style="text-align: left"><code>uv build</code></td><td style="text-align: left">Create wheel + sdist in <code>dist/</code></td></tr>
+<tr><td style="text-align: left"><strong>Check &amp; publish</strong></td><td style="text-align: left"><code>twine check dist/*</code>, <code>uv publish</code></td><td style="text-align: left">Validate metadata and upload to PyPI</td></tr>
+<tr><td style="text-align: left"><strong>CLI &amp; plugin hooks</strong></td><td style="text-align: left"><code>[project.scripts]</code>, <code>[project.entry-points]</code></td><td style="text-align: left">Expose commands &amp; extensible plugin groups</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Read &amp; Diagnose a <code>pyproject.toml</code>:</strong> Spot 3 mistakes in this snippet:</li>
+</ol>
+<pre><code class="language-toml">[project]
+name = "fast-mailer"
+version = "1.0.0"
+dependencies = [
+    "httpx==0.27.2",
+    "pytest&gt;=8.3",
+    "ruff&gt;=0.8",
+]
+</code></pre>
+<ol start="2">
+<li><strong>Choose the Right Versioning &amp; Specifier:</strong>
+<ul>
+<li>You maintain a public SDK <code>acme-sdk</code> and add a new optional parameter <code>timeout</code> without breaking existing callers. Should you bump <code>1.2.0</code> → <code>1.2.1</code>, <code>1.3.0</code>, or <code>2.0.0</code>?</li>
+<li>Write a PEP 440 specifier for <code>pydantic</code> that allows <code>2.9.0</code> and all <code>2.x</code> updates, but blocks <code>3.0.0</code>.</li>
+</ul>
+</li>
+<li><strong>Inspect Your Own Environment:</strong> Run the <code>importlib.metadata</code> script from Section 5 in your terminal and list 5 <code>console_scripts</code> currently installed in your <code>.venv</code>.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 3, make sure you can answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I compare <strong><code>pip</code></strong>, <strong><code>uv</code></strong>, <strong>Poetry</strong>, <strong>PDM</strong>, and <strong>Hatch</strong> and explain why <code>uv</code> is a strong default?</li>
+<li><input disabled="" type="checkbox"> Do I understand the three main sections of <strong><code>pyproject.toml</code></strong> (<code>[build-system]</code>, <code>[project]</code>, <code>[tool.*]</code>)?</li>
+<li><input disabled="" type="checkbox"> Can I explain why <strong>lock files</strong> (<code>uv.lock</code>, <code>uv sync --frozen</code>, <code>pip-compile</code>) guarantee reproducible builds?</li>
+<li><input disabled="" type="checkbox"> Do I know <strong>PEP 440</strong> specifiers and when to use <strong>SemVer</strong> vs. <strong>CalVer</strong>?</li>
+<li><input disabled="" type="checkbox"> Can I distinguish <strong><code>[project.optional-dependencies]</code></strong> from <strong><code>[dependency-groups]</code></strong>?</li>
+<li><input disabled="" type="checkbox"> Do I know how <strong><code>uv</code> workspaces</strong>, <strong>dependency resolvers</strong>, and <strong>private indexes</strong> work?</li>
+<li><input disabled="" type="checkbox"> Can I explain <strong>wheels (<code>.whl</code>) vs. sdists (<code>.tar.gz</code>)</strong>, <strong><code>uv build</code></strong>, <strong><code>twine</code></strong>, and <strong>PyPI Trusted Publishing</strong>?</li>
+<li><input disabled="" type="checkbox"> Do I know how <strong><code>pip-audit</code></strong>, <strong>Dependabot/Renovate</strong>, <strong>namespace packages (PEP 420)</strong>, and <strong>entry points</strong> work?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch03-configuration-and-environment-variables.html">Chapter 3: Configuration and Environment Variables →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-06-professional-software-engineering/ch01-project-architecture.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-06-professional-software-engineering/ch03-configuration-and-environment-variables.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-06-professional-software-engineering/ch01-project-architecture.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-06-professional-software-engineering/ch03-configuration-and-environment-variables.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,556 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 4: Multiprocessing and Process Pools - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-4-multiprocessing-and-process-pools"><a class="header" href="#chapter-4-multiprocessing-and-process-pools">Chapter 4: Multiprocessing and Process Pools</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch03-thread-synchronisation-and-thread-safe-design.html">← Chapter 3: Thread Synchronisation and Thread-Safe Design</a> | <a href="./README.html">Phase 4 Home</a> | <a href="./ch05-executors-and-concurrent-futures.html">Chapter 5: Executors and concurrent.futures →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>In Chapters 2 and 3, you saw that standard Python threads share one memory space and one <strong>Global Interpreter Lock (GIL)</strong>. That makes threads great for waiting on I/O, but useless for speeding up heavy CPU math on multiple cores (unless you use a free-threaded build or C extensions that release the GIL).</p>
+<p><strong>Multiprocessing</strong> solves this by launching <strong>separate Python processes</strong>. Each process has its own OS memory space, its own Python interpreter, and <strong>its own GIL</strong>—meaning 8 processes can genuinely burn 8 CPU cores at 100% in parallel.</p>
+<p>In this chapter, you will learn:</p>
+<ul>
+<li>How <code>multiprocessing.Process</code> works and why processes are <strong>isolated</strong> from each other.</li>
+<li>The three start methods (<code>fork</code>, <code>spawn</code>, <code>forkserver</code>), and why <strong>Python 3.14</strong> changed the POSIX default away from <code>fork</code> to <code>forkserver</code>.</li>
+<li>How to fan out work with <code>multiprocessing.Pool</code> (<code>map</code>, <code>imap_unordered</code>, <code>starmap</code>).</li>
+<li>How processes talk to each other using <code>Queue</code>, <code>Pipe</code>, <code>shared_memory</code>, <code>Value</code>/<code>Array</code>, and <code>Manager</code>.</li>
+<li>Pickling limits, the <code>if __name__ == "__main__":</code> guard, fork safety, and zombie processes.</li>
+<li>How to run external programs safely with <code>subprocess</code>, and how process workers power <code>gunicorn</code>, Joblib, Dask, and Ray.</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<ul>
+<li><a href="./ch01-execution-models.html">Chapter 1: Execution Models</a> — CPU-bound vs. I/O-bound, processes vs. threads.</li>
+<li><a href="./ch02-threads-and-the-gil.html">Chapter 2: Threads and the GIL</a> — why the GIL blocks multi-core CPU parallelism in standard threads.</li>
+<li><a href="./ch03-thread-synchronisation-and-thread-safe-design.html">Chapter 3: Thread Synchronisation and Thread-Safe Design</a> — <code>Queue</code> and producer-consumer concepts.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-multiprocessingprocess"><a class="header" href="#31-multiprocessingprocess">3.1 <code>multiprocessing.Process</code></a></h3>
+<p><strong>Analogy:</strong> Threads are <strong>chefs sharing one kitchen</strong>—they can grab each other’s bowls, but they bump into each other at the stove (the GIL). Processes are <strong>separate food trucks</strong> parked side by side—each truck has its own stove, its own fridge, and its own ingredients. No bumping, true parallelism, but handing an ingredient from one truck to another requires passing it out the window!</p>
+<p><strong>Exact Definition:</strong> <code>multiprocessing.Process</code> spawns a brand-new OS process with its own Python interpreter and isolated virtual memory.</p>
+<ul>
+<li>If a child process modifies a global list or variable, the parent process <strong>does not see the change</strong>.</li>
+<li>API mirrors <code>threading.Thread</code>: <code>p = Process(target=fn, args=(...,))</code>, <code>p.start()</code>, <code>p.join()</code>, <code>p.pid</code>, <code>p.exitcode</code>.</li>
+</ul>
+<hr>
+<h3 id="32-start-methods-fork-spawn-and-forkserver"><a class="header" href="#32-start-methods-fork-spawn-and-forkserver">3.2 Start Methods: <code>fork</code>, <code>spawn</code>, and <code>forkserver</code></a></h3>
+<p>How does the OS create that new Python process? Python supports three <strong>start methods</strong> (configured via <code>multiprocessing.set_start_method(...)</code> or <code>multiprocessing.get_context(...)</code>):</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Start Method</th><th style="text-align: left">Everyday Analogy</th><th style="text-align: left">How It Works</th><th style="text-align: left">Speed &amp; Safety</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong><code>fork</code></strong></td><td style="text-align: left"><strong>Photocopying</strong> a chef’s entire kitchen mid-recipe</td><td style="text-align: left">Copies the parent process’s memory (Copy-on-Write) without re-importing modules.</td><td style="text-align: left"><strong>Fastest</strong>, POSIX-only, <strong>unsafe if the parent has active threads</strong>.</td></tr>
+<tr><td style="text-align: left"><strong><code>spawn</code></strong></td><td style="text-align: left">Building a <strong>brand-new food truck</strong> from scratch</td><td style="text-align: left">Starts a fresh Python interpreter, imports your module, and runs only what’s needed.</td><td style="text-align: left"><strong>Slowest startup</strong>, works everywhere (Windows, macOS, Linux), <strong>safest</strong>.</td></tr>
+<tr><td style="text-align: left"><strong><code>forkserver</code></strong></td><td style="text-align: left">A <strong>clean template truck</strong> parked at the start of the day</td><td style="text-align: left">Starts one clean, single-threaded server process early; new workers <code>fork</code> from that clean server.</td><td style="text-align: left"><strong>Fast startup + fork-safe</strong>, POSIX-only.</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Platform Defaults (Crucial Python 3.13 / 3.14 Change!):</strong></p>
+<ul>
+<li><strong>Windows &amp; macOS:</strong> Default is <strong><code>spawn</code></strong> (macOS switched from <code>fork</code> to <code>spawn</code> in Python 3.8 because Apple’s system frameworks crash after <code>fork</code>).</li>
+<li><strong>Linux / POSIX:</strong>
+<ul>
+<li>Through <strong>Python 3.13</strong>, the default was <code>fork</code> (with a <code>DeprecationWarning</code> when <code>fork</code> was called in a multi-threaded process).</li>
+<li><strong>In Python 3.14, the POSIX default changed from <code>fork</code> to <code>forkserver</code></strong> (or <code>spawn</code> on platforms without <code>forkserver</code> support) to eliminate silent deadlocks in multi-threaded apps!</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>Best Practice:</strong> Always use <code>ctx = multiprocessing.get_context("spawn")</code> (or <code>"forkserver"</code>) explicitly instead of relying on global defaults, especially inside libraries.</p>
+</blockquote>
+<hr>
+<h3 id="33-pool-map-imap_unordered-starmap"><a class="header" href="#33-pool-map-imap_unordered-starmap">3.3 <code>Pool</code>: <code>map</code>, <code>imap_unordered</code>, <code>starmap</code></a></h3>
+<p>Creating 10,000 processes for 10,000 tasks would crash your machine. Instead, create a <strong>fixed pool</strong> of worker processes (usually <code>os.process_cpu_count()</code> in Python 3.13+, or <code>os.cpu_count()</code> in older versions) and reuse them.</p>
+<pre><code class="language-python">from multiprocessing import Pool
+
+def square(x: int) -&gt; int:
+    return x * x
+
+if __name__ == "__main__":
+    with Pool(processes=4) as pool:
+        results = pool.map(square, [1, 2, 3, 4, 5])
+</code></pre>
+<p>Key <code>Pool</code> methods:</p>
+<ul>
+<li><strong><code>pool.map(func, iterable, chunksize=None)</code>:</strong> Splits <code>iterable</code> into chunks, sends them to workers, and blocks until <strong>all</strong> results are ready in the <strong>original order</strong>.</li>
+<li><strong><code>pool.imap_unordered(func, iterable, chunksize=1)</code>:</strong> Returns a <strong>lazy iterator</strong> that yields each result <strong>the instant any worker finishes</strong>, regardless of input order. Great for streaming progress bars and low memory usage when inputs have uneven runtimes!</li>
+<li><strong><code>pool.starmap(func, iterable_of_tuples)</code>:</strong> Like <code>map</code>, but unpacks each tuple as multiple arguments: <code>func(*args)</code> (e.g., <code>pool.starmap(pow, [(2, 3), (4, 2)])</code>).</li>
+</ul>
+<blockquote>
+<p><strong>Note on <code>chunksize</code>:</strong> For 1,000,000 tiny items, <code>chunksize=1</code> (the default for <code>imap_unordered</code>) sends 1,000,000 separate IPC messages, making it slower than single-threaded Python! Set <code>chunksize=1000</code> (or let <code>map</code> auto-chunk) to batch work.</p>
+</blockquote>
+<hr>
+<h3 id="34-inter-process-communication-queue-and-pipe"><a class="header" href="#34-inter-process-communication-queue-and-pipe">3.4 Inter-Process Communication: <code>Queue</code> and <code>Pipe</code></a></h3>
+<p>Because processes cannot read each other’s variables, they communicate over OS channels:</p>
+<pre><code class="language-mermaid">flowchart LR
+    P1["Parent Process (Own Memory)"] --&gt;|"put(msg) / send()"| IPC["OS Channel: Queue / Pipe"]
+    IPC --&gt;|"get() / recv()"| P2["Worker Process (Own Memory)"]
+    P1 &lt;--&gt;|"Direct RAM read/write"| SHM["shared_memory / Value / Array"]
+    P2 &lt;--&gt;|"Direct RAM read/write"| SHM
+</code></pre>
+<ul>
+<li><strong><code>multiprocessing.Queue</code>:</strong> Just like <code>queue.Queue</code>, but safe across <strong>processes</strong>. Uses an underlying OS pipe plus a background feeder thread and process-safe locks. Great for <strong>many producers / many consumers</strong>.</li>
+<li><strong><code>multiprocessing.Pipe(duplex=True)</code>:</strong> Returns a pair <code>(conn1, conn2)</code> of connection objects for <strong>point-to-point</strong> communication between <strong>two</strong> processes. Faster and lighter than <code>Queue</code>, but not safe if multiple processes read/write the same end simultaneously.</li>
+</ul>
+<hr>
+<h3 id="35-shared-memory-shared_memory-value-array"><a class="header" href="#35-shared-memory-shared_memory-value-array">3.5 Shared Memory (<code>shared_memory</code>, <code>Value</code>, <code>Array</code>)</a></h3>
+<p>Passing a 500 MB NumPy array through a <code>Queue</code> forces Python to <strong>pickle, copy through OS pipes, and unpickle</strong> 500 MB—wasting time and doubling RAM.</p>
+<p><strong>Analogy:</strong> Instead of mailing photocopies of a giant blueprint back and forth, both food trucks walk over to a <strong>shared bulletin board</strong> in the parking lot.</p>
+<ul>
+<li><strong><code>multiprocessing.Value(typecode, val)</code> &amp; <code>Array(typecode, seq)</code>:</strong> Share simple C-typed numbers or arrays (e.g., <code>Value('i', 0)</code> for a C <code>int</code>, <code>Array('d', [1.0, 2.0])</code> for C <code>double</code>s). Includes a built-in <code>lock=True</code> by default (<code>with counter.get_lock(): counter.value += 1</code>).</li>
+<li><strong><code>multiprocessing.shared_memory.SharedMemory</code> (Python 3.8+):</strong> Allocates a raw named block of OS RAM that any process can attach to by name—ideal for <strong>zero-copy</strong> sharing of large binary buffers or NumPy arrays (<code>np.ndarray(..., buffer=shm.buf)</code>). Always call <code>shm.close()</code> in every process and <code>shm.unlink()</code> <strong>once</strong> when finished so the OS frees the RAM!</li>
+</ul>
+<hr>
+<h3 id="36-manager-objects"><a class="header" href="#36-manager-objects">3.6 <code>Manager</code> Objects</a></h3>
+<p><strong>Analogy:</strong> A <strong>central concierge desk</strong> running in its own dedicated process. Workers send requests (<em>“Hey concierge, set <code>status['job1'] = 'done'</code>”</em>), and the concierge updates its <code>dict</code> or <code>list</code>.</p>
+<p><strong>Exact Definition:</strong> <code>multiprocessing.Manager()</code> starts a background server process that holds real Python objects (<code>manager.dict()</code>, <code>manager.list()</code>, <code>manager.Lock()</code>) and hands out <strong>proxy objects</strong> to workers.</p>
+<ul>
+<li><strong>Pros:</strong> Very convenient when you need a shared Python <code>dict</code> or <code>list</code> of arbitrary objects.</li>
+<li><strong>Cons:</strong> Every read/write is a <strong>network-style IPC round-trip</strong> (pickled over a socket/pipe), so it is <strong>orders of magnitude slower</strong> than local memory or <code>SharedMemory</code>. Use it for small coordination metadata, never inside tight loops.</li>
+</ul>
+<hr>
+<h3 id="37-the-pickling-requirement-and-its-limits"><a class="header" href="#37-the-pickling-requirement-and-its-limits">3.7 The Pickling Requirement and Its Limits</a></h3>
+<p>When you send a function or data to a <code>spawn</code>/<code>forkserver</code> worker—or through a <code>Queue</code>, <code>Pipe</code>, or <code>Pool</code>—Python serializes it into bytes using <strong><code>pickle</code></strong> and deserializes it in the other process.</p>
+<p><strong>What CANNOT be pickled (common errors!):</strong></p>
+<ul>
+<li><code>lambda</code> functions (<code>Can't pickle &lt;function &lt;lambda&gt;&gt;</code>).</li>
+<li>Nested / inner functions defined inside another function.</li>
+<li>Open file handles, network sockets, database connections, or <code>threading.Lock</code> objects.</li>
+<li>Unbound instance methods in older patterns or dynamically generated classes.</li>
+</ul>
+<p><strong>Fix:</strong> Define worker functions and dataclasses at the <strong>top level</strong> of a module, and pass <strong>data</strong> (like a file path or URL), not open resources (like an open file object).</p>
+<hr>
+<h3 id="38-the-if-__name__--__main__-guard"><a class="header" href="#38-the-if-__name__--__main__-guard">3.8 The <code>if __name__ == "__main__":</code> Guard</a></h3>
+<p>With <code>spawn</code> (Windows, macOS) and <code>forkserver</code> (Python 3.14+ Linux), the child process <strong>imports your script</strong> to find the target function.
+If your script has top-level code like <code>p = Process(target=work); p.start()</code> <em>outside</em> <code>if __name__ == "__main__":</code>, the child imports the script, tries to spawn <em>another</em> child, which imports the script, and so on—causing an infinite <strong>fork/spawn bomb</strong> (<code>RuntimeError: An attempt has been made to start a new process before the current process has finished its bootstrapping phase</code>).</p>
+<p><strong>Always</strong> guard process creation with <code>if __name__ == "__main__":</code>.</p>
+<hr>
+<h3 id="39-process-vs-thread-overhead"><a class="header" href="#39-process-vs-thread-overhead">3.9 Process vs. Thread Overhead</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Dimension</th><th style="text-align: left">Thread</th><th style="text-align: left">Process</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Startup Time</strong></td><td style="text-align: left">~0.05 – 0.2 ms</td><td style="text-align: left">~5 – 50+ ms (<code>spawn</code> is slowest)</td></tr>
+<tr><td style="text-align: left"><strong>Memory Footprint</strong></td><td style="text-align: left">~8 MB stack (virtual) + shared heap</td><td style="text-align: left">Full Python interpreter (~15 – 40+ MB RAM each)</td></tr>
+<tr><td style="text-align: left"><strong>Data Sharing</strong></td><td style="text-align: left">Direct (same memory)</td><td style="text-align: left">Explicit IPC (<code>Queue</code>, <code>Pipe</code>, <code>SharedMemory</code>)</td></tr>
+<tr><td style="text-align: left"><strong>Crash Isolation</strong></td><td style="text-align: left">One segfault kills the whole app</td><td style="text-align: left">One worker crashing leaves parent/others alive</td></tr>
+<tr><td style="text-align: left"><strong>Best For</strong></td><td style="text-align: left">I/O-bound tasks (network, DB)</td><td style="text-align: left">CPU-bound tasks (math, parsing, ML, images)</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h3 id="310-fork-safety-and-threads"><a class="header" href="#310-fork-safety-and-threads">3.10 Fork Safety and Threads</a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> Why did Python 3.14 finally abandon <code>fork</code> as the POSIX default?</p>
+<p>When <code>fork()</code> runs, the OS copies <strong>only the calling thread</strong> into the child process—all other threads in the parent simply <strong>vanish</strong> in the child! If one of those vanished threads happened to be holding an internal lock (for example, inside <code>malloc()</code>, <code>logging</code>, or a C library like OpenSSL/NumPy) at the exact microsecond <code>fork()</code> was called, that lock remains <strong>permanently locked</strong> in the child process, with no thread left to ever release it. The child hangs forever! That’s why <code>fork</code> in a multi-threaded process is fundamentally unsafe, and <code>forkserver</code> / <code>spawn</code> exist.</p>
+</blockquote>
+<hr>
+<h3 id="311-zombie-processes-and-cleanup"><a class="header" href="#311-zombie-processes-and-cleanup">3.11 Zombie Processes and Cleanup</a></h3>
+<p><strong>Analogy:</strong> A child process finishes its shift and clocks out, but its <strong>timecard</strong> stays on the manager’s desk until the manager reads the final status and files it away.</p>
+<p><strong>Exact Definition:</strong> When a child process exits, the OS keeps a tiny entry in the process table (holding its PID and exit code) until the parent calls <code>p.join()</code> (or <code>waitpid()</code>). Until then, the dead child is a <strong>zombie process</strong> (<code>Z</code> state in <code>ps</code>).</p>
+<ul>
+<li>Always call <code>p.join()</code> on every <code>Process</code>, and always use <code>with Pool() as pool:</code> (or <code>pool.close(); pool.join()</code>) so worker processes are cleanly reaped and never leak.</li>
+</ul>
+<hr>
+<h3 id="312-the-subprocess-module-run-popen-pipes-timeouts-and-shelltrue-risks"><a class="header" href="#312-the-subprocess-module-run-popen-pipes-timeouts-and-shelltrue-risks">3.12 The <code>subprocess</code> Module: <code>run</code>, <code>Popen</code>, Pipes, Timeouts, and <code>shell=True</code> Risks</a></h3>
+<p>Use <code>multiprocessing</code> to run <strong>Python functions</strong> in parallel; use <strong><code>subprocess</code></strong> to run <strong>external CLI programs</strong> (like <code>ffmpeg</code>, <code>git</code>, <code>rg</code>, or <code>curl</code>).</p>
+<ul>
+<li><strong><code>subprocess.run(args, ...)</code> (High-level, use 95% of the time):</strong>
+Runs the command, waits for it to finish, and returns a <code>CompletedProcess</code>:</li>
+</ul>
+<pre><code class="language-python">import subprocess
+
+res = subprocess.run(
+    ["ls", "-la", "/tmp"],
+    capture_output=True,
+    text=True,
+    timeout=5,
+    check=True,  # Raises CalledProcessError on non-zero exit code
+)
+print(res.stdout)
+</code></pre>
+<ul>
+<li><strong><code>subprocess.Popen(args, ...)</code> (Low-level, non-blocking):</strong>
+Use when you need to stream stdout line-by-line while the process runs, or pipe output from one command into another (<code>p1.stdout</code> → <code>p2.stdin</code>). Always call <code>p.wait()</code> or use <code>with subprocess.Popen(...) as p:</code>.</li>
+<li><strong>Timeouts:</strong> Always pass <code>timeout=...</code> to <code>run()</code> or <code>p.communicate(timeout=...)</code> so a hung external command cannot freeze your backend forever (raises <code>subprocess.TimeoutExpired</code>).</li>
+<li><strong>Why <code>shell=True</code> is dangerous:</strong> Passing a string with <code>shell=True</code> spawns <code>/bin/sh -c "..."</code>. If <em>any</em> part of that string comes from user input (e.g., a filename like <code>foo; rm -rf /</code>), an attacker gets <strong>command injection</strong>! Always pass a <strong>list of strings</strong> (<code>["cmd", arg1, arg2]</code>) with <code>shell=False</code> (the default).</li>
+</ul>
+<hr>
+<h3 id="313-joblib-dask-and-ray-awareness"><a class="header" href="#313-joblib-dask-and-ray-awareness">3.13 Joblib, Dask, and Ray Awareness</a></h3>
+<p>Python’s ecosystem builds higher-level tools on top of multiprocessing and distributed workers:</p>
+<ul>
+<li><strong>Joblib:</strong> Drop-in parallel loops for data science (<code>Parallel(n_jobs=-1)(delayed(fn)(x) for x in items)</code>), with smart caching and <code>loky</code> (a rock-solid process pool backend).</li>
+<li><strong>Dask:</strong> Scales NumPy/pandas-style computation across all cores on one machine or across a cluster using lazy task graphs.</li>
+<li><strong>Ray:</strong> A distributed compute framework popular in AI/ML for running stateful actors and parallel tasks across multi-GPU / multi-node clusters.</li>
+</ul>
+<hr>
+<h3 id="314-process-based-workers-in-services-gunicorn"><a class="header" href="#314-process-based-workers-in-services-gunicorn">3.14 Process-Based Workers in Services (<code>gunicorn</code>)</a></h3>
+<p>In production web backends (FastAPI, Django, Flask), a single Python process hits the GIL ceiling at 1 CPU core. Process managers like <strong><code>gunicorn</code></strong> solve this using the <strong>pre-fork worker model</strong>:</p>
+<ul>
+<li>A lightweight master process binds the listening port (e.g., <code>:8000</code>) and spawns <code>N</code> worker processes (e.g., <code>gunicorn -w 4 -k uvicorn.workers.UvicornWorker app:app</code>).</li>
+<li>Each worker has its own Python interpreter and GIL, allowing your API to saturate all 4 CPU cores while the master restarts any worker that crashes or leaks memory.</li>
+</ul>
+<hr>
+<h2 id="4-how-it-works-under-the-hood-deep-dive--optional--skim-for-now"><a class="header" href="#4-how-it-works-under-the-hood-deep-dive--optional--skim-for-now">4. How It Works Under the Hood <em>(Deep Dive — Optional / Skim for Now)</em></a></h2>
+<ol>
+<li><strong>Copy-on-Write (CoW) in <code>fork</code>:</strong> On Linux, <code>fork()</code> does not immediately duplicate RAM. Both parent and child point to the same physical RAM pages marked read-only. Only when one process <em>writes</em> to a page does the OS copy that 4 KB page. (Python’s reference counting increments <code>ob_refcnt</code> on reads, which unfortunately triggers CoW on shared objects over time!)</li>
+<li><strong><code>multiprocessing.Queue</code> feeder thread:</strong> When you call <code>q.put(obj)</code>, <code>Queue</code> appends <code>obj</code> to an in-process <code>collections.deque</code> and a background <strong>feeder thread</strong> pickles and writes it into the OS pipe. That’s why a child process won’t exit until its feeder thread finishes flushing—or why forgetting <code>q.close()</code> / <code>q.join_thread()</code> (note: only <code>JoinableQueue</code> has <code>.join()</code>) can cause subtle hangs.</li>
+</ol>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-cpu-bound-parallelism-with-poolimap_unordered"><a class="header" href="#example-1-cpu-bound-parallelism-with-poolimap_unordered">Example 1: CPU-Bound Parallelism with <code>Pool.imap_unordered</code></a></h3>
+<pre><code class="language-python">import multiprocessing as mp
+import os
+
+def is_prime(n: int) -&gt; tuple[int, bool]:
+    if n &lt; 2:
+        return (n, False)
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            return (n, False)
+    return (n, True)
+
+if __name__ == "__main__":
+    numbers = [10_000_019, 10_000_079, 10_000_103, 10_000_121]
+    ctx = mp.get_context("spawn")  # Explicit, safe on all OSes
+
+    with ctx.Pool(processes=os.process_cpu_count()) as pool:  # Python 3.13+ (or os.cpu_count())
+        for num, prime in pool.imap_unordered(is_prime, numbers, chunksize=1):
+            print(f"{num}: prime={prime}")
+</code></pre>
+<h3 id="example-2-zero-copy-buffer-sharing-with-sharedmemory"><a class="header" href="#example-2-zero-copy-buffer-sharing-with-sharedmemory">Example 2: Zero-Copy Buffer Sharing with <code>SharedMemory</code></a></h3>
+<pre><code class="language-python">from multiprocessing import Process, shared_memory
+
+def worker(shm_name: str) -&gt; None:
+    existing = shared_memory.SharedMemory(name=shm_name)
+    try:
+        # Modify bytes directly in shared RAM (no pickling!)
+        existing.buf[:5] = b"HELLO"
+    finally:
+        existing.close()  # Detach in worker (do NOT unlink here)
+
+if __name__ == "__main__":
+    shm = shared_memory.SharedMemory(create=True, size=64)
+    try:
+        p = Process(target=worker, args=(shm.name,))
+        p.start()
+        p.join()
+        print("Read from shared RAM:", bytes(shm.buf[:5]))  # b'HELLO'
+    finally:
+        shm.close()
+        shm.unlink()  # Free OS memory once
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Missing <code>if __name__ == "__main__":</code>:</strong> Causes infinite recursive process spawning on Windows, macOS, and Python 3.14+ Linux (<code>forkserver</code>).</li>
+<li><strong>Expecting global variables to update across processes:</strong> Modifying <code>results.append(x)</code> inside a <code>Process</code> only modifies that child’s private copy. Return values via <code>Pool</code> or send them over a <code>Queue</code>/<code>Pipe</code>.</li>
+<li><strong>Passing <code>lambda</code> or open files to <code>Pool.map</code>:</strong> Fails with <code>PicklingError</code> or <code>TypeError</code>. Use top-level functions and pass paths/IDs instead.</li>
+<li><strong>Using <code>multiprocessing</code> for tiny/fast functions:</strong> Spawning processes and pickling arguments takes milliseconds—for 100 tiny additions, multiprocessing is <strong>100× slower</strong> than a plain <code>for</code> loop.</li>
+<li><strong>Using <code>subprocess.run(..., shell=True)</code> with untrusted strings:</strong> Opens your service to shell command injection. Always pass a list of arguments.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>Web Servers (<code>gunicorn</code>):</strong> Running 4–8 worker processes per container to utilize multi-core CPUs.</li>
+<li><strong>Media &amp; Document Processing:</strong> Offloading PDF parsing, image resizing, or <code>ffmpeg</code> video transcoding via <code>Pool</code> or <code>subprocess.run(..., timeout=30)</code>.</li>
+<li><strong>ML Inference &amp; Data Prep:</strong> Parallelizing CPU-heavy tokenization, feature extraction, or batch preprocessing with <code>Pool</code> or <code>Joblib</code>.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Tool / Concept</th><th style="text-align: left">When to Use</th><th style="text-align: left">Key Gotcha</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>Process</code></td><td style="text-align: left">Long-lived custom worker process</td><td style="text-align: left">Must <code>join()</code> to avoid zombies; guard with <code>__main__</code>.</td></tr>
+<tr><td style="text-align: left"><code>fork</code> / <code>spawn</code> / <code>forkserver</code></td><td style="text-align: left">Choosing how child processes start</td><td style="text-align: left"><strong>3.14 POSIX default is <code>forkserver</code></strong>; never <code>fork</code> with threads.</td></tr>
+<tr><td style="text-align: left"><code>Pool.map</code> / <code>starmap</code></td><td style="text-align: left">Batch CPU work, ordered results</td><td style="text-align: left">Blocks until all items finish; set <code>chunksize</code> for large lists.</td></tr>
+<tr><td style="text-align: left"><code>Pool.imap_unordered</code></td><td style="text-align: left">Streaming results as workers finish</td><td style="text-align: left">Yields out of order; low memory footprint.</td></tr>
+<tr><td style="text-align: left"><code>mp.Queue</code> / <code>mp.Pipe</code></td><td style="text-align: left">Sending messages between processes</td><td style="text-align: left">Everything sent must be <strong>picklable</strong>.</td></tr>
+<tr><td style="text-align: left"><code>SharedMemory</code> / <code>Value</code> / <code>Array</code></td><td style="text-align: left">Zero-copy sharing of large buffers/numbers</td><td style="text-align: left">Call <code>close()</code> everywhere and <code>unlink()</code> once.</td></tr>
+<tr><td style="text-align: left"><code>Manager</code></td><td style="text-align: left">Shared <code>dict</code>/<code>list</code> across processes</td><td style="text-align: left">Slow (IPC per access); use only for small metadata.</td></tr>
+<tr><td style="text-align: left"><code>subprocess.run</code></td><td style="text-align: left">Running external CLI binaries</td><td style="text-align: left">Use list args, <code>timeout=...</code>, and <strong>avoid <code>shell=True</code></strong>.</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Prime Counter Benchmark:</strong> Write a script that counts primes up to <code>500_000</code> sequentially vs. using <code>Pool.map</code> with <code>chunksize=1000</code>. Measure the wall-clock speedup with <code>time.perf_counter()</code>.</li>
+<li><strong>Safe <code>subprocess</code> Runner:</strong> Write a function <code>run_git_status(repo_path: Path) -&gt; str</code> using <code>subprocess.run(["git", "-C", str(repo_path), "status", "--short"], capture_output=True, text=True, timeout=5, check=True)</code> (no <code>shell=True</code>).</li>
+<li><strong>Producer-Consumer Across Processes:</strong> Use <code>multiprocessing.Queue</code> with 2 worker processes that compute <code>n ** 2</code> from an input queue and put <code>(n, result)</code> onto an output queue, using <code>None</code> as a shutdown sentinel.</li>
+<li><strong>Shared Counter:</strong> Use <code>multiprocessing.Value('i', 0)</code> and 4 <code>Process</code> workers incrementing it 10,000 times each <em>with</em> <code>with counter.get_lock():</code>—then remove the lock temporarily to observe the race condition across processes!</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 5, make sure you can answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I explain why processes bypass the GIL while threads share it?</li>
+<li><input disabled="" type="checkbox"> Do I know the difference between <code>fork</code>, <code>spawn</code>, and <code>forkserver</code> (and Python 3.14’s new POSIX default)?</li>
+<li><input disabled="" type="checkbox"> Can I choose between <code>Pool.map</code>, <code>Pool.imap_unordered</code>, and <code>Pool.starmap</code>?</li>
+<li><input disabled="" type="checkbox"> Can I explain when to use <code>Queue</code>, <code>Pipe</code>, <code>SharedMemory</code>, and <code>Manager</code>?</li>
+<li><input disabled="" type="checkbox"> Do I know why the <code>if __name__ == "__main__":</code> guard and pickling rules exist?</li>
+<li><input disabled="" type="checkbox"> Can I run external commands safely with <code>subprocess.run</code> (timeouts, list args, no <code>shell=True</code>)?</li>
+<li><input disabled="" type="checkbox"> Do I understand how <code>gunicorn</code> uses process-based workers in production?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch05-executors-and-concurrent-futures.html">Chapter 5: Executors and <code>concurrent.futures</code> →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-04-concurrency-parallelism-asyncio/ch03-thread-synchronisation-and-thread-safe-design.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-04-concurrency-parallelism-asyncio/ch05-executors-and-concurrent-futures.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-04-concurrency-parallelism-asyncio/ch03-thread-synchronisation-and-thread-safe-design.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-04-concurrency-parallelism-asyncio/ch05-executors-and-concurrent-futures.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

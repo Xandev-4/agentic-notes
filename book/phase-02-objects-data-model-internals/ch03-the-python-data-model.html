@@ -1,0 +1,1034 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 3: The Python Data Model - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-3-the-python-data-model"><a class="header" href="#chapter-3-the-python-data-model">Chapter 3: The Python Data Model</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch02-oop-principles-in-python.html">← Chapter 2: OOP Principles in Python</a> | <a href="./README.html">Phase 2 Home</a> | <a href="./ch04-namespaces-scope-and-name-binding.html">Chapter 4: Namespaces, Scope and Name Binding →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Have you ever wondered <em>why</em> <code>len("hello")</code>, <code>len([1, 2, 3])</code>, and <code>len({"a": 1})</code> all work with the exact same <code>len()</code> function—or how <code>a + b</code> knows how to add two numbers, concatenate two strings, or merge two custom <code>Vector</code> objects?</p>
+<p>The secret is <strong>The Python Data Model</strong>—the master rulebook (or “API”) that every object in Python follows.</p>
+<p>Think of Python as a massive kitchen full of appliances. You don’t need to know the internal wiring of a toaster, a blender, and a microwave to turn them on—they all plug into the <strong>same standard wall outlet</strong>. In Python, <strong>special (dunder) methods</strong> like <code>__len__</code>, <code>__add__</code>, <code>__getitem__</code>, and <code>__enter__</code> are those standard wall outlets. When your custom class implements them, Python’s built-in functions, operators, loops, and <code>with</code> statements automatically know how to plug into your objects and work seamlessly.</p>
+<p>In this chapter, you will pull back the curtain on how Python objects are born, how attribute lookup actually works under the hood, why descriptors power <code>@property</code> and bound methods, and how to make your own classes behave like native Python types.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong>OOP Fundamentals</strong> (<a href="./ch01-oop-fundamentals.html">Chapter 1</a>) — classes, instances, <code>self</code>, <code>__init__</code>, <code>@property</code>, <code>@classmethod</code>, and <code>@staticmethod</code>.</li>
+<li><strong>OOP Principles &amp; MRO</strong> (<a href="./ch02-oop-principles-in-python.html">Chapter 2</a>) — inheritance, <code>super()</code>, and the Method Resolution Order (MRO).</li>
+<li><strong>Functions &amp; Basic Types</strong> (<a href="../phase-01-programming-fundamentals/ch10-functions.html">Phase 1, Chapter 10</a>) — passing functions as objects, <code>*args</code>/<code>**kwargs</code>, and dictionaries.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-everything-is-an-object-identity-type-and-value"><a class="header" href="#31-everything-is-an-object-identity-type-and-value">3.1 Everything Is an Object: Identity, Type, and Value</a></h3>
+<p><strong>Everyday Analogy:</strong> Imagine a library book:</p>
+<ul>
+<li>Its <strong>Identity</strong> is its unique barcode sticker (<code>#98421</code>)—even if two copies of <em>Dune</em> sit side by side, they have different barcodes.</li>
+<li>Its <strong>Type</strong> is “Hardcover Book”—this decides what you can do with it (open it, read it, put it on a shelf), as opposed to a DVD.</li>
+<li>Its <strong>Value</strong> is the text printed inside (and for a mutable notebook, the notes you write inside can change without changing the notebook’s barcode!).</li>
+</ul>
+<p><strong>Technical Definition:</strong> In Python, <em>every</em> piece of data—integers, strings, functions, classes, modules, and <code>None</code>—is an <strong>object</strong>. Every object has three core properties:</p>
+<ol>
+<li><strong>Identity (<code>id(obj)</code>):</strong> A unique integer (in CPython, its memory address) that never changes during the object’s lifetime. Compare identities with <code>is</code> (<code>a is b</code> checks <code>id(a) == id(b)</code>).</li>
+<li><strong>Type (<code>type(obj)</code>):</strong> Determines what operations and attributes the object supports. Check types with <code>isinstance(obj, Class)</code> (preferred over <code>type(obj) is Class</code> because it respects inheritance).</li>
+<li><strong>Value:</strong> The data stored in the object. <strong>Mutable</strong> objects (<code>list</code>, <code>dict</code>, <code>set</code>, most custom instances) can change their value while keeping the same <code>id()</code>. <strong>Immutable</strong> objects (<code>int</code>, <code>str</code>, <code>tuple</code>, <code>frozenset</code>) cannot change their value after creation.</li>
+</ol>
+<pre><code class="language-python">a = [1, 2, 3]
+b = a              # b points to the EXACT same object
+c = [1, 2, 3]      # c is a brand-new list with the same value
+
+print(id(a), id(b), id(c))
+print(a is b)      # True  (same identity)
+print(a is c)      # False (different objects in memory)
+print(a == c)      # True  (equal values)
+print(type(a))     # &lt;class 'list'&gt;
+print(isinstance(a, list))  # True
+</code></pre>
+<hr>
+<h3 id="32-special-dunder-methods-overview"><a class="header" href="#32-special-dunder-methods-overview">3.2 Special (Dunder) Methods Overview</a></h3>
+<p><strong>Everyday Analogy:</strong> In a hotel, you don’t walk into the kitchen to cook or into the basement to fix the boiler. You call standard extensions like <code>0</code> for Reception or <code>9</code> for Room Service. Python’s <strong>dunder methods</strong> (short for <strong>d</strong>ouble <strong>under</strong>score, like <code>__len__</code> or <code>__add__</code>) are Python’s internal extension numbers.</p>
+<p><strong>Technical Definition:</strong> Special methods are methods whose names start and end with double underscores (<code>__name__</code>). You almost <strong>never</strong> call them directly (<code>obj.__len__()</code>); instead, Python calls them automatically when you use built-in syntax or functions:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">You Write</th><th style="text-align: left">Python Calls</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>len(x)</code></td><td style="text-align: left"><code>type(x).__len__(x)</code></td></tr>
+<tr><td style="text-align: left"><code>x + y</code></td><td style="text-align: left"><code>type(x).__add__(x, y)</code></td></tr>
+<tr><td style="text-align: left"><code>x[k]</code></td><td style="text-align: left"><code>type(x).__getitem__(x, k)</code></td></tr>
+<tr><td style="text-align: left"><code>k in x</code></td><td style="text-align: left"><code>type(x).__contains__(x, k)</code></td></tr>
+<tr><td style="text-align: left"><code>repr(x)</code> / <code>str(x)</code></td><td style="text-align: left"><code>type(x).__repr__(x)</code> / <code>type(x).__str__(x)</code></td></tr>
+<tr><td style="text-align: left"><code>x()</code></td><td style="text-align: left"><code>type(x).__call__(x)</code></td></tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<p><strong>Important Rule:</strong> Never invent your own <code>__my_method__</code> dunder names. Python reserves <code>__*__</code> names for its own data model and future language features. For your own private helpers, use a single leading underscore (<code>_helper</code>).</p>
+</blockquote>
+<hr>
+<h3 id="33-object-lifecycle-__new__-__init__-and-__del__"><a class="header" href="#33-object-lifecycle-__new__-__init__-and-__del__">3.3 Object Lifecycle: <code>__new__</code>, <code>__init__</code>, and <code>__del__</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Building a house has three distinct phases:</p>
+<ol>
+<li><strong><code>__new__</code> (Construction):</strong> Pouring the concrete and building the empty house shell. It <em>creates</em> and <em>returns</em> the house.</li>
+<li><strong><code>__init__</code> (Interior Decorating):</strong> Painting the walls and moving in furniture. The house already exists (<code>self</code>); you’re just setting it up.</li>
+<li><strong><code>__del__</code> (Demolition):</strong> When nobody owns or references the house anymore, the wrecking crew tears it down.</li>
+</ol>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong><code>__new__(cls, *args, **kwargs)</code></strong> is a static method (automatically treated as one—no <code>@staticmethod</code> needed) that <strong>allocates and returns</strong> the new instance, usually via <code>super().__new__(cls)</code>. You only override <code>__new__</code> when subclassing immutable types (<code>int</code>, <code>str</code>, <code>tuple</code>) or implementing singletons/caching.</li>
+<li><strong><code>__init__(self, *args, **kwargs)</code></strong> receives the already-created instance as <code>self</code> and initializes its attributes. It <strong>must return <code>None</code></strong> (returning anything else raises <code>TypeError</code>).</li>
+<li><strong><code>__del__(self)</code></strong> is a <strong>finalizer</strong> called when an object’s reference count drops to zero and it is about to be garbage-collected.</li>
+</ul>
+<pre><code class="language-python">class UpperStr(str):
+    """An immutable string that is always uppercase."""
+    def __new__(cls, text: str):
+        # Must transform BEFORE the immutable str is created!
+        return super().__new__(cls, text.upper())
+
+word = UpperStr("hello")
+print(word)  # HELLO
+</code></pre>
+<pre><code class="language-python">class Resource:
+    def __new__(cls, name):
+        print(f"1. __new__: allocating {cls.__name__}")
+        return super().__new__(cls)
+
+    def __init__(self, name):
+        print(f"2. __init__: initializing {name}")
+        self.name = name
+
+    def __del__(self):
+        print(f"3. __del__: finalizing {self.name}")
+
+r = Resource("DB")
+# 1. __new__: allocating Resource
+# 2. __init__: initializing DB
+del r
+# 3. __del__: finalizing DB
+</code></pre>
+<blockquote>
+<p><strong>Warning on <code>__del__</code>:</strong> Never rely on <code>__del__</code> to close files, sockets, or database connections! Python makes no guarantee <em>when</em> (or even <em>if</em>, during interpreter shutdown or reference cycles) <code>__del__</code> will run. Always use a <strong>context manager</strong> (<code>with</code> statement) for cleanup.</p>
+</blockquote>
+<hr>
+<h3 id="34-attribute-access-__getattribute__-__getattr__-__setattr__-and-__delattr__"><a class="header" href="#34-attribute-access-__getattribute__-__getattr__-__setattr__-and-__delattr__">3.4 Attribute Access: <code>__getattribute__</code>, <code>__getattr__</code>, <code>__setattr__</code>, and <code>__delattr__</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Think of a building’s <strong>security desk</strong>:</p>
+<ul>
+<li><strong><code>__getattribute__</code></strong> is the <strong>front-door receptionist</strong>: <em>every</em> visitor asking for <em>any</em> attribute (<code>obj.x</code>) must pass through this desk first, whether <code>x</code> exists or not.</li>
+<li><strong><code>__getattr__</code></strong> is the <strong>Lost &amp; Found desk</strong>: you are only sent here <em>if</em> the normal search couldn’t find <code>x</code> anywhere (right before raising <code>AttributeError</code>).</li>
+<li><strong><code>__setattr__</code></strong> is the <strong>deliveries desk</strong>: intercepts every <code>obj.x = value</code> assignment.</li>
+<li><strong><code>__delattr__</code></strong> is the <strong>shredder desk</strong>: intercepts every <code>del obj.x</code>.</li>
+</ul>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><code>__getattribute__(self, name)</code>: Called unconditionally on <em>every</em> attribute lookup (<code>obj.name</code>).</li>
+<li><code>__getattr__(self, name)</code>: Called <strong>only as a fallback</strong> when normal lookup (<code>__getattribute__</code>) raises <code>AttributeError</code>.</li>
+<li><code>__setattr__(self, name, value)</code>: Called on <em>every</em> attribute assignment (<code>obj.name = value</code>), including inside <code>__init__</code>!</li>
+<li><code>__delattr__(self, name)</code>: Called on <code>del obj.name</code>.</li>
+</ul>
+<blockquote>
+<p><strong>Avoiding Infinite Recursion:</strong> Inside <code>__getattribute__</code>, writing <code>self.something</code> calls <code>__getattribute__</code> again → <code>RecursionError</code>! Inside <code>__setattr__</code>, writing <code>self.x = y</code> calls <code>__setattr__</code> again → <code>RecursionError</code>! Always delegate to <code>super().__getattribute__(name)</code> or <code>super().__setattr__(name, value)</code> (or <code>object.__setattr__(self, ...)</code>).</p>
+</blockquote>
+<pre><code class="language-python">class DynamicConfig:
+    def __init__(self, data: dict):
+        # Use super().__setattr__ to avoid triggering our custom __setattr__
+        super().__setattr__("_data", data)
+
+    def __getattr__(self, name: str):
+        # Only called if normal lookup didn't find `name`
+        data = super().__getattribute__("_data")
+        if name in data:
+            return data[name]
+        raise AttributeError(f"No config key named {name!r}")
+
+    def __setattr__(self, name: str, value):
+        raise AttributeError("DynamicConfig is read-only!")
+
+cfg = DynamicConfig({"port": 8080, "debug": True})
+print(cfg.port)   # 8080 (found via __getattr__)
+# cfg.port = 9000 # AttributeError: DynamicConfig is read-only!
+</code></pre>
+<hr>
+<h3 id="35-the-attribute-lookup-algorithm"><a class="header" href="#35-the-attribute-lookup-algorithm">3.5 The Attribute Lookup Algorithm</a></h3>
+<p><strong>Everyday Analogy:</strong> Suppose you ask a company employee (<code>obj</code>) for a document (<code>attr</code>):</p>
+<ol>
+<li>First, the <strong>Company Policy Gatekeeper (Data Descriptor)</strong> checks if the company class has a strict rule for that document (like a <code>@property</code> with a setter). If yes, the Gatekeeper handles it immediately—even if the employee has a sticky note with the same name on their desk!</li>
+<li>Next, check the <strong>Employee’s Own Desk (<code>obj.__dict__</code>)</strong>. If it’s there, return it.</li>
+<li>Next, check the <strong>Shared Department Filing Cabinets (Class &amp; Parent Classes MRO)</strong>—for plain class attributes, methods, or read-only helpers (Non-Data Descriptors).</li>
+<li>Finally, if nothing was found, check the <strong>Lost &amp; Found (<code>__getattr__</code>)</strong>. If still missing, raise <code>AttributeError</code>.</li>
+</ol>
+<p><strong>Technical Definition:</strong> When you evaluate <code>obj.attr</code>, <code>object.__getattribute__</code> executes this exact precedence order:</p>
+<ol>
+<li>Search <code>type(obj).__mro__</code> for <code>attr</code>. If found and it is a <strong>data descriptor</strong> (defines <code>__get__</code> AND <code>__set__</code> or <code>__delete__</code>), call <code>descr.__get__(obj, type(obj))</code> and <strong>stop</strong>.</li>
+<li>Otherwise, check <code>obj.__dict__</code> (if the instance has one). If <code>'attr'</code> is in <code>obj.__dict__</code>, return <code>obj.__dict__['attr']</code> and <strong>stop</strong>.</li>
+<li>Otherwise, search <code>type(obj).__mro__</code> for <code>attr</code>:
+<ul>
+<li>If it is a <strong>non-data descriptor</strong> (defines <code>__get__</code> only, like a function or <code>@classmethod</code>), call <code>descr.__get__(obj, type(obj))</code> and <strong>stop</strong>.</li>
+<li>If it is a regular class attribute (e.g., an <code>int</code> or <code>str</code>), return it and <strong>stop</strong>.</li>
+</ul>
+</li>
+<li>Otherwise, if <code>type(obj)</code> defines <code>__getattr__</code>, call <code>type(obj).__getattr__(obj, 'attr')</code> and <strong>stop</strong>.</li>
+<li>Otherwise, raise <code>AttributeError</code>.</li>
+</ol>
+<p><em>(See Section 4 for the full Attribute Lookup Flowchart!)</em></p>
+<hr>
+<h3 id="36-instance-__dict__-vs-class-__dict__"><a class="header" href="#36-instance-__dict__-vs-class-__dict__">3.6 Instance <code>__dict__</code> vs. Class <code>__dict__</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Think of a school:</p>
+<ul>
+<li>Each <strong>student</strong> has their own backpack (<strong>instance <code>__dict__</code></strong>) holding their personal notebook and lunchbox.</li>
+<li>The <strong>classroom</strong> has a shared whiteboard and bookshelf (<strong>class <code>__dict__</code></strong>) holding rules and textbooks shared by <em>every</em> student in that class.</li>
+</ul>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong>Instance <code>__dict__</code></strong> is a regular mutable <code>dict</code> storing attributes unique to that specific instance (<code>self.name = "Ada"</code>).</li>
+<li><strong>Class <code>__dict__</code></strong> stores methods, descriptors, and class-level variables shared across all instances. For safety, <code>ClassName.__dict__</code> returns a read-only <strong><code>mappingproxy</code></strong> (so you can’t accidentally break class internals via <code>ClassName.__dict__["x"] = 1</code>—you must use <code>setattr(ClassName, "x", 1)</code>).</li>
+<li><strong>Note on <code>__slots__</code>:</strong> Classes that define <code>__slots__ = ("x", "y")</code> omit per-instance <code>__dict__</code> entirely to save memory, storing those attributes in fixed C-level slots instead.</li>
+</ul>
+<pre><code class="language-python">class Dog:
+    species = "Canis familiaris"  # Lives in Dog.__dict__
+
+    def __init__(self, name):
+        self.name = name          # Lives in instance __dict__
+
+buddy = Dog("Buddy")
+print(buddy.__dict__)             # {'name': 'Buddy'}
+print(list(Dog.__dict__.keys()))  # ['__module__', 'species', '__init__', ...]
+print(type(Dog.__dict__))         # &lt;class 'mappingproxy'&gt;
+</code></pre>
+<hr>
+<h3 id="37-descriptors-__get__-__set__-and-__set_name__"><a class="header" href="#37-descriptors-__get__-__set__-and-__set_name__">3.7 Descriptors: <code>__get__</code>, <code>__set__</code>, and <code>__set_name__</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Imagine a <strong>smart security guard</strong> stationed on a class attribute. Instead of letting anyone read or overwrite <code>user.age</code> blindly, the guard intercepts every read (<code>__get__</code>) and every write (<code>__set__</code>) to validate or transform the value—and when the guard is first hired onto the class, Python tells them their post name (<code>__set_name__</code>).</p>
+<p><strong>Technical Definition:</strong> A <strong>descriptor</strong> is any object whose class defines at least one of <code>__get__</code>, <code>__set__</code>, or <code>__delete__</code>. Descriptors must live as <strong>class attributes</strong> (on the owner class or its parents), <em>never</em> inside an instance’s <code>__dict__</code>, for Python to trigger them automatically.</p>
+<ul>
+<li><code>__get__(self, instance, owner=None)</code>: Called when accessed via an instance (<code>obj.attr</code> → <code>instance=obj, owner=type(obj)</code>) or via the class (<code>Cls.attr</code> → <code>instance=None, owner=Cls</code>). By convention, when <code>instance is None</code>, return <code>self</code> (the descriptor object itself).</li>
+<li><code>__set__(self, instance, value)</code>: Called on <code>obj.attr = value</code>.</li>
+<li><code>__delete__(self, instance)</code>: Called on <code>del obj.attr</code>.</li>
+<li><code>__set_name__(self, owner, name)</code>: Automatically called once at class creation time so the descriptor knows the attribute name (<code>name</code>) it was assigned to!</li>
+<li><strong>Why store data on <code>instance</code> instead of <code>self</code>?</strong> A descriptor object (<code>PositiveInt()</code>) is created <strong>once</strong> as a class attribute on <code>Product</code> and shared by <em>all</em> <code>Product</code> instances. Storing <code>self.value</code> on the descriptor itself would cause every <code>Product</code> instance to share and overwrite the same value—which is why <code>__get__</code> and <code>__set__</code> read/write on <code>instance</code> (<code>getattr</code>/<code>setattr(instance, self.storage_name, ...)</code>)!</li>
+</ul>
+<pre><code class="language-python">class PositiveInt:
+    """A reusable descriptor that enforces positive integer values."""
+    def __set_name__(self, owner, name):
+        self.storage_name = f"_{name}"  # e.g., "_age" or "_price"
+
+    def __get__(self, instance, owner=None):
+        if instance is None:
+            return self
+        return getattr(instance, self.storage_name, 0)
+
+    def __set__(self, instance, value):
+        if not isinstance(value, int) or value &lt;= 0:
+            raise ValueError(f"{self.storage_name[1:]} must be a positive int")
+        setattr(instance, self.storage_name, value)
+
+class Product:
+    price = PositiveInt()   # __set_name__(Product, "price") runs automatically!
+    stock = PositiveInt()   # __set_name__(Product, "stock") runs automatically!
+
+    def __init__(self, price: int, stock: int):
+        self.price = price  # Triggers PositiveInt.__set__
+        self.stock = stock
+
+item = Product(25, 10)
+print(item.price)           # 25 (triggers PositiveInt.__get__)
+# item.price = -5           # ValueError: price must be a positive int
+</code></pre>
+<hr>
+<h3 id="38-data-vs-non-data-descriptors"><a class="header" href="#38-data-vs-non-data-descriptors">3.8 Data vs. Non-Data Descriptors</a></h3>
+<p><strong>Everyday Analogy:</strong></p>
+<ul>
+<li>A <strong>Data Descriptor</strong> is a <strong>strict gatekeeper</strong> who handles <em>both</em> entry and exit (<code>__get__</code> + <code>__set__</code> or <code>__delete__</code>). They always outrank the instance’s personal <code>__dict__</code>.</li>
+<li>A <strong>Non-Data Descriptor</strong> is a <strong>helpful usher</strong> who only helps with reading (<code>__get__</code> only). If the instance has its own value in <code>obj.__dict__</code>, the instance’s value wins!</li>
+</ul>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong>Data descriptor:</strong> Implements <code>__get__</code> AND (<code>__set__</code> or <code>__delete__</code>). Takes <strong>higher priority</strong> than <code>obj.__dict__</code>.</li>
+<li><strong>Non-data descriptor:</strong> Implements <strong>only</strong> <code>__get__</code>. Takes <strong>lower priority</strong> than <code>obj.__dict__</code> (meaning an instance attribute in <code>obj.__dict__</code> can shadow it!).</li>
+</ul>
+<pre><code class="language-python">class User:
+    def greet(self):  # Functions are non-data descriptors!
+        return "Hello!"
+
+u = User()
+print(u.greet())      # "Hello!" (from User.greet)
+
+# Because functions are NON-data descriptors, u.__dict__ can shadow u.greet:
+u.greet = lambda: "Custom greeting!"
+print(u.greet())      # "Custom greeting!"
+</code></pre>
+<pre><code class="language-mermaid">flowchart TD
+    A["Read obj.x"] --&gt; B["1. Data Descriptor (__get__ + __set__ or __delete__)"]
+    B --&gt;|"Not found"| C["2. Instance __dict__"]
+    C --&gt;|"Not found"| D["3. Non-Data Descriptor (only __get__, like methods)"]
+    D --&gt;|"Not found"| E["4. Class attribute / __getattr__"]
+</code></pre>
+<hr>
+<h3 id="39-how-plain-functions-become-bound-methods"><a class="header" href="#39-how-plain-functions-become-bound-methods">3.9 How Plain Functions Become Bound Methods</a></h3>
+<p><strong>Everyday Analogy:</strong> A plain function defined inside a class is like a <strong>blank name-tag template</strong> (<code>def bark(self):</code>). When you grab it through a specific dog (<code>buddy.bark</code>), Python’s descriptor magic automatically stamps <code>"Buddy"</code> onto the <code>self</code> slot and hands you a personalized <strong>bound method</strong>—so when you call <code>buddy.bark()</code>, you don’t have to pass <code>buddy</code> yourself!</p>
+<p><strong>Technical Definition:</strong> Every Python <code>function</code> object implements <code>__get__</code> (making every function a <strong>non-data descriptor</strong>):</p>
+<ul>
+<li>Accessing via the <strong>class</strong> (<code>Dog.bark</code>) calls <code>bark.__get__(None, Dog)</code>, which returns the plain function itself (<code>Dog.bark(buddy)</code> requires passing <code>buddy</code> explicitly).</li>
+<li>Accessing via an <strong>instance</strong> (<code>buddy.bark</code>) calls <code>bark.__get__(buddy, Dog)</code>, which creates and returns a <strong>bound method</strong> object (<code>types.MethodType</code>) that wraps <code>buddy</code> (<code>__self__</code>) and <code>bark</code> (<code>__func__</code>).</li>
+</ul>
+<pre><code class="language-python">class Dog:
+    def bark(self):
+        return f"{self.name} says woof!"
+
+buddy = Dog()
+buddy.name = "Buddy"
+
+print(Dog.bark)               # &lt;function Dog.bark ...&gt;
+print(buddy.bark)             # &lt;bound method Dog.bark of &lt;Dog ...&gt;&gt;
+print(buddy.bark.__self__ is buddy)    # True
+print(buddy.bark.__func__ is Dog.bark) # True
+
+# These two calls are 100% equivalent:
+print(buddy.bark())           # Buddy says woof!
+print(Dog.bark(buddy))        # Buddy says woof!
+</code></pre>
+<hr>
+<h3 id="310-property-classmethod-and-staticmethod-as-descriptors"><a class="header" href="#310-property-classmethod-and-staticmethod-as-descriptors">3.10 <code>property</code>, <code>classmethod</code>, and <code>staticmethod</code> as Descriptors</a></h3>
+<p><strong>Everyday Analogy:</strong> All three are built-in descriptors that attach to a class:</p>
+<ul>
+<li><strong><code>property</code></strong> is a <strong>data descriptor</strong> (always intercepts both reading and writing, even if you only define <code>@property</code> without a setter—its <code>__set__</code> simply raises <code>AttributeError("can't set attribute")</code>!).</li>
+<li><strong><code>classmethod</code></strong> is a <strong>non-data descriptor</strong> whose <code>__get__</code> binds the <strong>class</strong> (<code>cls</code>) instead of the instance (<code>self</code>), whether called as <code>Cls.m()</code> or <code>obj.m()</code>.</li>
+<li><strong><code>staticmethod</code></strong> is a <strong>non-data descriptor</strong> whose <code>__get__</code> returns the <strong>raw function untouched</strong>, binding neither <code>self</code> nor <code>cls</code>.</li>
+</ul>
+<p><strong>Technical Definition:</strong></p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Built-in</th><th style="text-align: left">Descriptor Type</th><th style="text-align: left">What <code>__get__(instance, owner)</code> Returns</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>property</code></td><td style="text-align: left"><strong>Data descriptor</strong></td><td style="text-align: left">Calls <code>fget(instance)</code> (or returns <code>self</code> if <code>instance is None</code>)</td></tr>
+<tr><td style="text-align: left"><code>classmethod</code></td><td style="text-align: left"><strong>Non-data descriptor</strong></td><td style="text-align: left">Bound method with <code>owner</code> (<code>cls</code>) as first argument</td></tr>
+<tr><td style="text-align: left"><code>staticmethod</code></td><td style="text-align: left"><strong>Non-data descriptor</strong></td><td style="text-align: left">The original unwrapped function</td></tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong>
+You can write pure-Python equivalents of <code>staticmethod</code> and <code>classmethod</code> in 5 lines!</p>
+<pre><code class="language-python">class PureStaticMethod:
+    def __init__(self, func): self.func = func
+    def __get__(self, instance, owner=None): return self.func
+
+class PureClassMethod:
+    def __init__(self, func): self.func = func
+    def __get__(self, instance, owner=None):
+        if owner is None: owner = type(instance)
+        return lambda *args, **kwargs: self.func(owner, *args, **kwargs)
+</code></pre>
+<p>Notice how <code>property</code> is a <em>data</em> descriptor even without <code>@x.setter</code>: <code>property.__set__</code> exists on the <code>property</code> type and raises <code>AttributeError("property '...' of '...' object has no setter")</code>, which prevents instances from accidentally shadowing a read-only <code>@property</code> in <code>obj.__dict__</code>!</p>
+</blockquote>
+<hr>
+<h3 id="311-container-protocols-__len__-__getitem__-__contains__-and-__iter__"><a class="header" href="#311-container-protocols-__len__-__getitem__-__contains__-and-__iter__">3.11 Container Protocols: <code>__len__</code>, <code>__getitem__</code>, <code>__contains__</code>, and <code>__iter__</code></a></h3>
+<p><strong>Everyday Analogy:</strong> If you build a custom <code>Playlist</code> class, implementing these four dunders turns it into a first-class Python container—so <code>len(playlist)</code>, <code>playlist[0]</code>, <code>"Song A" in playlist</code>, and <code>for song in playlist:</code> all work automatically.</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong><code>__len__(self) -&gt; int</code></strong>: Called by <code>len(obj)</code>. Also used by <code>bool(obj)</code> when <code>__bool__</code> is not defined (an empty container with length <code>0</code> is falsy!).</li>
+<li><strong><code>__getitem__(self, key)</code></strong>: Called by <code>obj[key]</code>. <code>key</code> can be an index (<code>0</code>), a negative index (<code>-1</code>), a <code>slice</code> object (<code>obj[1:3]</code>), or a dict-like key (<code>obj["host"]</code>).</li>
+<li><strong><code>__contains__(self, item) -&gt; bool</code></strong>: Called by <code>item in obj</code>. If omitted, Python falls back to iterating with <code>__iter__</code> (or <code>__getitem__</code> with <code>0, 1, 2...</code>).</li>
+<li><strong><code>__iter__(self)</code></strong>: Called by <code>for x in obj:</code>, <code>list(obj)</code>, and unpacking. Must return an <strong>iterator</strong> (an object with <code>__next__</code> and <code>__iter__</code>).</li>
+</ul>
+<pre><code class="language-python">class Deck:
+    def __init__(self, cards: list[str]):
+        self._cards = list(cards)
+
+    def __len__(self) -&gt; int:
+        return len(self._cards)
+
+    def __getitem__(self, index):
+        return self._cards[index]  # Supports both int and slice!
+
+    def __contains__(self, card: str) -&gt; bool:
+        return card in self._cards
+
+    def __iter__(self):
+        return iter(self._cards)
+
+deck = Deck(["A♠", "K♥", "Q♦", "J♣"])
+print(len(deck))        # 4
+print(deck[1:3])        # ['K♥', 'Q♦']
+print("K♥" in deck)     # True
+for c in deck:
+    print(c, end=" ")   # A♠ K♥ Q♦ J♣
+</code></pre>
+<hr>
+<h3 id="312-callable-objects-with-__call__"><a class="header" href="#312-callable-objects-with-__call__">3.12 Callable Objects with <code>__call__</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Normally, an object is a <em>thing</em> (a noun) and a function is an <em>action</em> (a verb). Defining <code>__call__</code> lets an object act like a <strong>smart button</strong>—it stores configuration or state inside itself, and you can press it like a function: <code>my_obj(arg)</code>.</p>
+<p><strong>Technical Definition:</strong> Any class that defines <code>__call__(self, *args, **kwargs)</code> produces <strong>callable instances</strong>. <code>callable(obj)</code> returns <code>True</code> for functions, classes, and any instance whose class defines <code>__call__</code>.</p>
+<pre><code class="language-python">class Multiplier:
+    def __init__(self, factor: int):
+        self.factor = factor
+
+    def __call__(self, value: int) -&gt; int:
+        return value * self.factor
+
+double = Multiplier(2)
+print(callable(double))  # True
+print(double(15))        # 30 (calls double.__call__(15))
+</code></pre>
+<hr>
+<h3 id="313-comparison-methods-and-functoolstotal_ordering"><a class="header" href="#313-comparison-methods-and-functoolstotal_ordering">3.13 Comparison Methods and <code>functools.total_ordering</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Teaching Python how to compare two custom objects (like two <code>Version</code> numbers) is like writing the rules for sorting cards. With <code>@functools.total_ordering</code>, you only have to teach Python two rules (<code>==</code> and <code>&lt;</code>), and Python automatically deduces <code>!=</code>, <code>&lt;=</code>, <code>&gt;</code>, and <code>&gt;=</code>!</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li>Rich comparison dunders: <code>__eq__</code> (<code>==</code>), <code>__ne__</code> (<code>!=</code>), <code>__lt__</code> (<code>&lt;</code>), <code>__le__</code> (<code>&lt;=</code>), <code>__gt__</code> (<code>&gt;</code>), <code>__ge__</code> (<code>&gt;=</code>).</li>
+<li><strong>Return <code>NotImplemented</code> (do NOT raise <code>TypeError</code>)</strong> when comparing against an unknown type! That gives the <em>other</em> object’s reflected method a chance to handle the comparison, and if neither can, Python raises <code>TypeError</code> for <code>&lt;</code>/<code>&gt;</code> or returns <code>False</code> for <code>==</code>.</li>
+<li><strong><code>@functools.total_ordering</code></strong>: A class decorator that generates all missing ordering methods as long as you define <code>__eq__</code> and <strong>at least one</strong> of <code>__lt__</code>, <code>__le__</code>, <code>__gt__</code>, or <code>__ge__</code>.</li>
+</ul>
+<pre><code class="language-python">from functools import total_ordering
+
+@total_ordering
+class Priority:
+    def __init__(self, level: int):
+        self.level = level
+
+    def __eq__(self, other) -&gt; bool:
+        if not isinstance(other, Priority):
+            return NotImplemented
+        return self.level == other.level
+
+    def __lt__(self, other) -&gt; bool:
+        if not isinstance(other, Priority):
+            return NotImplemented
+        return self.level &lt; other.level
+
+p1, p2 = Priority(1), Priority(5)
+print(p1 &lt; p2, p2 &gt;= p1, p1 != p2)  # True True True
+</code></pre>
+<hr>
+<h3 id="314-hashing-and-equality"><a class="header" href="#314-hashing-and-equality">3.14 Hashing and Equality</a></h3>
+<p><strong>Everyday Analogy:</strong> Think of a library’s card catalog (<code>dict</code> or <code>set</code>). Each book gets a <strong>shelf number (<code>__hash__</code>)</strong> so you can jump straight to the right shelf in $O(1)$ (instant / constant) time, and then you check the <strong>title/ISBN (<code>__eq__</code>)</strong> to confirm it’s the exact book. If two books are equal (<code>a == b</code>), they <em>must</em> be on the same shelf (<code>hash(a) == hash(b)</code>)—and a book’s shelf number must <em>never</em> change while it’s in the catalog!</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong>The Hash Contract:</strong>
+<ol>
+<li>If <code>a == b</code>, then <code>hash(a) == hash(b)</code> <strong>must</strong> be <code>True</code>.</li>
+<li>An object’s hash value must never change during its lifetime (so mutable attributes should <em>not</em> be hashed).</li>
+</ol>
+</li>
+<li><strong>Important Python Rule:</strong> By default, custom classes inherit <code>__eq__</code> (identity equality) and <code>__hash__</code> (based on <code>id</code>) from <code>object</code>. <strong>The moment you define <code>__eq__</code> on a class without defining <code>__hash__</code>, Python automatically sets <code>__hash__ = None</code></strong>, making instances unhashable (cannot be put in a <code>set</code> or used as <code>dict</code> keys).</li>
+<li>To make a value-equal class hashable, define both <code>__eq__</code> and <code>__hash__</code> using immutable fields (e.g., <code>return hash((self.x, self.y))</code>), or use <code>@dataclass(frozen=True)</code>.</li>
+</ul>
+<pre><code class="language-python">class Point:
+    def __init__(self, x: int, y: int):
+        self._x = x
+        self._y = y
+
+    def __eq__(self, other) -&gt; bool:
+        if not isinstance(other, Point):
+            return NotImplemented
+        return (self._x, self._y) == (other._x, other._y)
+
+    def __hash__(self) -&gt; int:
+        return hash((self._x, self._y))
+
+visited = {Point(1, 2), Point(1, 2)}
+print(len(visited))  # 1 (properly deduplicated!)
+</code></pre>
+<hr>
+<h3 id="315-numeric-emulation-and-reflected-operators-__radd__"><a class="header" href="#315-numeric-emulation-and-reflected-operators-__radd__">3.15 Numeric Emulation and Reflected Operators (<code>__radd__</code>)</a></h3>
+<p><strong>Everyday Analogy:</strong> Suppose you have a custom <code>Money(50, "USD")</code> object and someone writes <code>2 * Money(50, "USD")</code>. Python first asks the integer <code>2</code>: <em>“Hey <code>2</code>, do you know how to multiply yourself by <code>Money</code>?”</em> (<code>(2).__mul__(money)</code>). The integer <code>2</code> says <em>“No idea!”</em> (<code>NotImplemented</code>). So Python <strong>reflects</strong> the question to <code>Money</code>: <em>“Hey <code>Money</code>, <code>2</code> didn’t know how—do you know how to be multiplied on the right by <code>2</code>?”</em> (<code>money.__rmul__(2)</code>).</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li>Binary operators (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>@</code>, etc.) have:
+<ul>
+<li><strong>Forward:</strong> <code>__add__(self, other)</code> for <code>self + other</code>.</li>
+<li><strong>Reflected (right-hand):</strong> <code>__radd__(self, other)</code> for <code>other + self</code>, called only if <code>other.__add__(self)</code> returns <code>NotImplemented</code>.</li>
+<li><strong>In-place:</strong> <code>__iadd__(self, other)</code> for <code>self += other</code> (returns <code>self</code> for mutable types or a new object for immutable types).</li>
+</ul>
+</li>
+</ul>
+<pre><code class="language-python">class Vector:
+    def __init__(self, x: float, y: float):
+        self.x, self.y = x, y
+
+    def __add__(self, other):
+        if isinstance(other, Vector):
+            return Vector(self.x + other.x, self.y + other.y)
+        return NotImplemented
+
+    def __mul__(self, scalar: float):
+        if isinstance(scalar, (int, float)):
+            return Vector(self.x * scalar, self.y * scalar)
+        return NotImplemented
+
+    def __rmul__(self, scalar: float):
+        return self.__mul__(scalar)  # Supports 3 * Vector(1, 2)
+
+    def __repr__(self) -&gt; str:
+        return f"Vector({self.x}, {self.y})"
+
+v = Vector(2, 3)
+print(v * 3)  # Vector(6, 9) -&gt; __mul__
+print(3 * v)  # Vector(6, 9) -&gt; int.__mul__ returns NotImplemented -&gt; Vector.__rmul__
+</code></pre>
+<hr>
+<h3 id="316-the-context-manager-protocol"><a class="header" href="#316-the-context-manager-protocol">3.16 The Context-Manager Protocol</a></h3>
+<p><strong>Everyday Analogy:</strong> Borrowing a tool from a workshop:</p>
+<ul>
+<li><strong><code>__enter__</code></strong> is checking the tool out at the counter (setup).</li>
+<li><strong><code>__exit__</code></strong> is returning it when you’re done (cleanup)—guaranteed to happen even if you dropped it or broke something (an exception occurred)!</li>
+</ul>
+<p><strong>Technical Definition:</strong> Any object with <code>__enter__</code> and <code>__exit__</code> works with the <code>with</code> statement:</p>
+<ul>
+<li><code>__enter__(self)</code>: Runs at the start of the <code>with</code> block; its return value is bound to the <code>as var</code> target.</li>
+<li><code>__exit__(self, exc_type, exc_val, exc_tb)</code>: Always runs when exiting the <code>with</code> block.
+<ul>
+<li>If no exception occurred, all three arguments are <code>None</code>.</li>
+<li>If an exception occurred, returning a truthy value (<code>True</code>) <strong>suppresses</strong> the exception; returning <code>False</code> or <code>None</code> lets it propagate normally.</li>
+</ul>
+</li>
+</ul>
+<pre><code class="language-python">import time
+
+class Timer:
+    def __enter__(self):
+        self.start = time.perf_counter()
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        self.elapsed = time.perf_counter() - self.start
+        print(f"Elapsed: {self.elapsed:.4f}s")
+        return False  # Do not suppress exceptions
+
+with Timer() as t:
+    sum(range(100_000))
+</code></pre>
+<hr>
+<h3 id="317-introspection-with-dir-vars-and-inspect"><a class="header" href="#317-introspection-with-dir-vars-and-inspect">3.17 Introspection with <code>dir</code>, <code>vars</code>, and <code>inspect</code></a></h3>
+<p><strong>Everyday Analogy:</strong> When debugging an unfamiliar machine:</p>
+<ul>
+<li><strong><code>dir(obj)</code></strong> is the <strong>table of contents</strong>—lists every attribute and method name reachable on <code>obj</code> (including inherited ones).</li>
+<li><strong><code>vars(obj)</code></strong> is <strong>opening the backpack</strong>—returns <code>obj.__dict__</code> (only the attributes stored directly on <code>obj</code>).</li>
+<li><strong><code>inspect</code></strong> is the <strong>X-ray machine</strong>—lets you see function signatures, source code, whether something is a method vs. a function, and more.</li>
+</ul>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><code>dir(obj)</code>: Returns a sorted <code>list[str]</code> of attribute names (calls <code>obj.__dir__()</code> if defined).</li>
+<li><code>vars(obj)</code>: Returns <code>obj.__dict__</code> (raises <code>TypeError</code> if <code>obj</code> has no <code>__dict__</code>, such as <code>int</code> or <code>__slots__</code> objects without <code>__dict__</code>).</li>
+<li><code>inspect</code> module highlights:
+<ul>
+<li><code>inspect.signature(fn)</code> → parameter names, defaults, and annotations.</li>
+<li><code>inspect.getsource(fn)</code> → original source code string.</li>
+<li><code>inspect.getmembers(obj, predicate)</code> → filter attributes (e.g., <code>inspect.ismethod</code>).</li>
+</ul>
+</li>
+</ul>
+<pre><code class="language-python">import inspect
+
+def greet(name: str, excited: bool = False) -&gt; str:
+    return f"Hi {name}{'!' if excited else '.'}"
+
+print(inspect.signature(greet))  # (name: str, excited: bool = False) -&gt; str
+</code></pre>
+<blockquote>
+<p><strong>Note (<code>__instancecheck__</code>):</strong> When you call <code>isinstance(obj, MyClass)</code>, Python delegates to <code>type(MyClass).__instancecheck__(MyClass, obj)</code> on the metaclass (ABCs also use it to customize <code>isinstance</code> behavior—you’ll see this in Capstone Project 2!).</p>
+</blockquote>
+<hr>
+<h3 id="318-__class_getitem__"><a class="header" href="#318-__class_getitem__">3.18 <code>__class_getitem__</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Normally, square brackets <code>x[0]</code> work on an <em>instance</em> (<code>__getitem__</code>). But in Python type hints, you write <code>list[int]</code> or <code>Box[str]</code> directly on the <strong>class itself</strong> without creating an instance first! <code>__class_getitem__</code> is the special hook that lets a class respond to <code>MyClass[T]</code>.</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><code>__class_getitem__(cls, item)</code> is automatically treated as a class method (no <code>@classmethod</code> needed) and is invoked when you subscript a <strong>class</strong> (<code>MyClass[int]</code>), <em>not</em> an instance.</li>
+<li>Introduced in PEP 560 to make generic type hints (<code>list[int]</code>, <code>dict[str, float]</code>, custom <code>Box[T]</code>) clean and fast without requiring custom metaclasses. Built-in containers return a <code>types.GenericAlias</code> object.</li>
+</ul>
+<pre><code class="language-python">class Box:
+    def __class_getitem__(cls, item_type):
+        return f"{cls.__name__}[{item_type.__name__}]"
+
+print(Box[int])   # Box[int]
+print(list[str])  # list[str] (built-in types.GenericAlias)
+</code></pre>
+<hr>
+<h2 id="4-visual-diagrams"><a class="header" href="#4-visual-diagrams">4. Visual Diagrams</a></h2>
+<h3 id="the-attribute-lookup-algorithm-objattr"><a class="header" href="#the-attribute-lookup-algorithm-objattr">The Attribute Lookup Algorithm (<code>obj.attr</code>)</a></h3>
+<pre><code class="language-mermaid">flowchart TD
+    Start["Lookup: obj.attr"] --&gt; Step1["Search type(obj).__mro__ for attr"]
+    Step1 --&gt; IsData{"Found AND is Data Descriptor\n(__get__ + __set__/__delete__)?"}
+    IsData -- Yes --&gt; CallData["Call descr.__get__(obj, type(obj))"]
+    IsData -- No --&gt; Step2{"Is 'attr' in obj.__dict__?"}
+    Step2 -- Yes --&gt; ReturnInst["Return obj.__dict__['attr']"]
+    Step2 -- No --&gt; Step3{"Found in type(obj).__mro__?"}
+    Step3 -- Yes --&gt; IsNonData{"Is Non-Data Descriptor\n(__get__ only)?"}
+    IsNonData -- Yes --&gt; CallNonData["Call descr.__get__(obj, type(obj))"]
+    IsNonData -- No --&gt; ReturnCls["Return class attribute directly"]
+    Step3 -- No --&gt; Step4{"Does type(obj) define __getattr__?"}
+    Step4 -- Yes --&gt; CallGetAttr["Call __getattr__(obj, 'attr')"]
+    Step4 -- No --&gt; RaiseErr["Raise AttributeError"]
+</code></pre>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-validated-model-using-a-reusable-data-descriptor"><a class="header" href="#example-1-validated-model-using-a-reusable-data-descriptor">Example 1: Validated Model Using a Reusable Data Descriptor</a></h3>
+<p>This pattern is the foundation behind ORMs (like Django/SQLAlchemy) and validation libraries:</p>
+<pre><code class="language-python">class BoundedFloat:
+    """Data descriptor enforcing min/max bounds on a float attribute."""
+    def __init__(self, min_val: float, max_val: float):
+        self.min_val = min_val
+        self.max_val = max_val
+
+    def __set_name__(self, owner, name: str):
+        self.private_name = f"_{name}"
+
+    def __get__(self, instance, owner=None):
+        if instance is None:
+            return self
+        return getattr(instance, self.private_name)
+
+    def __set__(self, instance, value: float):
+        if not (self.min_val &lt;= value &lt;= self.max_val):
+            raise ValueError(
+                f"{self.private_name[1:]}={value} must be in [{self.min_val}, {self.max_val}]"
+            )
+        setattr(instance, self.private_name, float(value))
+
+
+class Thermostat:
+    target_temp = BoundedFloat(10.0, 32.0)
+
+    def __init__(self, target_temp: float):
+        self.target_temp = target_temp  # Runs BoundedFloat.__set__!
+
+t = Thermostat(21.5)
+print(t.target_temp)   # 21.5
+# t.target_temp = 50   # ValueError: target_temp=50 must be in [10.0, 32.0]
+</code></pre>
+<h3 id="example-2-a-mini-matrix-container-with-dunder-protocols"><a class="header" href="#example-2-a-mini-matrix-container-with-dunder-protocols">Example 2: A Mini Matrix Container with Dunder Protocols</a></h3>
+<pre><code class="language-python">class Matrix2D:
+    def __init__(self, rows: list[list[float]]):
+        self._rows = [list(r) for r in rows]
+
+    def __len__(self) -&gt; int:
+        return len(self._rows)
+
+    def __getitem__(self, idx):
+        return self._rows[idx]
+
+    def __iter__(self):
+        return iter(self._rows)
+
+    def __eq__(self, other) -&gt; bool:
+        if not isinstance(other, Matrix2D):
+            return NotImplemented
+        return self._rows == other._rows
+
+    def __repr__(self) -&gt; str:
+        return f"Matrix2D({self._rows!r})"
+
+m = Matrix2D([[1, 2], [3, 4]])
+print(len(m), m[1], list(m))  # 2 [3, 4] [[1, 2], [3, 4]]
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Infinite recursion inside <code>__getattribute__</code> or <code>__setattr__</code>:</strong>
+<ul>
+<li><em>Mistake:</em> Writing <code>return self.data[name]</code> inside <code>__getattribute__</code> or <code>self.x = val</code> inside <code>__setattr__</code>.</li>
+<li><em>Fix:</em> Always use <code>super().__getattribute__("data")</code> or <code>super().__setattr__("x", val)</code>.</li>
+</ul>
+</li>
+<li><strong>Storing a descriptor on an instance instead of the class:</strong>
+<ul>
+<li><em>Mistake:</em> Writing <code>self.age = PositiveInt()</code> inside <code>__init__</code>. Descriptors <strong>only</strong> trigger when placed on the <em>class</em>.</li>
+<li><em>Fix:</em> Define <code>age = PositiveInt()</code> in the class body.</li>
+</ul>
+</li>
+<li><strong>Forgetting that defining <code>__eq__</code> disables <code>__hash__</code>:</strong>
+<ul>
+<li><em>Mistake:</em> Adding <code>__eq__</code> to a class and then trying to use instances as <code>dict</code> keys or in a <code>set</code>, causing <code>TypeError: unhashable type</code>.</li>
+<li><em>Fix:</em> Implement <code>__hash__</code> consistently with <code>__eq__</code> (using only immutable fields), or use <code>@dataclass(frozen=True)</code>.</li>
+</ul>
+</li>
+<li><strong>Raising <code>TypeError</code> instead of returning <code>NotImplemented</code> in <code>__add__</code> or <code>__eq__</code>:</strong>
+<ul>
+<li><em>Mistake:</em> Raising <code>TypeError</code> in <code>__add__</code> when <code>other</code> is a different type—blocking <code>other.__radd__</code> from ever running!</li>
+<li><em>Fix:</em> Return <code>NotImplemented</code>.</li>
+</ul>
+</li>
+<li><strong>Relying on <code>__del__</code> for closing files or connections:</strong>
+<ul>
+<li><em>Mistake:</em> Closing a database connection inside <code>__del__</code> and wondering why connections leak.</li>
+<li><em>Fix:</em> Implement <code>__enter__</code> and <code>__exit__</code> and use <code>with</code>.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>Web Frameworks &amp; ORMs (SQLAlchemy, Django, Pydantic):</strong> Model fields (<code>Column(Integer)</code>, <code>Field(...)</code>) are descriptors that intercept attribute access to track dirty fields, validate types, or lazy-load database relationships.</li>
+<li><strong>FastAPI &amp; <code>contextlib</code>:</strong> Request lifecycles and database sessions use the context-manager protocol (<code>__enter__</code>/<code>__exit__</code>, and async <code>__aenter__</code>/<code>__aexit__</code>).</li>
+<li><strong>PyTorch / NumPy:</strong> Tensors and arrays implement <code>__getitem__</code>, <code>__add__</code>, <code>__radd__</code>, <code>__matmul__</code> (<code>@</code>), and <code>__call__</code> (<code>nn.Module</code> layers are callable objects!).</li>
+<li><strong>Typing &amp; Generics:</strong> <code>list[int]</code>, <code>dict[str, Any]</code>, and custom generic classes rely on <code>__class_getitem__</code>.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept</th><th style="text-align: left">Dunder / Tool</th><th style="text-align: left">Key Rule</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Identity / Type / Value</td><td style="text-align: left"><code>id()</code>, <code>is</code>, <code>isinstance()</code></td><td style="text-align: left"><code>is</code> checks identity; <code>==</code> checks value</td></tr>
+<tr><td style="text-align: left">Lifecycle</td><td style="text-align: left"><code>__new__</code>, <code>__init__</code>, <code>__del__</code></td><td style="text-align: left"><code>__new__</code> creates &amp; returns; <code>__init__</code> returns <code>None</code></td></tr>
+<tr><td style="text-align: left">Attribute hooks</td><td style="text-align: left"><code>__getattribute__</code>, <code>__getattr__</code>, <code>__setattr__</code></td><td style="text-align: left"><code>__getattr__</code> is fallback only; use <code>super()</code> inside</td></tr>
+<tr><td style="text-align: left">Data descriptor</td><td style="text-align: left"><code>__get__</code> + <code>__set__</code>/<code>__delete__</code></td><td style="text-align: left">Beats <code>obj.__dict__</code> (<code>property</code>)</td></tr>
+<tr><td style="text-align: left">Non-data descriptor</td><td style="text-align: left"><code>__get__</code> only</td><td style="text-align: left">Shadowed by <code>obj.__dict__</code> (functions, <code>classmethod</code>)</td></tr>
+<tr><td style="text-align: left">Bound methods</td><td style="text-align: left"><code>func.__get__(obj, Cls)</code></td><td style="text-align: left">Functions are non-data descriptors</td></tr>
+<tr><td style="text-align: left">Containers</td><td style="text-align: left"><code>__len__</code>, <code>__getitem__</code>, <code>__contains__</code>, <code>__iter__</code></td><td style="text-align: left">Powers <code>len()</code>, <code>[]</code>, <code>in</code>, <code>for</code></td></tr>
+<tr><td style="text-align: left">Callables</td><td style="text-align: left"><code>__call__(self, ...)</code></td><td style="text-align: left">Makes <code>obj(...)</code> work</td></tr>
+<tr><td style="text-align: left">Comparisons</td><td style="text-align: left"><code>__eq__</code>, <code>__lt__</code>, <code>@total_ordering</code></td><td style="text-align: left">Return <code>NotImplemented</code> on unknown types</td></tr>
+<tr><td style="text-align: left">Hashing</td><td style="text-align: left"><code>__hash__</code>, <code>__eq__</code></td><td style="text-align: left">Defining <code>__eq__</code> sets <code>__hash__ = None</code></td></tr>
+<tr><td style="text-align: left">Reflected ops</td><td style="text-align: left"><code>__radd__</code>, <code>__rmul__</code></td><td style="text-align: left">Called when left operand returns <code>NotImplemented</code></td></tr>
+<tr><td style="text-align: left">Context manager</td><td style="text-align: left"><code>__enter__</code>, <code>__exit__</code></td><td style="text-align: left">Return <code>True</code> from <code>__exit__</code> to suppress exceptions</td></tr>
+<tr><td style="text-align: left">Class subscript</td><td style="text-align: left"><code>__class_getitem__(cls, item)</code></td><td style="text-align: left">Enables <code>MyClass[T]</code> syntax</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Read-Only Attribute Descriptor:</strong>
+Write a descriptor <code>ReadOnly(value)</code> that returns <code>value</code> on read (<code>__get__</code>) and raises <code>AttributeError("Read-only!")</code> on write (<code>__set__</code>). Attach it to a <code>Config</code> class and verify that <code>cfg.VERSION = "2.0"</code> fails even if you try to assign it.</li>
+<li><strong>Trace the Lookup Order:</strong>
+Create a class <code>Demo</code> with a non-data descriptor <code>x</code> (returning <code>"from descriptor"</code>), a data descriptor <code>y</code> (returning <code>"from data descriptor"</code>), and set <code>d.__dict__["x"] = "from instance"</code> and <code>d.__dict__["y"] = "from instance"</code>. Print <code>d.x</code> and <code>d.y</code> and verify which wins.</li>
+<li><strong>Callable Rate Counter:</strong>
+Write a class <code>CallCounter</code> whose instances wrap a function and track how many times it has been called via <code>counter.calls</code>, forwarding all <code>*args, **kwargs</code> inside <code>__call__</code>.</li>
+<li><strong>Hashable <code>Color</code> Class:</strong>
+Create a <code>Color(r, g, b)</code> class with <code>__eq__</code> and <code>__hash__</code> so that <code>{Color(255, 0, 0), Color(255, 0, 0)}</code> has length <code>1</code>.</li>
+<li><strong>Custom Context Manager (<code>SuppressValueError</code>):</strong>
+Write a context manager class that suppresses <code>ValueError</code> (returns <code>True</code> in <code>__exit__</code> when <code>exc_type is ValueError</code>) while letting other exceptions propagate.</li>
+</ol>
+<details>
+<summary><strong>Click to reveal sample solutions</strong></summary>
+<pre><code class="language-python"># 1. Read-Only Descriptor
+class ReadOnly:
+    def __init__(self, value):
+        self.value = value
+    def __get__(self, instance, owner=None):
+        return self.value
+    def __set__(self, instance, value):
+        raise AttributeError("Read-only!")
+
+class Config:
+    VERSION = ReadOnly("1.0.0")
+
+cfg = Config()
+assert cfg.VERSION == "1.0.0"
+
+# 2. Data vs Non-Data Priority
+class NonData:
+    def __get__(self, inst, owner=None): return "from non-data"
+
+class Data:
+    def __get__(self, inst, owner=None): return "from data"
+    def __set__(self, inst, val): pass
+
+class Demo:
+    x = NonData()
+    y = Data()
+
+d = Demo()
+d.__dict__["x"] = "from instance"
+d.__dict__["y"] = "from instance"
+assert d.x == "from instance"  # instance __dict__ beats non-data descriptor
+assert d.y == "from data"      # data descriptor beats instance __dict__
+
+# 3. Callable Rate Counter
+class CallCounter:
+    def __init__(self, fn):
+        self.fn = fn
+        self.calls = 0
+    def __call__(self, *args, **kwargs):
+        self.calls += 1
+        return self.fn(*args, **kwargs)
+
+# 4. Hashable Color
+class Color:
+    def __init__(self, r: int, g: int, b: int):
+        self._rgb = (r, g, b)
+    def __eq__(self, other):
+        if not isinstance(other, Color):
+            return NotImplemented
+        return self._rgb == other._rgb
+    def __hash__(self):
+        return hash(self._rgb)
+
+assert len({Color(255, 0, 0), Color(255, 0, 0)}) == 1
+
+# 5. Context Manager
+class SuppressValueError:
+    def __enter__(self): return self
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        return exc_type is ValueError
+
+with SuppressValueError():
+    int("not-a-number")  # Suppressed cleanly!
+</code></pre>
+</details>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 4, verify you can answer “Yes” to every question below:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I explain identity (<code>is</code>), type (<code>isinstance</code>), and value (<code>==</code>), and how <code>__new__</code>, <code>__init__</code>, and <code>__del__</code> differ?</li>
+<li><input disabled="" type="checkbox"> Can I trace the exact attribute lookup order (<code>data descriptor</code> → <code>instance __dict__</code> → <code>non-data descriptor / class MRO</code> → <code>__getattr__</code>)?</li>
+<li><input disabled="" type="checkbox"> Can I explain why plain functions, <code>property</code>, <code>classmethod</code>, and <code>staticmethod</code> are all descriptors?</li>
+<li><input disabled="" type="checkbox"> Can I implement container protocols (<code>__len__</code>, <code>__getitem__</code>, <code>__contains__</code>, <code>__iter__</code>), callables (<code>__call__</code>), and context managers (<code>__enter__</code>, <code>__exit__</code>)?</li>
+<li><input disabled="" type="checkbox"> Do I know why defining <code>__eq__</code> disables <code>__hash__</code>, why operators return <code>NotImplemented</code> for <code>__radd__</code>, and what <code>__class_getitem__</code> does?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch04-namespaces-scope-and-name-binding.html">Chapter 4: Namespaces, Scope and Name Binding →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-02-objects-data-model-internals/ch02-oop-principles-in-python.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-02-objects-data-model-internals/ch04-namespaces-scope-and-name-binding.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-02-objects-data-model-internals/ch02-oop-principles-in-python.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-02-objects-data-model-internals/ch04-namespaces-scope-and-name-binding.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

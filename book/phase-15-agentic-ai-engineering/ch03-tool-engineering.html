@@ -1,0 +1,595 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 3: Tool Engineering - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-3-tool-engineering"><a class="header" href="#chapter-3-tool-engineering">Chapter 3: Tool Engineering</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch02-agent-execution-loop.html">← Chapter 2: Agent Execution Loop</a> | <a href="./README.html">Phase 15 Home</a> | <a href="./ch04-agent-planning.html">Chapter 4: Agent Planning →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>An LLM without tools can only talk; an LLM <em>with</em> tools can query PostgreSQL, call internal microservices, create support tickets, or trigger refunds. That power makes <strong>tool engineering</strong> the most critical safety and reliability layer in an agentic backend.</p>
+<p>If your tools lack strict input schemas, permission checks, timeouts, or idempotency (safe-to-retry execution) guards, a confused or prompt-injected model can accidentally drop data, charge a customer twice, or leak internal network endpoints. In this chapter, you will learn how to design production-grade tools, validate LLM arguments with Pydantic v2, build a centralized <code>ToolRegistry</code> with RBAC (<em>Role-Based Access Control</em>) allowlists, enforce <code>asyncio.wait_for</code> timeouts, retry <em>only</em> idempotent tools, manage side effects, and prevent SSRF (Server-Side Request Forgery), SQL injection, path traversal, and shell injection.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, you should be comfortable with:</p>
+<ul>
+<li><strong>Chapter 2: Agent Execution Loop</strong> (tool execution, observations, error recovery).</li>
+<li><strong>Pydantic v2</strong> (Phase 6): <code>BaseModel</code>, <code>Field</code>, <code>ValidationError</code>, and <code>model_json_schema()</code>.</li>
+<li><strong>FastAPI &amp; <code>asyncio</code></strong>: <code>Depends(...)</code>, <code>asyncio.wait_for</code>, and async HTTP/DB patterns.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="1-tool-definitions-tool-schemas-and-function-calling"><a class="header" href="#1-tool-definitions-tool-schemas-and-function-calling">1. Tool Definitions, Tool Schemas, and Function Calling</a></h3>
+<ul>
+<li><strong>Everyday Analogy:</strong> Think of a restaurant menu with clear dish names, descriptions, and required options (<em>“size: small | medium | large”</em>). The customer (LLM) reads the menu (<strong>tool schema</strong>) and places an order (<strong>function call</strong>), while the kitchen (your Python backend) validates the order and cooks it (<strong>tool execution</strong>).</li>
+<li><strong>In Software Terms:</strong>
+<ul>
+<li><strong>Tool Definition:</strong> A Python function paired with a name, concise description (written <em>for</em> the LLM), and metadata (<code>idempotent</code>, <code>mutating</code>, <code>timeout_s</code>, <code>allowed_roles</code>).</li>
+<li><strong>Tool Schema:</strong> A JSON Schema (generated automatically by <code>InputModel.model_json_schema()</code>) sent to the LLM API so it knows exact field names, types, and constraints.</li>
+<li><strong>Function Calling:</strong> The LLM emits <code>{"name": "...", "arguments": {...}}</code> instead of executing code itself.</li>
+</ul>
+</li>
+</ul>
+<h3 id="2-input-validation-with-pydantic-v2"><a class="header" href="#2-input-validation-with-pydantic-v2">2. Input Validation with Pydantic v2</a></h3>
+<p>Never trust raw JSON from an LLM—models routinely hallucinate extra fields, pass strings instead of integers, or omit required IDs.</p>
+<ul>
+<li>Validate arguments with <code>spec.input_model.model_validate(raw_args)</code>.</li>
+<li>When <code>ValidationError</code> is raised, <strong>do not crash</strong> and <strong>do not leak internal Python tracebacks or raw <code>ctx</code> objects</strong>. Return <code>exc.errors(include_context=False)</code> as a clean observation so the LLM can fix its arguments on the next step.</li>
+</ul>
+<h3 id="3-execution--output-serialization"><a class="header" href="#3-execution--output-serialization">3. Execution &amp; Output Serialization</a></h3>
+<ul>
+<li>Tools should return <strong>clean, compact JSON strings or bounded summaries</strong>—never giant 50 KB raw HTML blobs, binary bytes, or unredacted stack traces.</li>
+<li>Truncate or summarize large lists (e.g., top 10 rows + <code>"total_count": 240</code>) so you don’t blow up the LLM’s context window.</li>
+</ul>
+<h3 id="4-tool-registries--rbac-permissions"><a class="header" href="#4-tool-registries--rbac-permissions">4. Tool Registries &amp; RBAC Permissions</a></h3>
+<p>A <strong>ToolRegistry</strong> is the single source of truth for all tools available to your agent:</p>
+<ul>
+<li><strong>Discovery:</strong> Exports JSON schemas for only the tools the current user is allowed to see.</li>
+<li><strong>Authorization (RBAC / User-Scoped Allowlists):</strong> Every execution checks <code>user.role in tool.allowed_roles</code> <em>and</em> passes <code>user_id</code> / <code>tenant_id</code> from the authenticated FastAPI request (never letting the LLM spoof <code>user_id</code> in tool arguments).</li>
+</ul>
+<pre><code class="language-mermaid">flowchart LR
+    LLM["LLM Tool Call (name + raw args)"] --&gt; REG["ToolRegistry.execute()"]
+    REG --&gt; AUTH{"1. RBAC &amp; Allowlist Check"}
+    AUTH --&gt;|"Denied"| ERR1["Return Permission Error Observation"]
+    AUTH --&gt;|"Allowed"| VAL{"2. Pydantic v2 Validation"}
+    VAL --&gt;|"ValidationError"| ERR2["Return exc.errors(include_context=False)"]
+    VAL --&gt;|"Valid"| EXEC["3. asyncio.wait_for(timeout)"]
+    EXEC --&gt;|"Timeout / Transient Error"| RET{"4. idempotent == True?"}
+    RET --&gt;|"Yes &amp; retries left"| EXEC
+    RET --&gt;|"No"| ERR3["Return Structured Error"]
+    EXEC --&gt;|"Success"| SER["5. Compact JSON Serialization"]
+</code></pre>
+<h3 id="5-timeouts-retries-and-idempotency"><a class="header" href="#5-timeouts-retries-and-idempotency">5. Timeouts, Retries, and Idempotency</a></h3>
+<ul>
+<li><strong>Timeouts (<code>asyncio.wait_for</code>):</strong> Every tool call must have an explicit timeout (e.g., <code>5.0</code> seconds) so a hanging external API cannot stall the agent loop forever.</li>
+<li><strong>Retries (Only on Idempotent / Read-Only Tools!):</strong> Retrying a failed <code>GET /orders/123</code> is safe. Retrying a timed-out <code>POST /payments/charge</code> can charge a customer <strong>twice</strong>. Only retry when <code>tool.idempotent is True</code>.</li>
+<li><strong>Idempotency Keys for Mutating Tools:</strong> For mutating operations (creating tickets, charging cards, sending emails), require an <code>idempotency_key</code> (e.g., <code>f"{run_id}:{step}:{tool_name}"</code>) so the downstream service deduplicates accidental repeats.</li>
+</ul>
+<h3 id="6-side-effect-management"><a class="header" href="#6-side-effect-management">6. Side-Effect Management</a></h3>
+<p>Classify every tool explicitly:</p>
+<ul>
+<li><strong>Read-Only (<code>mutating=False</code>):</strong> Safe to run automatically and safe to retry (<code>search_docs</code>, <code>get_order</code>).</li>
+<li><strong>Mutating (<code>mutating=True</code>):</strong> Changes state (<code>issue_refund</code>, <code>update_ticket</code>). Support a <code>dry_run: bool = False</code> flag or require human confirmation (covered in detail in Chapter 7 and Chapter 11) before committing side effects.</li>
+</ul>
+<h3 id="7-tool-security-the-big-four-vulnerabilities"><a class="header" href="#7-tool-security-the-big-four-vulnerabilities">7. Tool Security (The Big Four Vulnerabilities)</a></h3>
+<p>Because untrusted user text—or poisoned web/RAG content—can steer LLM tool arguments, every tool must defend against:</p>
+<ol>
+<li><strong>SSRF (<em>Server-Side Request Forgery</em>):</strong> If a tool fetches a URL, block private/loopback/metadata IPs (<code>127.0.0.1</code>, <code>10.0.0.0/8</code>, <code>169.254.169.254</code>) and allow only <code>https://</code> to an approved domain allowlist.</li>
+<li><strong>SQL Injection (SQLi):</strong> Never format LLM strings into SQL (<code>f"SELECT * FROM orders WHERE id = '{order_id}'"</code>). Always use parameterized queries (<code>$1</code>, <code>:order_id</code>) and a read-only database role for search tools.</li>
+<li><strong>Path Traversal:</strong> If a tool reads files, resolve the canonical path (<code>Path(base_dir, filename).resolve()</code>) and verify <code>.is_relative_to(base_dir)</code> so <code>../../etc/passwd</code> is rejected.</li>
+<li><strong>Shell Injection:</strong> Never pass LLM arguments to <code>subprocess.run(..., shell=True)</code> or <code>os.system(...)</code>. Use typed Python libraries or fixed <code>argv</code> lists with <code>shell=False</code>.</li>
+</ol>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>When FastAPI handles an agent request, the <strong>ToolRegistry</strong> sits between the <code>AgentLoop</code> and your actual backend services. Notice how <strong>identity (<code>UserContext</code>) comes from FastAPI’s auth dependency</strong>, <em>not</em> from the LLM’s JSON arguments.</p>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong>
+Why <code>exc.errors(include_context=False)</code> in Pydantic v2? By default, Pydantic’s <code>exc.errors()</code> can include a <code>"ctx"</code> dictionary containing raw Python exception instances or internal values. Passing <code>include_context=False</code> guarantees JSON-serializable, clean error dictionaries (<code>loc</code>, <code>msg</code>, <code>type</code>) that are safe to feed directly back to the LLM without leaking internal details or failing <code>json.dumps()</code>.</p>
+</blockquote>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-production-style-toolregistry-with-pydantic-v2-rbac-timeouts-and-safe-retries"><a class="header" href="#example-1-production-style-toolregistry-with-pydantic-v2-rbac-timeouts-and-safe-retries">Example 1: Production-Style <code>ToolRegistry</code> with Pydantic v2, RBAC, Timeouts, and Safe Retries</a></h3>
+<pre><code class="language-python">import asyncio
+import json
+from collections.abc import Awaitable, Callable
+from dataclasses import dataclass, field
+from typing import Any
+from urllib.parse import urlparse
+from pydantic import BaseModel, Field, ValidationError
+
+
+@dataclass(frozen=True)
+class UserContext:
+    user_id: str
+    roles: frozenset[str]
+
+
+@dataclass(frozen=True)
+class ToolSpec:
+    name: str
+    description: str
+    input_model: type[BaseModel]
+    handler: Callable[[BaseModel, UserContext], Awaitable[Any]]
+    # default_factory creates a fresh immutable set per instance
+    allowed_roles: frozenset[str] = field(default_factory=lambda: frozenset({"user", "admin"}))
+    timeout_s: float = 3.0
+    idempotent: bool = True
+    mutating: bool = False
+    max_retries: int = 2
+
+
+class ToolRegistry:
+    def __init__(self) -&gt; None:
+        self._tools: dict[str, ToolSpec] = {}
+
+    def register(self, spec: ToolSpec) -&gt; None:
+        self._tools[spec.name] = spec
+
+    def schemas_for_user(self, user: UserContext) -&gt; list[dict[str, Any]]:
+        """Expose only tools the user is authorized to invoke."""
+        schemas: list[dict[str, Any]] = []
+        for spec in self._tools.values():
+            if spec.allowed_roles &amp; user.roles:  # &amp; computes set intersection: True if user has at least one allowed role
+                schemas.append(
+                    {
+                        "name": spec.name,
+                        "description": spec.description,
+                        "parameters": spec.input_model.model_json_schema(),
+                    }
+                )
+        return schemas
+
+    async def execute(self, name: str, raw_args: dict[str, Any], user: UserContext) -&gt; str:
+        spec = self._tools.get(name)
+        if spec is None:
+            return json.dumps({"ok": False, "error": f"Unknown tool: {name}"})
+
+        # 1. RBAC Permission Check
+        if not (spec.allowed_roles &amp; user.roles):
+            return json.dumps({"ok": False, "error": f"Permission denied for tool: {name}"})
+
+        # 2. Pydantic v2 Input Validation
+        try:
+            validated_args = spec.input_model.model_validate(raw_args)
+        except ValidationError as exc:
+            return json.dumps(
+                {
+                    "ok": False,
+                    "error": "Invalid tool arguments",
+                    "details": exc.errors(include_context=False),
+                }
+            )
+
+        # 3. Timeout + Retry (ONLY if idempotent=True)
+        attempts = (spec.max_retries + 1) if spec.idempotent else 1
+        last_error = "Unknown error"
+
+        for attempt in range(1, attempts + 1):
+            try:
+                result = await asyncio.wait_for(
+                    spec.handler(validated_args, user),
+                    timeout=spec.timeout_s,
+                )
+                return self._serialize_output(result)
+            except asyncio.TimeoutError:
+                last_error = f"Tool '{name}' timed out after {spec.timeout_s}s (attempt {attempt})"
+            except Exception as exc:
+                last_error = f"Tool '{name}' failed: {exc}"
+                if not spec.idempotent:
+                    break
+
+        return json.dumps({"ok": False, "error": last_error})
+
+    @staticmethod
+    def _serialize_output(result: Any, max_chars: int = 4000) -&gt; str:
+        # default=str converts non-JSON types (like datetime/UUID) to strings
+        payload = json.dumps({"ok": True, "data": result}, default=str)
+        if len(payload) &gt; max_chars:
+            return json.dumps(
+                {"ok": True, "truncated": True, "preview": payload[:max_chars]}
+            )
+        return payload
+
+
+# --- Example Tools (Read-Only + Mutating with Idempotency Key) ---
+class OrderLookupInput(BaseModel):
+    order_id: str = Field(..., pattern=r"^ORD-\d{3,6}$")
+
+
+async def get_order_handler(args: OrderLookupInput, user: UserContext) -&gt; dict[str, Any]:
+    return {"order_id": args.order_id, "owner": user.user_id, "status": "shipped"}
+
+
+class RefundInput(BaseModel):
+    order_id: str = Field(..., pattern=r"^ORD-\d{3,6}$")
+    idempotency_key: str = Field(..., min_length=8)
+    dry_run: bool = False
+
+
+async def issue_refund_handler(args: RefundInput, user: UserContext) -&gt; dict[str, Any]:
+    if args.dry_run:
+        return {"dry_run": True, "order_id": args.order_id, "status": "would_refund"}
+    return {
+        "order_id": args.order_id,
+        "idempotency_key": args.idempotency_key,
+        "approved_by": user.user_id,
+        "status": "refunded",
+    }
+
+
+def is_safe_public_url(url: str, allowed_hosts: set[str]) -&gt; bool:
+    """Basic SSRF guard: HTTPS only and explicit host allowlist.
+
+    Standalone helper: call this inside any URL-fetching tool handler before
+    opening an HTTP request.
+    """
+    parsed = urlparse(url)
+    return parsed.scheme == "https" and (parsed.hostname or "") in allowed_hosts
+</code></pre>
+<h3 id="example-2-fastapi-dependency-injection-with-toolregistry"><a class="header" href="#example-2-fastapi-dependency-injection-with-toolregistry">Example 2: FastAPI Dependency Injection with <code>ToolRegistry</code></a></h3>
+<pre><code class="language-python">import json
+from typing import Any
+from fastapi import Depends, FastAPI, Header
+from pydantic import BaseModel
+
+app = FastAPI(title="Phase 15 Ch3 - Tool Engineering")
+
+
+def build_registry() -&gt; ToolRegistry:
+    registry = ToolRegistry()
+    registry.register(
+        ToolSpec(
+            name="get_order",
+            description="Look up an order status by ORD-### ID.",
+            input_model=OrderLookupInput,
+            handler=get_order_handler,
+            allowed_roles=frozenset({"user", "admin"}),
+            idempotent=True,
+            mutating=False,
+        )
+    )
+    registry.register(
+        ToolSpec(
+            name="issue_refund",
+            description="Issue a refund for an order (admin only, requires idempotency_key).",
+            input_model=RefundInput,
+            handler=issue_refund_handler,
+            allowed_roles=frozenset({"admin"}),
+            idempotent=False,
+            mutating=True,
+        )
+    )
+    return registry
+
+
+TOOL_REGISTRY = build_registry()
+
+
+def get_registry() -&gt; ToolRegistry:
+    return TOOL_REGISTRY
+
+
+def get_current_user(
+    x_user_id: str = Header(default="usr-42"),
+    x_user_role: str = Header(default="user"),
+) -&gt; UserContext:
+    return UserContext(user_id=x_user_id, roles=frozenset({x_user_role}))
+
+
+class ToolCallRequest(BaseModel):
+    tool_name: str
+    arguments: dict[str, Any]
+
+
+@app.get("/tools/schemas")
+async def list_tool_schemas(
+    user: UserContext = Depends(get_current_user),
+    registry: ToolRegistry = Depends(get_registry),
+) -&gt; list[dict[str, Any]]:
+    return registry.schemas_for_user(user)
+
+
+@app.post("/tools/execute")
+async def execute_tool(
+    req: ToolCallRequest,
+    user: UserContext = Depends(get_current_user),
+    registry: ToolRegistry = Depends(get_registry),
+) -&gt; dict[str, Any]:
+    raw_json = await registry.execute(req.tool_name, req.arguments, user)
+    return json.loads(raw_json)
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Retrying mutating tools:</strong> Setting <code>max_retries=3</code> on <code>send_email</code> or <code>charge_card</code> without an <code>idempotency_key</code> can spam users or double-charge them when a response is merely slow.</li>
+<li><strong>Letting the LLM pass <code>user_id</code> or <code>role</code>:</strong> If <code>get_order(user_id="usr-99")</code> trusts the LLM’s <code>user_id</code>, a prompt injection can read another customer’s orders. Always inject <code>UserContext</code> from FastAPI <code>Depends(...)</code>.</li>
+<li><strong>Returning raw <code>ValidationError</code> tracebacks:</strong> Unhandled exceptions crash the loop, while raw <code>exc.errors()</code> can fail JSON serialization if <code>ctx</code> holds an exception object. Always use <code>exc.errors(include_context=False)</code>.</li>
+<li><strong>Exposing unrestricted <code>fetch_url</code> or <code>run_sql</code> tools:</strong> Without SSRF host allowlists and parameterized read-only SQL, a single tool becomes a direct exploit vector.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage-in-fastapi-backends"><a class="header" href="#7-real-world-usage-in-fastapi-backends">7. Real-World Usage in FastAPI Backends</a></h2>
+<p>In production FastAPI backends:</p>
+<ul>
+<li><strong>Role-Filtered Schemas:</strong> Never even send admin tool schemas to standard users—filter them out in <code>schemas_for_user(user)</code> <em>and</em> enforce RBAC again in <code>execute()</code>.</li>
+<li><strong>Idempotency Store:</strong> Back mutating tools with a PostgreSQL <code>idempotency_keys</code> table (or Redis <code>SET NX</code>, set-if-not-exists) so repeated calls with the same key return the original result safely.</li>
+<li><strong>Dry-Run Previews:</strong> For destructive actions, let the agent run with <code>dry_run=True</code> first to show the user what <em>would</em> change before requesting approval.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<ul>
+<li><strong>Validation:</strong> <code>model.model_validate(raw_args)</code> → on error, return <code>exc.errors(include_context=False)</code>.</li>
+<li><strong>RBAC:</strong> Check <code>spec.allowed_roles &amp; user.roles</code> using server-side <code>UserContext</code>, never LLM-supplied IDs.</li>
+<li><strong>Timeouts:</strong> Always wrap tool execution in <code>asyncio.wait_for(..., timeout=spec.timeout_s)</code>.</li>
+<li><strong>Retries:</strong> Retry <strong>only</strong> when <code>spec.idempotent is True</code>.</li>
+<li><strong>Mutating Tools:</strong> Require <code>idempotency_key</code> and support <code>dry_run</code> / confirmation.</li>
+<li><strong>Security:</strong> Block SSRF (allowlist HTTPS hosts), SQLi (parameterized queries), path traversal (<code>resolve().is_relative_to()</code>), and shell injection (<code>shell=False</code>).</li>
+</ul>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Test RBAC &amp; Validation:</strong> Using FastAPI’s <code>TestClient</code>, call <code>POST /tools/execute</code> for <code>issue_refund</code> with <code>X-User-Role: user</code> (expect permission denied), then with <code>X-User-Role: admin</code> and an invalid <code>order_id</code> (expect <code>include_context=False</code> validation details).</li>
+<li><strong>Add a Path-Safe File Reader Tool:</strong> Write a <code>read_runbook</code> tool using <code>Path</code> that rejects any filename escaping <code>/srv/runbooks</code> (e.g., <code>../secrets.env</code>).</li>
+<li><strong>Add <code>idempotency_key</code> Deduplication:</strong> Store seen <code>idempotency_key</code> values in an in-memory <code>dict</code> inside <code>issue_refund_handler</code> so calling it twice with the same key returns the cached response with <code>"deduplicated": True</code>.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving to Chapter 4, make sure you can answer:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Why should <code>exc.errors(include_context=False)</code> be returned as an observation instead of raising an unhandled exception?</li>
+<li><input disabled="" type="checkbox"> Why must retries <strong>never</strong> be enabled blindly on mutating (<code>idempotent=False</code>) tools?</li>
+<li><input disabled="" type="checkbox"> Where should <code>user_id</code> and <code>roles</code> come from during tool execution, and why?</li>
+<li><input disabled="" type="checkbox"> How do you prevent <strong>SSRF</strong>, <strong>SQL injection</strong>, <strong>path traversal</strong>, and <strong>shell injection</strong> in agent tools?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch04-agent-planning.html">Chapter 4: Agent Planning →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-15-agentic-ai-engineering/ch02-agent-execution-loop.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-15-agentic-ai-engineering/ch04-agent-planning.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-15-agentic-ai-engineering/ch02-agent-execution-loop.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-15-agentic-ai-engineering/ch04-agent-planning.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

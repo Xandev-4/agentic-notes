@@ -1,0 +1,727 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 8: Advanced Async Patterns - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-8-advanced-async-patterns"><a class="header" href="#chapter-8-advanced-async-patterns">Chapter 8: Advanced Async Patterns</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch07-the-asyncio-event-loop-internals.html">← Chapter 7: The <code>asyncio</code> Event Loop Internals</a> | <a href="./README.html">Phase 4 Home</a> | <a href="./ch09-choosing-the-right-execution-model.html">Chapter 9: Choosing the Right Execution Model →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Knowing <code>async def</code> and <code>await</code> gets you started, just like knowing how to press the gas pedal lets you drive in an empty parking lot. Real-world backend systems—LLM gateways, web crawlers, data ingestion pipelines, and microservices—are busy highways. They fail in subtle ways when you omit:</p>
+<ul>
+<li><strong>Structured concurrency</strong> (<code>TaskGroup</code>, <code>ExceptionGroup</code>) so background tasks never leak or fail silently.</li>
+<li><strong>Timeouts and cancellation</strong> (<code>asyncio.timeout</code>, <code>CancelledError</code>, shielding) so slow dependencies don’t pile up.</li>
+<li><strong>Flow control</strong> (<code>Semaphore</code>, bounded <code>asyncio.Queue</code>, backpressure, rate limiters) so you don’t DDoS your own database or run out of RAM.</li>
+<li><strong>Clean shutdown</strong> (OS signal handlers, draining queues) and <strong>solid testing</strong> (<code>pytest-asyncio</code>, <code>anyio</code>).</li>
+</ul>
+<p>This chapter gives you the production-grade async toolkit for Python 3.13/3.14.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong><code>Task</code>s and <code>asyncio.gather</code></strong> (<a href="./ch06-coroutines-and-asyncio-fundamentals.html">Chapter 6</a>).</li>
+<li><strong>Event loop ticks and <code>await</code> suspension</strong> (<a href="./ch07-the-asyncio-event-loop-internals.html">Chapter 7</a>).</li>
+<li><strong>Thread synchronization concepts</strong> (<a href="./ch03-thread-synchronisation-and-thread-safe-design.html">Chapter 3</a>) — <code>Lock</code>, <code>Semaphore</code>, <code>Event</code>, <code>Condition</code>, <code>Barrier</code>, and producer-consumer queues.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-asynciotaskgroup-exceptiongroup-and-error-aggregation"><a class="header" href="#31-asynciotaskgroup-exceptiongroup-and-error-aggregation">3.1 <code>asyncio.TaskGroup</code>, <code>ExceptionGroup</code>, and Error Aggregation</a></h3>
+<p><strong>Analogy:</strong> Imagine a <strong>project manager</strong> who assigns 3 subcontractors to build parts of a house. With old <code>asyncio.gather()</code>, if one subcontractor quits and walks off the site, the others might keep working unsupervised—or if you cancel, cleanup gets messy. With <strong><code>asyncio.TaskGroup</code></strong> (Python 3.11+), the manager refuses to leave the site until <em>all</em> subcontractors finish; if <strong>any</strong> subcontractor raises an error, the manager immediately tells the rest to stop (<code>cancel()</code>), waits for them to pack up, and hands you a single folder containing <strong>every</strong> error that happened (<strong><code>ExceptionGroup</code></strong>).</p>
+<pre><code class="language-python">import asyncio
+
+
+async def fetch_service(name: str, fail: bool = False) -&gt; str:
+    await asyncio.sleep(0.05)
+    if fail:
+        raise ValueError(f"{name} failed")
+    return f"{name}:ok"
+
+
+async def main() -&gt; None:
+    try:
+        async with asyncio.TaskGroup() as tg:
+            t1 = tg.create_task(fetch_service("auth"))
+            t2 = tg.create_task(fetch_service("billing", fail=True))
+            t3 = tg.create_task(fetch_service("inventory", fail=True))
+        print(t1.result(), t2.result(), t3.result())
+    except* ValueError as eg:
+        # `except*` catches matching exceptions inside an ExceptionGroup!
+        for exc in eg.exceptions:
+            print("Caught from group:", exc)
+
+
+asyncio.run(main())
+</code></pre>
+<p><strong>Error aggregation comparison:</strong></p>
+<ul>
+<li><code>asyncio.TaskGroup</code>: Cancels siblings on first failure and raises <code>ExceptionGroup</code> (handle with <code>except*</code>). Best default for structured concurrency.</li>
+<li><code>asyncio.gather(*coros, return_exceptions=True)</code>: Waits for <strong>all</strong> tasks to finish even if some fail, returning exception objects inline in the result list—useful when partial results are acceptable and you do <em>not</em> want sibling cancellation.</li>
+</ul>
+<hr>
+<h3 id="32-asynciotimeout-and-asynciowait_for"><a class="header" href="#32-asynciotimeout-and-asynciowait_for">3.2 <code>asyncio.timeout</code> and <code>asyncio.wait_for</code></a></h3>
+<p><strong>Analogy:</strong> <code>asyncio.wait_for(coro, timeout)</code> puts a <strong>single stopwatch</strong> on one function call. <strong><code>asyncio.timeout(seconds)</code></strong> (Python 3.11+) puts a <strong>kitchen timer on an entire block of code</strong>—covering multiple <code>await</code>s, loops, or cleanup steps at once.</p>
+<pre><code class="language-python">import asyncio
+
+
+async def call_llm() -&gt; str:
+    await asyncio.sleep(2.0)
+    return "response"
+
+
+async def main() -&gt; None:
+    # 1. Block-level deadline (Python 3.11+): raises TimeoutError
+    try:
+        async with asyncio.timeout(0.1):
+            await call_llm()
+    except TimeoutError:
+        print("Timed out via asyncio.timeout!")
+
+    # 2. Absolute loop.time() deadline: asyncio.timeout_at(loop.time() + 0.1)
+
+    # 3. Single-await wrapper (legacy/convenient for 1 call):
+    try:
+        await asyncio.wait_for(call_llm(), timeout=0.1)
+    except TimeoutError:
+        print("Timed out via wait_for!")
+
+
+asyncio.run(main())
+</code></pre>
+<p>Note: Since Python 3.11, <code>asyncio.TimeoutError</code> is an alias for the built-in <code>TimeoutError</code>.</p>
+<hr>
+<h3 id="33-cancellation-cancellederror-taskcancel-and-shielding"><a class="header" href="#33-cancellation-cancellederror-taskcancel-and-shielding">3.3 Cancellation: <code>CancelledError</code>, <code>task.cancel()</code>, and Shielding</a></h3>
+<p><strong>Analogy:</strong> Calling <code>task.cancel("reason")</code> is like tapping a worker on the shoulder and saying <em>“wrap up and stop.”</em> At the task’s next <code>await</code>, Python injects <strong><code>asyncio.CancelledError</code></strong> (which inherits from <code>BaseException</code>, <strong>not</strong> <code>Exception</code>, since Python 3.8).</p>
+<p>Sometimes a critical step—like committing a database audit log or closing a payment transaction—should <strong>not</strong> be interrupted mid-flight if the outer request is cancelled. <strong><code>asyncio.shield(coro)</code></strong> wraps the inner task in a protective bubble: the outer <code>await</code> still raises <code>CancelledError</code>, while the inner task keeps running to completion.</p>
+<pre><code class="language-python">import asyncio
+
+
+async def critical_write() -&gt; str:
+    await asyncio.sleep(0.2)
+    print("Critical write finished!")
+    return "saved"
+
+
+async def main() -&gt; None:
+    inner = asyncio.create_task(critical_write())
+    shielded = asyncio.shield(inner)
+    # If `main()` is cancelled here, `shielded` cancels, NOT `inner`.
+    # Always keep a reference to `inner` so exceptions aren't lost!
+    result = await shielded
+    print(result)
+
+
+asyncio.run(main())
+</code></pre>
+<hr>
+<h3 id="34-handling-cancellation-correctly-never-swallow-it"><a class="header" href="#34-handling-cancellation-correctly-never-swallow-it">3.4 Handling Cancellation Correctly (Never Swallow It!)</a></h3>
+<p><strong>Rule:</strong> Never write <code>except asyncio.CancelledError: pass</code> or <code>except BaseException: pass</code>. Swallowing <code>CancelledError</code> breaks <code>asyncio.timeout</code>, <code>TaskGroup</code>, and server shutdown—the task becomes a zombie that refuses to stop.</p>
+<p>If you need to clean up resources when cancelled, <strong>clean up and re-raise</strong>:</p>
+<pre><code class="language-python">import asyncio
+
+
+async def worker() -&gt; None:
+    try:
+        await asyncio.sleep(10)
+    except asyncio.CancelledError:
+        print("Cleaning up temp state before exiting...")
+        raise  # ALWAYS re-raise CancelledError!
+</code></pre>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> <code>Task.uncancel()</code> and Cancellation Counting</p>
+<p>Internally, each <code>Task</code> tracks a cancellation count (<code>task.cancelling()</code>). When <code>asyncio.timeout</code> cancels a task, it calls <code>task.cancel()</code>, catches <code>CancelledError</code> on <code>__aexit__</code>, calls <code>task.uncancel()</code> to decrement the counter, and converts it into <code>TimeoutError</code>. If you swallow <code>CancelledError</code> without calling <code>uncancel()</code>, <code>TaskGroup</code> and <code>timeout</code> can get confused about whether the task is still being cancelled.</p>
+</blockquote>
+<hr>
+<h3 id="35-retries-with-exponential-backoff-and-jitter-tenacity-backoff"><a class="header" href="#35-retries-with-exponential-backoff-and-jitter-tenacity-backoff">3.5 Retries with Exponential Backoff and Jitter (<code>tenacity</code>, <code>backoff</code>)</a></h3>
+<p>When an external API returns <code>429 Too Many Requests</code> or <code>503 Service Unavailable</code>, retrying immediately in a tight loop hammers the server. Instead:</p>
+<ul>
+<li><strong>Exponential backoff:</strong> Double the wait time after each failure (<code>1s → 2s → 4s → 8s</code>).</li>
+<li><strong>Jitter:</strong> Add randomness so 1,000 failed clients don’t all wake up at the exact same millisecond (<strong>thundering herd</strong>).</li>
+</ul>
+<pre><code class="language-python">import asyncio
+import random
+
+
+async def retry_with_backoff(coro_fn, retries: int = 3, base_delay: float = 0.1):
+    for attempt in range(retries + 1):
+        try:
+            return await coro_fn()
+        except (TimeoutError, ConnectionError) as exc:
+            if attempt == retries:
+                raise
+            delay = base_delay * (2 ** attempt)
+            jitter = random.uniform(0, delay * 0.5)
+            await asyncio.sleep(delay + jitter)
+</code></pre>
+<p>In production, libraries like <strong><code>tenacity</code></strong> (<code>@retry(wait=wait_random_exponential(...), stop=stop_after_attempt(4))</code>) and <strong><code>backoff</code></strong> handle async coroutines out of the box—and automatically avoid retrying <code>CancelledError</code>.</p>
+<hr>
+<h3 id="36-concurrency-limits-with-semaphore"><a class="header" href="#36-concurrency-limits-with-semaphore">3.6 Concurrency Limits with <code>Semaphore</code></a></h3>
+<p><strong>Analogy:</strong> A <strong><code>Semaphore(N)</code></strong> is a <strong>nightclub bouncer with a clicker</strong> (or a <strong>tollbooth with <code>N</code> lanes</strong>). Only <code>N</code> tasks can be inside the <code>async with sem:</code> block at the same time; the <code>(N+1)</code>-th task waits politely at the door until someone exits.</p>
+<pre><code class="language-python">import asyncio
+
+SEM = asyncio.Semaphore(5)  # At most 5 concurrent API calls
+
+
+async def fetch_url(url: str) -&gt; str:
+    async with SEM:
+        await asyncio.sleep(0.1)  # Simulated HTTP call
+        return f"200 {url}"
+</code></pre>
+<p>Use <strong><code>asyncio.BoundedSemaphore(N)</code></strong> if you manually call <code>.acquire()</code> / <code>.release()</code> and want an error raised if <code>.release()</code> is ever called too many times.</p>
+<hr>
+<h3 id="37-asynciolock-event-condition-and-barrier"><a class="header" href="#37-asynciolock-event-condition-and-barrier">3.7 <code>asyncio.Lock</code>, <code>Event</code>, <code>Condition</code>, and <code>Barrier</code></a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Primitive</th><th style="text-align: left">Analogy</th><th style="text-align: left">Use Case</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>asyncio.Lock</code></td><td style="text-align: left">Bathroom key (1 holder)</td><td style="text-align: left">Protect shared async state across <code>await</code>s</td></tr>
+<tr><td style="text-align: left"><code>asyncio.Event</code></td><td style="text-align: left">Starting pistol (stays green once set)</td><td style="text-align: left">Broadcast <em>“config loaded”</em> or <em>“shutdown requested”</em></td></tr>
+<tr><td style="text-align: left"><code>asyncio.Condition</code></td><td style="text-align: left">Waiting room + bell</td><td style="text-align: left">Wait until a specific predicate becomes true</td></tr>
+<tr><td style="text-align: left"><code>asyncio.Barrier(n)</code></td><td style="text-align: left">Tour bus (waits for all <code>n</code> passengers)</td><td style="text-align: left">Synchronize <code>n</code> tasks at a phase boundary (Python 3.11+)</td></tr>
+</tbody>
+</table>
+</div>
+<p>Remember: <code>asyncio</code> locks are <strong>single-thread cooperative</strong>—never use <code>threading.Lock</code> inside a coroutine (it blocks the whole event loop!).</p>
+<hr>
+<h3 id="38-asyncioqueue-producer-consumer-pipelines-and-backpressure"><a class="header" href="#38-asyncioqueue-producer-consumer-pipelines-and-backpressure">3.8 <code>asyncio.Queue</code>, Producer-Consumer Pipelines, and Backpressure</a></h3>
+<p><strong>Analogy:</strong> A <strong>bounded <code>asyncio.Queue(maxsize=10)</code></strong> is a <strong>conveyor belt with 10 slots</strong> between a baker (producer) and 3 packers (consumers).</p>
+<ul>
+<li>If the packers are slow and all 10 slots fill up, <code>await queue.put(item)</code> <strong>pauses the baker</strong> automatically. That is <strong>backpressure</strong>—preventing memory from exploding when producers outpace consumers.</li>
+</ul>
+<p>In <strong>Python 3.13+</strong>, <code>asyncio.Queue</code> added <strong><code>queue.shutdown()</code></strong> and <strong><code>asyncio.QueueShutDown</code></strong>, eliminating the need for sentinel <code>None</code> values in many pipelines!</p>
+<pre><code class="language-python">import asyncio
+
+
+async def producer(queue: asyncio.Queue[int]) -&gt; None:
+    for i in range(10):
+        await queue.put(i)  # Pauses if queue.full() -&gt; backpressure!
+    queue.shutdown()        # Python 3.13+: signals consumers no more items
+
+
+async def worker(name: str, queue: asyncio.Queue[int]) -&gt; None:
+    while True:
+        try:
+            item = await queue.get()
+        except asyncio.QueueShutDown:
+            return
+        try:
+            await asyncio.sleep(0.05)  # Process item
+            print(f"{name} processed {item}")
+        finally:
+            queue.task_done()
+
+
+async def main() -&gt; None:
+    queue: asyncio.Queue[int] = asyncio.Queue(maxsize=4)
+    async with asyncio.TaskGroup() as tg:
+        tg.create_task(producer(queue))
+        for w in range(3):
+            tg.create_task(worker(f"W{w}", queue))
+
+
+asyncio.run(main())
+</code></pre>
+<hr>
+<h3 id="39-rate-limiting-token-bucket--aiolimiter"><a class="header" href="#39-rate-limiting-token-bucket--aiolimiter">3.9 Rate Limiting (Token Bucket &amp; <code>aiolimiter</code>)</a></h3>
+<p>A <strong><code>Semaphore(10)</code></strong> limits <strong>how many requests are in flight at once</strong> (concurrency). It does <em>not</em> limit <strong>requests per second</strong> (rate): if each request takes 10 ms, 10 concurrent slots can still fire 1,000 requests/second and trigger <code>429</code> errors!</p>
+<p>For <strong>rate limiting</strong>, use a <strong>Token Bucket</strong>: imagine <strong>arcade tokens refilling at a steady drip</strong> into a bucket (up to <code>capacity</code>)—if there is a token, you spend one and pass through immediately; if the bucket is empty, you wait at the turnstile until the next token drips in. In Python, <strong><code>aiolimiter.AsyncLimiter(max_rate=10, time_period=1)</code></strong> implements this cleanly:</p>
+<pre><code class="language-python"># pip install aiolimiter
+from aiolimiter import AsyncLimiter
+
+limiter = AsyncLimiter(10, 1)  # Max 10 operations per 1 second
+
+async def call_rate_limited_api(item: int) -&gt; None:
+    async with limiter:
+        ...  # Guaranteed &lt;= 10/sec
+</code></pre>
+<hr>
+<h3 id="310-async-generator-pipelines"><a class="header" href="#310-async-generator-pipelines">3.10 Async Generator Pipelines</a></h3>
+<p>Just like synchronous generators (<code>yield</code>) let you stream data lazily, <strong>async generators</strong> (<code>async def</code> + <code>yield</code>) let you stream data across <code>await</code> boundaries (e.g., paginated APIs or LLM token streams).</p>
+<p>Always wrap async generators in <strong><code>contextlib.aclosing(...)</code></strong> if you might break out of <code>async for</code> early, so their <code>finally:</code> cleanup runs immediately instead of waiting for garbage collection:</p>
+<pre><code class="language-python">import asyncio
+from collections.abc import AsyncIterator
+from contextlib import aclosing
+
+
+async def stream_pages() -&gt; AsyncIterator[list[int]]:
+    try:
+        for page in range(1, 5):
+            await asyncio.sleep(0.05)
+            yield [page * 10, page * 10 + 1]
+    finally:
+        print("Closed stream_pages cleanly")
+
+
+async def main() -&gt; None:
+    async with aclosing(stream_pages()) as pages:
+        async for batch in pages:
+            print("Got batch:", batch)
+            if batch[0] == 20:
+                break  # aclosing ensures `finally:` runs right here!
+
+
+asyncio.run(main())
+</code></pre>
+<hr>
+<h3 id="311-race-conditions-in-async-code-check-then-act-across-awaits"><a class="header" href="#311-race-conditions-in-async-code-check-then-act-across-awaits">3.11 Race Conditions in Async Code (Check-Then-Act Across <code>await</code>s)</a></h3>
+<p>A common myth is: <em>“Asyncio is single-threaded, so there are no race conditions!”</em>
+<strong>False!</strong> Any time you <strong>read</strong> shared state, hit an <strong><code>await</code></strong> (yielding control to other tasks), and then <strong>write</strong> based on what you read, another task can mutate that state in between.</p>
+<pre><code class="language-python">import asyncio
+
+balance = 100
+lock = asyncio.Lock()
+
+
+async def withdraw_unsafe(amount: int) -&gt; None:
+    global balance
+    if balance &gt;= amount:              # 1. Check
+        await asyncio.sleep(0.01)      # 2. Yield! Another task enters here!
+        balance -= amount              # 3. Act -&gt; balance goes negative!
+
+
+async def withdraw_safe(amount: int) -&gt; None:
+    global balance
+    async with lock:                   # Atomic check-then-act across await
+        if balance &gt;= amount:
+            await asyncio.sleep(0.01)
+            balance -= amount
+</code></pre>
+<hr>
+<h3 id="312-contextvars-and-request-scoped-context"><a class="header" href="#312-contextvars-and-request-scoped-context">3.12 <code>contextvars</code> and Request-Scoped Context</a></h3>
+<p>In threaded code, <code>threading.local()</code> stores per-thread data (like a <code>request_id</code> for logging). In <code>asyncio</code>, 500 concurrent requests share <strong>one thread</strong>, so <code>threading.local()</code> would mix up their IDs!</p>
+<p>Python’s <strong><code>contextvars.ContextVar</code></strong> automatically isolates values per <code>Task</code> (and preserves them across <code>await</code>s and <code>create_task()</code> calls). Calling <code>token = var.set(value)</code> updates the variable and returns a <code>Token</code> object recording its previous value; calling <code>var.reset(token)</code> in a <code>finally</code> block restores that prior value so request state never leaks if a task or middleware reuses the context:</p>
+<pre><code class="language-python">import asyncio
+import contextvars
+
+request_id_var: contextvars.ContextVar[str] = contextvars.ContextVar("request_id", default="-")
+
+
+async def log_step(msg: str) -&gt; None:
+    await asyncio.sleep(0.01)
+    print(f"[req={request_id_var.get()}] {msg}")
+
+
+async def handle_request(req_id: str) -&gt; None:
+    token = request_id_var.set(req_id)
+    try:
+        await log_step("started")
+        await log_step("finished")
+    finally:
+        request_id_var.reset(token)
+
+
+async def main() -&gt; None:
+    await asyncio.gather(handle_request("A1"), handle_request("B2"))
+
+
+asyncio.run(main())
+</code></pre>
+<hr>
+<h3 id="313-graceful-shutdown-with-signal-handlers"><a class="header" href="#313-graceful-shutdown-with-signal-handlers">3.13 Graceful Shutdown with Signal Handlers</a></h3>
+<p>When Kubernetes or <code>Ctrl+C</code> sends <code>SIGTERM</code> / <code>SIGINT</code>, a production worker should stop accepting new work, <strong>drain</strong> in-flight tasks, and close DB pools cleanly.</p>
+<p>On Unix, register signal handlers on the running loop with <code>loop.add_signal_handler</code>:</p>
+<pre><code class="language-python">import asyncio
+import signal
+
+
+async def main() -&gt; None:
+    stop_event = asyncio.Event()
+    loop = asyncio.get_running_loop()
+
+    for sig in (signal.SIGINT, signal.SIGTERM):
+        loop.add_signal_handler(sig, stop_event.set)
+
+    print("Service running. Waiting for shutdown signal...")
+    await stop_event.wait()
+    print("Shutdown signal received: draining in-flight tasks...")
+</code></pre>
+<p><em>(Note: On Windows, <code>loop.add_signal_handler</code> is not supported; use <code>signal.signal(...)</code> with <code>loop.call_soon_threadsafe(stop_event.set)</code> or <code>asyncio.Runner</code> <code>KeyboardInterrupt</code> handling.)</em></p>
+<hr>
+<h3 id="314-anyio-and-trio-structured-concurrency-awareness"><a class="header" href="#314-anyio-and-trio-structured-concurrency-awareness">3.14 <code>anyio</code> and <code>trio</code> Structured-Concurrency Awareness</a></h3>
+<ul>
+<li><strong><code>trio</code></strong> pioneered Python’s <strong>structured concurrency</strong> (<code>trio.open_nursery()</code>), which directly inspired <code>asyncio.TaskGroup</code> and <code>ExceptionGroup</code> in Python 3.11.</li>
+<li><strong><code>anyio</code></strong> is a compatibility layer (used under the hood by <strong>FastAPI</strong>, <strong>Starlette</strong>, and <strong>HTTPX</strong>) that lets you write one async codebase (<code>anyio.create_task_group()</code>, <code>anyio.CapacityLimiter</code>, <code>anyio.to_thread.run_sync</code>) that runs identically on either <code>asyncio</code> or <code>trio</code>.</li>
+</ul>
+<blockquote>
+<p><strong>Deep Dive (Plain-English Mapping):</strong> If you see <code>trio</code> or <code>anyio</code> in library source code, the concepts map directly to what you already know:</p>
+<ul>
+<li>A <strong>nursery</strong> (<code>trio.open_nursery()</code> / <code>anyio.create_task_group()</code>) is the direct equivalent of <code>asyncio.TaskGroup</code>—all spawned tasks must finish before the <code>async with</code> block exits.</li>
+<li><strong><code>anyio.CapacityLimiter(N)</code></strong> is like <code>asyncio.Semaphore(N)</code>—it caps how many tasks can hold a slot at the same time.</li>
+</ul>
+</blockquote>
+<hr>
+<h3 id="315-testing-async-code-pytest-asyncio-anyio"><a class="header" href="#315-testing-async-code-pytest-asyncio-anyio">3.15 Testing Async Code (<code>pytest-asyncio</code>, <code>anyio</code>)</a></h3>
+<p>Never test <code>async def</code> functions by forgetting <code>await</code>—pytest will pass the test without running the coroutine!</p>
+<p>Use <strong><code>pytest-asyncio</code></strong> (or <strong><code>anyio</code></strong>’s pytest plugin):</p>
+<pre><code class="language-python">import asyncio
+import pytest
+
+
+@pytest.mark.asyncio
+async def test_timeout_triggers() -&gt; None:
+    with pytest.raises(TimeoutError):
+        async with asyncio.timeout(0.01):
+            await asyncio.sleep(1.0)
+</code></pre>
+<p>With <code>pytest-asyncio</code>, set <code>asyncio_mode = "auto"</code> in <code>pyproject.toml</code> so every <code>async def test_*</code> runs automatically without needing <code>@pytest.mark.asyncio</code> on every function.</p>
+<hr>
+<h2 id="4-visual-architecture-bounded-asyncioqueue-with-backpressure--semaphore"><a class="header" href="#4-visual-architecture-bounded-asyncioqueue-with-backpressure--semaphore">4. Visual Architecture: Bounded <code>asyncio.Queue</code> with Backpressure &amp; <code>Semaphore</code></a></h2>
+<pre><code class="language-mermaid">flowchart LR
+    P["Producer Task"] --&gt;|"await queue.put(item)"| Q["Bounded asyncio.Queue (maxsize=4)"]
+    Q -.-&gt;|"Queue Full -&gt; Producer Pauses (Backpressure)"| P
+    Q --&gt;|"await queue.get()"| W1["Worker 1"]
+    Q --&gt;|"await queue.get()"| W2["Worker 2"]
+    W1 --&gt;|"async with Semaphore(N)"| API["External API / DB (Max N Concurrent)"]
+    W2 --&gt;|"async with Semaphore(N)"| API
+</code></pre>
+<hr>
+<h2 id="5-real-world-backend-example-resilient-bounded-worker-pool"><a class="header" href="#5-real-world-backend-example-resilient-bounded-worker-pool">5. Real-World Backend Example: Resilient Bounded Worker Pool</a></h2>
+<p>This pattern combines <code>TaskGroup</code>, bounded <code>asyncio.Queue</code>, <code>Semaphore</code>, <code>asyncio.timeout</code>, <code>contextvars</code>, and Python 3.13 <code>queue.shutdown()</code>:</p>
+<pre><code class="language-python">import asyncio
+import contextvars
+
+job_id_var: contextvars.ContextVar[str] = contextvars.ContextVar("job_id", default="none")
+
+
+async def call_external_api(sem: asyncio.Semaphore, item: int) -&gt; str:
+    async with sem:  # Cap concurrent outbound requests
+        async with asyncio.timeout(0.5):  # Per-request deadline
+            await asyncio.sleep(0.05)
+            return f"[{job_id_var.get()}] ok:{item}"
+
+
+async def producer(queue: asyncio.Queue[int], total: int) -&gt; None:
+    for i in range(total):
+        await queue.put(i)  # Backpressure when queue is full
+    queue.shutdown()
+
+
+async def consumer(queue: asyncio.Queue[int], sem: asyncio.Semaphore) -&gt; None:
+    while True:
+        try:
+            item = await queue.get()
+        except asyncio.QueueShutDown:
+            return
+        token = job_id_var.set(f"job-{item}")
+        try:
+            res = await call_external_api(sem, item)
+            print(res)
+        finally:
+            job_id_var.reset(token)
+            queue.task_done()
+
+
+async def main() -&gt; None:
+    queue: asyncio.Queue[int] = asyncio.Queue(maxsize=5)
+    sem = asyncio.Semaphore(3)
+    async with asyncio.TaskGroup() as tg:
+        tg.create_task(producer(queue, total=8))
+        for _ in range(4):
+            tg.create_task(consumer(queue, sem))
+
+
+asyncio.run(main())
+</code></pre>
+<hr>
+<h2 id="6-common-pitfalls--anti-patterns"><a class="header" href="#6-common-pitfalls--anti-patterns">6. Common Pitfalls &amp; Anti-Patterns</a></h2>
+<ul>
+<li><strong>Swallowing <code>CancelledError</code>:</strong> Catching <code>CancelledError</code> (or bare <code>BaseException</code>) without re-raising breaks <code>TaskGroup</code>, <code>asyncio.timeout</code>, and shutdown.</li>
+<li><strong>Unbounded <code>asyncio.Queue()</code> (<code>maxsize=0</code>):</strong> If producers are faster than consumers, memory grows without limit until the process is OOM-killed.</li>
+<li><strong>Using <code>Semaphore</code> as a rate limiter:</strong> <code>Semaphore(10)</code> caps <em>concurrency</em>, not <em>requests per second</em>. Pair it with a token bucket (<code>aiolimiter</code>) for strict RPS limits.</li>
+<li><strong>Check-then-act across <code>await</code>:</strong> Always wrap shared-state read-modify-write sequences that span an <code>await</code> inside <code>asyncio.Lock</code>.</li>
+<li><strong>Breaking out of <code>async for</code> without <code>aclosing()</code>:</strong> Leaves async generator cleanup delayed until garbage collection.</li>
+</ul>
+<hr>
+<h2 id="7-quick-cheat-sheet"><a class="header" href="#7-quick-cheat-sheet">7. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Pattern / Tool</th><th style="text-align: left">Purpose</th><th style="text-align: left">Key Detail</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>asyncio.TaskGroup</code> + <code>except*</code></td><td style="text-align: left">Structured concurrency &amp; error aggregation</td><td style="text-align: left">Cancels siblings on first failure</td></tr>
+<tr><td style="text-align: left"><code>asyncio.timeout(sec)</code></td><td style="text-align: left">Block-level deadline</td><td style="text-align: left">Raises <code>TimeoutError</code> (Python 3.11+)</td></tr>
+<tr><td style="text-align: left"><code>asyncio.shield(coro)</code></td><td style="text-align: left">Protect critical <code>await</code> from outer cancel</td><td style="text-align: left">Keep reference to inner <code>Task</code></td></tr>
+<tr><td style="text-align: left"><code>asyncio.Semaphore(N)</code></td><td style="text-align: left">Cap max concurrent tasks</td><td style="text-align: left">Use <code>aiolimiter</code> for RPS rate limits</td></tr>
+<tr><td style="text-align: left"><code>asyncio.Queue(maxsize=N)</code></td><td style="text-align: left">Producer-consumer + backpressure</td><td style="text-align: left"><code>queue.shutdown()</code> added in Python 3.13</td></tr>
+<tr><td style="text-align: left"><code>contextvars.ContextVar</code></td><td style="text-align: left">Per-task request-scoped state</td><td style="text-align: left">Safe replacement for <code>threading.local()</code></td></tr>
+<tr><td style="text-align: left"><code>contextlib.aclosing(gen)</code></td><td style="text-align: left">Deterministic async generator cleanup</td><td style="text-align: left">Always use when <code>break</code>ing early</td></tr>
+<tr><td style="text-align: left"><code>pytest-asyncio</code> / <code>anyio</code></td><td style="text-align: left">Unit testing <code>async def</code> functions</td><td style="text-align: left">Set <code>asyncio_mode = "auto"</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="8-practice-exercises"><a class="header" href="#8-practice-exercises">8. Practice Exercises</a></h2>
+<ol>
+<li><strong><code>TaskGroup</code> &amp; <code>except*</code>:</strong> Launch 4 tasks in a <code>TaskGroup</code> where 2 raise <code>ValueError</code> and 1 raises <code>KeyError</code>. Catch each type with separate <code>except*</code> blocks and print their messages.</li>
+<li><strong>Backpressure Observation:</strong> Create a <code>producer</code> that puts 10 items into <code>asyncio.Queue(maxsize=2)</code> (printing <code>"produced X"</code>), and 1 slow <code>consumer</code> (<code>await asyncio.sleep(0.2)</code>). Verify the producer pauses after item 2 until the consumer drains items.</li>
+<li><strong>Race Condition Fix:</strong> Write two tasks that both increment a shared <code>counter</code> by reading it, <code>await asyncio.sleep(0.01)</code>, and writing <code>counter + 1</code>. Observe the lost update, then fix it with <code>asyncio.Lock</code>.</li>
+<li><strong>Request-Scoped Logging:</strong> Launch 3 concurrent tasks via <code>TaskGroup</code>, each setting a different <code>ContextVar</code> trace ID and calling a shared helper function across two <code>await</code>s. Confirm the trace IDs never bleed between tasks.</li>
+</ol>
+<hr>
+<h2 id="9-mastery-checkpoint"><a class="header" href="#9-mastery-checkpoint">9. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 9, make sure you can answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I use <code>asyncio.TaskGroup</code> and <code>except*</code> to manage concurrent tasks and aggregate errors?</li>
+<li><input disabled="" type="checkbox"> Do I know the difference between <code>asyncio.timeout</code> and <code>asyncio.wait_for</code>?</li>
+<li><input disabled="" type="checkbox"> Can I handle <code>CancelledError</code> cleanly (cleanup + <code>raise</code>) and explain when <code>asyncio.shield</code> is appropriate?</li>
+<li><input disabled="" type="checkbox"> Do I know why exponential backoff needs <strong>jitter</strong>?</li>
+<li><input disabled="" type="checkbox"> Can I distinguish <strong>concurrency limiting</strong> (<code>Semaphore</code>) from <strong>rate limiting</strong> (token bucket / <code>aiolimiter</code>)?</li>
+<li><input disabled="" type="checkbox"> Can I build a bounded producer-consumer pipeline with backpressure using <code>asyncio.Queue</code>?</li>
+<li><input disabled="" type="checkbox"> Can I spot check-then-act race conditions across <code>await</code>s and fix them with <code>asyncio.Lock</code>?</li>
+<li><input disabled="" type="checkbox"> Do I know how <code>contextvars</code>, <code>aclosing</code>, signal handlers, <code>anyio</code>, and <code>pytest-asyncio</code> work in production async code?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch09-choosing-the-right-execution-model.html">Chapter 9: Choosing the Right Execution Model →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-04-concurrency-parallelism-asyncio/ch07-the-asyncio-event-loop-internals.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-04-concurrency-parallelism-asyncio/ch09-choosing-the-right-execution-model.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-04-concurrency-parallelism-asyncio/ch07-the-asyncio-event-loop-internals.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-04-concurrency-parallelism-asyncio/ch09-choosing-the-right-execution-model.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

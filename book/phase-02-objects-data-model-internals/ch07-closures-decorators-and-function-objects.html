@@ -1,0 +1,938 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 7: Closures, Decorators, and Function Objects - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-7-closures-decorators-and-function-objects"><a class="header" href="#chapter-7-closures-decorators-and-function-objects">Chapter 7: Closures, Decorators, and Function Objects</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch06-python-execution-internals.html">← Chapter 6: Python Execution Internals</a> | <a href="./README.html">Phase 2 Home</a> | <a href="./capstone-project.html">Phase 2 Capstone →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>In Phase 1, you learned how to write functions with <code>def</code>, pass arguments, and return values. Now it is time to lift the hood and see what a Python function <em>actually is</em>.</p>
+<p>In Python, a function is not just a block of code sitting in a file—it is a <strong>first-class object</strong> living in memory, just like an integer, a string, or a list. Because a function is an object:</p>
+<ul>
+<li>You can inspect its attributes (<code>__name__</code>, <code>__doc__</code>, <code>__code__</code>, <code>__closure__</code>).</li>
+<li>You can store it in a variable, put it in a list or dictionary, pass it into another function, or return it from a function.</li>
+<li>A function can even carry a hidden <strong>backpack of variables</strong> from the scope where it was born (a <strong>closure</strong>), or <strong>gift-wrap</strong> another function to add logging, timing, caching, or authentication without touching the original code (a <strong>decorator</strong>).</li>
+</ul>
+<p>These two ideas—<strong>closures</strong> and <strong>decorators</strong>—along with standard-library power tools in <code>functools</code> (<code>wraps</code>, <code>cache</code>, <code>lru_cache</code>, <code>cached_property</code>, <code>partial</code>, <code>singledispatch</code>), are among the most widely used patterns in real-world Python backends, web frameworks (FastAPI, Flask, Django), and AI/agentic libraries.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong>Functions and arguments</strong> (Phase 1, Chapter 10) — <code>def</code>, <code>return</code>, <code>*args</code>, <code>**kwargs</code>, default argument values, and <code>lambda</code>.</li>
+<li><strong>The Python Data Model</strong> (<a href="./ch03-the-python-data-model.html">Chapter 3</a>) — dunder methods (<code>__call__</code>, <code>__get__</code>), bound methods, and descriptors.</li>
+<li><strong>Namespaces, Scope, and the LEGB Rule</strong> (<a href="./ch04-namespaces-scope-and-name-binding.html">Chapter 4</a>) — Local, Enclosing, Global, Built-in scopes, <code>global</code>, and name binding.</li>
+<li><strong>Memory Management &amp; Execution Internals</strong> (<a href="./ch05-python-memory-management.html">Chapter 5</a> &amp; <a href="./ch06-python-execution-internals.html">Chapter 6</a>) — reference counting, code objects, frames, and <code>dis</code>.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-function-objects-__name__-__doc__-__defaults__-__code__-__closure__-__wrapped__"><a class="header" href="#31-function-objects-__name__-__doc__-__defaults__-__code__-__closure__-__wrapped__">3.1 Function Objects (<code>__name__</code>, <code>__doc__</code>, <code>__defaults__</code>, <code>__code__</code>, <code>__closure__</code>, <code>__wrapped__</code>)</a></h3>
+<p><strong>Everyday Analogy:</strong> Think of a function like a <strong>labeled, self-contained kitchen appliance</strong> (say, a blender). On the outside, it has a nameplate (<code>__name__</code>), an instruction manual (<code>__doc__</code>), and factory preset dials (<code>__defaults__</code>). Inside, it has the motor and wiring blueprint (<code>__code__</code>) and, if it is a cordless model, a battery pack attached to it (<code>__closure__</code>). If someone gift-wrapped it, there is a tag saying what is inside the wrapping (<code>__wrapped__</code>).</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong> Every <code>def</code> or <code>lambda</code> creates an instance of the built-in <code>function</code> class (<code>types.FunctionType</code>). Key dunder attributes on a function object include:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Attribute</th><th style="text-align: left">What It Holds</th><th style="text-align: left">Example / Mutability</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>__name__</code></td><td style="text-align: left">Short string name of the function (<code>"&lt;lambda&gt;"</code> for lambdas).</td><td style="text-align: left"><code>greet.__name__</code> → <code>'greet'</code> (writable)</td></tr>
+<tr><td style="text-align: left"><code>__qualname__</code></td><td style="text-align: left">Qualified name showing enclosing classes/functions.</td><td style="text-align: left"><code>'Outer.inner'</code> (writable)</td></tr>
+<tr><td style="text-align: left"><code>__doc__</code></td><td style="text-align: left">The docstring (first string literal in the body), or <code>None</code>.</td><td style="text-align: left"><code>greet.__doc__</code> (writable)</td></tr>
+<tr><td style="text-align: left"><code>__defaults__</code></td><td style="text-align: left">Tuple of default values for positional/keyword parameters, or <code>None</code>.</td><td style="text-align: left"><code>def f(a, b=10): ...</code> → <code>(10,)</code> (writable)</td></tr>
+<tr><td style="text-align: left"><code>__kwdefaults__</code></td><td style="text-align: left">Dict of default values for keyword-only parameters, or <code>None</code>.</td><td style="text-align: left"><code>def f(*, k=1): ...</code> → <code>{'k': 1}</code> (writable)</td></tr>
+<tr><td style="text-align: left"><code>__code__</code></td><td style="text-align: left">The compiled <code>code</code> object (bytecode, constants, variable names).</td><td style="text-align: left"><code>greet.__code__.co_varnames</code></td></tr>
+<tr><td style="text-align: left"><code>__closure__</code></td><td style="text-align: left">Tuple of <code>cell</code> objects for captured enclosing variables, or <code>None</code>.</td><td style="text-align: left"><code>(cell_obj,)</code> or <code>None</code> (read-only)</td></tr>
+<tr><td style="text-align: left"><code>__wrapped__</code></td><td style="text-align: left">Reference to the original function (set by <code>@functools.wraps</code>).</td><td style="text-align: left"><code>decorated_fn.__wrapped__</code></td></tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-python">def greet(name: str, greeting: str = "Hello") -&gt; str:
+    """Return a friendly greeting."""
+    return f"{greeting}, {name}!"
+
+print(greet.__name__)        # 'greet'
+print(greet.__doc__)         # 'Return a friendly greeting.'
+print(greet.__defaults__)    # ('Hello',)
+print(greet.__code__.co_varnames)  # ('name', 'greeting')
+print(greet.__closure__)     # None (not a closure)
+</code></pre>
+<hr>
+<h3 id="32-how-closures-work-internally-cell-objects"><a class="header" href="#32-how-closures-work-internally-cell-objects">3.2 How Closures Work Internally (<code>cell</code> Objects)</a></h3>
+<p><strong>Everyday Analogy:</strong> Imagine a hiker packing a <strong>backpack</strong> before leaving base camp. Even after base camp is torn down and packed away, the hiker still has the water bottle and snacks inside their backpack. A <strong>closure</strong> is an inner function that packs variables from its enclosing function into a backpack (<code>__closure__</code>) so it can still use them long after the outer function has returned.</p>
+<p><strong>Technical Definition:</strong> A <strong>closure</strong> is a function object that remembers values from enclosing lexical scopes even when those scopes are no longer active on the call stack.</p>
+<p>Normally, when a function finishes running, its local variables are destroyed. However, if Python’s compiler notices that an inner function references a variable from an outer function, it does <strong>not</strong> store that variable as a plain local slot that dies on return. Instead:</p>
+<ol>
+<li>Python wraps the shared variable in a tiny container called a <strong><code>cell</code> object</strong> (<code>types.CellType</code>).</li>
+<li>Both the outer function and the inner function point to the <strong>same <code>cell</code> object</strong>.</li>
+<li>The inner function stores a tuple of these <code>cell</code> objects in its <code>__closure__</code> attribute.</li>
+<li>Each cell holds the actual value in <code>cell.cell_contents</code>.</li>
+</ol>
+<pre><code class="language-python">def make_multiplier(factor):
+    # 'factor' is stored in a cell object, shared with 'multiply'
+    def multiply(number):
+        return number * factor
+    return multiply
+
+times_3 = make_multiplier(3)
+print(times_3(10))                         # 30
+print(times_3.__closure__)                 # (&lt;cell at 0x...: int object at 0x...&gt;,)
+print(times_3.__closure__[0].cell_contents)  # 3
+</code></pre>
+<p>Because <code>times_3</code> holds a reference to that <code>cell</code> in <code>times_3.__closure__</code>, the integer <code>3</code> stays alive even though <code>make_multiplier</code> already finished!</p>
+<hr>
+<h3 id="33-free-variables-and-nonlocal"><a class="header" href="#33-free-variables-and-nonlocal">3.3 Free Variables and <code>nonlocal</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Suppose two roommates share a <strong>whiteboard</strong> (<code>cell</code> object) on the fridge. Reading what is written on the whiteboard is easy—anyone can glance at it. But if you try to write a <em>new</em> note without saying you mean the shared whiteboard, Python assumes you are grabbing your own private sticky note instead! Saying <code>nonlocal</code> is like saying: <em>“I mean the shared whiteboard in the outer room, not a brand-new local sticky note.”</em></p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li>A <strong>free variable</strong> is a variable used inside a function that is neither a local variable nor a parameter of that function, and instead comes from an enclosing scope (listed in <code>fn.__code__.co_freevars</code>).</li>
+<li><strong>Reading</strong> a free variable works automatically.</li>
+<li><strong>Rebinding</strong> (<code>=</code>, <code>+=</code>, <code>-=</code>) a name inside a function makes Python treat that name as <strong>local</strong> by default at compile time. If you try <code>count += 1</code> without declaring <code>nonlocal count</code>, Python raises <code>UnboundLocalError: cannot access local variable 'count' where it is not associated with a value</code>.</li>
+<li><strong><code>nonlocal name</code></strong> tells the compiler: <em>“Do not create a local variable for <code>name</code>; bind and update the enclosing scope’s <code>cell</code> object instead.”</em> (Note: <code>nonlocal</code> only searches enclosing function scopes—never the module’s global scope, which uses <code>global</code>.)</li>
+</ul>
+<pre><code class="language-python">def make_counter(start=0):
+    count = start
+
+    def increment(step=1):
+        nonlocal count      # Rebinds the shared cell's contents
+        count += step
+        return count
+
+    return increment
+
+counter = make_counter(10)
+print(counter())   # 11
+print(counter(5))  # 16
+</code></pre>
+<hr>
+<h3 id="34-closure-lifetime-and-memory"><a class="header" href="#34-closure-lifetime-and-memory">3.4 Closure Lifetime and Memory</a></h3>
+<p><strong>Everyday Analogy:</strong> If you put a bowling ball in your backpack and carry the backpack everywhere, you never put the bowling ball down. Even if you forgot it was in there, your shoulders still carry the weight.</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li>Any object referenced by a <code>cell</code> in <code>fn.__closure__</code> has its reference count kept above zero as long as <code>fn</code> itself is alive.</li>
+<li>If an outer function creates a <strong>huge list or database buffer</strong> (say, 500 MB) and an inner closure captures it—even if the closure only reads one tiny piece or shares a cell tuple with another variable—that 500 MB object <strong>cannot be garbage-collected</strong> until the closure function is deleted or overwritten.</li>
+<li>Furthermore, if two closures capture each other (or a closure captures an object that holds a reference back to the closure), they form a <strong>reference cycle</strong>, which requires the cyclic garbage collector (<code>gc</code>) rather than immediate refcounting cleanup.</li>
+</ul>
+<p><strong>Rule of Thumb:</strong> Only capture what the inner function truly needs (extract small values like <code>n = len(big_data)</code> before defining the inner function, or <code>del</code> large temporary objects when done).</p>
+<hr>
+<h3 id="35-late-binding-in-loops"><a class="header" href="#35-late-binding-in-loops">3.5 Late Binding in Loops</a></h3>
+<p><strong>Everyday Analogy:</strong> Imagine five kids are each promised: <em>“At the end of the day, look at the number written on the classroom chalkboard and shout it out.”</em> During the day, the teacher writes <code>0</code>, erases it and writes <code>1</code>, <code>2</code>, <code>3</code>, and finally leaves <code>4</code> on the board. When the kids look at the board at the end of the day, <strong>all five kids shout <code>4</code></strong>—because they looked at the board <em>when asked to shout</em> (late), not when the promise was made!</p>
+<p><strong>Technical Definition:</strong> Python closures use <strong>late binding</strong>: the value of a free variable is looked up in its <code>cell</code> object <strong>when the inner function is called</strong>, not when it is defined.</p>
+<p>In a loop, the loop variable <code>i</code> is a <strong>single variable</strong> (one <code>cell</code> object) whose value changes on each iteration:</p>
+<pre><code class="language-python"># BUG: Late binding! All 5 functions share the same 'i' cell.
+funcs = []
+for i in range(5):
+    funcs.append(lambda: i)
+
+print([f() for f in funcs])  # [4, 4, 4, 4, 4]  &lt;-- Surprise!
+</code></pre>
+<p><strong>Two Clean Fixes:</strong></p>
+<ol>
+<li><strong>Default argument binding (eager evaluation):</strong> Default arguments are evaluated once <em>at function definition time</em>.
+<pre><code class="language-python">funcs = [lambda i=i: i for i in range(5)]
+print([f() for f in funcs])  # [0, 1, 2, 3, 4]
+</code></pre>
+</li>
+<li><strong>Factory function:</strong> Call a helper function on each iteration so each call creates its own fresh enclosing scope and <code>cell</code>.
+<pre><code class="language-python">def make_fn(val):
+    return lambda: val
+
+funcs = [make_fn(i) for i in range(5)]
+print([f() for f in funcs])  # [0, 1, 2, 3, 4]
+</code></pre>
+</li>
+</ol>
+<hr>
+<h3 id="36-the-decorator-pattern"><a class="header" href="#36-the-decorator-pattern">3.6 The Decorator Pattern</a></h3>
+<p><strong>Everyday Analogy:</strong> Think of <strong>gift-wrapping a box</strong>. You have a plain gift box (your original function). You put it inside a decorative box with a ribbon (the wrapper function). Anyone who opens the gift still gets the original present inside, but now there is an extra layer around it—maybe a greeting card before you open it, and confetti after. You didn’t have to repaint or rebuild the original gift!</p>
+<p><strong>Technical Definition:</strong> A <strong>decorator</strong> is a callable that takes a function (or class) as an argument, wraps or enhances it, and returns a new callable (or modified object) to replace it.</p>
+<p>The <code>@decorator</code> syntax is pure <strong>syntactic sugar</strong>:</p>
+<pre><code class="language-python">@my_decorator
+def say_hi():
+    print("Hi!")
+</code></pre>
+<p>is 100% identical to:</p>
+<pre><code class="language-python">def say_hi():
+    print("Hi!")
+
+say_hi = my_decorator(say_hi)
+</code></pre>
+<hr>
+<h3 id="37-writing-decorators-and-functoolswraps"><a class="header" href="#37-writing-decorators-and-functoolswraps">3.7 Writing Decorators and <code>functools.wraps</code></a></h3>
+<p><strong>Everyday Analogy:</strong> If you gift-wrap a blender, you should tape a <strong>copy of the blender’s label and manual</strong> onto the outside of the wrapping paper—otherwise, anyone looking at the wrapped box only sees <em>“Plain Gift Box”</em> instead of <em>“Blender 3000”</em>.</p>
+<p><strong>Technical Definition:</strong> A standard function decorator defines an inner <code>wrapper(*args, **kwargs)</code> function that runs extra logic before and/or after calling <code>func(*args, **kwargs)</code>, and returns <code>wrapper</code>.</p>
+<p><strong>The Metadata Problem:</strong> Because <code>say_hi</code> now points to <code>wrapper</code>, <code>say_hi.__name__</code> becomes <code>'wrapper'</code> and <code>say_hi.__doc__</code> becomes <code>None</code>! Debugging tools, <code>help()</code>, FastAPI, and pytest rely on those attributes.</p>
+<p><strong>The Fix (<code>@functools.wraps(func)</code>):</strong> Applying <code>@functools.wraps(func)</code> to <code>wrapper</code> calls <code>functools.update_wrapper</code>, which:</p>
+<ol>
+<li>Copies <code>__module__</code>, <code>__name__</code>, <code>__qualname__</code>, <code>__doc__</code>, <code>__annotations__</code>, and <code>__type_params__</code> from <code>func</code> to <code>wrapper</code>.</li>
+<li>Updates <code>wrapper.__dict__</code> with <code>func.__dict__</code>.</li>
+<li>Sets <code>wrapper.__wrapped__ = func</code> so tools (like <code>inspect.signature()</code>) can still reach the original function.</li>
+</ol>
+<pre><code class="language-python">import functools
+
+def log_calls(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        print(f"Calling {func.__name__} with args={args}, kwargs={kwargs}")
+        result = func(*args, **kwargs)
+        print(f"{func.__name__} returned {result!r}")
+        return result
+    return wrapper
+
+@log_calls
+def add(a, b):
+    """Add two numbers."""
+    return a + b
+
+print(add.__name__)            # 'add'
+print(add.__doc__)             # 'Add two numbers.'
+print(add.__wrapped__(2, 3))   # 5 (calls the unwrapped original!)
+</code></pre>
+<hr>
+<h3 id="38-decorators-with-arguments"><a class="header" href="#38-decorators-with-arguments">3.8 Decorators with Arguments</a></h3>
+<p><strong>Everyday Analogy:</strong> If <code>@log_calls</code> is a gift-wrapping machine, <code>@repeat(times=3)</code> is a <strong>factory that builds a custom gift-wrapping machine</strong> configured to wrap things 3 times.</p>
+<p><strong>Technical Definition:</strong> Because <code>@expr</code> evaluates <code>expr</code> and immediately passes the decorated function into the result, a decorator that accepts arguments needs <strong>three nested levels</strong>:</p>
+<ol>
+<li><strong>Decorator factory</strong> (<code>repeat(times=3)</code>): receives the configuration arguments and returns the actual decorator.</li>
+<li><strong>Decorator</strong> (<code>decorator(func)</code>): receives the target function and returns <code>wrapper</code>.</li>
+<li><strong>Wrapper</strong> (<code>wrapper(*args, **kwargs)</code>): runs when the decorated function is called.</li>
+</ol>
+<pre><code class="language-python">import functools
+
+def repeat(times):
+    def decorator(func):
+        @functools.wraps(func)
+        def wrapper(*args, **kwargs):
+            result = None
+            for _ in range(times):
+                result = func(*args, **kwargs)
+            return result
+        return wrapper
+    return decorator
+
+@repeat(times=3)
+def ping():
+    print("pong!")
+
+ping()  # prints "pong!" 3 times
+</code></pre>
+<hr>
+<h3 id="39-class-based-decorators"><a class="header" href="#39-class-based-decorators">3.9 Class-Based Decorators</a></h3>
+<p><strong>Everyday Analogy:</strong> Instead of a wrapping function with a backpack (<code>closure</code>), you can use a <strong>customizable robot</strong> (a class instance) whose <code>__init__</code> stores the wrapped function and any state (like call counts), and whose <code>__call__</code> runs whenever someone invokes it.</p>
+<p><strong>Technical Definition:</strong> Any object whose class implements <code>__call__</code> can act as a wrapper.</p>
+<ul>
+<li><strong>No-argument class decorator:</strong> <code>__init__(self, func)</code> receives the decorated function (use <code>functools.update_wrapper(self, func)</code> to preserve metadata), and <code>__call__(self, *args, **kwargs)</code> runs on each call.</li>
+<li><strong>Parameterized class decorator:</strong> <code>__init__(self, ...)</code> receives the decorator arguments, and <code>__call__(self, func)</code> returns a <code>wrapper</code> function.</li>
+</ul>
+<pre><code class="language-python">import functools
+
+class CountCalls:
+    def __init__(self, func):
+        functools.update_wrapper(self, func)
+        self.func = func
+        self.calls = 0
+
+    def __call__(self, *args, **kwargs):
+        self.calls += 1
+        print(f"Call #{self.calls} to {self.func.__name__}")
+        return self.func(*args, **kwargs)
+
+@CountCalls
+def process():
+    return "done"
+
+process()          # Call #1 to process
+process()          # Call #2 to process
+print(process.calls)  # 2
+</code></pre>
+<blockquote>
+<p><strong>Important Pitfall (Methods!):</strong> If you apply <code>@CountCalls</code> to a <em>method</em> inside a class, <code>CountCalls</code> does <strong>not</strong> automatically implement <code>__get__</code> (unlike a plain <code>function</code> object, which is a descriptor—see <a href="./ch03-the-python-data-model.html">Chapter 3</a>). As a result, <code>self</code> of the outer class won’t be bound automatically unless you also implement <code>__get__(self, instance, owner)</code> returning <code>self</code> when <code>instance is None</code> (otherwise accessing the decorated method on the class raises <code>TypeError</code>) and <code>types.MethodType(self, instance)</code> otherwise.</p>
+</blockquote>
+<hr>
+<h3 id="310-stacking-decorators-and-evaluation-order"><a class="header" href="#310-stacking-decorators-and-evaluation-order">3.10 Stacking Decorators and Evaluation Order</a></h3>
+<p><strong>Everyday Analogy:</strong> Imagine putting on a <strong>T-shirt</strong>, then a <strong>sweater</strong>, then a <strong>winter coat</strong>.</p>
+<ul>
+<li>When you <strong>get dressed</strong> (definition time), you put on the inner layer first (T-shirt), then sweater, then coat.</li>
+<li>When someone <strong>looks at you from the outside</strong> (call time), they see the coat first, then the sweater, then the T-shirt.</li>
+</ul>
+<p><strong>Technical Definition:</strong> When multiple decorators are stacked:</p>
+<pre><code class="language-python">@outer_dec
+@inner_dec
+def target():
+    ...
+</code></pre>
+<p>Python evaluates them <strong>bottom-up</strong> at definition time:</p>
+<pre><code class="language-python">target = outer_dec(inner_dec(target))
+</code></pre>
+<p>And when <code>target()</code> is called, execution enters <strong>top-down</strong> (outermost wrapper first, then inner wrapper, then <code>target</code>, then unwinds back out):</p>
+<ol>
+<li><code>outer_dec</code>’s wrapper starts.</li>
+<li><code>inner_dec</code>’s wrapper starts.</li>
+<li><code>target()</code> runs.</li>
+<li><code>inner_dec</code>’s wrapper finishes.</li>
+<li><code>outer_dec</code>’s wrapper finishes.</li>
+</ol>
+<hr>
+<h3 id="311-decorating-methods-and-classes"><a class="header" href="#311-decorating-methods-and-classes">3.11 Decorating Methods and Classes</a></h3>
+<p><strong>Everyday Analogy:</strong> Wrapping a tool inside a toolbox (a method) works just like wrapping a standalone tool, as long as you remember the first item handed in is the toolbox itself (<code>self</code> or <code>cls</code>). And decorating an entire class is like putting a <strong>quality-inspection stamp or new feature</strong> on the blueprint before any houses are built from it.</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong>Decorating methods:</strong> Use <code>*args, **kwargs</code> in your wrapper so <code>self</code> (or <code>cls</code> for <code>@classmethod</code>) is forwarded seamlessly as <code>args[0]</code>:
+<pre><code class="language-python">def trace_method(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        print(f"Calling {func.__qualname__}")
+        return func(*args, **kwargs)
+    return wrapper
+</code></pre>
+(When stacking with <code>@classmethod</code> or <code>@staticmethod</code>, put <code>@classmethod</code> / <code>@staticmethod</code> <strong>on top</strong>—outermost—because they return descriptor objects, not plain callables!)</li>
+<li><strong>Decorating classes:</strong> A class decorator takes a <code>cls</code> object, modifies it in place (e.g., adds methods, registers it in a plugin dict, or wraps its methods) or returns a new class, and returns <code>cls</code>. Built-in examples include <code>@dataclasses.dataclass</code> and <code>@functools.total_ordering</code>.</li>
+</ul>
+<pre><code class="language-python">def add_repr(cls):
+    def __repr__(self):
+        attrs = ", ".join(f"{k}={v!r}" for k, v in self.__dict__.items())
+        return f"{cls.__name__}({attrs})"
+    cls.__repr__ = __repr__
+    return cls
+
+@add_repr
+class User:
+    def __init__(self, name, role):
+        self.name = name
+        self.role = role
+
+print(User("Alice", "admin"))  # User(name='Alice', role='admin')
+</code></pre>
+<hr>
+<h3 id="312-memoization-functoolscache-lru_cache-and-cached_property"><a class="header" href="#312-memoization-functoolscache-lru_cache-and-cached_property">3.12 Memoization: <code>functools.cache</code>, <code>lru_cache</code>, and <code>cached_property</code></a></h3>
+<p><strong>Everyday Analogy:</strong> If someone asks you <em>“What is 47 × 83?”</em>, you calculate <code>3901</code> once and write it on a sticky note. Next time they ask, you just read the sticky note instead of multiplying again. That is <strong>memoization</strong>.</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong><code>@functools.lru_cache(maxsize=128, typed=False)</code>:</strong> Caches up to <code>maxsize</code> recent results in an internal dictionary + doubly-linked list (Least Recently Used eviction).
+<ul>
+<li><code>maxsize=None</code> disables eviction (unbounded cache).</li>
+<li><code>typed=True</code> treats <code>3</code> (int) and <code>3.0</code> (float) as separate keys.</li>
+<li>Exposes <code>.cache_info()</code> (hits, misses, maxsize, currsize) and <code>.cache_clear()</code>.</li>
+<li><strong>Requirement:</strong> All arguments must be <strong>hashable</strong> (no <code>list</code> or <code>dict</code> arguments).</li>
+</ul>
+</li>
+<li><strong><code>@functools.cache</code> (Python 3.9+):</strong> Simple, faster alias for <code>@functools.lru_cache(maxsize=None)</code>—unbounded cache, ideal for pure recursive functions or small fixed inputs.</li>
+<li><strong><code>@functools.cached_property</code>:</strong> A <strong>non-data descriptor</strong> for class methods that takes only <code>self</code>. On first access (<code>obj.expensive</code>), it computes the value and stores it directly in <code>obj.__dict__['expensive']</code>. Every future access reads straight from <code>obj.__dict__</code> with zero function-call overhead! (To invalidate, <code>del obj.expensive</code>.)</li>
+</ul>
+<pre><code class="language-python">from functools import cache, lru_cache, cached_property
+
+@cache
+def fib(n: int) -&gt; int:
+    if n &lt; 2:
+        return n
+    return fib(n - 1) + fib(n - 2)
+
+@lru_cache(maxsize=256)
+def fetch_config(env: str) -&gt; dict:
+    return {"env": env, "debug": env != "prod"}
+
+class Report:
+    def __init__(self, rows):
+        self.rows = rows
+
+    @cached_property
+    def total(self):
+        print("Computing total...")
+        return sum(self.rows)
+</code></pre>
+<blockquote>
+<p><strong>Note on <code>lru_cache</code> and <code>self</code>:</strong> Avoid putting <code>@lru_cache</code> directly on instance methods! Because <code>self</code> is passed as the first argument, the cache holds a strong reference to <code>self</code>, keeping the instance alive forever until the cache fills or is cleared. Prefer <code>@cached_property</code> for zero-arg instance attributes or cache at the module level.</p>
+</blockquote>
+<hr>
+<h3 id="313-currying-and-functoolspartial"><a class="header" href="#313-currying-and-functoolspartial">3.13 Currying and <code>functools.partial</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Suppose you have a coffee machine with buttons for <em>(Size, Milk, Sugar)</em>. If you always drink <em>“Medium, Oat Milk”</em>, you can tape down those two choices and create a <strong>one-button shortcut</strong> that only asks for <em>(Sugar)</em>.</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong>Currying</strong> (named after mathematician Haskell Curry) transforms a function taking multiple arguments <code>f(a, b, c)</code> into a chain of single-argument functions <code>f(a)(b)(c)</code>.</li>
+<li><strong>Partial application (<code>functools.partial</code>)</strong> is more practical in Python: it freezes <em>some</em> positional or keyword arguments of a function and returns a new callable expecting only the remaining arguments.
+<ul>
+<li>Exposes <code>.func</code>, <code>.args</code>, and <code>.keywords</code>.</li>
+<li>For methods inside a class, use <strong><code>functools.partialmethod</code></strong> so <code>self</code> is still bound properly.</li>
+</ul>
+</li>
+</ul>
+<pre><code class="language-python">from functools import partial
+
+def power(base, exponent):
+    return base ** exponent
+
+square = partial(power, exponent=2)
+cube = partial(power, exponent=3)
+
+print(square(5))          # 25
+print(cube(2))            # 8
+print(square.func)        # &lt;function power ...&gt;
+print(square.keywords)    # {'exponent': 2}
+</code></pre>
+<hr>
+<h3 id="314-functoolssingledispatch"><a class="header" href="#314-functoolssingledispatch">3.14 <code>functools.singledispatch</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Imagine a <strong>universal translator</strong> at a conference. You hand it a document (<code>serialize(data)</code>), and depending on <em>what language</em> (type) the document is in—a <code>dict</code>, a <code>list</code>, a <code>datetime</code>, or an <code>int</code>—it automatically routes the document to the matching specialist translator.</p>
+<p><strong>Technical Definition:</strong> <code>@functools.singledispatch</code> turns a function into a <strong>single-dispatch generic function</strong>, choosing which implementation to run based on the <strong>type of the first argument</strong> (using the class’s MRO—Method Resolution Order—if no exact match exists).</p>
+<ul>
+<li>Register specialized handlers with <code>@fn.register(SomeType)</code> or type annotations (<code>@fn.register</code> + <code>def _(arg: SomeType): ...</code>).</li>
+<li>For methods inside a class, use <strong><code>@functools.singledispatchmethod</code></strong> (dispatches on the first argument <em>after</em> <code>self</code>/<code>cls</code>).</li>
+</ul>
+<pre><code class="language-python">from functools import singledispatch
+from datetime import date
+
+@singledispatch
+def to_text(value):
+    return str(value)
+
+@to_text.register
+def _(value: list):
+    return f"[{', '.join(to_text(x) for x in value)}]"
+
+@to_text.register
+def _(value: date):
+    return value.isoformat()
+
+print(to_text(42))                  # '42'
+print(to_text([1, date(2026, 1, 1)]))  # '[1, 2026-01-01]'
+</code></pre>
+<blockquote>
+<p><strong>Note:</strong> In <code>def _(value: list):</code>, <code>_</code> is simply Python’s convention for a throwaway function name (not special syntax)—you can name the registered function anything, because <code>@to_text.register</code> stores it by type, not by name.</p>
+</blockquote>
+<hr>
+<h3 id="315-function-call-overhead"><a class="header" href="#315-function-call-overhead">3.15 Function Call Overhead</a></h3>
+<p><strong>Everyday Analogy:</strong> Calling a helper function is like walking into another room to ask a colleague to add two numbers: even if the math takes 1 millisecond, walking there, handing over the sticky note, and walking back takes extra time.</p>
+<p><strong>Technical Definition:</strong> Every Python function call has fixed overhead:</p>
+<ol>
+<li>Allocating/initializing an execution frame (<code>_PyInterpreterFrame</code>) with local variable slots.</li>
+<li>Binding positional, default, and keyword arguments (especially expensive if <code>*args</code>/<code>**kwargs</code> unpacking is involved).</li>
+<li>Pushing the frame onto the call stack and popping it on <code>return</code>.</li>
+</ol>
+<p>In <strong>Python 3.11+ (including 3.13 and 3.14)</strong>, CPython dramatically reduced this cost by storing Python-to-Python frames in a contiguous C-free <strong>interpreter frame stack</strong> rather than allocating full heap <code>PyFrameObject</code>s on every call—making Python calls roughly 2× faster than Python 3.10. Still, inside a tight loop running 10 million times, calling a tiny function (<code>def add(a, b): return a + b</code>) is noticeably slower than writing <code>a + b</code> inline or using built-ins (<code>sum()</code>, list comprehensions, NumPy).</p>
+<hr>
+<h3 id="316-tail-calls-and-why-cpython-does-not-eliminate-them"><a class="header" href="#316-tail-calls-and-why-cpython-does-not-eliminate-them">3.16 Tail Calls and Why CPython Does Not Eliminate Them</a></h3>
+<p><strong>Everyday Analogy:</strong> Suppose you tell Assistant A: <em>“Go compute X, and at the very end, ask Assistant B to finish the job and hand the result straight back to the boss.”</em> In some languages, Assistant A steps out of the room so Assistant B doesn’t need an extra chair (<strong>Tail Call Optimization / TCO</strong>). Python keeps Assistant A’s chair in the room so if anything goes wrong, the boss knows <em>who</em> called <em>whom</em>.</p>
+<p><strong>Technical Definition:</strong> A <strong>tail call</strong> is a function call that is the <em>very last action</em> of a function (e.g., <code>return helper(n - 1, acc * n)</code>). Languages like Scheme, Haskell, and Erlang perform <strong>Tail Call Elimination (TCE / TCO)</strong>—reusing the current stack frame instead of pushing a new one, allowing infinite recursion in <code>O(1)</code> stack space.</p>
+<p><strong>Why CPython intentionally does NOT do Tail Call Optimization (Guido van Rossum’s two classic reasons):</strong></p>
+<ol>
+<li><strong>Debuggability and Tracebacks:</strong> Eliminating stack frames erases intermediate calls from <code>traceback</code>. When an exception occurs 500 calls deep, Python developers rely on seeing the full call history to understand how execution got there.</li>
+<li><strong>Dynamic Language Semantics:</strong> In Python, a function name is looked up dynamically at call time—<code>return foo(x)</code> might not even call the same <code>foo</code> if <code>foo</code> is rebound, mocked in a test, or wrapped by a decorator! A function calling <em>itself</em> by name (<code>return f(n - 1)</code>) isn’t guaranteed to be static recursion.</li>
+</ol>
+<p>Because CPython does not eliminate tail calls, deep recursion hits <code>sys.getrecursionlimit()</code> (default <code>1000</code>) and raises <code>RecursionError</code>. For deep algorithms in Python, rewrite recursion as a <strong><code>while</code> / <code>for</code> loop</strong>.</p>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<h3 id="41-closure-cell-objects-in-memory"><a class="header" href="#41-closure-cell-objects-in-memory">4.1 Closure <code>cell</code> Objects in Memory</a></h3>
+<p>When you run:</p>
+<pre><code class="language-python">def make_adder(x):
+    def add(y):
+        return x + y
+    return add
+
+add_5 = make_adder(5)
+</code></pre>
+<p>Let’s trace what CPython actually builds in memory:</p>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph Outer["make_adder(5) Frame (Finished &amp; Freed)"]
+        X_Slot["x slot"]
+    end
+
+    subgraph Heap["Heap Objects"]
+        Cell["cell object (cell_contents)"]
+        Int5["int object: 5"]
+        FnObj["function object: add_5"]
+        ClosureTuple["__closure__ tuple: (cell,)"]
+        CodeObj["code object: add (co_freevars=('x',))"]
+    end
+
+    X_Slot --&gt; Cell
+    Cell --&gt; Int5
+    FnObj --&gt; ClosureTuple
+    FnObj --&gt; CodeObj
+    ClosureTuple --&gt; Cell
+</code></pre>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong>
+In Python 3.13/3.14 bytecode (<code>dis.dis(make_adder)</code>), you can literally see the <code>cell</code> machinery:</p>
+<ul>
+<li><code>MAKE_CELL 0 (x)</code> at the start of <code>make_adder</code> wraps parameter <code>x</code> in a <code>cell</code> object.</li>
+<li><code>BUILD_TUPLE 1</code> + <code>MAKE_FUNCTION</code> + <code>SET_FUNCTION_ATTRIBUTE 8 (closure)</code> attaches <code>(cell,)</code> to <code>add.__closure__</code>.</li>
+<li>Inside <code>add</code>, <code>COPY_FREE_VARS 1</code> copies the closure cell into <code>add</code>’s frame, and <code>LOAD_DEREF 1 (x)</code> reads <code>cell.cell_contents</code>!</li>
+<li>Meanwhile, <code>make_adder.__code__.co_cellvars</code> contains <code>('x',)</code> and <code>add.__code__.co_freevars</code> contains <code>('x',)</code>.</li>
+</ul>
+</blockquote>
+<hr>
+<h3 id="42-decorator-wrapping-and-stacking-order"><a class="header" href="#42-decorator-wrapping-and-stacking-order">4.2 Decorator Wrapping and Stacking Order</a></h3>
+<p>Consider stacking two decorators:</p>
+<pre><code class="language-python">@dec_a
+@dec_b
+def greet():
+    return "hi"
+</code></pre>
+<pre><code class="language-mermaid">flowchart TD
+    Orig["Original function: greet"] --&gt;|"1. Passed to dec_b (bottom-up)"| WrapB["wrapper_b (holds greet in __closure__)"]
+    WrapB --&gt;|"2. Passed to dec_a (bottom-up)"| WrapA["wrapper_a (holds wrapper_b in __closure__)"]
+    WrapA --&gt;|"3. Bound to name 'greet'"| Call["Calling greet() enters top-down: wrapper_a -&gt; wrapper_b -&gt; original greet"]
+</code></pre>
+<p>Notice the two opposite directions:</p>
+<ul>
+<li><strong>Definition time (wrapping):</strong> Bottom-up (<code>dec_b</code> wraps <code>greet</code>, then <code>dec_a</code> wraps the result).</li>
+<li><strong>Call time (execution):</strong> Top-down (<code>wrapper_a</code> runs first, calls <code>wrapper_b</code>, which calls the original <code>greet</code>).</li>
+</ul>
+<hr>
+<h3 id="43-cached_property-vs-lru_cache-in-python-313314"><a class="header" href="#43-cached_property-vs-lru_cache-in-python-313314">4.3 <code>cached_property</code> vs <code>lru_cache</code> in Python 3.13/3.14</a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong></p>
+<ul>
+<li><strong><code>lru_cache</code></strong> uses a C-implemented <code>_lru_cache_wrapper</code> with an internal <code>RLock</code> for thread safety, making cache hits very fast even across threads.</li>
+<li><strong><code>cached_property</code></strong> originally had a per-instance lock in Python 3.8–3.11, which caused subtle lock overhead and memory bloat. <strong>Since Python 3.12 (including 3.13 and 3.14), <code>cached_property</code> no longer uses a lock</strong>—it behaves like a pure non-data descriptor that writes directly to <code>instance.__dict__[self.attrname]</code>. If two threads access an uncached <code>cached_property</code> simultaneously, both may compute it and one will overwrite the other in <code>__dict__</code>.</li>
+</ul>
+</blockquote>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-building-a-production-ready-retry--timing-decorator-toolkit"><a class="header" href="#example-1-building-a-production-ready-retry--timing-decorator-toolkit">Example 1: Building a Production-Ready Retry + Timing Decorator Toolkit</a></h3>
+<p>Let’s combine <code>functools.wraps</code>, parameterized decorators, and stacking in a clean, realistic example:</p>
+<pre><code class="language-python">import functools
+import time
+
+def timer(func):
+    """Measure and print execution time of a function."""
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        start = time.perf_counter()
+        try:
+            return func(*args, **kwargs)
+        finally:
+            elapsed = time.perf_counter() - start
+            print(f"[timer] {func.__name__} took {elapsed:.4f}s")
+    return wrapper
+
+def retry(max_attempts=3, delay=0.1):
+    """Retry a function if it raises an exception."""
+    def decorator(func):
+        @functools.wraps(func)
+        def wrapper(*args, **kwargs):
+            last_exc = None
+            for attempt in range(1, max_attempts + 1):
+                try:
+                    return func(*args, **kwargs)
+                except Exception as exc:
+                    last_exc = exc
+                    print(f"[retry] {func.__name__} attempt {attempt} failed: {exc}")
+                    if attempt &lt; max_attempts:
+                        time.sleep(delay)
+            raise last_exc
+        return wrapper
+    return decorator
+
+@timer
+@retry(max_attempts=3, delay=0.05)
+def flaky_api_call(succeed_on_attempt: int, state={"calls": 0}):  # intentional mutable dict for demo state
+    """Simulate a flaky network call."""
+    state["calls"] += 1
+    if state["calls"] &lt; succeed_on_attempt:
+        raise ConnectionError("Temporary glitch")
+    return {"status": "ok", "attempts": state["calls"]}
+
+result = flaky_api_call(2)
+print("Result:", result)
+print("Name preserved:", flaky_api_call.__name__)
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">[retry] flaky_api_call attempt 1 failed: Temporary glitch
+[timer] flaky_api_call took 0.0504s
+Result: {'status': 'ok', 'attempts': 2}
+Name preserved: flaky_api_call
+</code></pre>
+<p>Notice how <code>@timer</code> is on top, so it measures the <strong>entire</strong> retry sequence (including the 0.05s sleep), while <code>@retry</code> wraps the inner call!</p>
+<hr>
+<h3 id="example-2-inspecting-a-closure-and-nonlocal-state"><a class="header" href="#example-2-inspecting-a-closure-and-nonlocal-state">Example 2: Inspecting a Closure and <code>nonlocal</code> State</a></h3>
+<pre><code class="language-python">def make_bank_account(initial_balance: float):
+    balance = initial_balance
+
+    def deposit(amount: float) -&gt; float:
+        nonlocal balance
+        if amount &lt;= 0:
+            raise ValueError("Deposit must be positive")
+        balance += amount
+        return balance
+
+    def get_balance() -&gt; float:
+        return balance
+
+    return deposit, get_balance
+
+deposit, get_balance = make_bank_account(100.0)
+print(deposit(50.0))     # 150.0
+print(get_balance())     # 150.0
+
+# Both closures point to the EXACT same cell object!
+print(deposit.__closure__[0] is get_balance.__closure__[0])  # True
+print(get_balance.__closure__[0].cell_contents)              # 150.0
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li>
+<p><strong>Forgetting <code>@functools.wraps(func)</code>:</strong></p>
+<ul>
+<li><em>Symptom:</em> Every decorated function shows up as <code>wrapper</code> in stack traces, <code>help()</code>, and FastAPI/pytest introspection.</li>
+<li><em>Fix:</em> Always decorate your inner wrapper with <code>@functools.wraps(func)</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Forgetting to return the result of <code>func(*args, **kwargs)</code>:</strong></p>
+<ul>
+<li><em>Symptom:</em> Decorated functions suddenly return <code>None</code>.</li>
+<li><em>Fix:</em> Always capture <code>result = func(*args, **kwargs)</code> and <code>return result</code> (unless intentionally altering the return value).</li>
+</ul>
+</li>
+<li>
+<p><strong>Late binding in loops (<code>for i in range(5): funcs.append(lambda: i)</code>):</strong></p>
+<ul>
+<li><em>Symptom:</em> Every function in <code>funcs</code> returns <code>4</code>.</li>
+<li><em>Fix:</em> Capture the current value with a default argument (<code>lambda i=i: i</code>) or a factory function.</li>
+</ul>
+</li>
+<li>
+<p><strong>Rebinding a free variable without <code>nonlocal</code>:</strong></p>
+<ul>
+<li><em>Symptom:</em> <code>UnboundLocalError</code> when doing <code>count += 1</code> inside an inner function.</li>
+<li><em>Fix:</em> Add <code>nonlocal count</code> at the top of the inner function.</li>
+</ul>
+</li>
+<li>
+<p><strong>Using <code>@lru_cache</code> with unhashable arguments (like <code>list</code> or <code>dict</code>):</strong></p>
+<ul>
+<li><em>Symptom:</em> <code>TypeError: unhashable type: 'list'</code>.</li>
+<li><em>Fix:</em> Pass a <code>tuple</code> or <code>frozenset</code> instead, or normalize inputs before calling the cached function.</li>
+</ul>
+</li>
+<li>
+<p><strong>Confusing <code>@dec</code> and <code>@dec()</code> for parameterized decorators:</strong></p>
+<ul>
+<li><em>Symptom:</em> Writing <code>@repeat</code> instead of <code>@repeat(3)</code> passes the target function as <code>times</code>, causing a <code>TypeError</code> later when calling it.</li>
+<li><em>Fix:</em> Remember: <code>@repeat</code> calls <code>repeat(fn)</code>, whereas <code>@repeat(3)</code> calls <code>repeat(3)(fn)</code>.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>Web Frameworks (FastAPI, Flask, Django):</strong> <code>@app.get("/users")</code>, <code>@login_required</code>, <code>@require_POST</code> all use decorators to register routes and enforce auth before running view handlers.</li>
+<li><strong>Caching &amp; Performance:</strong> <code>@functools.cache</code> and <code>@lru_cache</code> speed up dynamic programming, config loading, and expensive pure computations; <code>@cached_property</code> is heavily used in Django ORM models and Pydantic/dataclass-style objects for lazy computed fields.</li>
+<li><strong>Callbacks &amp; Event Handlers:</strong> <code>functools.partial</code> is used everywhere in <code>asyncio</code> (<code>loop.call_soon(partial(handler, arg))</code>), GUI toolkits, and sorting keys (<code>sorted(items, key=partial(...))</code>).</li>
+<li><strong>Extensible Serialization / Formatting:</strong> <code>@functools.singledispatch</code> powers clean, open-for-extension formatters (like <code>json</code> encoders or custom loggers) without huge <code>if isinstance(...) / elif isinstance(...)</code> chains.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept</th><th style="text-align: left">Key Syntax / Attribute</th><th style="text-align: left">Remember This</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Function metadata</strong></td><td style="text-align: left"><code>__name__</code>, <code>__doc__</code>, <code>__defaults__</code>, <code>__code__</code>, <code>__closure__</code>, <code>__wrapped__</code></td><td style="text-align: left">Functions are first-class objects on the heap.</td></tr>
+<tr><td style="text-align: left"><strong>Closure</strong></td><td style="text-align: left"><code>fn.__closure__[i].cell_contents</code></td><td style="text-align: left">Inner function + shared <code>cell</code> objects for free variables.</td></tr>
+<tr><td style="text-align: left"><strong>Mutating outer var</strong></td><td style="text-align: left"><code>nonlocal x</code></td><td style="text-align: left">Required to rebind an enclosing function’s variable.</td></tr>
+<tr><td style="text-align: left"><strong>Loop late-binding fix</strong></td><td style="text-align: left"><code>lambda i=i: i</code></td><td style="text-align: left">Default args evaluate at definition time; closures evaluate at call time.</td></tr>
+<tr><td style="text-align: left"><strong>Basic decorator</strong></td><td style="text-align: left"><code>@functools.wraps(func)</code></td><td style="text-align: left">Preserves metadata and sets <code>__wrapped__</code>.</td></tr>
+<tr><td style="text-align: left"><strong>Parameterized decorator</strong></td><td style="text-align: left">3 nested functions: <code>factory -&gt; decorator -&gt; wrapper</code></td><td style="text-align: left"><code>@dec(arg)</code> calls <code>dec(arg)</code> first, then passes <code>func</code>.</td></tr>
+<tr><td style="text-align: left"><strong>Stacked decorators</strong></td><td style="text-align: left"><code>@A</code> over <code>@B</code> on <code>def f</code></td><td style="text-align: left">Equivalent to <code>f = A(B(f))</code> (wrap bottom-up, run top-down).</td></tr>
+<tr><td style="text-align: left"><strong>Memoization</strong></td><td style="text-align: left"><code>@cache</code>, <code>@lru_cache(maxsize=128)</code>, <code>@cached_property</code></td><td style="text-align: left">Args must be hashable; avoid <code>@lru_cache</code> on <code>self</code> methods.</td></tr>
+<tr><td style="text-align: left"><strong>Partial application</strong></td><td style="text-align: left"><code>partial(fn, fixed_arg=1)</code></td><td style="text-align: left">Freezes arguments; use <code>partialmethod</code> inside classes.</td></tr>
+<tr><td style="text-align: left"><strong>Type-based dispatch</strong></td><td style="text-align: left"><code>@singledispatch</code> + <code>@fn.register</code></td><td style="text-align: left">Dispatches on the type of the first argument via MRO.</td></tr>
+<tr><td style="text-align: left"><strong>Tail calls</strong></td><td style="text-align: left">No TCO in CPython</td><td style="text-align: left">Preserves tracebacks &amp; dynamic lookup; use loops for deep iteration.</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li>
+<p><strong>Inspect Function Internals:</strong>
+Write a function <code>describe_fn(fn)</code> that prints a function’s <code>__name__</code>, <code>__defaults__</code>, <code>__code__.co_varnames</code>, <code>__code__.co_freevars</code>, and—if <code>__closure__</code> is not <code>None</code>—the <code>cell_contents</code> of every cell. Test it on a regular function and on a closure.</p>
+</li>
+<li>
+<p><strong>Fix the Late-Binding Bug:</strong>
+Given:</p>
+<pre><code class="language-python">multipliers = [lambda x: x * i for i in range(1, 5)]
+</code></pre>
+<p>Currently <code>[m(10) for m in multipliers]</code> returns <code>[40, 40, 40, 40]</code>. Fix it in <strong>two different ways</strong> so it returns <code>[10, 20, 30, 40]</code>.</p>
+</li>
+<li>
+<p><strong>Build a Rate-Limiting / Call-Counting Decorator:</strong>
+Write a parameterized decorator <code>@limit_calls(max_calls)</code> that allows a function to be called at most <code>max_calls</code> times and raises <code>RuntimeError("Call limit exceeded")</code> afterward. Use <code>nonlocal</code> and <code>@functools.wraps</code>. Verify that <code>fn.__name__</code> and <code>fn.__wrapped__</code> are preserved.</p>
+</li>
+<li>
+<p><strong>Stacked Decorators Trace:</strong>
+Write two simple decorators <code>@tag("b")</code> and <code>@tag("i")</code> that wrap a string-returning function in <code>&lt;b&gt;...&lt;/b&gt;</code> and <code>&lt;i&gt;...&lt;/i&gt;</code>. Stack <code>@tag("b")</code> above <code>@tag("i")</code> on <code>def hello(): return "hello"</code>. Predict the output before running it!</p>
+</li>
+<li>
+<p><strong><code>singledispatch</code> Formatter:</strong>
+Create a <code>@singledispatch</code> function <code>summarize(obj)</code> with a default handler returning <code>repr(obj)</code>, and specialized handlers for <code>dict</code> (returning <code>"dict with N keys"</code>), <code>list</code> (returning <code>"list of N items"</code>), and <code>int</code> (returning <code>"even int"</code> or <code>"odd int"</code>).</p>
+</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to the Phase 2 Capstone, make sure you can answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I explain what <code>__name__</code>, <code>__doc__</code>, <code>__defaults__</code>, <code>__code__</code>, <code>__closure__</code>, and <code>__wrapped__</code> store on a function object?</li>
+<li><input disabled="" type="checkbox"> Do I understand how <code>cell</code> objects allow closures to outlive their enclosing stack frame?</li>
+<li><input disabled="" type="checkbox"> Can I explain when <code>nonlocal</code> is required and why omitting it causes <code>UnboundLocalError</code>?</li>
+<li><input disabled="" type="checkbox"> Can I spot and fix the late-binding-in-loops bug?</li>
+<li><input disabled="" type="checkbox"> Can I write a decorator with <code>@functools.wraps</code>, a decorator with arguments, and a class-based decorator?</li>
+<li><input disabled="" type="checkbox"> Can I trace the definition-time and call-time order of stacked decorators?</li>
+<li><input disabled="" type="checkbox"> Do I know when to use <code>@cache</code>, <code>@lru_cache</code>, <code>@cached_property</code>, <code>partial</code>, and <code>@singledispatch</code>?</li>
+<li><input disabled="" type="checkbox"> Can I explain why CPython does not perform tail-call optimization?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> Put everything from Phase 2 together in the <a href="./capstone-project.html">Phase 2 Capstone: OOP System &amp; Internals Lab →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-02-objects-data-model-internals/ch06-python-execution-internals.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-02-objects-data-model-internals/capstone-project.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-02-objects-data-model-internals/ch06-python-execution-internals.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-02-objects-data-model-internals/capstone-project.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

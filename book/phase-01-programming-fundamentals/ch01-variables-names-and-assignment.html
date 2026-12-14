@@ -1,0 +1,692 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 1: Variables, Names, and Assignment - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-1-variables-names-and-assignment"><a class="header" href="#chapter-1-variables-names-and-assignment">Chapter 1: Variables, Names, and Assignment</a></h1>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Every program—whether it is a simple tip calculator, an e-commerce checkout API, or an AI chatbot—needs a way to remember pieces of information while it runs: a user’s name, the price of an item, or whether someone is logged in.</p>
+<p>In Python, we do this by attaching <strong>names</strong> (commonly called <strong>variables</strong>) to <strong>objects</strong> (pieces of data stored in your computer’s memory). Most programming tutorials tell you that <em>“a variable is a box that holds a value.”</em> In Python, that mental model is slightly wrong—and it will eventually confuse you when two variables appear to share the same data!</p>
+<p>In this chapter, you will learn Python’s true <strong>name-binding</strong> model using sticky notes and luggage tags instead of boxes. You will also learn how to name things cleanly, unpack multiple values in one line, compare identity vs. equality, and avoid the classic beginner traps around shared references and mutability.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<ul>
+<li><strong>Prior programming experience:</strong> None required! Every technical term is explained from scratch.</li>
+<li><strong>Background from Phase 0:</strong> Helpful to know how to open a Python <strong>REPL</strong> (an interactive terminal playground where you type Python code and see results immediately) or run a <code>.py</code> file, as covered in <a href="../phase-00-environment-foundations/ch04-understanding-the-python-interpreter.html">Phase 0, Chapter 4</a>.</li>
+<li><strong>Python version:</strong> Examples target <strong>Python 3.13 / 3.14</strong>.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-what-is-a-variable-names-bound-to-objects-not-boxes"><a class="header" href="#31-what-is-a-variable-names-bound-to-objects-not-boxes">3.1 What Is a Variable? (Names Bound to Objects, Not Boxes)</a></h3>
+<p><strong>Everyday Analogy:</strong>
+In many older programming languages, a variable is like a <strong>cardboard box</strong> with a label written on the outside: you put the number <code>42</code> inside the box labeled <code>age</code>. When you change <code>age</code> to <code>43</code>, you dump <code>42</code> out and put <code>43</code> into the same box.</p>
+<p>Python does <strong>not</strong> work like boxes. In Python, a variable is a <strong>sticky note</strong> (a name tag) attached to an object floating in a warehouse (computer memory).</p>
+<ul>
+<li>The object <code>42</code> sits on a shelf in memory.</li>
+<li>When you write <code>age = 42</code>, Python writes <code>age</code> on a sticky note and sticks it onto the <code>42</code> object.</li>
+<li>If you later write <code>age = 43</code>, Python does <strong>not</strong> erase <code>42</code> or overwrite it. It simply peels the <code>age</code> sticky note off <code>42</code> and sticks it onto a different object, <code>43</code>.</li>
+<li>Even more importantly: <strong>multiple sticky notes can be stuck to the exact same object at the same time!</strong></li>
+</ul>
+<p><strong>Technical Definition:</strong>
+According to the official Python Language Reference, a <strong>variable</strong> (technically an <strong>identifier</strong> or <strong>name</strong>) is not a memory container; it is a <strong>reference</strong> bound to an <strong>object</strong> in a <strong>namespace</strong> (a mapping from names to objects, like a dictionary). Every object in Python has three fundamental properties: an <strong>identity</strong> (where it lives in memory), a <strong>type</strong> (what kind of data it is), and a <strong>value</strong> (the data itself).</p>
+<hr>
+<h3 id="32-the-assignment-statement-and-name-binding"><a class="header" href="#32-the-assignment-statement-and-name-binding">3.2 The Assignment Statement and Name Binding</a></h3>
+<p><strong>Everyday Analogy:</strong>
+In math class, <code>x = 5</code> is a statement of permanent truth: <em>“x is equal to 5.”</em>
+In Python, <code>=</code> does <strong>not</strong> mean “is equal to.” It is an <strong>action</strong>—like slapping a sticky note onto something. Read <code>=</code> from <strong>right to left</strong>:</p>
+<ol>
+<li>Look at the <strong>right side</strong> first: create or find the object (<code>5</code>).</li>
+<li>Look at the <strong>left side</strong> second: attach the name tag (<code>x</code>) to that object.</li>
+</ol>
+<p>Because <code>=</code> is an action, <code>x = x + 1</code> makes complete sense in Python even though it would be impossible in algebra:</p>
+<ol>
+<li>Evaluate the right side (<code>x + 1</code>): look at what <code>x</code> currently points to (<code>5</code>), add <code>1</code> to get a new object (<code>6</code>).</li>
+<li>Move the <code>x</code> sticky note onto the new <code>6</code> object.</li>
+</ol>
+<p><strong>Technical Definition:</strong>
+An <strong>assignment statement</strong> (<code>target = expression</code>) evaluates the right-hand <strong>expression</strong> first to produce an object, and then <strong>binds</strong> the target name on the left-hand side to that object in the current namespace. Note that <code>=</code> in Python is a <em>statement</em>, not an operator that returns a value (unlike <code>==</code>, which compares values).</p>
+<hr>
+<h3 id="33-dynamic-typing"><a class="header" href="#33-dynamic-typing">3.3 Dynamic Typing</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Imagine a shipping warehouse where boxes are labeled “BOOKS ONLY” or “LIQUIDS ONLY.” You can never put shoes into a “BOOKS ONLY” box. That is <strong>static typing</strong> (used in languages like Java, C++, or Rust), where the <em>name</em> itself is locked to one type of data.</p>
+<p>Python uses <strong>dynamic typing</strong>. Sticky notes have no rules about what they can stick to! Today, the sticky note <code>data</code> can be stuck to a number (<code>100</code>). Five lines later, you can peel <code>data</code> off <code>100</code> and stick it onto a piece of text (<code>"hello"</code>). The <strong>object</strong> knows its own type (<code>100</code> knows it is an integer; <code>"hello"</code> knows it is text); the <strong>name</strong> just points wherever you tell it.</p>
+<p><strong>Technical Definition:</strong>
+Python is <strong>dynamically typed</strong> (and <strong>strongly typed</strong>): type checks happen at <strong>runtime</strong> (while the program is running) rather than at compile time, and types belong to <strong>objects</strong>, not to variable names. A name can be rebound to objects of any type at any time, though Python still enforces strict rules on how objects of different types interact (for example, <code>"5" + 1</code> raises a <code>TypeError</code> rather than silently guessing).</p>
+<hr>
+<h3 id="34-naming-conventions-pep-8"><a class="header" href="#34-naming-conventions-pep-8">3.4 Naming Conventions (PEP 8)</a></h3>
+<blockquote>
+<p><strong>Beginner Gloss — PEP:</strong> A <strong>PEP</strong> (<em>Python Enhancement Proposal</em>) is an official design document written by Python’s creators and community. <strong>PEP 8</strong> is the official Python Style Guide—the agreed-upon rules for writing clean, readable Python code.</p>
+</blockquote>
+<p><strong>Everyday Analogy:</strong>
+You <em>can</em> write an entire English essay in ALL CAPS WITH NO PUNCTUATION, and people might still figure out what you mean—but it is painful to read. Programming teams follow naming conventions so anyone reading your code instantly knows what a name represents just by looking at its shape.</p>
+<p><strong>Technical Definition (PEP 8 Rules &amp; Conventions):</strong>
+First, Python enforces strict <strong>syntax rules</strong> for valid identifiers (names):</p>
+<ul>
+<li>Must start with a letter (<code>a–z</code>, <code>A–Z</code>) or an underscore (<code>_</code>).</li>
+<li>Can contain letters, digits (<code>0–9</code>), and underscores (<code>_</code>).</li>
+<li>Cannot start with a digit (<code>1st_user</code> is a syntax error) and cannot contain spaces or hyphens (<code>user-name</code> means <code>user</code> minus <code>name</code>!).</li>
+<li>Names are <strong>case-sensitive</strong>: <code>age</code>, <code>Age</code>, and <code>AGE</code> are three completely different names.</li>
+</ul>
+<p>Second, <strong>PEP 8</strong> recommends these visual styles:</p>
+<ol>
+<li><strong><code>snake_case</code> (lowercase with underscores):</strong> Used for regular variables, <strong>functions</strong> (reusable blocks of code), and <strong>modules</strong> (Python files).
+<ul>
+<li>Examples: <code>user_name</code>, <code>total_price</code>, <code>max_retry_count</code></li>
+</ul>
+</li>
+<li><strong><code>UPPER_CASE</code> (all caps with underscores):</strong> Used for <strong>constants</strong>—values meant to stay fixed throughout the program.
+<ul>
+<li>Examples: <code>MAX_CONNECTIONS</code>, <code>PI</code>, <code>DEFAULT_TIMEOUT</code></li>
+</ul>
+</li>
+<li><strong><code>PascalCase</code> (also called <code>CapWords</code>, capitalizing every word):</strong> Used for <strong>classes</strong> (blueprints used to create custom objects).
+<ul>
+<li>Examples: <code>UserProfile</code>, <code>BankAccount</code>, <code>HttpResponse</code></li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 id="35-reserved-keywords-and-soft-keywords"><a class="header" href="#35-reserved-keywords-and-soft-keywords">3.5 Reserved Keywords and Soft Keywords</a></h3>
+<p><strong>Everyday Analogy:</strong>
+In air-traffic control, words like <code>"Mayday"</code> or <code>"Roger"</code> have special, reserved meanings—you wouldn’t name your airline <em>“Mayday Airlines”</em> because radio operators wouldn’t know if you were announcing your company or declaring an emergency!</p>
+<p>Python reserves certain words for its own grammar. You cannot use <strong>reserved keywords</strong> as variable names. However, Python 3.10+ also introduced <strong>soft keywords</strong>: words that have special meaning <em>only</em> in specific grammar positions, so older code that used them as variable names won’t break.</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong>Hard (Reserved) Keywords</strong> (35 in Python 3.13/3.14, stored in <code>keyword.kwlist</code>): Words like <code>if</code>, <code>else</code>, <code>for</code>, <code>while</code>, <code>def</code>, <code>class</code>, <code>return</code>, <code>import</code>, <code>True</code>, <code>False</code>, <code>None</code>, <code>and</code>, <code>or</code>, <code>not</code>, <code>is</code>, <code>in</code>, <code>try</code>, <code>except</code>, <code>with</code>, <code>as</code>, <code>pass</code>, <code>break</code>, <code>continue</code>, <code>lambda</code>, <code>yield</code>, <code>async</code>, <code>await</code>. Using any of these as a variable name raises a <code>SyntaxError</code>.</li>
+<li><strong>Soft Keywords</strong> (4 in Python 3.13/3.14, stored in <code>keyword.softkwlist</code>): <code>match</code>, <code>case</code>, <code>type</code>, and <code>_</code>.
+<ul>
+<li><code>match</code> and <code>case</code> act as keywords in structural pattern matching (<code>match status: case 200: ...</code>), but you can still write <code>match = "Arsenal vs Chelsea"</code> elsewhere.</li>
+<li><code>type</code> acts as a keyword in type alias statements (<code>type Point = tuple[float, float]</code>, introduced in Python 3.12), though <code>type()</code> is also a built-in function.</li>
+<li><code>_</code> acts as a wildcard in <code>match</code>/<code>case</code> patterns, and is commonly used as a “throwaway” variable name.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="36-multiple-assignment-and-tuple-unpacking"><a class="header" href="#36-multiple-assignment-and-tuple-unpacking">3.6 Multiple Assignment and Tuple Unpacking</a></h3>
+<blockquote>
+<p><strong>Beginner Gloss — Tuple:</strong> A <strong>tuple</strong> is an ordered, unchangeable collection of items in Python, usually written in parentheses like <code>(10, 20)</code> or simply separated by commas <code>10, 20</code>.</p>
+</blockquote>
+<p><strong>Everyday Analogy:</strong>
+Imagine receiving a sealed gift box containing three items: a mug, a notebook, and a pen. Instead of opening the box and taking items out one by one on three separate trips, <strong>unpacking</strong> lets you grab all three in one motion and assign a sticky note to each: <code>drinkware, paper, ink = gift_box</code>.</p>
+<p><strong>Technical Definition:</strong>
+<strong>Multiple assignment</strong> (or <strong>iterable unpacking</strong>) lets you bind multiple target names on the left side of <code>=</code> to the elements of any <strong>iterable</strong> (a collection you can step through one item at a time, such as a tuple, list, or string) on the right side in a single statement:</p>
+<pre><code class="language-python">x, y, z = 10, 20, 30
+</code></pre>
+<p>Python first packs <code>10, 20, 30</code> into a tuple on the right, then unpacks its elements position-by-position into <code>x</code>, <code>y</code>, and <code>z</code>. The number of variables on the left must match the number of items on the right—otherwise Python raises a <code>ValueError</code>.</p>
+<hr>
+<h3 id="37-chained-assignment"><a class="header" href="#37-chained-assignment">3.7 Chained Assignment</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Suppose three people at a party all order the exact same drink. Instead of writing three separate sticky notes one after another, you can stick all three name tags onto the same pitcher: <code>alice = bob = charlie = "Lemonade"</code>.</p>
+<p><strong>Technical Definition:</strong>
+<strong>Chained assignment</strong> (<code>a = b = c = value</code>) evaluates the rightmost expression <strong>once</strong> and binds every listed target name to that <strong>same single object</strong>.</p>
+<blockquote>
+<p><strong>Warning:</strong> Chained assignment is great for unchangeable values like <code>0</code>, <code>None</code>, or <code>"guest"</code>, but dangerous with changeable collections like a <strong>list</strong> (an ordered, changeable collection written in square brackets, like <code>[1, 2, 3]</code>), because all names will share the exact same list! (We will see why in Section 3.14.)</p>
+</blockquote>
+<hr>
+<h3 id="38-extended-unpacking-a-rest--items"><a class="header" href="#38-extended-unpacking-a-rest--items">3.8 Extended Unpacking (<code>a, *rest = items</code>)</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Suppose a race has 5 runners finishing in order, and you only care about the gold medalist and “everyone else.” Instead of counting how many runners are left, you put a <strong>catch-all bag</strong> (<code>*rest</code>) on the right: the first runner goes to <code>winner</code>, and <code>*rest</code> scoops up all remaining runners into a list, no matter how many there are.</p>
+<p><strong>Technical Definition:</strong>
+<strong>Extended iterable unpacking</strong> (PEP 3132) uses a single <strong>starred target</strong> (<code>*name</code>) on the left-hand side of an assignment to capture zero or more remaining items into a <strong><code>list</code></strong> (an ordered, changeable sequence):</p>
+<pre><code class="language-python">first, *middle, last = [10, 20, 30, 40, 50]
+# first -&gt; 10, middle -&gt; [20, 30, 40], last -&gt; 50
+</code></pre>
+<p>Only <strong>one</strong> starred target is allowed per unpacking level, and it <em>always</em> produces a <code>list</code>—even if there are 0 items left (<code>[]</code>) or only 1 item left (<code>[42]</code>).</p>
+<hr>
+<h3 id="39-the-walrus-operator-"><a class="header" href="#39-the-walrus-operator-">3.9 The Walrus Operator (<code>:=</code>)</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Normally, Python separates <em>attaching a sticky note</em> (<code>=</code>) from <em>asking a question</em> (<code>if ...</code>). It is like having to write a phone number on a notepad first, and <em>then</em> checking if the number is long enough. The <strong>walrus operator</strong> (<code>:=</code>, named because it looks like a walrus’s eyes and tusks turned sideways) lets you <strong>stick the name tag on AND use the value in the exact same step</strong>.</p>
+<p><strong>Technical Definition:</strong>
+Introduced in Python 3.8 (PEP 572), <code>:=</code> is the <strong>assignment expression</strong> operator. Unlike the assignment statement (<code>=</code>), an assignment expression both binds a value to a variable <strong>and</strong> returns that value so it can be used inside an <code>if</code>, <code>while</code>, or comprehension:</p>
+<pre><code class="language-python">if (n := len(items)) &gt; 5:
+    print(f"Too many items: {n}")
+</code></pre>
+<p><em>(Quick preview: <code>if</code> runs code only when a condition is true [Ch 6], <code>len()</code> counts items, and <code>f"..."</code> plugs variables like <code>{n}</code> into text [Ch 5].)</em>
+Parentheses around <code>(n := ...)</code> are recommended (and often required) so Python knows where the assignment expression ends.</p>
+<hr>
+<h3 id="310-swapping-variables"><a class="header" href="#310-swapping-variables">3.10 Swapping Variables</a></h3>
+<p><strong>Everyday Analogy:</strong>
+If you have coffee in your left mug and tea in your right mug, how do you swap them? In most languages, you need a third empty mug (<code>temp</code>) as a temporary holding spot. In Python, because sticky notes are light and easy to move, you can simply swap the two sticky notes in mid-air at the exact same time!</p>
+<p><strong>Technical Definition:</strong>
+Python swaps two (or more) variables in a single line using tuple packing and unpacking:</p>
+<pre><code class="language-python">a, b = b, a
+</code></pre>
+<p>Python evaluates the entire right-hand side (<code>b, a</code>) into a temporary tuple <em>before</em> rebinding the names on the left-hand side (<code>a, b</code>). No manual <code>temp</code> variable is needed.</p>
+<hr>
+<h3 id="311-identity-vs-equality-is-vs-"><a class="header" href="#311-identity-vs-equality-is-vs-">3.11 Identity vs. Equality (<code>is</code> vs. <code>==</code>)</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Imagine two identical Toyota Corollas parked next to each other—same year, same silver paint, same mileage.</p>
+<ul>
+<li>Are they <strong>equal</strong> (<code>==</code>)? <strong>Yes!</strong> They look and act identically.</li>
+<li>Are they the <strong>same physical car</strong> (<code>is</code>)? <strong>No!</strong> If you scratch one, the other is untouched.</li>
+</ul>
+<p>Now imagine one single car that two people call by different nicknames (“the silver sedan” and “Mom’s car”). Both names refer to the exact same physical car (<code>is</code> is <code>True</code>).</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong><code>==</code> (Equality):</strong> Compares the <strong>values</strong> of two objects (under the hood, it calls the object’s <code>__eq__</code> <em>method</em>—a function attached to an object, covered in Phase 2). Two completely separate objects in memory can still be <code>==</code> if their contents match.</li>
+<li><strong><code>is</code> (Identity):</strong> Compares whether two names point to the <strong>exact same object in memory</strong> (i.e., whether their <code>id()</code> numbers are identical).</li>
+</ul>
+<p><strong>Golden Rule:</strong> Use <code>==</code> to compare values (<code>score == 100</code>, <code>name == "Alice"</code>). Reserve <code>is</code> almost exclusively for checking against singletons like <code>None</code> (<code>if result is None:</code>), <code>True</code>, or <code>False</code>.</p>
+<hr>
+<h3 id="312-id-and-object-identity"><a class="header" href="#312-id-and-object-identity">3.12 <code>id()</code> and Object Identity</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Every item in a giant warehouse has a unique barcode number stamped on it at birth so workers can tell two identical-looking items apart. In Python, <code>id(obj)</code> reads that barcode.</p>
+<p><strong>Technical Definition:</strong>
+The built-in <code>id(object)</code> function returns a unique integer representing the object’s <strong>identity</strong> during its lifetime. In <strong>CPython</strong> (the standard Python interpreter written in C), <code>id(obj)</code> is literally the object’s <strong>memory address</strong> in RAM. Two names <code>a</code> and <code>b</code> satisfy <code>a is b</code> if and only if <code>id(a) == id(b)</code>.</p>
+<hr>
+<h3 id="313-mutability-vs-immutability-rebinding-vs-mutation"><a class="header" href="#313-mutability-vs-immutability-rebinding-vs-mutation">3.13 Mutability vs. Immutability; Rebinding vs. Mutation</a></h3>
+<p><strong>Everyday Analogy:</strong></p>
+<ul>
+<li>An <strong>immutable</strong> object is like a <strong>printed postcard</strong>: once printed, you cannot change the ink on it. If you want a different message, you must print a brand-new postcard and move your sticky note to the new card (<strong>rebinding</strong>).</li>
+<li>A <strong>mutable</strong> object is like a <strong>whiteboard</strong>: you can erase a word and write a new one right on the <em>same</em> board without throwing the board away (<strong>mutation</strong>).</li>
+</ul>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong>Immutable types</strong> cannot have their internal value changed after creation. Examples: <code>int</code>, <code>float</code>, <code>bool</code>, <code>str</code>, <code>tuple</code>, <code>bytes</code>, <code>frozenset</code>. Any operation that appears to “modify” them actually creates a new object and rebinds the name.</li>
+<li><strong>Mutable types</strong> allow their contents to be modified <strong>in place</strong> without changing their identity (<code>id()</code>). Examples: <code>list</code>, <code>dict</code> (dictionary), <code>set</code>, and most user-defined class instances.
+<em>(Don’t worry if <code>bytes</code>, <code>set</code>, or <code>frozenset</code> are unfamiliar right now—they are specialized types covered in Chapters 2 and 9.)</em></li>
+<li><strong>Rebinding</strong> (<code>x = x + [4]</code> or <code>x = "new"</code>) moves the name <code>x</code> to a <em>different</em> object (<code>id(x)</code> changes).</li>
+<li><strong>Mutation</strong> (<code>x.append(4)</code>) alters the <em>existing</em> object in place (<code>id(x)</code> stays the same).</li>
+</ul>
+<hr>
+<h3 id="314-aliasing-and-shared-references"><a class="header" href="#314-aliasing-and-shared-references">3.14 Aliasing and Shared References</a></h3>
+<p><strong>Everyday Analogy:</strong>
+Suppose you and your roommate both have a sticky note pointing to the <strong>same shared whiteboard</strong> (<code>shopping_list</code>) on the fridge. If your roommate erases <code>"milk"</code> and writes <code>"oat milk"</code> on the whiteboard (<strong>mutation</strong>), you will see <code>"oat milk"</code> too when you look at your sticky note—even though you never touched it! That is <strong>aliasing</strong>.</p>
+<p><strong>Technical Definition:</strong>
+<strong>Aliasing</strong> occurs when two or more variable names are bound to the <strong>same object</strong> in memory (<code>b = a</code>).</p>
+<ul>
+<li>If the shared object is <strong>immutable</strong> (like an <code>int</code> or <code>str</code>), aliasing is completely harmless because neither name can change the object.</li>
+<li>If the shared object is <strong>mutable</strong> (like a <code>list</code> or <code>dict</code>), mutating the object through one alias (<code>b.append(99)</code>) makes the change visible through all other aliases (<code>a</code>).</li>
+</ul>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph Rebinding["Rebinding (Immutable int: x = 10, y = x, x = 20)"]
+        direction LR
+        x1["Name: x"] -. "1. x = 10 (old link)" .-&gt; obj10["int: 10"]
+        y1["Name: y"] -- "2. y = x" --&gt; obj10
+        x1 -- "3. x = 20 (rebound)" --&gt; obj20["int: 20"]
+    end
+
+    subgraph Aliasing["Mutation &amp; Aliasing (Mutable list: a = [1, 2], b = a, b.append(3))"]
+        direction LR
+        a1["Name: a"] -- "1. a = [1, 2]" --&gt; listObj["list: [1, 2] -&gt; [1, 2, 3] (same id)"]
+        b1["Name: b"] -- "2. b = a (alias)" --&gt; listObj
+        mut["3. b.append(3)"] -. "mutates in place" .-&gt; listObj
+    end
+</code></pre>
+<blockquote>
+<p><strong>Visual Guide:</strong> See the <a href="./memory-model-visual-guide.html">Visual Memory Model Guide</a> for a step-by-step visual walkthrough of Python names, objects, rebinding, and aliasing.</p>
+</blockquote>
+<hr>
+<h3 id="315-type-and-isinstance"><a class="header" href="#315-type-and-isinstance">3.15 <code>type()</code> and <code>isinstance()</code></a></h3>
+<p><strong>Everyday Analogy:</strong>
+If you find an unmarked parcel in the warehouse, <code>type(obj)</code> asks: <em>“What exact species is this?”</em> (<code>"Golden Retriever"</code>). <code>isinstance(obj, Animal)</code> asks a broader, safer question: <em>“Does this count as an Animal?”</em> (<code>True</code> for both a Golden Retriever and a Poodle).</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong><code>type(obj)</code></strong> returns the <strong>exact class</strong> (type) of an object (e.g., <code>&lt;class 'int'&gt;</code>).</li>
+<li><strong><code>isinstance(obj, class_or_tuple)</code></strong> returns <code>True</code> if <code>obj</code> is an instance of that class <strong>or any subclass</strong> (a more specialized child type) of it. You can also pass a tuple of types: <code>isinstance(x, (int, float))</code>.</li>
+</ul>
+<p>In production Python, <strong><code>isinstance()</code> is preferred</strong> over <code>type(x) == ...</code> because it respects <strong>inheritance</strong> (child types automatically sharing traits from a parent type—for example, <code>bool</code> is a subclass of <code>int</code>, so <code>isinstance(True, int)</code> is <code>True</code>, whereas <code>type(True) is int</code> is <code>False</code>).</p>
+<hr>
+<h3 id="316-constants-by-convention-and-typingfinal"><a class="header" href="#316-constants-by-convention-and-typingfinal">3.16 Constants by Convention and <code>typing.Final</code></a></h3>
+<p><strong>Everyday Analogy:</strong>
+Python does not have a locked safe for constants—anyone <em>can</em> technically peel off the <code>PI</code> sticky note and stick it onto <code>999</code>. Instead, Python relies on two layers of protection:</p>
+<ol>
+<li><strong>Social convention (<code>UPPER_CASE</code>):</strong> Like writing <em>“DO NOT TOUCH — WET PAINT”</em> on a sign. Polite programmers obey it.</li>
+<li><strong><code>typing.Final</code> (Optional / Preview):</strong> Like hiring a building inspector (a <strong>static type checker</strong> such as <code>mypy</code> or <code>pyright</code>—optional tools that scan code for bugs before you run it) who scans your blueprints <em>before</em> opening day and sounds an alarm if anyone tries to reassign a <code>Final</code> name.</li>
+</ol>
+<p><strong>Technical Definition:</strong>
+Python has no runtime-enforced <code>const</code> keyword.</p>
+<ul>
+<li><strong>By convention (PEP 8):</strong> Write constants in <code>ALL_CAPS_WITH_UNDERSCORES</code> (e.g., <code>MAX_RETRIES = 3</code>) to signal to other developers not to reassign them.</li>
+<li><strong>With <code>typing.Final</code> (Optional / Preview — PEP 591, Python 3.8+):</strong> Annotating a variable as <code>MAX_RETRIES: Final = 3</code> (or <code>Final[int] = 3</code>) tells static type checkers (<code>mypy</code>, <code>pyright</code>, IDE linters) to flag any reassignment as an error. At runtime, Python itself still allows reassignment—<code>Final</code> is a static-analysis guarantee.</li>
+</ul>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<blockquote>
+<p><strong>Deep Dive (Optional — skim on your first read):</strong> You don’t need to memorize memory diagrams yet—feel free to skim this section and come back later.</p>
+</blockquote>
+<p>When you run Python code, CPython executes your statements inside a <strong>namespace</strong>—which is literally a dictionary mapping variable names (strings) to object pointers (memory addresses):</p>
+<pre><code>  Namespace (e.g., globals())          Heap Memory (Objects)
+  +-------------------------+          +---------------------------+
+  | "a"  ---------------- --+---------&gt;| id: 0x104a8b010           |
+  |                         |          | type: list                |
+  | "b"  -------------------+---------&gt;| value: [1, 2, 3]          |
+  +-------------------------+          +---------------------------+
+  | "x"  -------------------+---------&gt;| id: 0x104910200           |
+  +-------------------------+          | type: int                 |
+                                       | value: 42                 |
+                                       +---------------------------+
+</code></pre>
+<ol>
+<li><strong>Reference Counting:</strong> Every Python object keeps a hidden counter (<strong>reference count</strong>) of how many sticky notes (names, list slots, etc.) currently point to it. When <code>a = [1, 2, 3]</code> and <code>b = a</code>, that list’s reference count is <code>2</code>.</li>
+<li><strong>Garbage Collection:</strong> If you reassign <code>a = None</code> and <code>b = None</code>, the list’s reference count drops to <code>0</code>. Python immediately knows nothing can ever reach that list again and frees its memory automatically!</li>
+<li><strong>Why <code>is</code> is fast:</strong> <code>a is b</code> simply compares two raw memory addresses (<code>0x104a8b010 == 0x104a8b010</code>) in a single CPU instruction—much faster than <code>==</code>, which may have to compare every element inside two large lists.</li>
+</ol>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-name-binding-id-and-rebinding-vs-mutation"><a class="header" href="#example-1-name-binding-id-and-rebinding-vs-mutation">Example 1: Name Binding, <code>id()</code>, and Rebinding vs. Mutation</a></h3>
+<pre><code class="language-python"># 1. Bind 'score' to an integer object (immutable)
+score = 10
+print("Initial id:", id(score))   # e.g., 4371234560
+
+# 2. Rebind 'score' to a NEW integer object
+score = score + 5
+print("After +5 id:", id(score))  # Different id! A new int(15) was created.
+
+# 3. Bind 'items' to a list object (mutable)
+items = ["apple", "banana"]
+alias = items                     # Both names point to the SAME list
+print("Same object?", items is alias)  # True
+
+# 4. Mutate the list in place via 'alias'
+alias.append("cherry")
+print("items:", items)            # ['apple', 'banana', 'cherry']
+print("Still same id?", id(items) == id(alias))  # True
+</code></pre>
+<h3 id="example-2-unpacking-extended-unpacking-and-swapping"><a class="header" href="#example-2-unpacking-extended-unpacking-and-swapping">Example 2: Unpacking, Extended Unpacking, and Swapping</a></h3>
+<pre><code class="language-python"># Multiple assignment
+host, port = "localhost", 8080
+
+# Swapping in one line (no temp variable)
+host, port = port, host
+print(host, port)  # 8080 localhost
+
+# Extended unpacking with *rest
+log_entry = ["2026-12-11", "ERROR", "Database", "connection", "timed", "out"]
+date, level, *message_words = log_entry
+print(date)           # "2026-12-11"
+print(level)          # "ERROR"
+print(message_words)  # ["Database", "connection", "timed", "out"]
+</code></pre>
+<h3 id="example-3-walrus-operator--isinstance-and-final"><a class="header" href="#example-3-walrus-operator--isinstance-and-final">Example 3: Walrus Operator (<code>:=</code>), <code>isinstance()</code>, and <code>Final</code></a></h3>
+<pre><code class="language-python">from typing import Final
+
+MAX_NAME_LENGTH: Final[int] = 20
+
+raw_input = "  Alice  "
+
+# Walrus operator binds 'cleaned' AND checks its length in one expression
+if (cleaned := raw_input.strip()) and len(cleaned) &lt;= MAX_NAME_LENGTH:
+    print(f"Accepted user: {cleaned}")
+
+# Type checking safely with isinstance()
+value = True
+print(type(value))              # &lt;class 'bool'&gt;
+print(isinstance(value, bool))  # True
+print(isinstance(value, int))   # True (because bool is a subclass of int!)
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li>
+<p><strong>Confusing <code>=</code> (assignment) with <code>==</code> (equality check):</strong></p>
+<pre><code class="language-python"># WRONG: SyntaxError inside an if condition
+if x = 10:
+    print("x is ten")
+
+# RIGHT: Use == to compare values
+if x == 10:
+    print("x is ten")
+</code></pre>
+</li>
+<li>
+<p><strong>Chained assignment with a mutable object (<code>list</code> or <code>dict</code>):</strong></p>
+<pre><code class="language-python"># WRONG: Both variables share the EXACT same list!
+team_a = team_b = []
+team_a.append("Alice")
+print(team_b)  # ['Alice']  &lt;-- Surprise!
+
+# RIGHT: Create two separate lists
+team_a = []
+team_b = []
+</code></pre>
+</li>
+<li>
+<p><strong>Using <code>is</code> instead of <code>==</code> for numbers or strings:</strong></p>
+<pre><code class="language-python"># RISKY: Might work for small numbers due to caching, then fail for 1000!
+a = 1000
+b = 1000
+# Always use == for value comparison:
+print(a == b)  # True (guaranteed!)
+</code></pre>
+</li>
+<li>
+<p><strong>Shadowing built-in names or using reserved keywords</strong> <em>(shadowing means reusing a built-in name like <code>list</code> or <code>len</code> for your own variable, hiding Python’s original)</em>:</p>
+<pre><code class="language-python"># BAD: 'list' is a built-in type; overwriting it breaks list() later!
+list = [1, 2, 3]
+# list("abc")  -&gt; TypeError: 'list' object is not callable
+
+# GOOD: Use descriptive names
+numbers = [1, 2, 3]
+</code></pre>
+</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>Backend Configuration:</strong> Constants like <code>DATABASE_URL: Final[str]</code> and <code>MAX_PAGE_SIZE: Final[int] = 100</code> keep configuration clear and catch accidental overwrites via type checkers.</li>
+<li><strong>API &amp; Log Parsing:</strong> Extended unpacking (<code>status, *headers, body = raw_response.split("\n")</code>) cleanly separates fixed header fields from variable-length payloads.</li>
+<li><strong>Safe <code>None</code> Checks:</strong> Real Python codebases write <code>if user is None:</code> (never <code>if user == None:</code>) because custom objects can override <code>==</code>, whereas <code>is</code> checks true identity.</li>
+<li><strong>Stream Reading with Walrus <code>:=</code>:</strong> Reading chunks from a file or network socket cleanly:
+<pre><code class="language-python">while chunk := file.read(4096):
+    process(chunk)
+</code></pre>
+</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept</th><th style="text-align: left">Syntax / Example</th><th style="text-align: left">Meaning / Rule</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Assignment</strong></td><td style="text-align: left"><code>x = 42</code></td><td style="text-align: left">Binds name <code>x</code> to object <code>42</code> (right side first)</td></tr>
+<tr><td style="text-align: left"><strong>Multiple Unpacking</strong></td><td style="text-align: left"><code>a, b = 1, 2</code></td><td style="text-align: left">Unpacks iterable into matching names</td></tr>
+<tr><td style="text-align: left"><strong>Extended Unpacking</strong></td><td style="text-align: left"><code>head, *tail = seq</code></td><td style="text-align: left"><code>*tail</code> always becomes a <code>list</code> (0+ items)</td></tr>
+<tr><td style="text-align: left"><strong>Chained Assignment</strong></td><td style="text-align: left"><code>a = b = 0</code></td><td style="text-align: left">Binds both names to the <em>same</em> object</td></tr>
+<tr><td style="text-align: left"><strong>Swap</strong></td><td style="text-align: left"><code>a, b = b, a</code></td><td style="text-align: left">Swaps bindings without a temp variable</td></tr>
+<tr><td style="text-align: left"><strong>Walrus Operator</strong></td><td style="text-align: left"><code>if (n := len(s)) &gt; 3:</code></td><td style="text-align: left">Assigns <code>n</code> and returns its value in-place</td></tr>
+<tr><td style="text-align: left"><strong>Equality vs. Identity</strong></td><td style="text-align: left"><code>a == b</code> vs. <code>a is b</code></td><td style="text-align: left">Same <em>value</em> vs. same <em>memory object</em></td></tr>
+<tr><td style="text-align: left"><strong>Memory Identity</strong></td><td style="text-align: left"><code>id(obj)</code></td><td style="text-align: left">Unique integer ID (memory address in CPython)</td></tr>
+<tr><td style="text-align: left"><strong>Type Inspection</strong></td><td style="text-align: left"><code>isinstance(x, (int, float))</code></td><td style="text-align: left">Checks type including subclasses (preferred)</td></tr>
+<tr><td style="text-align: left"><strong>Naming (PEP 8)</strong></td><td style="text-align: left"><code>user_id</code>, <code>MAX_LEN</code>, <code>User</code></td><td style="text-align: left">Variables/functions, Constants, Classes</td></tr>
+<tr><td style="text-align: left"><strong>Final Constant</strong></td><td style="text-align: left"><code>PORT: Final = 8080</code></td><td style="text-align: left">Warns static type checkers against rebinding</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li>
+<p><strong>Predict the Output (Aliasing):</strong>
+Without running Python first, predict what <code>x</code> and <code>y</code> will print:</p>
+<pre><code class="language-python">x = [1, 2, 3]
+y = x
+y.append(4)
+x = [9, 9]
+print("x =", x)
+print("y =", y)
+</code></pre>
+<p><em>(Hint: Trace which step is <strong>mutation</strong> and which step is <strong>rebinding</strong>!)</em></p>
+</li>
+<li>
+<p><strong>Clean Unpacking:</strong>
+Given <code>record = ("Alice", "Smith", "alice@example.com", "admin", "editor")</code>, use <strong>one</strong> extended unpacking statement to store <code>"Alice"</code> in <code>first_name</code>, <code>"Smith"</code> in <code>last_name</code>, <code>"alice@example.com"</code> in <code>email</code>, and <code>["admin", "editor"]</code> in <code>roles</code>.</p>
+</li>
+<li>
+<p><strong>Spot the PEP 8 &amp; Keyword Bugs:</strong>
+Fix all naming errors in this snippet:</p>
+<pre><code class="language-python">1st_User = "Bob"
+class = "Python 101"
+User-Age = 25
+maxRetries = 5
+</code></pre>
+</li>
+<li>
+<p><strong>Walrus Refactor:</strong>
+Rewrite these two lines into a single <code>if</code> statement using <code>:=</code>:</p>
+<pre><code class="language-python">line = input("Enter command: ").strip()
+if len(line) &gt; 0:
+    print("You typed:", line)
+</code></pre>
+</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving to Chapter 2, make sure you can confidently answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I explain why Python variables are sticky notes attached to objects rather than boxes holding values?</li>
+<li><input disabled="" type="checkbox"> Do I know the difference between <strong>rebinding</strong> (<code>x = ...</code>) and <strong>mutating</strong> (<code>x.append(...)</code>)?</li>
+<li><input disabled="" type="checkbox"> Can I explain when <code>a == b</code> is <code>True</code> while <code>a is b</code> is <code>False</code>?</li>
+<li><input disabled="" type="checkbox"> Can I use <code>a, *rest = items</code> and <code>a, b = b, a</code> without hesitation?</li>
+<li><input disabled="" type="checkbox"> Do I know the PEP 8 naming styles (<code>snake_case</code>, <code>UPPER_CASE</code>, <code>PascalCase</code>) and the difference between hard keywords (<code>if</code>, <code>class</code>) and soft keywords (<code>match</code>, <code>case</code>, <code>type</code>)?</li>
+<li><input disabled="" type="checkbox"> Do I know why <code>isinstance()</code> is preferred over <code>type() ==</code> and what <code>typing.Final</code> protects against?</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-01-programming-fundamentals/index.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-01-programming-fundamentals/ch02-built-in-scalar-types-and-values.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-01-programming-fundamentals/index.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-01-programming-fundamentals/ch02-built-in-scalar-types-and-values.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

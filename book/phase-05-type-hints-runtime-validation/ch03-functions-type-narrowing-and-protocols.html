@@ -1,0 +1,812 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 3: Functions, Type Narrowing and Protocols - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-3-functions-type-narrowing-and-protocols"><a class="header" href="#chapter-3-functions-type-narrowing-and-protocols">Chapter 3: Functions, Type Narrowing and Protocols</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch02-type-system-basics.html">← Chapter 2: Type System Basics</a> | <a href="./README.html">Phase 5 Home</a> | <a href="./ch04-generics.html">Chapter 4: Generics →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>In Chapter 2, you learned how to label individual variables and simple containers (<code>int</code>, <code>str | None</code>, <code>Literal</code>, <code>Callable</code>). Real Python backends, however, are built out of <strong>functions that accept flexible arguments</strong>, <strong>branching logic that inspects uncertain data</strong>, and <strong>interfaces that decouple your business logic from concrete databases or HTTP clients</strong>.</p>
+<p>Without the tools in this chapter, you would constantly hit frustrating type-checker errors like <code>"Item | None" has no attribute "id"</code> even right after an <code>if item is not None:</code> check—or you would be forced to couple your service layer to a specific <code>PostgresRepo</code> class just to satisfy <code>mypy</code> or <code>pyright</code>.</p>
+<p>By the end of this chapter, you will know how to:</p>
+<ul>
+<li>Type <strong>function signatures</strong> with defaults, <code>*args</code>, <code>**kwargs</code>, and <strong><code>Unpack</code> + <code>TypedDict</code></strong> (PEP 692).</li>
+<li>Model input-dependent return types using <strong><code>@overload</code></strong>.</li>
+<li>Understand how type checkers use <strong>control-flow analysis</strong> and <strong>type narrowing</strong> (<code>isinstance</code>, <code>is None</code>, truthiness, <code>in</code>, <code>callable</code>, and <code>match</code>).</li>
+<li>Write custom narrowing functions with <strong><code>TypeGuard</code></strong> and <strong><code>TypeIs</code></strong> (PEP 742, Python 3.13+).</li>
+<li>Guarantee you never miss a case with <strong>discriminated unions</strong> and <strong><code>assert_never</code></strong>.</li>
+<li>Decouple components using <strong>structural typing (<code>Protocol</code>)</strong> and <code>@runtime_checkable</code> instead of rigid inheritance.</li>
+<li>Use <strong><code>Self</code></strong>, <strong><code>@final</code></strong>, and <strong><code>@override</code></strong> (PEP 698, Python 3.12+) to write safer classes and methods.</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong>Chapter 1 &amp; Chapter 2 of Phase 5</strong> — <code>mypy</code>/<code>pyright</code>, <code>X | None</code>, <code>Literal</code>, <code>Callable</code>, and <code>Never</code>.</li>
+<li><strong>Functions, <code>*args</code>, <code>**kwargs</code>, and decorators</strong> (Phase 1 &amp; Phase 3).</li>
+<li><strong><code>match</code> / <code>case</code> structural pattern matching</strong> (Phase 1 / Phase 3).</li>
+<li><strong>Classes and inheritance</strong> (Phase 2).</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-function-signatures-defaults-args-and-kwargs"><a class="header" href="#31-function-signatures-defaults-args-and-kwargs">3.1 Function Signatures: Defaults, <code>*args</code>, and <code>**kwargs</code></a></h3>
+<p><strong>Everyday Analogy: Ordering at a Coffee Shop</strong>
+When you order a coffee, some options have sensible defaults (“size defaults to medium”), you can list any number of extra flavor shots (<code>*args</code>), and you can attach any number of custom notes (<code>**kwargs</code> like <code>oat_milk=True, extra_hot=True</code>). A type hint on a function signature simply writes down the rules for what is allowed at the counter.</p>
+<p><strong>Exact Python 3.13+ Rules:</strong></p>
+<ol>
+<li><strong>Default values</strong> must match the parameter’s annotated type (including <code>| None</code> if the default is <code>None</code>).</li>
+<li><strong><code>*args: T</code></strong> means <em>each individual positional extra argument</em> has type <code>T</code>. Inside the function, <code>args</code> is automatically typed as <code>tuple[T, ...]</code>.</li>
+<li><strong><code>**kwargs: T</code></strong> means <em>each individual keyword extra argument’s value</em> has type <code>T</code> (the keys are always <code>str</code>). Inside the function, <code>kwargs</code> is automatically typed as <code>dict[str, T]</code>.</li>
+</ol>
+<pre><code class="language-python">def connect_db(
+    host: str,
+    port: int = 5432,
+    timeout: float | None = None,
+    *flags: str,
+    **options: str | int | bool,
+) -&gt; None:
+    # Inside the function:
+    # flags   -&gt; tuple[str, ...]
+    # options -&gt; dict[str, str | int | bool]
+    print(f"Connecting to {host}:{port}, flags={flags}, options={options}")
+
+
+connect_db("localhost", 5432, None, "--ssl", "--readonly", pool_size=10, echo=True)
+</code></pre>
+<blockquote>
+<p><strong>Watch out:</strong> Never write <code>*args: tuple[str, ...]</code> or <code>**kwargs: dict[str, int]</code> unless you literally intend for each <em>individual</em> argument passed in to be a tuple or a dict! Always annotate the <strong>element/value type</strong>, not the container.</p>
+</blockquote>
+<hr>
+<h3 id="32-unpack-with-typeddict-for-keyword-arguments-pep-692"><a class="header" href="#32-unpack-with-typeddict-for-keyword-arguments-pep-692">3.2 <code>Unpack</code> with <code>TypedDict</code> for Keyword Arguments (PEP 692)</a></h3>
+<p><strong>Everyday Analogy: A Pre-Printed Shipping Form</strong>
+<code>**options: Any</code> is like a blank sticky note—anyone can write anything, and typos like <code>timout=5</code> go unnoticed. <code>Unpack[RequestOptions]</code> is a pre-printed form with exact field names and types, even though the caller still passes them as normal keyword arguments.</p>
+<p><strong>Exact Python 3.12+ / 3.13+ Rules:</strong>
+When a wrapper function forwards <code>**kwargs</code> to another function, or accepts a fixed set of optional keyword parameters without repeating 15 arguments in every signature, use <code>typing.Unpack</code> with a <code>TypedDict</code> (a <code>TypedDict</code> defines the exact allowed keys and value types of a dictionary—covered in Ch. 5):</p>
+<pre><code class="language-python">from typing import NotRequired, Required, TypedDict, Unpack
+
+
+class HttpClientOptions(TypedDict, total=False):
+    timeout: float
+    retries: int
+    verify_ssl: bool
+    user_agent: Required[str]  # Must be passed!
+
+
+def fetch_json(url: str, **kwargs: Unpack[HttpClientOptions]) -&gt; dict[str, object]:
+    timeout = kwargs.get("timeout", 5.0)
+    retries = kwargs.get("retries", 3)
+    print(f"GET {url} (timeout={timeout}, retries={retries}, ua={kwargs['user_agent']})")
+    return {}
+
+
+# Valid call:
+fetch_json("https://api.example.com/users", user_agent="my-backend/1.0", timeout=2.5)
+
+# Type-checker errors caught statically:
+# fetch_json("https://api.example.com/users")  # Missing required 'user_agent'
+# fetch_json("https://api.example.com/users", user_agent="app", timout=2.5)  # Unknown key 'timout'
+</code></pre>
+<p><em>(We will explore <code>TypedDict</code>, <code>Required</code>, and <code>NotRequired</code> in full detail in Chapter 5.)</em></p>
+<hr>
+<h3 id="33-function-overloads-with-overload"><a class="header" href="#33-function-overloads-with-overload">3.3 Function Overloads with <code>@overload</code></a></h3>
+<p><strong>Everyday Analogy: A Vending Machine Price Chart</strong>
+A vending machine has one slot-handling mechanism inside, but the sign on the front says: <em>“Insert $1 → get water; Insert $3 → get sandwich.”</em> If you only wrote <code>def buy(money: int) -&gt; Water | Sandwich</code>, the caller would have to check what they got every single time, even when they know they put in $3!</p>
+<p><strong>Exact Python Rules:</strong>
+When a function’s <strong>return type depends on its input types</strong>, you write two or more <code>@overload</code> stubs (with <code>...</code> as the body) followed by <strong>one real implementation</strong> (without <code>@overload</code>):</p>
+<ul>
+<li>The <code>@overload</code> signatures are <strong>for the type checker only</strong> and are discarded at runtime.</li>
+<li>The <strong>implementation signature</strong> is <strong>not</strong> part of the public type signature seen by callers—it only needs to be broad enough to cover all overloads.</li>
+<li>Order matters: put more specific overloads (like <code>Literal</code>) <strong>before</strong> broader ones.</li>
+</ul>
+<pre><code class="language-python">from typing import overload
+
+
+@overload
+def parse_id(raw: int) -&gt; int: ...
+
+
+@overload
+def parse_id(raw: str) -&gt; str: ...
+
+
+@overload
+def parse_id(raw: None) -&gt; None: ...
+
+
+def parse_id(raw: int | str | None) -&gt; int | str | None:
+    if raw is None:
+        return None
+    if isinstance(raw, int):
+        return raw
+    return raw.strip()
+
+
+# Callers get exact, narrow return types:
+a = parse_id(42)       # Inferred as int (not int | str | None!)
+b = parse_id("u_123")  # Inferred as str
+c = parse_id(None)     # Inferred as None
+</code></pre>
+<p>Another classic backend use case is a <code>get_user(..., strict=True/False)</code> or <code>fetch(..., as_bytes=True/False)</code> flag using <code>Literal[True]</code> and <code>Literal[False]</code>.</p>
+<hr>
+<h3 id="34-control-flow-analysis--type-narrowing"><a class="header" href="#34-control-flow-analysis--type-narrowing">3.4 Control-Flow Analysis &amp; Type Narrowing</a></h3>
+<p><strong>Everyday Analogy: A Security Checkpoint Narrowing Down Suspects</strong>
+Imagine a security guard starts with a broad list of who might walk through a door: <em>“Either an Employee, a Visitor, or Nobody (<code>None</code>).”</em></p>
+<ol>
+<li>Guard checks: <em>“Is nobody there (<code>is None</code>)?”</em> → If not, “Nobody” is crossed off the list. Only Employee or Visitor remain.</li>
+<li>Guard checks: <em>“Do they have an Employee badge (<code>isinstance(x, Employee)</code>)?”</em> → If yes, inside that room, the guard knows for 100% certainty they are talking to an Employee.</li>
+</ol>
+<p>Type checkers do the exact same thing! They read your <code>if</code> / <code>elif</code> / <code>else</code>, <code>assert</code>, <code>while</code>, <code>match</code>, and early <code>return</code>/<code>raise</code> statements—a process called <strong>control-flow analysis</strong>—and <strong>narrow</strong> a broad union type down to a specific type on each branch.</p>
+<pre><code class="language-mermaid">flowchart TD
+    Start["x: Employee | Visitor | None"] --&gt; CheckNone{"x is None?"}
+    CheckNone --&gt;|"Yes (True branch)"| NoneBranch["x: None -&gt; return early"]
+    CheckNone --&gt;|"No (False branch)"| NotNone["x: Employee | Visitor"]
+    NotNone --&gt; CheckEmp{"isinstance(x, Employee)?"}
+    CheckEmp --&gt;|"Yes (True branch)"| EmpBranch["x: Employee -&gt; access x.badge_id"]
+    CheckEmp --&gt;|"No (False branch)"| VisBranch["x: Visitor -&gt; access x.pass_expiry"]
+</code></pre>
+<h4 id="the-5-built-in-narrowing-constructs"><a class="header" href="#the-5-built-in-narrowing-constructs">The 5 Built-In Narrowing Constructs</a></h4>
+<p>Type checkers automatically understand these standard Python checks:</p>
+<ol>
+<li><strong><code>isinstance(x, T)</code></strong> (and <code>issubclass(cls, T)</code>): Narrows <code>x</code> to <code>T</code> in the <code>True</code> branch and removes <code>T</code> in the <code>False</code> branch.</li>
+<li><strong><code>x is None</code> / <code>x is not None</code></strong>: Adds or removes <code>None</code> from a union.</li>
+<li><strong>Truthiness (<code>if x:</code> / <code>if not x:</code>)</strong>: Removes <code>None</code> (and empty/falsy types where unambiguous, e.g., <code>str | None</code> narrows to <code>str</code> inside <code>if x:</code>). <em>Careful:</em> <code>if x:</code> on <code>int | None</code> does <strong>not</strong> narrow <code>int</code> out of the <code>else</code> branch because <code>0</code> is also falsy!</li>
+<li><strong><code>in</code> checks (<code>key in mapping</code> / <code>val in ("a", "b")</code>)</strong>: Narrows <code>Literal</code> or <code>TypedDict</code> keys, or checks membership in a tuple of literals.</li>
+<li><strong><code>callable(x)</code></strong>: Narrows <code>Callable[..., Any] | int</code> to <code>Callable[..., Any]</code>.</li>
+</ol>
+<pre><code class="language-python">from collections.abc import Callable
+
+
+def process_input(
+    value: str | int | None,
+    handler: Callable[[str], str] | str,
+) -&gt; str:
+    # 1. is None narrowing
+    if value is None:
+        return "empty"
+    # Here: value is str | int
+
+    # 2. isinstance narrowing
+    if isinstance(value, int):
+        return f"number:{value + 1}"
+    # Here: value is str (int was eliminated!)
+
+    # 3. Truthiness narrowing
+    maybe_tag: str | None = value.strip() or None
+    if maybe_tag:
+        # Here: maybe_tag is str
+        tag = maybe_tag.upper()
+    else:
+        tag = "DEFAULT"
+
+    # 4. callable() narrowing
+    if callable(handler):
+        return handler(tag)
+    # Here: handler is str
+    return f"{handler}:{tag}"
+
+
+def check_role(role: str) -&gt; str:
+    # 5. `in` narrowing with literal tuple
+    if role in ("admin", "editor"):
+        # Type checkers narrow `role` to Literal["admin", "editor"]
+        return f"privileged:{role}"
+    return "viewer"
+</code></pre>
+<hr>
+<h3 id="35-typeguard-and-typeis-pep-742-python-313"><a class="header" href="#35-typeguard-and-typeis-pep-742-python-313">3.5 <code>TypeGuard</code> and <code>TypeIs</code> (PEP 742, Python 3.13+)</a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> You can skip this section on a first read and come back when you write reusable validation helper functions (like <code>is_list_of_strings(x)</code>).</p>
+</blockquote>
+<p><strong>Everyday Analogy: A Certified Lab Test</strong>
+Built-in checks like <code>isinstance(x, list)</code> only check the outer box—they cannot tell you whether every item <em>inside</em> the list is a <code>str</code>. A custom helper function like <code>is_str_list(val)</code> can check every item at runtime, but normally the type checker only sees <code>-&gt; bool</code> and forgets what you proved. <code>TypeGuard</code> and <code>TypeIs</code> are <strong>certificates</strong> you attach to the return type telling the type checker: <em>“If this returns <code>True</code>, you may trust that <code>val</code> is this exact type.”</em></p>
+<p><strong>Exact Python 3.13+ Rules:</strong>
+Both <code>TypeGuard[T]</code> and <code>TypeIs[T]</code> turn a boolean-returning function into a custom narrowing check on its <strong>first argument</strong> (or first argument after <code>self</code>/<code>cls</code> for methods):</p>
+<ul>
+<li><strong><code>TypeGuard[T]</code> (PEP 647, Python 3.10+):</strong>
+<ul>
+<li>Narrows the <code>True</code> branch to <code>T</code> (even if <code>T</code> wasn’t a subtype of the input, or replaces it).</li>
+<li>Does <strong>NOT</strong> narrow the <code>False</code> branch!</li>
+</ul>
+</li>
+<li><strong><code>TypeIs[T]</code> (PEP 742, Python 3.13+):</strong>
+<ul>
+<li>Requires <code>T</code> to be consistent with (a subtype/narrowing of) the input type.</li>
+<li>Narrows the <code>True</code> branch to <code>T</code> <strong>AND</strong> narrows the <code>False</code> branch by removing <code>T</code> (just like <code>isinstance</code>!).</li>
+<li><strong>Prefer <code>TypeIs[T]</code> in Python 3.13+</strong> whenever it applies—it behaves just like <code>isinstance</code>.</li>
+</ul>
+</li>
+</ul>
+<pre><code class="language-python">from typing import TypeGuard, TypeIs  # TypeIs: Python 3.13+; use typing_extensions on 3.12
+
+
+def is_str_list(val: list[object]) -&gt; TypeGuard[list[str]]:
+    """TypeGuard: True branch becomes list[str]; False branch stays list[object]."""
+    return all(isinstance(item, str) for item in val)
+
+
+def is_str(val: str | int | None) -&gt; TypeIs[str]:
+    """TypeIs (PEP 742): True branch becomes str; False branch becomes int | None."""
+    return isinstance(val, str)
+
+
+def handle_payload(items: list[object], label: str | int | None) -&gt; None:
+    if is_str_list(items):
+        # items is narrowed to list[str]
+        print(", ".join(items))
+
+    if is_str(label):
+        # label is narrowed to str
+        print(label.upper())
+    else:
+        # Type checkers unconditionally subtract `str` from `str | int | None`
+        # in the else branch, narrowing `label` to `int | None`.
+        print("Not a string:", label)
+</code></pre>
+<blockquote>
+<p><strong>Note on <code>TypeIs</code> soundness (Anti-pattern):</strong> Only use <code>TypeIs[T]</code> when returning <code>False</code> truly means the value is <em>not</em> a <code>T</code> (for example, <code>isinstance(x, str)</code>). Because type checkers unconditionally subtract <code>T</code> in the <code>else</code> branch, a stricter predicate like <code>is_non_empty_str</code> must use <code>TypeGuard[str]</code> instead:</p>
+<pre><code class="language-python"># Anti-pattern: `TypeIs[str]` is unsound here—empty `""` enters `else` typed as `int | None`!
+# def is_non_empty_str(val: str | int | None) -&gt; TypeIs[str]:
+#     return isinstance(val, str) and len(val) &gt; 0
+
+# Sound fix: use `TypeGuard[str]` so the `else` branch keeps `str | int | None`
+def is_non_empty_str(val: str | int | None) -&gt; TypeGuard[str]:
+    return isinstance(val, str) and len(val) &gt; 0
+</code></pre>
+</blockquote>
+<hr>
+<h3 id="36-discriminated-unions-with-literal-tags"><a class="header" href="#36-discriminated-unions-with-literal-tags">3.6 Discriminated Unions with <code>Literal</code> Tags</a></h3>
+<p><strong>Everyday Analogy: Color-Coded Shipping Labels</strong>
+Suppose your warehouse receives three kinds of boxes: <strong>Return</strong>, <strong>NewOrder</strong>, and <strong>Restock</strong>. Instead of opening every box to guess what’s inside, each box has a bright sticker on the front: <code>kind="return"</code>, <code>kind="new_order"</code>, or <code>kind="restock"</code>. One glance at the sticker tells you which fields exist inside.</p>
+<p><strong>Exact Python Rules:</strong>
+A <strong>discriminated (tagged) union</strong> combines two or more dataclasses (or <code>TypedDict</code>s) that share a common field annotated with distinct <code>Literal[...]</code> values. Checking that single field narrows the entire union!</p>
+<pre><code class="language-python">from dataclasses import dataclass
+from typing import Literal
+
+
+@dataclass(frozen=True)
+class PaymentSucceeded:
+    kind: Literal["succeeded"]
+    transaction_id: str
+    amount_cents: int
+
+
+@dataclass(frozen=True)
+class PaymentFailed:
+    kind: Literal["failed"]
+    error_code: str
+    retryable: bool
+
+
+type PaymentEvent = PaymentSucceeded | PaymentFailed
+
+
+def handle_payment(event: PaymentEvent) -&gt; str:
+    if event.kind == "succeeded":
+        # Narrowed to PaymentSucceeded!
+        return f"Paid {event.amount_cents} (tx={event.transaction_id})"
+    # Narrowed to PaymentFailed!
+    return f"Failed [{event.error_code}], retryable={event.retryable}"
+</code></pre>
+<hr>
+<h3 id="37-assert_never-and-exhaustiveness-checking"><a class="header" href="#37-assert_never-and-exhaustiveness-checking">3.7 <code>assert_never</code> and Exhaustiveness Checking</a></h3>
+<p><strong>Everyday Analogy: A Failsafe Alarm at the End of a Checklist</strong>
+Imagine you handle <code>"succeeded"</code> and <code>"failed"</code> payment events today. Six months later, a teammate adds <code>PaymentRefunded</code> to <code>PaymentEvent</code> and forgets to update <code>handle_payment</code>. Without exhaustiveness checking, your code silently falls through or hits an unexpected runtime bug. <code>assert_never</code> is an alarm that goes off <strong>in the type checker at CI time</strong> the moment a new case isn’t handled.</p>
+<p><strong>Exact Python 3.11+ Rules:</strong>
+<code>typing.assert_never(arg: Never) -&gt; Never</code> only compiles/type-checks if the type checker can prove that <code>arg</code> has been narrowed down to <strong><code>Never</code></strong> (meaning <em>all</em> possible union variants were already handled). At runtime, if reached anyway (e.g., due to untyped external data), it raises <code>AssertionError</code>.</p>
+<pre><code class="language-python">from typing import Literal, assert_never
+
+type Role = Literal["admin", "member", "guest"]
+
+
+def permissions_for(role: Role) -&gt; list[str]:
+    if role == "admin":
+        return ["read", "write", "delete"]
+    if role == "member":
+        return ["read", "write"]
+    if role == "guest":
+        return ["read"]
+
+    # If someone later adds "auditor" to Role, mypy/pyright immediately
+    # reports an error here: Argument of type 'Literal["auditor"]'
+    # cannot be assigned to parameter of type 'Never'.
+    assert_never(role)
+</code></pre>
+<hr>
+<h3 id="38-narrowing-with-match"><a class="header" href="#38-narrowing-with-match">3.8 Narrowing with <code>match</code></a></h3>
+<p>Python’s structural pattern matching (<code>match</code> / <code>case</code>) integrates seamlessly with both type narrowing and <code>assert_never</code>:</p>
+<pre><code class="language-python">from typing import assert_never
+
+
+def handle_event_match(event: PaymentEvent) -&gt; str:
+    match event:
+        case PaymentSucceeded(transaction_id=tx, amount_cents=cents):
+            return f"Paid {cents} ({tx})"
+        case PaymentFailed(error_code=code, retryable=True):
+            return f"Retrying after {code}"
+        case PaymentFailed(error_code=code, retryable=False):
+            return f"Permanent failure: {code}"
+        case _ as unreachable:
+            assert_never(unreachable)
+</code></pre>
+<p>Notice how <code>match</code> both <strong>narrows</strong> the type of <code>event</code> in each <code>case</code> and <strong>destructures</strong> its attributes in one clean block, while <code>case _ as unreachable: assert_never(unreachable)</code> guarantees exhaustiveness.</p>
+<hr>
+<h3 id="39-nominal-vs-structural-typing-protocol-and-runtime_checkable"><a class="header" href="#39-nominal-vs-structural-typing-protocol-and-runtime_checkable">3.9 Nominal vs. Structural Typing (<code>Protocol</code> and <code>runtime_checkable</code>)</a></h3>
+<p><strong>Everyday Analogy: Passport vs. “If It Quacks Like a Duck”</strong></p>
+<ul>
+<li><strong>Nominal typing</strong> (Java, C#, standard Python <code>isinstance</code> on subclasses) is like a <strong>passport</strong>: <em>“Show me your official birth certificate proving you inherit from <code>class Bird</code>.”</em> Even if something flies and quacks identically, without the <code>Bird</code> parent class, it is rejected.</li>
+<li><strong>Structural typing</strong> (Python’s <code>Protocol</code>, Go interfaces, TypeScript) is <strong>duck typing made static</strong>: <em>“I don’t care who your parents are. If you have a <code>.quack() -&gt; str</code> method, you’re a <code>Quacker</code>!”</em></li>
+</ul>
+<pre><code class="language-python">from typing import Protocol, runtime_checkable
+
+
+class EmailSender(Protocol):
+    def send(self, to: str, subject: str, body: str) -&gt; None: ...
+
+
+# Notice: SmtpClient does NOT inherit from EmailSender!
+class SmtpClient:
+    def send(self, to: str, subject: str, body: str) -&gt; None:
+        print(f"SMTP -&gt; {to}: {subject}")
+
+
+class FakeEmailSender:
+    def __init__(self) -&gt; None:
+        self.sent: list[tuple[str, str]] = []
+
+    def send(self, to: str, subject: str, body: str) -&gt; None:
+        self.sent.append((to, subject))
+
+
+def welcome_user(mailer: EmailSender, email: str) -&gt; None:
+    mailer.send(email, "Welcome!", "Thanks for signing up.")
+
+
+welcome_user(SmtpClient(), "ada@example.com")       # Passes type check!
+welcome_user(FakeEmailSender(), "ada@example.com")  # Passes type check!
+</code></pre>
+<h4 id="runtime_checkable"><a class="header" href="#runtime_checkable"><code>@runtime_checkable</code></a></h4>
+<p>By default, <code>isinstance(obj, EmailSender)</code> raises <code>TypeError</code> at runtime because Protocols are purely static. Adding <code>@runtime_checkable</code> enables <code>isinstance(obj, EmailSender)</code>, <strong>but with a critical caveat</strong>: at runtime, Python only checks that the method/attribute <em>names exist</em>—it does <strong>not</strong> verify parameter types or return types!</p>
+<pre><code class="language-python">@runtime_checkable
+class Closeable(Protocol):
+    def close(self) -&gt; None: ...
+
+
+class FileHandle:
+    def close(self) -&gt; None:
+        pass
+
+
+assert isinstance(FileHandle(), Closeable)  # True at runtime!
+</code></pre>
+<hr>
+<h3 id="310-the-self-type-pep-673-python-311"><a class="header" href="#310-the-self-type-pep-673-python-311">3.10 The <code>Self</code> Type (PEP 673, Python 3.11+)</a></h3>
+<p><strong>Everyday Analogy: “Return Another One Like Me”</strong>
+Suppose a <code>QueryBuilder</code> class has a <code>.where(...)</code> method that returns <code>self</code> so you can chain calls. If you annotate <code>def where(...) -&gt; QueryBuilder:</code>, then when someone creates a subclass <code>PostgresQueryBuilder(QueryBuilder)</code> and calls <code>.where(...)</code>, the type checker thinks it got back a plain <code>QueryBuilder</code> and forgets all the Postgres-specific methods! <code>Self</code> means <strong>“whatever concrete class <code>self</code> actually is.”</strong></p>
+<pre><code class="language-python">from typing import Self
+
+
+class QueryBuilder:
+    def __init__(self) -&gt; None:
+        self._filters: list[str] = []
+
+    def where(self, condition: str) -&gt; Self:
+        self._filters.append(condition)
+        return self
+
+    @classmethod
+    def empty(cls) -&gt; Self:
+        return cls()
+
+
+class PostgresQueryBuilder(QueryBuilder):
+    def returning(self, *cols: str) -&gt; Self:
+        return self
+
+
+# Because `where` returns `Self`, `qb` stays `PostgresQueryBuilder`!
+qb = PostgresQueryBuilder.empty().where("active = true").returning("id", "email")
+</code></pre>
+<hr>
+<h3 id="311-final-and-override-pep-698-python-312"><a class="header" href="#311-final-and-override-pep-698-python-312">3.11 <code>@final</code> and <code>@override</code> (PEP 698, Python 3.12+)</a></h3>
+<p><strong>Everyday Analogy: “Do Not Renovate” vs. “Replacement Part”</strong></p>
+<ul>
+<li><strong><code>@final</code></strong> on a class or method is a <strong>“Do Not Modify / Do Not Subclass”</strong> sticker. Subclassing a <code>@final</code> class or overriding a <code>@final</code> method triggers a static type error.</li>
+<li><strong><code>@override</code></strong> (PEP 698, Python 3.12+) on a subclass method is a <strong>“This Intentionally Replaces a Parent Method”</strong> label. If you misspell the method name (<code>def sav(self)</code> instead of <code>def save(self)</code>), or if someone later renames the parent method, the type checker immediately catches the broken override instead of silently leaving a dead method.</li>
+</ul>
+<pre><code class="language-python">from typing import final, override
+
+
+@final
+class ImmutableToken:
+    """Cannot be subclassed."""
+
+    def __init__(self, value: str) -&gt; None:
+        self.value = value
+
+
+class BaseRepository:
+    def save(self, record: dict[str, object]) -&gt; None:
+        raise NotImplementedError
+
+    @final
+    def health_check(self) -&gt; bool:
+        return True
+
+
+class UserRepository(BaseRepository):
+    @override
+    def save(self, record: dict[str, object]) -&gt; None:
+        print("Saving user:", record)
+
+    # @override
+    # def saev(self, record: dict[str, object]) -&gt; None: ...  # Error: no `saev` on BaseRepository!
+</code></pre>
+<hr>
+<h2 id="4-deep-dive-real-world-backend-pattern-typed-event-dispatcher"><a class="header" href="#4-deep-dive-real-world-backend-pattern-typed-event-dispatcher">4. Deep Dive: Real-World Backend Pattern (Typed Event Dispatcher)</a></h2>
+<p>Let’s combine <strong>Protocols</strong>, <strong>Discriminated Unions</strong>, <strong><code>match</code></strong>, <strong><code>assert_never</code></strong>, and <strong><code>@override</code></strong> into one clean, testable backend pattern:</p>
+<pre><code class="language-python">from dataclasses import dataclass
+from typing import Literal, Protocol, assert_never
+
+
+class EventStore(Protocol):
+    def append(self, stream: str, payload: dict[str, object]) -&gt; None: ...
+
+
+@dataclass(frozen=True)
+class UserRegistered:
+    kind: Literal["user_registered"]
+    user_id: str
+    email: str
+
+
+@dataclass(frozen=True)
+class UserDeleted:
+    kind: Literal["user_deleted"]
+    user_id: str
+
+
+type DomainEvent = UserRegistered | UserDeleted
+
+
+class InMemoryEventStore:
+    def __init__(self) -&gt; None:
+        self.events: list[tuple[str, dict[str, object]]] = []
+
+    def append(self, stream: str, payload: dict[str, object]) -&gt; None:
+        self.events.append((stream, payload))
+
+
+def record_event(store: EventStore, event: DomainEvent) -&gt; None:
+    match event:
+        case UserRegistered(user_id=uid, email=email):
+            store.append("users", {"type": "registered", "id": uid, "email": email})
+        case UserDeleted(user_id=uid):
+            store.append("users", {"type": "deleted", "id": uid})
+        case _ as unreachable:
+            assert_never(unreachable)
+</code></pre>
+<p>Notice how <code>record_event</code> works with <strong>any</strong> <code>EventStore</code> (Postgres, Kafka, or <code>InMemoryEventStore</code> in unit tests) without inheritance, and <code>assert_never</code> guarantees every <code>DomainEvent</code> is handled.</p>
+<hr>
+<h2 id="5-common-pitfalls--best-practices"><a class="header" href="#5-common-pitfalls--best-practices">5. Common Pitfalls &amp; Best Practices</a></h2>
+<ol>
+<li><strong>Pitfall: Annotating <code>*args</code> as <code>tuple[...]</code> or <code>**kwargs</code> as <code>dict[...]</code>.</strong>
+<ul>
+<li><em>Fix:</em> Annotate the <strong>element</strong> type (<code>*args: str</code>, <code>**kwargs: int</code>), or use <code>**kwargs: Unpack[MyTypedDict]</code> for structured keyword arguments.</li>
+</ul>
+</li>
+<li><strong>Pitfall: Forgetting <code>@overload</code> order.</strong>
+<ul>
+<li><em>Fix:</em> Always place more specific overloads (e.g., <code>Literal["json"]</code>) <strong>above</strong> general overloads (e.g., <code>str</code>).</li>
+</ul>
+</li>
+<li><strong>Pitfall: Using <code>TypeGuard</code> when <code>TypeIs</code> (Python 3.13+) is better.</strong>
+<ul>
+<li><em>Fix:</em> Use <code>TypeIs[T]</code> for pure type predicates so the <code>else</code> branch also narrows; reserve <code>TypeGuard[T]</code> for cases where <code>False</code> doesn’t rule out <code>T</code>.</li>
+</ul>
+</li>
+<li><strong>Pitfall: Assuming <code>@runtime_checkable</code> checks method signatures.</strong>
+<ul>
+<li><em>Fix:</em> <code>isinstance(x, MyProtocol)</code> only checks attribute existence at runtime, not argument/return types. Rely on <code>mypy</code>/<code>pyright</code> for signature verification.</li>
+</ul>
+</li>
+<li><strong>Best Practice: Always use <code>@override</code> (Python 3.12+) in subclasses.</strong>
+<ul>
+<li>It turns silent typo bugs and refactoring drift into instant static errors.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="6-quick-reference"><a class="header" href="#6-quick-reference">6. Quick Reference</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Feature</th><th style="text-align: left">Purpose</th><th style="text-align: left">Python Version / PEP</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>*args: T</code> / <code>**kwargs: T</code></td><td style="text-align: left">Type individual extra positional/keyword values</td><td style="text-align: left">Python 3.0+</td></tr>
+<tr><td style="text-align: left"><code>Unpack[TypedDict]</code></td><td style="text-align: left">Type structured <code>**kwargs</code></td><td style="text-align: left">Python 3.12+ (PEP 692)</td></tr>
+<tr><td style="text-align: left"><code>@overload</code></td><td style="text-align: left">Input-dependent return types</td><td style="text-align: left">Python 3.5+</td></tr>
+<tr><td style="text-align: left"><code>TypeGuard[T]</code></td><td style="text-align: left">Custom narrowing (True branch only)</td><td style="text-align: left">Python 3.10+ (PEP 647)</td></tr>
+<tr><td style="text-align: left"><code>TypeIs[T]</code></td><td style="text-align: left">Custom narrowing (both True &amp; False branches)</td><td style="text-align: left">Python 3.13+ (PEP 742)</td></tr>
+<tr><td style="text-align: left"><code>assert_never(x)</code></td><td style="text-align: left">Exhaustiveness check on unions/<code>Literal</code></td><td style="text-align: left">Python 3.11+</td></tr>
+<tr><td style="text-align: left"><code>Protocol</code> / <code>@runtime_checkable</code></td><td style="text-align: left">Structural (duck) typing</td><td style="text-align: left">Python 3.8+ (PEP 544)</td></tr>
+<tr><td style="text-align: left"><code>Self</code></td><td style="text-align: left">Return the concrete subclass type</td><td style="text-align: left">Python 3.11+ (PEP 673)</td></tr>
+<tr><td style="text-align: left"><code>@final</code></td><td style="text-align: left">Prevent subclassing or method overriding</td><td style="text-align: left">Python 3.8+ (PEP 591)</td></tr>
+<tr><td style="text-align: left"><code>@override</code></td><td style="text-align: left">Verify a method actually overrides a parent</td><td style="text-align: left">Python 3.12+ (PEP 698)</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="7-exercises"><a class="header" href="#7-exercises">7. Exercises</a></h2>
+<ol>
+<li><strong>Structured Keyword Arguments:</strong> Create a <code>TypedDict</code> called <code>RetryPolicy</code> with <code>max_attempts: int</code> (required) and <code>backoff_seconds: float</code> (optional). Write a function <code>run_with_retry(fn_name: str, **policy: Unpack[RetryPolicy]) -&gt; None</code> and verify that missing <code>max_attempts</code> or passing <code>max_attemps=3</code> is caught by <code>mypy</code> or <code>pyright</code>.</li>
+<li><strong>Overloaded Config Reader:</strong> Write <code>@overload</code> signatures and an implementation for <code>get_env(key: str, *, as_int: Literal[True]) -&gt; int</code> and <code>get_env(key: str, *, as_int: Literal[False] = False) -&gt; str</code>.</li>
+<li><strong>Exhaustive State Machine:</strong> Define a discriminated union <code>JobState = Queued | Running | Completed</code> using <code>Literal</code> <code>status</code> tags. Write a <code>describe_job(state: JobState) -&gt; str</code> function using <code>match</code> and <code>assert_never</code>.</li>
+<li><strong>Protocol Refactor:</strong> Define a <code>CacheBackend(Protocol)</code> with <code>get(self, key: str) -&gt; str | None</code> and <code>set(self, key: str, value: str) -&gt; None</code>. Implement two unrelated classes (<code>DictCache</code> and <code>NoopCache</code>) that satisfy it without inheriting from <code>CacheBackend</code>.</li>
+</ol>
+<hr>
+<h2 id="8-mastery-checkpoint"><a class="header" href="#8-mastery-checkpoint">8. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 4, make sure you can answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I annotate <code>*args</code>, <code>**kwargs</code>, and structured <code>**kwargs</code> with <code>Unpack[TypedDict]</code>?</li>
+<li><input disabled="" type="checkbox"> Do I know how <code>@overload</code> works and why the implementation signature isn’t exposed to callers?</li>
+<li><input disabled="" type="checkbox"> Can I explain control-flow analysis and the five built-in narrowing checks (<code>isinstance</code>, <code>is None</code>, truthiness, <code>in</code>, <code>callable</code>)?</li>
+<li><input disabled="" type="checkbox"> Do I know when to use <code>TypeIs</code> (Python 3.13+) vs. <code>TypeGuard</code>?</li>
+<li><input disabled="" type="checkbox"> Can I model a discriminated union with <code>Literal</code> tags and enforce exhaustiveness with <code>match</code> + <code>assert_never</code>?</li>
+<li><input disabled="" type="checkbox"> Can I explain nominal vs. structural typing and design decoupled interfaces with <code>Protocol</code> (and know the runtime limits of <code>@runtime_checkable</code>)?</li>
+<li><input disabled="" type="checkbox"> Do I know how <code>Self</code>, <code>@final</code>, and <code>@override</code> prevent subclassing bugs?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch04-generics.html">Chapter 4: Generics →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-05-type-hints-runtime-validation/ch02-type-system-basics.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-05-type-hints-runtime-validation/ch04-generics.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-05-type-hints-runtime-validation/ch02-type-system-basics.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-05-type-hints-runtime-validation/ch04-generics.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

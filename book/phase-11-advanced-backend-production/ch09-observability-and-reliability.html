@@ -1,0 +1,762 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 9: Observability and Reliability - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-9-observability-and-reliability"><a class="header" href="#chapter-9-observability-and-reliability">Chapter 9: Observability and Reliability</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch08-deployment-and-infrastructure.html">← Chapter 8: Deployment and Infrastructure</a> | <a href="./README.html">Phase 11 Home</a> | <a href="./ch10-performance-and-scaling.html">Chapter 10: Performance and Scaling →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Imagine flying an airplane at night with zero cockpit instruments. You have no altimeter, no airspeed indicator, no fuel gauge, and no black box. You only find out something went wrong when passengers start screaming—or when the engine stops.</p>
+<p>Deploying a <strong>FastAPI</strong> service to production without observability is exactly like that. In local development, you can just <code>print()</code> to your terminal and stare at a single request. In production, thousands of concurrent requests hit multiple Uvicorn workers, talk to Postgres and Redis, enqueue Celery jobs, and call external APIs. When a user says <em>“checkout was slow at 2:14 PM”</em>, <code>print()</code> statements won’t save you.</p>
+<p>In this chapter, you’ll learn how to instrument a <strong>FastAPI</strong> production service so you can see inside it in real time and keep it reliable:</p>
+<ul>
+<li>The <strong>Three Pillars of Observability</strong>: <strong>Logs</strong> (<code>structlog</code> JSON), <strong>Metrics</strong> (<code>prometheus-client</code> / <code>prometheus-fastapi-instrumentator</code> Counters, Gauges, Histograms), and <strong>Traces</strong> (spans, parent-child span trees).</li>
+<li><strong>Correlation IDs</strong> (<code>X-Request-ID</code> + <code>contextvars</code> + <code>trace_id</code>) and <strong>Distributed Tracing</strong> (W3C <code>traceparent</code> header across FastAPI → <code>httpx</code> → Celery/Postgres).</li>
+<li><strong>OpenTelemetry for Python</strong> and auto-instrumentation (<code>opentelemetry-instrumentation-fastapi</code>, <code>sqlalchemy</code>, <code>redis</code>, <code>httpx</code>).</li>
+<li><strong>Prometheus</strong> (pull-based scraping <code>/metrics</code>, PromQL basics) and <strong>Grafana</strong> (dashboards + alerts).</li>
+<li><strong>Health Checks</strong>: <strong>Liveness</strong> (<code>/healthz</code>) vs <strong>Readiness</strong> (<code>/readyz</code> checking Postgres + Redis).</li>
+<li><strong>Error Monitoring</strong> (Sentry SDK + <code>FastApiIntegration</code>).</li>
+<li><strong>Reliability Engineering</strong>: <strong>SLIs</strong>, <strong>SLOs</strong>, and <strong>Error Budgets</strong>.</li>
+<li><strong>Production Profiling</strong> with <code>py-spy</code> and continuous profilers (<strong>Grafana Pyroscope</strong> / <strong>Polar Signals</strong>).</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before diving in, make sure you are comfortable with:</p>
+<ul>
+<li><strong>FastAPI middleware &amp; <code>Annotated[..., Depends(...)]</code></strong> (<a href="../phase-10-backend-frameworks/ch03-dependency-injection-middleware-and-lifecycle.html">Phase 10, Chapter 3</a>).</li>
+<li><strong><code>httpx.AsyncClient</code>, SQLAlchemy AsyncEngine, and <code>redis.asyncio</code></strong> (<a href="./ch02-caching-engineering.html">Chapter 2: Caching Engineering</a>).</li>
+<li><strong>Celery background tasks</strong> (<a href="./ch03-background-jobs-with-celery-and-friends.html">Chapter 3: Background Jobs with Celery and Friends</a>).</li>
+</ul>
+<p>Install the observability libraries used in this chapter with <code>uv</code>:</p>
+<pre><code class="language-bash">uv add fastapi "uvicorn[standard]" structlog prometheus-client prometheus-fastapi-instrumentator \
+  sentry-sdk[fastapi] opentelemetry-api opentelemetry-sdk opentelemetry-exporter-otlp \
+  opentelemetry-instrumentation-fastapi opentelemetry-instrumentation-httpx \
+  opentelemetry-instrumentation-sqlalchemy opentelemetry-instrumentation-redis
+</code></pre>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-the-three-pillars-of-observability-car-dashboard-analogy"><a class="header" href="#31-the-three-pillars-of-observability-car-dashboard-analogy">3.1 The Three Pillars of Observability (Car Dashboard Analogy)</a></h3>
+<ul>
+<li><strong>Analogy:</strong> Think of your FastAPI service as a <strong>car</strong> driving down the highway:
+<ul>
+<li><strong>Logs = The Black Box / Dashcam:</strong> Records discrete events with rich context (<em>“At 14:02:11, order <code>ord_91</code> failed payment because Stripe returned 502”</em>). Great for debugging <em>why</em> a specific event happened, terrible for counting how fast you’ve been going over the last hour.</li>
+<li><strong>Metrics = The Speedometer &amp; Fuel Gauge:</strong> Lightweight numbers measured over time (<em>“Current RPM = 3,200; Requests/sec = 450; 99th-percentile latency = 180 ms”</em>). Cheap to store and alert on, but they don’t tell you <em>which</em> user had a slow request.</li>
+<li><strong>Traces = The GPS Route History:</strong> Follows a <em>single</em> journey from start to finish across every turn (<em>“Request entered FastAPI → spent 4 ms in Redis → spent 35 ms in Postgres → spent 120 ms calling <code>httpx</code> Billing API”</em>). Shows you <em>where</em> time was spent across services.</li>
+</ul>
+</li>
+<li><strong>Exact Definition:</strong> <strong>Observability</strong> is how well you can understand a system’s internal state solely from its external outputs (<strong>logs</strong>, <strong>metrics</strong>, and <strong>traces</strong>). Together, metrics tell you <em>something is wrong</em>, traces tell you <em>where</em> it is slow or failing, and logs tell you <em>why</em> it failed.</li>
+</ul>
+<h3 id="32-structured-logging-structlog-json"><a class="header" href="#32-structured-logging-structlog-json">3.2 Structured Logging (<code>structlog</code> JSON)</a></h3>
+<ul>
+<li><strong>Analogy:</strong> Plain-text logs (<code>print("User 42 bought item 9")</code>) are like <strong>handwritten sticky notes</strong>—a human can read one, but a computer cannot easily search 10 million of them. <strong>Structured JSON logs</strong> are like <strong>spreadsheet rows</strong> (<code>{"event": "purchase_completed", "user_id": 42, "item_id": 9}</code>): every log collector (Datadog, Loki, Elasticsearch) can filter and aggregate them instantly.</li>
+<li><strong>Exact Definition:</strong> <strong>Structured logging</strong> emits log records as machine-parseable key-value objects (typically JSON) rather than free-form strings, using libraries like <code>structlog</code> in Python.</li>
+</ul>
+<h3 id="33-metrics-counters-gauges-and-histograms"><a class="header" href="#33-metrics-counters-gauges-and-histograms">3.3 Metrics: Counters, Gauges, and Histograms</a></h3>
+<ul>
+<li><strong>Analogy:</strong>
+<ul>
+<li><strong>Counter = Car Odometer:</strong> Only ever goes <strong>up</strong> (or resets to 0 on restart). Examples: total HTTP requests served, total failed logins.</li>
+<li><strong>Gauge = Speedometer / Fuel Gauge:</strong> Can go <strong>up and down</strong> to reflect a current snapshot. Examples: active WebSocket connections, current DB pool connections in use, CPU temperature.</li>
+<li><strong>Histogram = Lap Time Buckets:</strong> Groups measurements into predefined buckets (e.g., <code>&lt; 10 ms</code>, <code>&lt; 50 ms</code>, <code>&lt; 200 ms</code>, <code>&lt; 1 s</code>) so you can compute percentiles like <code>p95</code> and <code>p99</code> accurately across thousands of servers.</li>
+</ul>
+</li>
+<li><strong>Exact Definition:</strong> In Prometheus (<code>prometheus-client</code>), a <strong>Counter</strong> is a monotonically increasing cumulative metric, a <strong>Gauge</strong> represents an instantaneous numerical value, and a <strong>Histogram</strong> samples observations (usually request durations or response sizes) into configurable <code>le</code> (“less than or equal”) buckets.</li>
+</ul>
+<h3 id="34-traces-spans--parent-child-span-trees"><a class="header" href="#34-traces-spans--parent-child-span-trees">3.4 Traces, Spans &amp; Parent-Child Span Trees</a></h3>
+<ul>
+<li><strong>Analogy:</strong> A <strong>trace</strong> is a <strong>family vacation itinerary</strong> (<code>trace_id</code>), and each <strong>span</strong> is one <strong>activity</strong> on that trip (<em>“Flight to Tokyo”</em>, <em>“Taxi to Hotel”</em>, <em>“Check-in”</em>). Some activities happen inside others (<em>“Airport Security”</em> is a <strong>child span</strong> inside <em>“Flight to Tokyo”</em>).</li>
+<li><strong>Exact Definition:</strong> A <strong>Trace</strong> represents the end-to-end execution of a single request across one or more services, identified by a <code>trace_id</code>. A <strong>Span</strong> is a named, timed operation (<code>span_id</code>, <code>start_time</code>, <code>end_time</code>, attributes) that optionally points to a <code>parent_span_id</code>, forming a <strong>parent-child span tree</strong>.</li>
+</ul>
+<h3 id="35-correlation-ids-x-request-id-contextvars-trace_id"><a class="header" href="#35-correlation-ids-x-request-id-contextvars-trace_id">3.5 Correlation IDs (<code>X-Request-ID</code>, <code>contextvars</code>, <code>trace_id</code>)</a></h3>
+<ul>
+<li><strong>Analogy:</strong> When you drop off dry cleaning, they pin a <strong>claim ticket number</strong> (<code>X-Request-ID</code>) to your jacket. Even if your jacket moves from the front counter to the washer to the steamer, every worker writes that same ticket number on their clipboard.</li>
+<li><strong>Exact Definition:</strong> A <strong>Correlation ID</strong> (commonly <code>X-Request-ID</code>) is a unique identifier attached to an incoming request at the edge and propagated through Python’s <code>contextvars</code> (async-safe per-request storage) so every log line—and ideally the OpenTelemetry <code>trace_id</code>—shares the same ID.</li>
+</ul>
+<h3 id="36-distributed-tracing--w3c-traceparent"><a class="header" href="#36-distributed-tracing--w3c-traceparent">3.6 Distributed Tracing &amp; W3C <code>traceparent</code></a></h3>
+<ul>
+<li><strong>Analogy:</strong> A relay race where each runner hands off a <strong>baton</strong> containing the team ID and the previous runner’s number. Without the baton, the next runner starts a brand-new race, and nobody knows the two runs belonged to the same team.</li>
+<li><strong>Exact Definition:</strong> <strong>Distributed tracing</strong> propagates trace context across network boundaries (FastAPI → <code>httpx</code> → downstream microservice, or FastAPI → Celery task headers) using the standardized <strong>W3C Trace Context</strong> HTTP header <code>traceparent</code>.</li>
+</ul>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): Anatomy of the W3C <code>traceparent</code> Header</strong>
+A <code>traceparent</code> header looks like:
+<code>traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01</code>
+It has 4 hyphen-separated fields:</p>
+<ol>
+<li><code>00</code>: Version (hex, currently <code>00</code>).</li>
+<li><code>4bf92f3577b34da6a3ce929d0e0e4736</code>: 16-byte (32-hex-char) <strong>Trace ID</strong> — identical across the entire distributed journey.</li>
+<li><code>00f067aa0ba902b7</code>: 8-byte (16-hex-char) <strong>Parent Span ID</strong> — the caller’s span ID, so the receiver knows who called it.</li>
+<li><code>01</code>: <strong>Trace Flags</strong> (<code>01</code> = sampled/recorded, <code>00</code> = not sampled).</li>
+</ol>
+</blockquote>
+<h3 id="37-opentelemetry--auto-instrumentation"><a class="header" href="#37-opentelemetry--auto-instrumentation">3.7 OpenTelemetry &amp; Auto-Instrumentation</a></h3>
+<ul>
+<li><strong>Analogy:</strong> Instead of buying a proprietary speedometer that only works with one brand of car, <strong>OpenTelemetry (OTel)</strong> is a <strong>universal OBD-II port</strong>: one standard cable and protocol that exports traces, metrics, and logs to Jaeger, Grafana Tempo, Datadog, or Honeycomb without rewriting your app code.</li>
+<li><strong>Exact Definition:</strong> <strong>OpenTelemetry</strong> is a vendor-neutral <strong>CNCF</strong> (<em>Cloud Native Computing Foundation</em>) observability framework. Its Python <strong>auto-instrumentation</strong> packages (<code>opentelemetry-instrumentation-fastapi</code>, <code>sqlalchemy</code>, <code>redis</code>, <code>httpx</code>) monkey-patch or hook into frameworks at startup so spans and <code>traceparent</code> headers are created and propagated automatically.</li>
+</ul>
+<h3 id="38-prometheus--grafana"><a class="header" href="#38-prometheus--grafana">3.8 Prometheus &amp; Grafana</a></h3>
+<ul>
+<li><strong>Analogy:</strong> <strong>Prometheus</strong> is a <strong>security guard walking the halls every 15 seconds</strong> with a clipboard, knocking on each FastAPI server’s <code>/metrics</code> door to write down its numbers (<strong>pull-based scraping</strong>). <strong>Grafana</strong> is the <strong>control room wall of TV monitors</strong> that queries Prometheus using <strong>PromQL</strong> and sounds an alarm (Slack/PagerDuty) if a chart crosses a danger threshold.</li>
+<li><strong>Exact Definition:</strong> <strong>Prometheus</strong> is a time-series database that periodically <strong>scrapes</strong> HTTP <code>/metrics</code> endpoints and evaluates <strong>PromQL</strong> queries (e.g., <code>rate(http_requests_total[5m])</code>). <strong>Grafana</strong> visualizes Prometheus metrics, Loki logs, and Tempo traces on dashboards and dispatches <strong>alerts</strong>.</li>
+</ul>
+<h3 id="39-health-checks-liveness-healthz-vs-readiness-readyz"><a class="header" href="#39-health-checks-liveness-healthz-vs-readiness-readyz">3.9 Health Checks: Liveness (<code>/healthz</code>) vs Readiness (<code>/readyz</code>)</a></h3>
+<ul>
+<li><strong>Analogy:</strong>
+<ul>
+<li><strong>Liveness (<code>/healthz</code>) = “Are you awake?”</strong> If a chef has fainted on the kitchen floor, restart the chef (kill and restart the container).</li>
+<li><strong>Readiness (<code>/readyz</code>) = “Are you ready to take orders?”</strong> If the chef is awake, <em>but</em> the stove is broken (Postgres or Redis is unreachable), don’t kill the chef—just stop sending new customers to that station until the stove is back!</li>
+</ul>
+</li>
+<li><strong>Exact Definition:</strong> A <strong>Liveness probe</strong> (<code>/healthz</code>) verifies the FastAPI process and event loop are alive and not deadlocked (fast, zero external dependencies). A <strong>Readiness probe</strong> (<code>/readyz</code>) checks critical downstream dependencies (Postgres <code>SELECT 1</code>, Redis <code>PING</code>) and returns <code>503 Service Unavailable</code> if the instance should be temporarily removed from the load balancer pool.</li>
+</ul>
+<h3 id="310-error-monitoring-sentry-sdk"><a class="header" href="#310-error-monitoring-sentry-sdk">3.10 Error Monitoring (Sentry SDK)</a></h3>
+<ul>
+<li><strong>Analogy:</strong> While Prometheus counts <em>“12 errors happened”</em>, <strong>Sentry</strong> is a <strong>crime-scene photographer</strong>: the instant an unhandled exception happens in FastAPI, Sentry captures the exact stack trace, local variables, HTTP URL, user ID, and recent <strong>breadcrumbs</strong> (<em>the trail of recent events leading up to the crash</em>), groups identical crashes together, and pings your team.</li>
+<li><strong>Exact Definition:</strong> <strong>Sentry</strong> (<code>sentry-sdk[fastapi]</code>) hooks into FastAPI/Starlette via <code>FastApiIntegration</code> to capture unhandled exceptions, attach request context and release versions, and deduplicate stack traces into actionable issues.</li>
+</ul>
+<h3 id="311-slis-slos-and-error-budgets"><a class="header" href="#311-slis-slos-and-error-budgets">3.11 SLIs, SLOs, and Error Budgets</a></h3>
+<ul>
+<li><strong>Analogy:</strong>
+<ul>
+<li><strong>SLI (Indicator) = The thermometer reading:</strong> <em>“99.95% of <code>/checkout</code> requests returned non-5xx responses in under 300 ms this month.”</em></li>
+<li><strong>SLO (Objective) = The target grade:</strong> <em>“We promise at least 99.9% of <code>/checkout</code> requests succeed under 300 ms over a rolling 30-day window.”</em></li>
+<li><strong>Error Budget = Your allowance of mistakes:</strong> If your SLO is 99.9%, you are allowed <code>0.1%</code> bad requests (<code>~43 minutes</code> of downtime or <code>1,000</code> failed requests out of <code>1,000,000</code>). If you still have budget left, ship features fast! If the budget is spent, <strong>freeze risky deploys</strong> and focus on reliability.</li>
+</ul>
+</li>
+<li><strong>Exact Definition:</strong> An <strong>SLI</strong> is a quantitative measure of service behavior (availability, latency). An <strong>SLO</strong> is the target reliability threshold for an SLI over a time window. An <strong>Error Budget</strong> (<code>100% - SLO</code>) quantifies acceptable unreliability to balance feature velocity against stability.</li>
+</ul>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): Error Budget Math &amp; Burn Rate Alerts</strong>
+Suppose you serve <code>10,000,000</code> requests/month with a <strong>99.9% availability SLO</strong>:</p>
+<ul>
+<li>Error budget = <code>0.1% × 10,000,000 = 10,000</code> failed requests per 30 days.</li>
+<li>Instead of alerting only when all 10,000 are gone, <strong>SRE</strong> (<em>Site Reliability Engineering</em>) teams use <strong>burn-rate alerts</strong>: if you burn <strong>2% of your monthly budget in 1 hour</strong> (a <code>14.4×</code> burn rate), you’ll exhaust the entire month’s budget in ~2 days—page the on-call engineer immediately!</li>
+</ul>
+</blockquote>
+<h3 id="312-production-profiling-py-spy--continuous-profilers"><a class="header" href="#312-production-profiling-py-spy--continuous-profilers">3.12 Production Profiling (<code>py-spy</code> &amp; Continuous Profilers)</a></h3>
+<ul>
+<li><strong>Analogy:</strong> A trace says <em>“This FastAPI endpoint took 800 ms of pure Python CPU time”</em>, but it doesn’t tell you <em>which line</em> inside your function was spinning. <strong><code>py-spy</code></strong> is an <strong>X-ray machine</strong> you can point at a live running Python process <em>without restarting it or slowing it down</em> to see a <strong>flame graph</strong> of every function eating CPU. <strong>Continuous profilers</strong> (Grafana Pyroscope, Polar Signals) take those X-rays 24/7 with &lt;1% overhead.</li>
+<li><strong>Exact Definition:</strong> <strong><code>py-spy</code></strong> is a sampling profiler for Python written in Rust that reads a running Python process’s memory externally (via <code>process_vm_readv</code> / <code>ptrace</code> — <em>Linux OS memory-reading and debugging syscalls</em>) with near-zero overhead to generate flame graphs. <strong>Continuous profiling</strong> tools (Pyroscope, Polar Signals) stream these samples continuously to correlate CPU/memory spikes with deployments.</li>
+</ul>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>Let’s see how the <strong>Three Pillars</strong> and <strong>OpenTelemetry Trace Propagation</strong> connect inside a real FastAPI request lifecycle.</p>
+<h3 id="architecture-1-the-three-pillars-working-together"><a class="header" href="#architecture-1-the-three-pillars-working-together">Architecture 1: The Three Pillars Working Together</a></h3>
+<pre><code class="language-mermaid">flowchart LR
+    U["Client Request"] --&gt; F["FastAPI App"]
+    F --&gt;|"1. Emits JSON + trace_id"| L["Logs (structlog -&gt; Loki)"]
+    F --&gt;|"2. Updates Counter/Histogram"| M["Metrics (/metrics -&gt; Prometheus -&gt; Grafana)"]
+    F --&gt;|"3. Exports Spans (OTLP)"| T["Traces (OTel -&gt; Tempo/Jaeger)"]
+    F --&gt;|"4. Captures Exceptions"| S["Errors (Sentry SDK)"]
+</code></pre>
+<h3 id="architecture-2-distributed-trace-propagation-across-fastapi--httpx--postgres--celery"><a class="header" href="#architecture-2-distributed-trace-propagation-across-fastapi--httpx--postgres--celery">Architecture 2: Distributed Trace Propagation Across FastAPI → <code>httpx</code> → Postgres &amp; Celery</a></h3>
+<pre><code class="language-mermaid">sequenceDiagram
+    participant C as "Client"
+    participant A as "FastAPI API (Span A)"
+    participant P as "Postgres (Span B)"
+    participant H as "Billing Service via httpx (Span C)"
+    participant W as "Celery Worker (Span D)"
+
+    C-&gt;&gt;A: "POST /orders (X-Request-ID)"
+    Note over A: "OTel creates trace_id + Span A"
+    A-&gt;&gt;P: "INSERT INTO orders (SQLAlchemy OTel)"
+    P--&gt;&gt;A: "Row created (Span B ends)"
+    A-&gt;&gt;H: "POST /charge with traceparent header"
+    H--&gt;&gt;A: "200 OK (Span C ends)"
+    A-&gt;&gt;W: "enqueue email task (injects traceparent)"
+    A--&gt;&gt;C: "201 Created (X-Request-ID)"
+    W-&gt;&gt;W: "Extracts traceparent -&gt; Span D under same trace_id"
+</code></pre>
+<p>Notice the magic: because <code>trace_id</code> is stored in Python’s <code>contextvars</code> and injected into <code>structlog</code>, <code>httpx</code> headers, and Celery task headers, clicking <strong>one</strong> slow trace in Grafana Tempo lets you immediately jump to the exact <code>structlog</code> JSON logs for that request across both FastAPI and Celery!</p>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="51-structured-json-logging--correlation-ids-structlog--contextvars"><a class="header" href="#51-structured-json-logging--correlation-ids-structlog--contextvars">5.1 Structured JSON Logging + Correlation IDs (<code>structlog</code> + <code>contextvars</code>)</a></h3>
+<p>Here is a production-ready <code>structlog</code> setup for FastAPI that binds <code>request_id</code> (from <code>X-Request-ID</code> or a generated UUID) and <code>trace_id</code> (from OpenTelemetry if active) to every log line automatically.</p>
+<pre><code class="language-python">import logging
+import uuid
+from contextvars import ContextVar
+
+import structlog
+from fastapi import FastAPI, Request, Response
+from opentelemetry import trace
+
+request_id_ctx: ContextVar[str] = ContextVar("request_id", default="")
+
+
+def add_correlation_context(
+    logger: logging.Logger,
+    method_name: str,
+    event_dict: dict,
+) -&gt; dict:
+    """Attach request_id and OpenTelemetry trace_id to every log record."""
+    if req_id := request_id_ctx.get():
+        event_dict["request_id"] = req_id
+
+    span = trace.get_current_span()
+    span_ctx = span.get_span_context()
+    if span_ctx and span_ctx.is_valid:
+        event_dict["trace_id"] = format(span_ctx.trace_id, "032x")
+        event_dict["span_id"] = format(span_ctx.span_id, "016x")
+    return event_dict
+
+
+def configure_logging() -&gt; None:
+    """Configure structlog to emit single-line JSON logs for production."""
+    structlog.configure(
+        processors=[
+            structlog.contextvars.merge_contextvars,
+            structlog.processors.add_log_level,
+            structlog.processors.TimeStamper(fmt="iso", utc=True),
+            add_correlation_context,
+            structlog.processors.StackInfoRenderer(),
+            structlog.processors.format_exc_info,
+            structlog.processors.JSONRenderer(),
+        ],
+        wrapper_class=structlog.make_filtering_bound_logger(logging.INFO),
+        logger_factory=structlog.PrintLoggerFactory(),
+        cache_logger_on_first_use=True,
+    )
+
+
+configure_logging()
+log = structlog.get_logger()
+app = FastAPI()
+
+
+@app.middleware("http")
+async def correlation_id_middleware(request: Request, call_next) -&gt; Response:
+    """Read or generate X-Request-ID and expose it in contextvars and response."""
+    req_id = request.headers.get("X-Request-ID") or str(uuid.uuid4())
+    token = request_id_ctx.set(req_id)
+    try:
+        response: Response = await call_next(request)
+        response.headers["X-Request-ID"] = req_id
+        return response
+    finally:
+        request_id_ctx.reset(token)
+
+
+@app.get("/orders/{order_id}")
+async def get_order(order_id: str) -&gt; dict[str, str]:
+    log.info("fetching_order", order_id=order_id)
+    return {"order_id": order_id, "status": "paid"}
+</code></pre>
+<h3 id="52-prometheus-metrics-in-fastapi-counters-gauges-histograms--instrumentator"><a class="header" href="#52-prometheus-metrics-in-fastapi-counters-gauges-histograms--instrumentator">5.2 Prometheus Metrics in FastAPI (Counters, Gauges, Histograms + Instrumentator)</a></h3>
+<p>You get automatic HTTP request metrics with <code>prometheus-fastapi-instrumentator</code>, plus you can define custom business <strong>Counters</strong>, <strong>Gauges</strong>, and <strong>Histograms</strong> using <code>prometheus-client</code>.</p>
+<pre><code class="language-python">import time
+from fastapi import FastAPI
+from prometheus_client import Counter, Gauge, Histogram
+from prometheus_fastapi_instrumentator import Instrumentator
+
+app = FastAPI()
+
+# 1. Auto-instrument all FastAPI routes and expose /metrics
+Instrumentator(
+    should_group_status_codes=True,
+    excluded_handlers=["/metrics", "/healthz", "/readyz"],
+).instrument(app).expose(app, endpoint="/metrics", include_in_schema=False)
+
+# 2. Custom business metrics
+ORDERS_CREATED = Counter(
+    "orders_created_total",
+    "Total number of orders created",
+    labelnames=["payment_method"],
+)
+ACTIVE_CHECKOUTS = Gauge(
+    "active_checkouts_in_progress",
+    "Number of checkouts currently executing",
+)
+PAYMENT_GATEWAY_LATENCY = Histogram(
+    "payment_gateway_duration_seconds",
+    "Time spent waiting on the external payment gateway",
+    buckets=[0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0],
+)
+
+
+@app.post("/checkout")
+async def checkout(payment_method: str = "card") -&gt; dict[str, str]:
+    ACTIVE_CHECKOUTS.inc()
+    start = time.perf_counter()
+    try:
+        # Simulate external payment call
+        ORDERS_CREATED.labels(payment_method=payment_method).inc()
+        return {"status": "ok"}
+    finally:
+        PAYMENT_GATEWAY_LATENCY.observe(time.perf_counter() - start)
+        ACTIVE_CHECKOUTS.dec()
+</code></pre>
+<h3 id="53-opentelemetry-auto-instrumentation-fastapi--httpx--sqlalchemy--redis"><a class="header" href="#53-opentelemetry-auto-instrumentation-fastapi--httpx--sqlalchemy--redis">5.3 OpenTelemetry Auto-Instrumentation (FastAPI + <code>httpx</code> + SQLAlchemy + Redis)</a></h3>
+<p>Here is how you wire OpenTelemetry once at app startup so FastAPI, <code>httpx</code>, SQLAlchemy, and Redis all emit parent-child spans automatically and propagate <code>traceparent</code> headers.</p>
+<pre><code class="language-python">from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+import httpx
+from opentelemetry import trace
+from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import OTLPSpanExporter
+from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor
+from opentelemetry.instrumentation.httpx import HTTPXClientInstrumentor
+from opentelemetry.instrumentation.redis import RedisInstrumentor
+from opentelemetry.instrumentation.sqlalchemy import SQLAlchemyInstrumentor
+from opentelemetry.sdk.resources import Resource
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace.export import BatchSpanProcessor
+from sqlalchemy.ext.asyncio import create_async_engine
+
+engine = create_async_engine("postgresql+asyncpg://user:pass@localhost:5432/app")
+
+
+def setup_opentelemetry(app: FastAPI) -&gt; None:
+    """Configure OTLP trace export and auto-instrument FastAPI stack."""
+    resource = Resource.create({"service.name": "orders-api", "deployment.environment": "prod"})
+    provider = TracerProvider(resource=resource)
+    otlp_exporter = OTLPSpanExporter(endpoint="http://otel-collector:4317", insecure=True)
+    provider.add_span_processor(BatchSpanProcessor(otlp_exporter))
+    trace.set_tracer_provider(provider)
+
+    # Auto-instrument frameworks and clients
+    FastAPIInstrumentor.instrument_app(app, excluded_urls="healthz,readyz,metrics")
+    HTTPXClientInstrumentor().instrument()
+    RedisInstrumentor().instrument()
+    # OTel's SQLAlchemy instrumentor hooks the underlying sync Engine wrapped by AsyncEngine
+    SQLAlchemyInstrumentor().instrument(engine=engine.sync_engine)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    yield
+    # Flush the final BatchSpanProcessor batch on SIGTERM so tail spans aren't dropped
+    trace.get_tracer_provider().shutdown()
+
+
+app = FastAPI(lifespan=lifespan)
+setup_opentelemetry(app)
+tracer = trace.get_tracer(__name__)
+
+
+@app.get("/users/{user_id}/summary")
+async def user_summary(user_id: int) -&gt; dict[str, int | str]:
+    # Custom child span for a specific business step
+    with tracer.start_as_current_span("build_user_summary") as span:
+        span.set_attribute("user.id", user_id)
+        async with httpx.AsyncClient(timeout=2.0) as client:
+            # OTel automatically injects the W3C `traceparent` header here!
+            resp = await client.get(f"http://billing-service:8001/accounts/{user_id}")
+        return {"user_id": user_id, "billing_status": resp.status_code}
+</code></pre>
+<h3 id="54-liveness-healthz-vs-readiness-readyz-in-fastapi"><a class="header" href="#54-liveness-healthz-vs-readiness-readyz-in-fastapi">5.4 Liveness (<code>/healthz</code>) vs Readiness (<code>/readyz</code>) in FastAPI</a></h3>
+<p>Liveness must be instant and dependency-free. Readiness verifies Postgres (<code>SELECT 1</code>) and Redis (<code>PING</code>) with tight timeouts so a hung database doesn’t hang the probe itself.</p>
+<pre><code class="language-python">import asyncio
+from typing import Annotated
+
+from fastapi import Depends, FastAPI, Response, status
+from redis.asyncio import Redis
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncSession
+
+app = FastAPI()
+
+
+async def get_db() -&gt; AsyncSession:
+    raise NotImplementedError("Wire your AsyncSession dependency here")
+
+
+async def get_redis() -&gt; Redis:
+    raise NotImplementedError("Wire your Redis dependency here")
+
+
+@app.get("/healthz", status_code=status.HTTP_200_OK)
+async def liveness() -&gt; dict[str, str]:
+    """Liveness probe: confirms the FastAPI event loop is responsive."""
+    return {"status": "alive"}
+
+
+@app.get("/readyz")
+async def readiness(
+    response: Response,
+    db: Annotated[AsyncSession, Depends(get_db)],
+    redis: Annotated[Redis, Depends(get_redis)],
+) -&gt; dict[str, str]:
+    """Readiness probe: confirms Postgres and Redis are reachable."""
+    checks = {"postgres": "ok", "redis": "ok"}
+    is_ready = True
+
+    try:
+        await asyncio.wait_for(db.execute(text("SELECT 1")), timeout=1.5)
+    except Exception:
+        checks["postgres"] = "error"
+        is_ready = False
+
+    try:
+        await asyncio.wait_for(redis.ping(), timeout=1.5)
+    except Exception:
+        checks["redis"] = "error"
+        is_ready = False
+
+    if not is_ready:
+        response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
+    return checks
+</code></pre>
+<h3 id="55-error-monitoring-with-sentry-sdk-fastapiintegration"><a class="header" href="#55-error-monitoring-with-sentry-sdk-fastapiintegration">5.5 Error Monitoring with Sentry SDK (<code>FastApiIntegration</code>)</a></h3>
+<p>Initialize <code>sentry_sdk.init(...)</code> <strong>before</strong> creating your <code>FastAPI()</code> app so it captures startup and route errors cleanly.</p>
+<pre><code class="language-python">import sentry_sdk
+from fastapi import FastAPI
+from sentry_sdk.integrations.fastapi import FastApiIntegration
+from sentry_sdk.integrations.starlette import StarletteIntegration
+
+sentry_sdk.init(
+    dsn="https://examplePublicKey@o0.ingest.sentry.io/0",
+    environment="production",
+    release="orders-api@1.4.2",
+    traces_sample_rate=0.1,  # Sample 10% of transactions for Sentry performance
+    integrations=[
+        StarletteIntegration(transaction_style="endpoint"),
+        FastApiIntegration(transaction_style="endpoint"),
+    ],
+)
+
+app = FastAPI()
+
+
+@app.get("/boom")
+async def trigger_error() -&gt; None:
+    # Unhandled exceptions are captured by Sentry with full request context
+    raise RuntimeError("Unexpected payment state")
+</code></pre>
+<h3 id="56-prometheus-scrape-config-promql-basics--production-profiling-py-spy"><a class="header" href="#56-prometheus-scrape-config-promql-basics--production-profiling-py-spy">5.6 Prometheus Scrape Config, PromQL Basics &amp; Production Profiling (<code>py-spy</code>)</a></h3>
+<p><strong>Prometheus <code>prometheus.yml</code> (pull-based scraping):</strong></p>
+<pre><code class="language-yaml">global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: "fastapi-orders"
+    metrics_path: "/metrics"
+    static_configs:
+      - targets: ["orders-api:8000"]
+</code></pre>
+<p><strong>Essential PromQL queries for Grafana dashboards &amp; alerts:</strong></p>
+<ul>
+<li><strong>Requests per second (RPS):</strong>
+<code>sum(rate(http_requests_total[5m]))</code></li>
+<li><strong>5xx error rate (%):</strong>
+<code>sum(rate(http_requests_total{status=~"5.."}[5m])) / sum(rate(http_requests_total[5m])) * 100</code></li>
+<li><strong>p95 request latency (seconds):</strong>
+<code>histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le))</code></li>
+</ul>
+<p><strong>Production profiling with <code>py-spy</code> (no restart required):</strong></p>
+<pre><code class="language-bash"># 1. Live top-like view of CPU-hot Python functions in Uvicorn PID 1234
+py-spy top --pid 1234
+
+# 2. Record a 30-second SVG flame graph (safe in production, &lt;1% overhead)
+py-spy record -o profile.svg --pid 1234 --duration 30
+</code></pre>
+<p>For <strong>24/7 continuous profiling</strong>, run <strong>Grafana Pyroscope</strong> (<code>pyroscope-io</code> Python SDK) or <strong>Polar Signals</strong> (<strong>eBPF</strong>-based Parca agent — <em>extended Berkeley Packet Filter for safe, low-overhead kernel-level profiling</em>) so you can compare yesterday’s flame graph against today’s after a deploy.</p>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Checking Postgres/Redis inside <code>/healthz</code> (Liveness):</strong> If Postgres restarts for 10 seconds, Kubernetes fails <code>/healthz</code> on <em>every</em> FastAPI pod and restarts your whole fleet in a death spiral. Put dependency checks in <code>/readyz</code> only!</li>
+<li><strong>High-cardinality labels in Prometheus:</strong> Never put <code>user_id</code>, <code>order_id</code>, or <code>request_id</code> as a Prometheus metric label (<code>ORDERS.labels(user_id=...)</code>). Each unique value creates a new time series and will crash Prometheus with Out-Of-Memory. Put high-cardinality IDs in <strong>logs</strong> and <strong>traces</strong>, not metrics.</li>
+<li><strong>Logging with <code>print()</code> or multi-line strings:</strong> Multi-line tracebacks printed to stdout get split into separate broken lines by Docker/Kubernetes log drivers. Always use <code>structlog</code> JSON logging (<code>format_exc_info</code>).</li>
+<li><strong>Forgetting to reset <code>ContextVar</code>:</strong> Setting <code>request_id_ctx.set(...)</code> without a <code>try...finally: request_id_ctx.reset(token)</code> can leak a previous user’s <code>request_id</code> into background tasks or subsequent code.</li>
+<li><strong>100% trace sampling at high traffic:</strong> Tracing every single request at 5,000 RPS generates huge storage bills. Use head-based sampling (e.g., 5–10%) or tail-based sampling (keep 100% of errors and slow requests, 5% of fast <code>200 OK</code>s).</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<p>In a real production FastAPI deployment (Kubernetes + Grafana Stack or Datadog):</p>
+<ul>
+<li><strong>Startup:</strong> <code>sentry_sdk.init()</code> + <code>setup_opentelemetry(app)</code> + <code>Instrumentator().instrument(app).expose(app)</code> run before traffic arrives.</li>
+<li><strong>Traffic Routing:</strong> Kubernetes sends <code>/healthz</code> every 10s (restarts pod if it hangs) and <code>/readyz</code> every 5s (removes pod from Service LoadBalancer if Postgres/Redis drops).</li>
+<li><strong>Incident Response:</strong> Grafana fires a PagerDuty/Slack alert because <code>p95</code> latency crossed your <strong>SLO</strong> (<code>&gt; 300 ms</code>). You open Grafana Tempo, grab a slow <code>trace_id</code>, see <code>Span B (Postgres)</code> took 900 ms, and filter Loki logs by <code>trace_id</code> to see the exact query parameters.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Tool / Concept</th><th style="text-align: left">Role</th><th style="text-align: left">FastAPI Integration</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong><code>structlog</code></strong></td><td style="text-align: left">JSON structured logs</td><td style="text-align: left"><code>add_correlation_context</code> + <code>JSONRenderer()</code></td></tr>
+<tr><td style="text-align: left"><strong><code>ContextVar</code></strong></td><td style="text-align: left">Async-safe per-request state</td><td style="text-align: left">Store <code>X-Request-ID</code> in HTTP middleware</td></tr>
+<tr><td style="text-align: left"><strong><code>prometheus-fastapi-instrumentator</code></strong></td><td style="text-align: left">Auto HTTP metrics <code>/metrics</code></td><td style="text-align: left"><code>Instrumentator().instrument(app).expose(app)</code></td></tr>
+<tr><td style="text-align: left"><strong>Counter / Gauge / Histogram</strong></td><td style="text-align: left">Up-only / Snapshot / Buckets</td><td style="text-align: left"><code>prometheus_client</code> custom business metrics</td></tr>
+<tr><td style="text-align: left"><strong>OpenTelemetry (<code>OTel</code>)</strong></td><td style="text-align: left">Vendor-neutral tracing</td><td style="text-align: left"><code>FastAPIInstrumentor</code>, <code>HTTPXClientInstrumentor</code>, <code>SQLAlchemyInstrumentor</code>, <code>RedisInstrumentor</code></td></tr>
+<tr><td style="text-align: left"><strong>W3C <code>traceparent</code></strong></td><td style="text-align: left">Cross-service trace header</td><td style="text-align: left">Auto-injected by OTel <code>httpx</code> / Celery instrumentation</td></tr>
+<tr><td style="text-align: left"><strong><code>/healthz</code> vs <code>/readyz</code></strong></td><td style="text-align: left">Liveness vs Readiness</td><td style="text-align: left"><code>/healthz</code> returns 200; <code>/readyz</code> checks Postgres + Redis</td></tr>
+<tr><td style="text-align: left"><strong>Sentry</strong></td><td style="text-align: left">Unhandled exception grouping</td><td style="text-align: left"><code>sentry_sdk.init(integrations=[FastApiIntegration()])</code></td></tr>
+<tr><td style="text-align: left"><strong>SLI / SLO / Error Budget</strong></td><td style="text-align: left">Reliability targets</td><td style="text-align: left"><code>Error Budget = 100% - SLO</code></td></tr>
+<tr><td style="text-align: left"><strong><code>py-spy</code> / Pyroscope</strong></td><td style="text-align: left">Live &amp; continuous profiling</td><td style="text-align: left"><code>py-spy record -o profile.svg --pid &lt;PID&gt;</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Correlation ID Middleware:</strong> Add <code>correlation_id_middleware</code> to a FastAPI app with two endpoints, call <code>/orders/123</code> with <code>curl -H "X-Request-ID: demo-999"</code>, and verify both the JSON log line and the HTTP response header contain <code>demo-999</code>.</li>
+<li><strong>Custom Histogram + PromQL:</strong> Add a <code>Histogram</code> metric to a FastAPI route, hit it 20 times with varying <code>asyncio.sleep()</code> durations, scrape <code>/metrics</code> with <code>curl</code>, and locate the <code>_bucket{le=...}</code>, <code>_sum</code>, and <code>_count</code> lines.</li>
+<li><strong>Readiness Failure Simulation:</strong> Wire <code>/readyz</code> to a local Redis instance, stop Redis, and verify <code>/readyz</code> returns <code>503 Service Unavailable</code> while <code>/healthz</code> still returns <code>200 OK</code>.</li>
+<li><strong>Flame Graph Capture:</strong> Run a FastAPI endpoint that intentionally does a CPU-heavy loop (<code>sum(i*i for i in range(5_000_000))</code>), attach <code>py-spy record -o flame.svg --pid &lt;uvicorn_pid&gt; --duration 15</code> while curling it, and inspect the SVG in your browser.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on, make sure you can answer:</p>
+<ul>
+<li><input disabled="" type="checkbox"> What is the difference between a <strong>log</strong>, a <strong>metric</strong>, and a <strong>trace</strong>, and when do you reach for each during an outage?</li>
+<li><input disabled="" type="checkbox"> Why should you <strong>never</strong> put <code>user_id</code> as a label on a Prometheus <code>Counter</code>?</li>
+<li><input disabled="" type="checkbox"> How does the W3C <code>traceparent</code> header connect a FastAPI request to a downstream <code>httpx</code> call or Celery worker?</li>
+<li><input disabled="" type="checkbox"> Why must <code>/healthz</code> (liveness) <strong>not</strong> check Postgres or Redis, whereas <code>/readyz</code> (readiness) <strong>must</strong>?</li>
+<li><input disabled="" type="checkbox"> If your API has a <strong>99.9% availability SLO</strong>, what is your <strong>error budget</strong> and what should your team do when it hits zero?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch10-performance-and-scaling.html">Chapter 10: Performance and Scaling →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-11-advanced-backend-production/ch08-deployment-and-infrastructure.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-11-advanced-backend-production/ch10-performance-and-scaling.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-11-advanced-backend-production/ch08-deployment-and-infrastructure.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-11-advanced-backend-production/ch10-performance-and-scaling.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,936 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 10: Functions - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-10-functions"><a class="header" href="#chapter-10-functions">Chapter 10: Functions</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch09-dictionaries-and-sets.html">← Chapter 9: Dictionaries and Sets</a> | <a href="./README.html">Phase 1 Home</a> | <a href="./ch11-error-handling.html">Chapter 11: Error Handling →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Imagine you are baking cookies every weekend. You wouldn’t re-invent the steps from scratch every Saturday—you’d write the recipe down once on a card labeled <strong>“Bake Chocolate Chip Cookies”</strong>. Whenever you want cookies, you just follow that named recipe, maybe swapping in walnuts or extra chocolate chips as inputs.</p>
+<p>In programming, a <strong>function</strong> is a named, reusable recipe for a task. Instead of copying and pasting the same 15 lines of code in ten different places, you package them into a function once, give it a clear name, and call it whenever you need it.</p>
+<p>Functions are the fundamental building blocks of clean, modular Python programs—and in Python, functions are even more powerful than recipes: you can store them in variables, pass them to other functions, and build functions that create or wrap other functions!</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong>Variables, assignment, and mutability</strong> (<a href="./ch01-variables-names-and-assignment.html">Chapter 1</a>) — understanding how names reference objects and why mutating a list in place differs from reassigning a name.</li>
+<li><strong>Control flow and loops</strong> (<a href="./ch06-control-flow.html">Chapter 6</a> &amp; <a href="./ch07-loops-and-iteration.html">Chapter 7</a>) — <code>if</code>/<code>else</code>, <code>for</code> loops, and indentation blocks.</li>
+<li><strong>Tuples, lists, and dictionaries</strong> (<a href="./ch08-lists-and-tuples.html">Chapter 8</a> &amp; <a href="./ch09-dictionaries-and-sets.html">Chapter 9</a>) — tuple packing/unpacking and dictionary key-value pairs.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-why-functions-exist"><a class="header" href="#31-why-functions-exist">3.1 Why Functions Exist</a></h3>
+<p><strong>Everyday Analogy:</strong> Think of a microwave’s “Popcorn” button. You don’t manually set the power level, timer, and sensor every time—you press one button that encapsulates the whole procedure.</p>
+<p><strong>Technical Definition:</strong> Functions exist to provide:</p>
+<ol>
+<li><strong>Reusability (DRY — Don’t Repeat Yourself):</strong> Write logic once, call it many times. If a bug is found or a rule changes, you fix it in <em>one</em> place.</li>
+<li><strong>Abstraction:</strong> Callers only need to know <em>what</em> a function does and what inputs it expects—not <em>how</em> it works internally.</li>
+<li><strong>Decomposition:</strong> Breaking a huge, overwhelming problem into small, testable, easy-to-read pieces.</li>
+</ol>
+<hr>
+<h3 id="32-def-return-and-the-implicit-none"><a class="header" href="#32-def-return-and-the-implicit-none">3.2 <code>def</code>, <code>return</code>, and the Implicit <code>None</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Writing a recipe (<code>def</code>) doesn’t cook the meal—it just puts the recipe in your cookbook. To actually cook the meal, you have to <em>call</em> the function. And when a helper finishes a task, they can either hand you back a finished dish (<code>return dish</code>) or just finish silently and hand you nothing (<code>None</code>).</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><code>def</code> defines a function object and binds it to a name. The body is indented.</li>
+<li><code>return &lt;expression&gt;</code> exits the function immediately and sends the result back to the caller.</li>
+<li>If a function reaches the end without hitting a <code>return</code> statement (or has a bare <code>return</code> with no value), Python <strong>implicitly returns <code>None</code></strong>.</li>
+</ul>
+<pre><code class="language-python">def greet(name):
+    return f"Hello, {name}!"
+
+message = greet("Ada")   # Calls the function and captures the returned string
+print(message)           # Hello, Ada!
+
+def log_message(text):
+    print(f"[LOG] {text}")
+    # No return statement!
+
+result = log_message("Server started")
+print(result)            # None (implicit return!)
+</code></pre>
+<blockquote>
+<p><strong>Key Distinction:</strong> <code>print()</code> displays text on the screen for humans; <code>return</code> hands a value back to your Python code so it can be stored or used in calculations.</p>
+</blockquote>
+<hr>
+<h3 id="33-parameters-vs-arguments"><a class="header" href="#33-parameters-vs-arguments">3.3 Parameters vs. Arguments</a></h3>
+<p><strong>Everyday Analogy:</strong> On a blank tax form, the empty boxes labeled <strong>“First Name”</strong> and <strong>“Income”</strong> are <strong>parameters</strong>. The actual values you write into those boxes—<code>"Ada"</code> and <code>95000</code>—are <strong>arguments</strong>.</p>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong>Parameters</strong> are the variable names listed in the function’s <code>def</code> signature.</li>
+<li><strong>Arguments</strong> are the actual values passed into the function when you call it.</li>
+</ul>
+<pre><code class="language-python">def add(a, b):   # a and b are PARAMETERS
+    return a + b
+
+total = add(3, 5)  # 3 and 5 are ARGUMENTS
+</code></pre>
+<hr>
+<h3 id="34-positional-keyword-and-default-arguments"><a class="header" href="#34-positional-keyword-and-default-arguments">3.4 Positional, Keyword, and Default Arguments</a></h3>
+<p><strong>Everyday Analogy:</strong> Ordering coffee:</p>
+<ul>
+<li><strong>Positional:</strong> <em>“Small, oat milk, vanilla”</em> — the barista knows what each word means strictly by its <strong>order</strong>.</li>
+<li><strong>Keyword:</strong> <em>“milk=‘oat’, size=‘small’, flavor=‘vanilla’”</em> — you label each choice explicitly, so order doesn’t matter.</li>
+<li><strong>Default:</strong> If you don’t mention sugar, the barista assumes <em>“0 pumps”</em> by default.</li>
+</ul>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><strong>Positional arguments</strong> match parameters by left-to-right position.</li>
+<li><strong>Keyword arguments</strong> match parameters by <code>name=value</code> (must come <em>after</em> any positional arguments in a call).</li>
+<li><strong>Default parameter values</strong> (<code>param=default</code>) make an argument optional. In <code>def</code>, parameters with defaults must come <em>after</em> parameters without defaults.</li>
+</ul>
+<pre><code class="language-python">def create_profile(username, role="viewer", active=True):
+    return {"username": username, "role": role, "active": active}
+
+# Positional + defaults
+print(create_profile("ada"))                        # role='viewer', active=True
+
+# Positional
+print(create_profile("grace", "admin", False))
+
+# Keyword arguments (order can vary, must follow positional args)
+print(create_profile("linus", active=False, role="editor"))
+</code></pre>
+<hr>
+<h3 id="35-the-mutable-default-argument-trap"><a class="header" href="#35-the-mutable-default-argument-trap">3.5 The Mutable Default Argument Trap</a></h3>
+<p><strong>Everyday Analogy:</strong> Imagine a shared whiteboard on a kitchen wall labeled <em>“Shopping List = []”</em>. If a recipe says <em>“use the whiteboard if no notepad is provided”</em>, then every time someone cooks without a notepad, they write on the <strong>same</strong> whiteboard—so Tuesday’s shopping list still has Monday’s eggs on it!</p>
+<p><strong>Technical Definition:</strong> In Python, <strong>default parameter values are evaluated ONCE when <code>def</code> is executed</strong>, <em>not</em> each time the function is called. If the default value is a <strong>mutable</strong> object (like a <code>list</code> or <code>dict</code>), every call that relies on the default shares and mutates that <strong>exact same object</strong>!</p>
+<pre><code class="language-python"># BUGGY: Mutable default list!
+def add_item_buggy(item, cart=[]):
+    cart.append(item)
+    return cart
+
+print(add_item_buggy("apples"))   # ['apples']
+print(add_item_buggy("bananas"))  # ['apples', 'bananas']  &lt;-- SURPRISE! Expected ['bananas']!
+</code></pre>
+<p><strong>The Standard Fix:</strong> Always use <code>None</code> as the default, and create a fresh mutable object inside the function body:</p>
+<pre><code class="language-python"># CORRECT: Use None sentinel
+def add_item(item, cart=None):
+    if cart is None:
+        cart = []
+    cart.append(item)
+    return cart
+
+print(add_item("apples"))   # ['apples']
+print(add_item("bananas"))  # ['bananas']
+</code></pre>
+<hr>
+<h3 id="36-args-and-kwargs"><a class="header" href="#36-args-and-kwargs">3.6 <code>*args</code> and <code>**kwargs</code></a></h3>
+<p><strong>Everyday Analogy:</strong></p>
+<ul>
+<li><code>*args</code> is a <strong>catch-all basket</strong> for any extra unnamed items you toss in.</li>
+<li><code>**kwargs</code> is a <strong>catch-all folder</strong> for any extra labeled notes (<code>key=value</code>) you attach.</li>
+</ul>
+<p><strong>Technical Definition:</strong></p>
+<ul>
+<li><code>*args</code> collects any extra <strong>positional arguments</strong> into a <strong><code>tuple</code></strong>.</li>
+<li><code>**kwargs</code> collects any extra <strong>keyword arguments</strong> into a <strong><code>dict</code></strong>.
+<em>(The names <code>args</code> and <code>kwargs</code> are strong conventions—the <code>*</code> and <code>**</code> are what actually do the work.)</em></li>
+</ul>
+<pre><code class="language-python">def log_event(level, *args, **kwargs):
+    print(f"Level: {level}")
+    print("Extra positional (tuple):", args)
+    print("Extra keyword (dict):", kwargs)
+
+log_event("ERROR", "db_timeout", 504, user="ada", retry=True)
+# Level: ERROR
+# Extra positional (tuple): ('db_timeout', 504)
+# Extra keyword (dict): {'user': 'ada', 'retry': True}
+</code></pre>
+<hr>
+<h3 id="37-keyword-only--and-positional-only--parameters"><a class="header" href="#37-keyword-only--and-positional-only--parameters">3.7 Keyword-Only (<code>*</code>) and Positional-Only (<code>/</code>) Parameters</a></h3>
+<p><strong>Everyday Analogy:</strong> Some forms say <em>“First two fields must just be filled in order; the optional checkboxes at the bottom must be explicitly labeled so nobody checks the wrong box by accident.”</em></p>
+<p><strong>Technical Definition:</strong> Python’s <code>def</code> signature supports two special separator markers:</p>
+<ul>
+<li>Everything <strong>before <code>/</code></strong> is <strong>positional-only</strong> (cannot be passed by <code>name=value</code>).</li>
+<li>Everything <strong>after <code>*</code></strong> (or after <code>*args</code>) is <strong>keyword-only</strong> (must be passed as <code>name=value</code>).</li>
+<li>Parameters <strong>between <code>/</code> and <code>*</code></strong> can be passed either way.</li>
+</ul>
+<pre><code class="language-python">def send_email(recipient, /, subject, *, urgent=False):
+    print(f"To: {recipient} | Subject: {subject} | Urgent: {urgent}")
+
+# Valid:
+send_email("ada@example.com", "Hello", urgent=True)
+send_email("ada@example.com", subject="Hello")
+
+# Invalid:
+# send_email(recipient="ada@example.com", subject="Hello")  # TypeError: positional-only!
+# send_email("ada@example.com", "Hello", True)              # TypeError: keyword-only!
+</code></pre>
+<p>This keeps public APIs clean: callers can’t accidentally rely on internal parameter names before <code>/</code>, and boolean flags after <code>*</code> are self-documenting at call sites.</p>
+<blockquote>
+<p><strong>Beginner Note:</strong> Don’t worry about using <code>/</code> in your own functions right now—you mostly just need to <em>recognize</em> <code>/</code> when you see it in Python library documentation (it simply means “pass the earlier arguments without names”).</p>
+</blockquote>
+<hr>
+<h3 id="38-argument-unpacking-in-calls"><a class="header" href="#38-argument-unpacking-in-calls">3.8 Argument Unpacking in Calls</a></h3>
+<p><strong>Everyday Analogy:</strong> Instead of taking apples out of a bag one by one and handing them over, you pour the whole bag (<code>*list</code>) onto the counter, or pour a labeled box of settings (<code>**dict</code>) into the function call.</p>
+<p><strong>Technical Definition:</strong> When <strong>calling</strong> a function:</p>
+<ul>
+<li><code>*iterable</code> unpacks a list/tuple/set into separate <strong>positional</strong> arguments.</li>
+<li><code>**mapping</code> unpacks a dictionary into separate <strong>keyword</strong> arguments.</li>
+</ul>
+<pre><code class="language-python">def connect(host, port, use_tls=True):
+    print(f"Connecting to {host}:{port} (TLS={use_tls})")
+
+endpoint = ("api.example.com", 443)
+options = {"use_tls": False}
+
+connect(*endpoint, **options)
+# Same as: connect("api.example.com", 443, use_tls=False)
+</code></pre>
+<hr>
+<h3 id="39-returning-multiple-values-tuples"><a class="header" href="#39-returning-multiple-values-tuples">3.9 Returning Multiple Values (Tuples)</a></h3>
+<p><strong>Everyday Analogy:</strong> A deli counter hands you a single paper bag containing both your sandwich and your receipt. When you get back to your desk, you unpack the two items.</p>
+<p><strong>Technical Definition:</strong> A Python function always returns <strong>one</strong> object—but if you separate expressions with commas after <code>return</code>, Python packs them into a <strong>tuple</strong>, which the caller can unpack directly.</p>
+<pre><code class="language-python">def min_and_max(numbers):
+    return min(numbers), max(numbers)  # Returns a 2-tuple
+
+low, high = min_and_max([14, 3, 99, 27])  # Tuple unpacking
+print(f"Low: {low}, High: {high}")         # Low: 3, High: 99
+</code></pre>
+<hr>
+<h3 id="310-pure-functions-and-side-effects"><a class="header" href="#310-pure-functions-and-side-effects">3.10 Pure Functions and Side Effects</a></h3>
+<p><strong>Everyday Analogy:</strong></p>
+<ul>
+<li>A <strong>pure function</strong> is like a pocket calculator: typing <code>2 + 3</code> <em>always</em> gives <code>5</code>, and it never changes the weather outside or alters your bank balance.</li>
+<li>A <strong>side effect</strong> is anything a function does <em>besides</em> returning a value—like printing to the screen, writing to a file, making a network request, or mutating a list/dict passed into it.</li>
+</ul>
+<p><strong>Technical Definition:</strong> A <strong>pure function</strong>:</p>
+<ol>
+<li>Always produces the <strong>same output</strong> for the <strong>same inputs</strong> (deterministic).</li>
+<li>Has <strong>no observable side effects</strong> (doesn’t mutate external state, global variables, or arguments, and doesn’t perform I/O).</li>
+</ol>
+<pre><code class="language-python"># PURE function: predictable, easy to test, no mutations
+def calculate_tax(amount, rate=0.1):
+    return amount * rate
+
+# IMPURE function (side effect: mutates the caller's list AND prints)
+def append_and_log(items, new_item):
+    items.append(new_item)        # Side effect 1: mutates input list
+    print(f"Added {new_item}")    # Side effect 2: console I/O
+</code></pre>
+<p>Good Python design keeps core business logic in <strong>pure functions</strong> and pushes <strong>side effects</strong> (DB writes, HTTP calls, logging) to the outer edges of your program.</p>
+<hr>
+<h3 id="311-the-legb-scope-rule-global-and-nonlocal"><a class="header" href="#311-the-legb-scope-rule-global-and-nonlocal">3.11 The LEGB Scope Rule, <code>global</code>, and <code>nonlocal</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Imagine you need a pen. Where do you look?</p>
+<ol>
+<li><strong>L</strong>ocal: Your own pockets.</li>
+<li><strong>E</strong>nclosing: The desk you’re sitting at (if you’re inside an inner office).</li>
+<li><strong>G</strong>lobal: The office supply closet down the hall.</li>
+<li><strong>B</strong>uilt-in: The store across the street.</li>
+</ol>
+<p><strong>Technical Definition:</strong> Python resolves variable names using the <strong>LEGB</strong> rule, searching from innermost to outermost:</p>
+<ol>
+<li><strong>L — Local:</strong> Names assigned inside the current function (<code>def</code> or <code>lambda</code>).</li>
+<li><strong>E — Enclosing:</strong> Names in any enclosing outer functions (for nested functions).</li>
+<li><strong>G — Global:</strong> Names at the top level of the current module (file).</li>
+<li><strong>B — Built-in:</strong> Predefined Python names (<code>len</code>, <code>print</code>, <code>int</code>, <code>Exception</code>, etc.).</li>
+</ol>
+<pre><code class="language-python">x = "global"
+
+def outer():
+    x = "enclosing"
+
+    def inner():
+        x = "local"
+        print(x)  # Finds 'local' first -&gt; prints "local"
+
+    inner()
+    print(x)      # Prints "enclosing"
+
+outer()
+print(x)          # Prints "global"
+</code></pre>
+<p><strong>Rebinding outer variables with <code>global</code> and <code>nonlocal</code>:</strong>
+By default, assigning <code>x = ...</code> inside a function creates a <em>new local variable</em>.</p>
+<ul>
+<li>Use <code>global x</code> to rebind a <strong>module-level</strong> variable (generally discouraged—prefer returning values!).</li>
+<li>Use <code>nonlocal x</code> inside a nested function to rebind a variable in the <strong>enclosing</strong> function’s scope.</li>
+</ul>
+<pre><code class="language-python">def make_counter():
+    count = 0
+    def increment():
+        nonlocal count  # Refers to `count` in make_counter, not a new local!
+        count += 1
+        return count
+    return increment
+</code></pre>
+<blockquote>
+<p><strong>Trap:</strong> Never shadow built-ins like <code>list = [1, 2]</code> or <code>len = 5</code>—you’ll accidentally hide Python’s built-in <code>list()</code> or <code>len()</code> in that scope!</p>
+</blockquote>
+<hr>
+<h3 id="312-first-class-functions"><a class="header" href="#312-first-class-functions">3.12 First-Class Functions</a></h3>
+<p><strong>Everyday Analogy:</strong> In Python, functions aren’t second-class citizens locked inside <code>def</code> blocks—they are <strong>first-class objects</strong>, just like integers, strings, or lists. You can put a function in a variable, store it in a dictionary, pass it as an argument, or return it from another function.</p>
+<pre><code class="language-python">def shout(text):
+    return text.upper() + "!"
+
+def whisper(text):
+    return text.lower() + "..."
+
+# 1. Assign a function to another variable (no parentheses!)
+say = shout
+print(say("hello"))  # HELLO!
+
+# 2. Store functions in a dictionary (great for dispatch tables!)
+styles = {"loud": shout, "quiet": whisper}
+print(styles["quiet"]("HELLO"))  # hello...
+</code></pre>
+<hr>
+<h3 id="313-higher-order-functions-map-filter-sortedkey"><a class="header" href="#313-higher-order-functions-map-filter-sortedkey">3.13 Higher-Order Functions (<code>map</code>, <code>filter</code>, <code>sorted(key=...)</code>)</a></h3>
+<p><strong>Everyday Analogy:</strong> A <strong>higher-order function</strong> is like a manager: instead of doing the work itself, it accepts a <em>worker function</em> as an input (or returns one) and coordinates the job.</p>
+<p><strong>Technical Definition:</strong> A higher-order function either <strong>takes a function as an argument</strong> or <strong>returns a function</strong>.</p>
+<ol>
+<li><strong><code>sorted(iterable, key=func)</code>:</strong> Calls <code>func(item)</code> on each element to decide sort order without changing the elements themselves.
+<pre><code class="language-python">words = ["banana", "fig", "apple", "kiwi"]
+print(sorted(words, key=len))  # ['fig', 'kiwi', 'apple', 'banana'] (sorted by length!)
+</code></pre>
+</li>
+<li><strong><code>map(func, iterable)</code>:</strong> Lazily applies <code>func</code> to every item. <em>(Here <code>lambda n: ...</code> is a quick inline one-line function—explained in detail in Section 3.14 below.)</em>
+<pre><code class="language-python">nums = [1, 2, 3, 4]
+doubled = list(map(lambda n: n * 2, nums))  # [2, 4, 6, 8]
+</code></pre>
+</li>
+<li><strong><code>filter(func, iterable)</code>:</strong> Lazily keeps items where <code>func(item)</code> is truthy.
+<pre><code class="language-python">evens = list(filter(lambda n: n % 2 == 0, nums))  # [2, 4]
+</code></pre>
+</li>
+</ol>
+<blockquote>
+<p><strong>Pythonic Tip:</strong> For <code>map</code> and <code>filter</code>, list comprehensions like <code>[n * 2 for n in nums if n % 2 == 0]</code> are usually easier to read in Python, while <code>sorted(..., key=...)</code> is used constantly!</p>
+</blockquote>
+<hr>
+<h3 id="314-lambda-expressions-and-their-limits"><a class="header" href="#314-lambda-expressions-and-their-limits">3.14 Lambda Expressions and Their Limits</a></h3>
+<p><strong>Everyday Analogy:</strong> A sticky note with a quick one-line formula—great when you need a tiny throwaway function for 5 seconds (like inside <code>sorted()</code>), rather than writing a full formal <code>def</code>.</p>
+<p><strong>Technical Definition:</strong> <code>lambda params: expression</code> creates an <strong>anonymous (unnamed) single-expression function</strong> and returns the result of <code>expression</code> automatically.</p>
+<p><strong>Limits of <code>lambda</code>:</strong></p>
+<ul>
+<li><strong>Single expression only:</strong> No multiple lines, no <code>if</code>/<code>for</code> statements (though conditional expressions <code>a if cond else b</code> work), no <code>return</code> keyword, and no assignments (<code>x = 1</code>).</li>
+<li><strong>Don’t assign lambdas to variables</strong> (e.g., <code>f = lambda x: x + 1</code> violates PEP 8—use <code>def f(x): return x + 1</code> so tracebacks show a real function name!).</li>
+</ul>
+<pre><code class="language-python">users = [
+    {"name": "Ada", "age": 36},
+    {"name": "Grace", "age": 85},
+    {"name": "Linus", "age": 54},
+]
+
+# Perfect use of lambda: short inline key function
+by_age = sorted(users, key=lambda u: u["age"])
+print([u["name"] for u in by_age])  # ['Ada', 'Linus', 'Grace']
+</code></pre>
+<hr>
+<h3 id="315-docstrings-pep-257-and-help"><a class="header" href="#315-docstrings-pep-257-and-help">3.15 Docstrings (PEP 257) and <code>help()</code></a></h3>
+<p><strong>Everyday Analogy:</strong> The instruction label printed on the side of an appliance so anyone can read how to use it without taking it apart.</p>
+<p><strong>Technical Definition:</strong> Per <strong>PEP 257</strong>, a <strong>docstring</strong> is a string literal (<code>"""..."""</code>) placed as the <strong>first statement</strong> inside a function (or module/class). Python stores it in <code>func.__doc__</code>, and <code>help(func)</code> displays it neatly.</p>
+<pre><code class="language-python">def celsius_to_fahrenheit(celsius: float) -&gt; float:
+    """Convert a temperature from Celsius to Fahrenheit.
+
+    Args:
+        celsius: Temperature in degrees Celsius.
+
+    Returns:
+        Equivalent temperature in degrees Fahrenheit.
+    """
+    return (celsius * 9 / 5) + 32
+
+print(celsius_to_fahrenheit.__doc__)
+# help(celsius_to_fahrenheit)  # Displays signature + docstring in interactive help
+</code></pre>
+<hr>
+<h3 id="316-function-annotations-introduction"><a class="header" href="#316-function-annotations-introduction">3.16 Function Annotations Introduction</a></h3>
+<p><strong>Everyday Analogy:</strong> Sticky labels on the ingredient bowls of a recipe—<code>"flour (grams: int)"</code> and <code>"produces -&gt; Cake"</code>—telling humans and code-checking tools what types are expected.</p>
+<p><strong>Technical Definition:</strong> <strong>Function annotations</strong> (type hints, PEP 3107 / PEP 484) attach metadata to parameters (<code>param: Type</code>) and return values (<code>-&gt; ReturnType</code>).</p>
+<blockquote>
+<p><strong>Crucial Rule:</strong> Python stores annotations in <code>func.__annotations__</code>, but <strong>does NOT enforce them at runtime</strong>! Calling <code>add("a", "b")</code> on <code>def add(a: int, b: int) -&gt; int:</code> will still run unless a static type checker (like <code>mypy</code> or <code>pyright</code>) flags it beforehand.</p>
+</blockquote>
+<pre><code class="language-python">def repeat_text(text: str, times: int = 2) -&gt; str:
+    return text * times
+
+print(repeat_text.__annotations__)
+# {'text': &lt;class 'str'&gt;, 'times': &lt;class 'int'&gt;, 'return': &lt;class 'str'&gt;}
+</code></pre>
+<hr>
+<h3 id="317-nested-functions"><a class="header" href="#317-nested-functions">3.17 Nested Functions</a></h3>
+<p><strong>Everyday Analogy:</strong> Keeping a small prep bowl <em>inside</em> your kitchen station rather than putting it out in the dining room—it’s a helper only meant for that one recipe.</p>
+<p><strong>Technical Definition:</strong> You can define a <code>def</code> inside another <code>def</code>. The inner function is local to the outer function: it cannot be called directly from outside, and it can read variables from the outer function’s scope (the <strong>E</strong> in LEGB).</p>
+<pre><code class="language-python">def format_report(title, lines):
+    def clean_line(text):
+        return f"  - {text.strip().capitalize()}"
+
+    body = "\n".join(clean_line(line) for line in lines)
+    return f"=== {title} ===\n{body}"
+
+print(format_report("Tasks", [" buy milk ", "write code"]))
+</code></pre>
+<hr>
+<h3 id="318-closures-introduction"><a class="header" href="#318-closures-introduction">3.18 Closures Introduction</a></h3>
+<blockquote>
+<p><strong>Deep Dive / Phase 2 Preview (Skim if this feels brain-bending!):</strong> Closures and decorators are covered in depth in Phase 2. Read these two sections for a first look, and don’t worry if they take a couple of passes to click.</p>
+</blockquote>
+<p><strong>Everyday Analogy:</strong> Imagine a factory that builds custom stampers. You hand the factory the word <code>"PAID"</code>, and it hands you back a stamper. Even after you leave the factory, that stamper <em>remembers</em> the word <code>"PAID"</code> inside its ink pad!</p>
+<p><strong>Technical Definition:</strong> A <strong>closure</strong> occurs when a <strong>nested function</strong> references a variable from its enclosing function’s scope, and the outer function <strong>returns that nested function</strong>. The returned function “closes over” (remembers) the enclosing variable even after the outer function has finished running.</p>
+<pre><code class="language-python">def make_multiplier(factor):
+    def multiply(number):
+        return number * factor  # `factor` is captured from the enclosing scope!
+    return multiply
+
+double = make_multiplier(2)
+triple = make_multiplier(3)
+
+print(double(10))  # 20
+print(triple(10))  # 30
+</code></pre>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph Stack["Call Stack"]
+        Outer["make_multiplier(2) frame (POPPED on return)"]
+        Global["double (in caller scope)"]
+    end
+
+    subgraph Heap["Private Heap"]
+        Cell["cell object (factor = 2)"]
+        Fn["multiply function object (__closure__ -&gt; cell)"]
+    end
+
+    Outer -. "promoted factor to heap before pop" .-&gt; Cell
+    Global --&gt; Fn
+    Fn --&gt; Cell
+</code></pre>
+<hr>
+<h3 id="319-decorators-introduction"><a class="header" href="#319-decorators-introduction">3.19 Decorators Introduction</a></h3>
+<blockquote>
+<p><strong>Deep Dive / Phase 2 Preview (Skim if this feels brain-bending!):</strong> You’ll see <code>@decorator</code> syntax in frameworks like FastAPI and <code>pytest</code>. For now, just recognize that <code>@decorator</code> wraps a function with extra behavior.</p>
+</blockquote>
+<p><strong>Everyday Analogy:</strong> Gift-wrapping a box. The gift inside (your original function) stays the same, but wrapping it adds something extra around it (like a bow, a timer, or a permission check) before and/or after opening it.</p>
+<p><strong>Technical Definition:</strong> A <strong>decorator</strong> is a function that takes another function, wraps it in a nested function to add behavior, and returns the wrapper. The <code>@decorator</code> syntax is simply syntactic sugar for <code>func = decorator(func)</code>.</p>
+<pre><code class="language-python">import time
+
+def timer(func):
+    def wrapper(*args, **kwargs):
+        start = time.perf_counter()
+        result = func(*args, **kwargs)  # Call the original function
+        elapsed = time.perf_counter() - start
+        print(f"{func.__name__} took {elapsed:.4f}s")
+        return result
+    return wrapper
+
+@timer
+def slow_sum(n):
+    return sum(range(n))
+
+# Calling slow_sum(1_000_000) actually calls wrapper(1_000_000)!
+print(slow_sum(1_000_000))
+</code></pre>
+<p><em>(You’ll explore decorators deeply—including <code>functools.wraps</code>—in Phase 2!)</em></p>
+<hr>
+<h3 id="320-recursion-the-recursion-limit-and-syssetrecursionlimit"><a class="header" href="#320-recursion-the-recursion-limit-and-syssetrecursionlimit">3.20 Recursion, the Recursion Limit, and <code>sys.setrecursionlimit</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Opening a set of Russian nesting dolls: to find the tiniest doll inside, you open the current doll; if there’s another doll inside, you repeat the exact same action until you hit the smallest solid doll (the <strong>base case</strong>).</p>
+<p><strong>Technical Definition:</strong> <strong>Recursion</strong> is when a function calls <strong>itself</strong> on a smaller sub-problem until it reaches a <strong>base case</strong> that stops the chain.</p>
+<p>Every recursive function MUST have:</p>
+<ol>
+<li>A <strong>base case</strong> (stops recursion).</li>
+<li>A <strong>recursive case</strong> (moves closer to the base case).</li>
+</ol>
+<pre><code class="language-python">def factorial(n):
+    if n &lt;= 1:          # Base case
+        return 1
+    return n * factorial(n - 1)  # Recursive case
+
+print(factorial(5))  # 120 (5 * 4 * 3 * 2 * 1)
+</code></pre>
+<p><strong>The Recursion Limit &amp; <code>sys.setrecursionlimit</code>:</strong>
+Each recursive call adds a <strong>stack frame</strong> to Python’s call stack in memory. To prevent an infinite recursion bug from crashing the entire Python interpreter with a C stack overflow, Python enforces a safety cap (default <strong>1000</strong> frames). Exceeding it raises <code>RecursionError</code>.</p>
+<pre><code class="language-python">import sys
+
+print("Default limit:", sys.getrecursionlimit())  # Typically 1000
+# sys.setrecursionlimit(2000)  # Raises the cap (use with caution—too high can crash Python!)
+</code></pre>
+<blockquote>
+<p><strong>Best Practice:</strong> In Python, if a problem can be solved cleanly with a <code>for</code>/<code>while</code> loop (iteration), prefer the loop—Python does not optimize tail recursion, so loops are faster and use $O(1)$ stack space. Save recursion for naturally tree-like data (nested folders, JSON trees, ASTs).</p>
+</blockquote>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<blockquote>
+<p><strong>Deep Dive / Phase 2 Preview (Skim if this feels brain-bending!):</strong> Stack frames, bytecode, and cell objects explain <em>how</em> Python runs functions under the hood—optional reading for now!</p>
+</blockquote>
+<p>What actually happens in memory when Python defines and calls a function?</p>
+<ol>
+<li><strong>Function Creation (<code>def</code>):</strong>
+<code>def</code> is an <em>executable statement</em>, not just a compiler hint. When Python runs <code>def foo(a, b=10):</code>, it creates a <code>function</code> object on the heap, compiles its body into <strong>bytecode</strong>, evaluates any default argument expressions <strong>right then</strong> (storing them in <code>foo.__defaults__</code>), and binds the name <code>foo</code> to that object.</li>
+<li><strong>Function Call &amp; The Call Stack:</strong>
+When you call <code>foo(5)</code>, Python allocates a <strong>stack frame</strong> (a private workspace containing local variables, parameter bindings, and where to return to) and pushes it onto the <strong>call stack</strong>.</li>
+<li><strong>Why Local Variables Disappear:</strong>
+When <code>foo</code> hits <code>return</code>, its stack frame is <strong>popped</strong> off the call stack and its local variables are discarded (unless a closure captured a reference to them in a <strong>cell object</strong>!).</li>
+<li><strong>Why <code>RecursionError</code> Happens:</strong>
+Each nested call pushes another frame onto the call stack. Once the stack depth hits <code>sys.getrecursionlimit()</code>, Python stops and raises <code>RecursionError</code> before the OS stack runs out of memory.</li>
+</ol>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph Step1["1. Call foo(5) -&gt; Push Frame"]
+        F1["Top: foo frame (a = 5, locals)"]
+        F2["Bottom: main frame"]
+        F1 --&gt; F2
+    end
+
+    subgraph Step2["2. Hit return -&gt; Pop Frame"]
+        F3["Top: main frame (gets result)"]
+        F4["foo frame popped &amp; locals freed"]
+        F3 -. "returns to" .- F4
+    end
+
+    Step1 --&gt; Step2
+</code></pre>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-flexible-discount-calculator-parameters-defaults-args-kwargs-docstring-type-hints"><a class="header" href="#example-1-flexible-discount-calculator-parameters-defaults-args-kwargs-docstring-type-hints">Example 1: Flexible Discount Calculator (Parameters, Defaults, <code>*args</code>, <code>**kwargs</code>, Docstring, Type Hints)</a></h3>
+<pre><code class="language-python">def calculate_order_total(
+    *prices: float,
+    discount_rate: float = 0.0,
+    tax_rate: float = 0.08,
+    **metadata: str,
+) -&gt; tuple[float, dict[str, str]]:
+    """Calculate the final order total after discount and tax.
+
+    Args:
+        *prices: Individual item prices.
+        discount_rate: Fractional discount (e.g., 0.10 for 10% off).
+        tax_rate: Fractional sales tax applied after discount.
+        **metadata: Optional order notes (e.g., coupon="SAVE10").
+
+    Returns:
+        A tuple of (final_total, metadata_dict).
+    """
+    subtotal = sum(prices)
+    after_discount = subtotal * (1 - discount_rate)
+    final_total = round(after_discount * (1 + tax_rate), 2)
+    return final_total, metadata
+
+# Calling with positional prices, keyword-only rates, and extra metadata
+total, info = calculate_order_total(19.99, 5.00, 12.50, discount_rate=0.10, coupon="WELCOME10")
+print(f"Total: ${total:.2f}, Info: {info}")
+# Total: $36.44, Info: {'coupon': 'WELCOME10'}
+</code></pre>
+<h3 id="example-2-closure-based-rate-limiter--call-counter"><a class="header" href="#example-2-closure-based-rate-limiter--call-counter">Example 2: Closure-Based Rate Limiter / Call Counter</a></h3>
+<pre><code class="language-python">def make_greeter(greeting: str):
+    calls = 0
+
+    def greet(name: str) -&gt; str:
+        nonlocal calls
+        calls += 1
+        return f"{greeting}, {name}! (call #{calls})"
+
+    return greet
+
+hello = make_greeter("Hello")
+hola = make_greeter("Hola")
+
+print(hello("Ada"))    # Hello, Ada! (call #1)
+print(hello("Grace"))  # Hello, Grace! (call #2)
+print(hola("Ada"))     # Hola, Ada! (call #1) -- separate closure state!
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li>
+<p><strong>Forgetting <code>return</code> (or confusing <code>print</code> with <code>return</code>):</strong></p>
+<ul>
+<li><em>Mistake:</em> Writing <code>print(a + b)</code> inside <code>add(a, b)</code> instead of <code>return a + b</code>, then wondering why <code>x = add(2, 3)</code> sets <code>x</code> to <code>None</code>.</li>
+<li><em>Fix:</em> Use <code>return</code> whenever the caller needs the computed result.</li>
+</ul>
+</li>
+<li>
+<p><strong>Using a mutable default argument (<code>def f(items=[]):</code>):</strong></p>
+<ul>
+<li><em>Mistake:</em> Expecting a fresh empty list on every call, only to see items accumulate across calls.</li>
+<li><em>Fix:</em> Use <code>items=None</code> and <code>if items is None: items = []</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Calling a function when you meant to pass it as an object:</strong></p>
+<ul>
+<li><em>Mistake:</em> <code>sorted(words, key=len())</code> → <code>TypeError: len() takes exactly one argument (0 given)</code>.</li>
+<li><em>Fix:</em> Pass the function object <strong>without parentheses</strong>: <code>sorted(words, key=len)</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Trying to modify a global/enclosing variable without <code>global</code>/<code>nonlocal</code>:</strong></p>
+<ul>
+<li><em>Mistake:</em>
+<pre><code class="language-python">count = 0
+def inc():
+    count += 1  # UnboundLocalError: cannot access local variable 'count'
+</code></pre>
+</li>
+<li><em>Fix:</em> Pass <code>count</code> as an argument and <code>return count + 1</code> (best!), or use <code>nonlocal</code>/<code>global</code> where appropriate.</li>
+</ul>
+</li>
+<li>
+<p><strong>Missing base case in recursion:</strong></p>
+<ul>
+<li><em>Mistake:</em> Forgetting <code>if n &lt;= 0: return ...</code>, causing <code>RecursionError: maximum recursion depth exceeded</code>.</li>
+<li><em>Fix:</em> Always write and test the base case first.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>Web Frameworks (FastAPI, Flask, Django):</strong> Route handlers are Python functions decorated with <code>@app.get("/users")</code>, using type annotations for automatic request validation and docstrings for OpenAPI docs!</li>
+<li><strong>Data Pipelines &amp; Sorting:</strong> <code>sorted(records, key=lambda r: (r["priority"], r["created_at"]))</code> sorts database rows or API results cleanly.</li>
+<li><strong>Middleware &amp; Cross-Cutting Concerns:</strong> Decorators wrap endpoint functions to enforce authentication (<code>@login_required</code>), measure latency (<code>@timer</code>), or cache results (<code>@functools.lru_cache</code>).</li>
+<li><strong>Tree &amp; JSON Traversal:</strong> Recursive functions walk nested directory trees (<code>os.walk</code>-style) or deeply nested JSON documents of unknown depth.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept</th><th style="text-align: left">Syntax / Example</th><th style="text-align: left">Key Rule</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Define &amp; return</td><td style="text-align: left"><code>def f(x): return x * 2</code></td><td style="text-align: left">No <code>return</code> → returns <code>None</code></td></tr>
+<tr><td style="text-align: left">Default parameter</td><td style="text-align: left"><code>def f(x, y=10):</code></td><td style="text-align: left">Never use mutable defaults (<code>[]</code>, <code>{}</code>)</td></tr>
+<tr><td style="text-align: left">Catch-all args</td><td style="text-align: left"><code>def f(*args, **kwargs):</code></td><td style="text-align: left"><code>args</code> is a <code>tuple</code>; <code>kwargs</code> is a <code>dict</code></td></tr>
+<tr><td style="text-align: left">Pos-only / Kw-only</td><td style="text-align: left"><code>def f(a, /, b, *, c):</code></td><td style="text-align: left"><code>a</code> positional-only; <code>c</code> keyword-only</td></tr>
+<tr><td style="text-align: left">Call unpacking</td><td style="text-align: left"><code>f(*my_list, **my_dict)</code></td><td style="text-align: left">Unpacks sequences &amp; dicts into arguments</td></tr>
+<tr><td style="text-align: left">Multiple returns</td><td style="text-align: left"><code>return a, b</code></td><td style="text-align: left">Returns a tuple <code>(a, b)</code></td></tr>
+<tr><td style="text-align: left">Scope lookup</td><td style="text-align: left"><strong>L → E → G → B</strong></td><td style="text-align: left">Local, Enclosing, Global, Built-in</td></tr>
+<tr><td style="text-align: left">Lambda</td><td style="text-align: left"><code>lambda x: x["score"]</code></td><td style="text-align: left">Single expression only; no statements</td></tr>
+<tr><td style="text-align: left">Docstring</td><td style="text-align: left"><code>"""Summary."""</code></td><td style="text-align: left">First statement in <code>def</code>; read by <code>help()</code></td></tr>
+<tr><td style="text-align: left">Type hints</td><td style="text-align: left"><code>def f(x: int) -&gt; str:</code></td><td style="text-align: left">Metadata only; not enforced at runtime</td></tr>
+<tr><td style="text-align: left">Closure</td><td style="text-align: left">Inner <code>def</code> returned by outer <code>def</code></td><td style="text-align: left">Remembers enclosing variables</td></tr>
+<tr><td style="text-align: left">Decorator</td><td style="text-align: left"><code>@wrapper</code> above <code>def</code></td><td style="text-align: left">Syntactic sugar for <code>f = wrapper(f)</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li>
+<p><strong>Safe Tag Adder (Mutable Default Fix):</strong>
+Write a function <code>add_tag(tag, tags=None)</code> that adds <code>tag</code> to <code>tags</code> (creating a new list if <code>tags</code> is <code>None</code>) and returns the list. Verify that calling <code>add_tag("python")</code> and <code>add_tag("backend")</code> separately returns <code>["python"]</code> and <code>["backend"]</code>.</p>
+</li>
+<li>
+<p><strong>Flexible Greeter (<code>*args</code>, <code>**kwargs</code>, Keyword-Only):</strong>
+Write <code>greet_all(*names, greeting="Hello", punctuation="!")</code> that prints a greeting for every name passed in <code>names</code>. Example: <code>greet_all("Ada", "Grace", greeting="Hi")</code> prints <code>Hi, Ada!</code> and <code>Hi, Grace!</code>.</p>
+</li>
+<li>
+<p><strong>Custom Sorting with <code>lambda</code>:</strong>
+Given <code>products = [("Laptop", 1200), ("Mouse", 25), ("Monitor", 350)]</code>, use <code>sorted()</code> with a <code>lambda</code> key to sort products from <strong>highest price to lowest price</strong>.</p>
+</li>
+<li>
+<p><strong>Closure Password Checker (Challenge):</strong>
+Write <code>make_min_length_validator(min_len: int)</code> that returns a function <code>validate(password: str) -&gt; bool</code> returning <code>True</code> if <code>len(password) &gt;= min_len</code>. Test it with <code>is_valid_8 = make_min_length_validator(8)</code>.</p>
+</li>
+<li>
+<p><strong>Recursive Sum of Nested Lists (Challenge):</strong>
+Write a recursive function <code>deep_sum(items)</code> that sums all integers in arbitrarily nested lists, e.g., <code>deep_sum([1, [2, [3, 4]], 5])</code> → <code>15</code>. <em>(Hint: check <code>isinstance(item, list)</code>.)</em></p>
+</li>
+</ol>
+<details>
+<summary><strong>Click to reveal sample solutions</strong></summary>
+<pre><code class="language-python"># 1. Safe Tag Adder
+def add_tag(tag: str, tags: list[str] | None = None) -&gt; list[str]:
+    if tags is None:
+        tags = []
+    tags.append(tag)
+    return tags
+
+assert add_tag("python") == ["python"]
+assert add_tag("backend") == ["backend"]
+
+# 2. Flexible Greeter
+def greet_all(*names: str, greeting: str = "Hello", punctuation: str = "!") -&gt; None:
+    for name in names:
+        print(f"{greeting}, {name}{punctuation}")
+
+# 3. Custom Sorting with lambda
+products = [("Laptop", 1200), ("Mouse", 25), ("Monitor", 350)]
+by_price_desc = sorted(products, key=lambda p: p[1], reverse=True)
+print(by_price_desc)
+
+# 4. Closure Password Checker
+def make_min_length_validator(min_len: int):
+    def validate(password: str) -&gt; bool:
+        return len(password) &gt;= min_len
+    return validate
+
+is_valid_8 = make_min_length_validator(8)
+print(is_valid_8("secret"), is_valid_8("supersecret"))  # False True
+
+# 5. Recursive Sum of Nested Lists
+def deep_sum(items: list) -&gt; int:
+    total = 0
+    for item in items:
+        if isinstance(item, list):
+            total += deep_sum(item)
+        else:
+            total += item
+    return total
+
+assert deep_sum([1, [2, [3, 4]], 5]) == 15
+</code></pre>
+</details>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 11, verify you can answer “Yes” to every question below:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I explain the difference between <strong>parameters</strong> and <strong>arguments</strong>, and why a function without <code>return</code> returns <code>None</code>?</li>
+<li><input disabled="" type="checkbox"> Do I know why <code>def f(x=[]):</code> is a bug and how to fix it with <code>None</code>?</li>
+<li><input disabled="" type="checkbox"> Can I use positional, keyword, default, <code>*args</code>, <code>**kwargs</code>, positional-only (<code>/</code>), and keyword-only (<code>*</code>) parameters?</li>
+<li><input disabled="" type="checkbox"> Can I unpack lists/dicts into a function call using <code>*</code> and <code>**</code>?</li>
+<li><input disabled="" type="checkbox"> Can I explain <strong>pure functions vs. side effects</strong> and trace variable lookup using the <strong>LEGB</strong> rule (<code>global</code>, <code>nonlocal</code>)?</li>
+<li><input disabled="" type="checkbox"> Can I pass functions as arguments to <code>sorted(key=...)</code>, <code>map</code>, and <code>filter</code>, and write concise <code>lambda</code> expressions while knowing their limits?</li>
+<li><input disabled="" type="checkbox"> Can I write PEP 257 docstrings, add basic type annotations, and explain how <strong>closures</strong>, <strong>decorators</strong>, and <strong>recursion</strong> (including <code>sys.getrecursionlimit</code>) work?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch11-error-handling.html">Chapter 11: Error Handling →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-01-programming-fundamentals/ch09-dictionaries-and-sets.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-01-programming-fundamentals/ch11-error-handling.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-01-programming-fundamentals/ch09-dictionaries-and-sets.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-01-programming-fundamentals/ch11-error-handling.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

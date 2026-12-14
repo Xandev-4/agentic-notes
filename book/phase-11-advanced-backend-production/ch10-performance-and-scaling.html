@@ -1,0 +1,685 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 10: Performance and Scaling - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-10-performance-and-scaling"><a class="header" href="#chapter-10-performance-and-scaling">Chapter 10: Performance and Scaling</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch09-observability-and-reliability.html">← Chapter 9: Observability and Reliability</a> | <a href="./README.html">Phase 11 Home</a> | <a href="./capstone-project.html">Capstone Project →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Your FastAPI app works great for 5 users on your laptop. Then you launch on Hacker News or run a flash sale, and suddenly:</p>
+<ul>
+<li>Response times jump from <code>25 ms</code> to <code>8,000 ms</code>.</li>
+<li>Postgres throws <code>QueuePool limit of size 5 overflow 10 reached</code>.</li>
+<li>One accidentally synchronous <code>time.sleep()</code> or <code>requests.get()</code> freezes <em>every</em> user on the entire Uvicorn worker!</li>
+</ul>
+<p>Scaling is not about guessing <em>“maybe we should buy a bigger server?”</em> It is a scientific loop: <strong>measure</strong> with load tests, <strong>profile</strong> to find the exact bottleneck (CPU, DB, external API, or blocked event loop), <strong>fix</strong> the root cause, and <strong>protect</strong> your service with connection pools, concurrency limits, and backpressure.</p>
+<p>In this chapter, you’ll learn how to make <strong>FastAPI</strong> fast and resilient under heavy load:</p>
+<ul>
+<li><strong>Latency (<code>p50</code>/<code>p95</code>/<code>p99</code>)</strong> vs <strong>Throughput (RPS)</strong> and <strong>Event Loop Lag</strong> (<code>asyncio</code> drift).</li>
+<li><strong>Profiling</strong> (<code>py-spy</code>, <code>pyinstrument</code>, <code>cProfile</code>) and <strong>Load Testing</strong> (<strong>Locust</strong> in Python, <strong>k6</strong> in JS).</li>
+<li><strong>Sync (<code>def</code>) vs Async (<code>async def</code>)</strong> throughput trade-offs in FastAPI and <strong><code>anyio</code> threadpool (40 tokens)</strong>.</li>
+<li><strong>Concurrency Limits</strong> (<code>uvicorn --limit-concurrency</code>, DB pool size) and <strong>Connection Pooling</strong> (<code>AsyncEngine</code> <code>pool_size</code> + <code>max_overflow</code> + <strong>PgBouncer</strong>).</li>
+<li><strong>Bottleneck Identification</strong> (CPU vs DB vs External API vs Event Loop blocking) and <strong>Database Optimization</strong> (<code>EXPLAIN (ANALYZE, BUFFERS)</code>, N+1 fixes, read replicas).</li>
+<li><strong>Scaling &amp; Load Balancing</strong>: Vertical vs Horizontal scaling, Round Robin vs Least Connections + Health Checks, and <strong>Worker Counts vs the GIL</strong> (<code>uvicorn --workers N</code>).</li>
+<li><strong>Backpressure</strong>: bounded queues and <code>429</code> / <code>503</code> load shedding.</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before diving in, make sure you are comfortable with:</p>
+<ul>
+<li><strong>FastAPI <code>async def</code> vs <code>def</code> endpoints and <code>asyncio</code> event loop</strong> (<a href="../phase-04-concurrency-parallelism-asyncio/README.html">Phase 4</a>).</li>
+<li><strong>SQLAlchemy <code>AsyncEngine</code> &amp; <code>AsyncSession</code></strong> (<a href="../phase-10-backend-frameworks/ch09-fastapi-database-integration.html">Phase 10, Chapter 9</a>).</li>
+<li><strong>Prometheus metrics &amp; <code>py-spy</code> basics</strong> (<a href="./ch09-observability-and-reliability.html">Chapter 9: Observability and Reliability</a>).</li>
+</ul>
+<p>Install the profiling and Python load-testing tools with <code>uv</code>:</p>
+<pre><code class="language-bash">uv add fastapi "uvicorn[standard]" sqlalchemy[asyncio] asyncpg pyinstrument
+uv add --dev locust py-spy
+</code></pre>
+<p><em>(For <strong>k6</strong>, install the standalone binary from <code>grafana/k6</code> via <code>brew install k6</code> or <code>apt install k6</code>.)</em></p>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-latency-mean-vs-tail-p95p99--throughput-rps"><a class="header" href="#31-latency-mean-vs-tail-p95p99--throughput-rps">3.1 Latency (Mean vs Tail <code>p95</code>/<code>p99</code>) &amp; Throughput (RPS)</a></h3>
+<ul>
+<li><strong>Analogy:</strong> Imagine a <strong>highway toll plaza</strong>:
+<ul>
+<li><strong>Latency</strong> is how long <em>one</em> car takes to pay and pass through the booth.</li>
+<li><strong>Mean (average) latency</strong> lies! If 99 cars take <code>10 ms</code> and 1 VIP truck gets stuck for <code>10,000 ms</code>, the average is <code>~110 ms</code>, hiding the disaster.</li>
+<li><strong>Tail latency (<code>p95</code>, <code>p99</code>)</strong> tells the truth: <strong><code>p95 = 120 ms</code></strong> means 95% of requests finished in <code>120 ms</code> or less, while the slowest 5% took longer. <strong><code>p99</code></strong> is the slowest 1%—usually your most active users making complex requests!</li>
+<li><strong>Throughput (RPS = Requests Per Second)</strong> is how many total cars cross the toll plaza every second.</li>
+</ul>
+</li>
+<li><strong>Exact Definition:</strong> <strong>Latency</strong> is the elapsed time for a single request (<code>p50</code> = median, <code>p95</code> = 95th percentile, <code>p99</code> = 99th percentile). <strong>Throughput</strong> is the rate of completed requests per unit time (RPS).</li>
+</ul>
+<h3 id="32-event-loop-lag-in-fastapi-asyncio"><a class="header" href="#32-event-loop-lag-in-fastapi-asyncio">3.2 Event Loop Lag in FastAPI (<code>asyncio</code>)</a></h3>
+<ul>
+<li><strong>Analogy:</strong> The <code>asyncio</code> event loop is a <strong>single waiter</strong> serving 100 tables by moving rapidly between them whenever someone raises a hand. If Table 4 asks the waiter to chop onions for 500 ms (a blocking CPU loop or <code>time.sleep(0.5)</code>), <strong>every other table waits 500 ms</strong> before the waiter even notices their raised hands.</li>
+<li><strong>Exact Definition:</strong> <strong>Event loop lag (drift)</strong> is the delay between when an <code>asyncio</code> callback/timer is scheduled to run (e.g., <code>await asyncio.sleep(0.1)</code>) and when it actually resumes. Any lag above ~10–20 ms means synchronous or CPU-heavy code is blocking the event loop.</li>
+</ul>
+<h3 id="33-sync-def-vs-async-async-def-in-fastapi--anyio-threadpool"><a class="header" href="#33-sync-def-vs-async-async-def-in-fastapi--anyio-threadpool">3.3 Sync (<code>def</code>) vs Async (<code>async def</code>) in FastAPI &amp; <code>anyio</code> Threadpool</a></h3>
+<ul>
+<li><strong>Analogy:</strong>
+<ul>
+<li><code>async def</code> routes run directly on the <strong>single fast waiter</strong> (the event loop)—zero thread-switching overhead, ideal for <code>await httpx</code>, <code>await db.execute()</code>, and <code>await redis.get()</code>.</li>
+<li>Plain <code>def</code> routes are handed off to a <strong>pool of 40 back-kitchen helpers</strong> (<code>anyio</code> worker threads) so they don’t freeze the main waiter. Once all 40 helpers are busy, the 41st <code>def</code> request waits in line!</li>
+</ul>
+</li>
+<li><strong>Exact Definition:</strong> FastAPI runs <code>async def</code> endpoints directly on the <code>asyncio</code> event loop and dispatches synchronous <code>def</code> endpoints to <code>anyio</code>’s default threadpool (40 threads).</li>
+</ul>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): The <code>anyio</code> 40-Token Threadpool Limit</strong>
+By default, Starlette/FastAPI uses <code>anyio.to_thread.current_default_thread_limiter()</code>, which starts with <strong><code>total_tokens = 40</code></strong>.</p>
+<ul>
+<li>If you write <code>def my_route():</code> and call a slow synchronous DB driver or <code>requests.get()</code> taking 1 second, <strong>40 concurrent users saturate the entire threadpool</strong> (max 40 RPS!), even if CPU is at 5%.</li>
+<li><strong>Rule of thumb:</strong> Use <code>async def</code> + async drivers (<code>asyncpg</code>, <code>httpx.AsyncClient</code>, <code>redis.asyncio</code>) for I/O. If you <em>must</em> wrap a blocking library in <code>def</code>, tune the limiter at startup—or better yet, offload heavy work to Celery.</li>
+</ul>
+</blockquote>
+<h3 id="34-profiling-py-spy-pyinstrument-cprofile"><a class="header" href="#34-profiling-py-spy-pyinstrument-cprofile">3.4 Profiling (<code>py-spy</code>, <code>pyinstrument</code>, <code>cProfile</code>)</a></h3>
+<ul>
+<li><strong>Analogy:</strong>
+<ul>
+<li><strong><code>cProfile</code></strong> is a <strong>stopwatch on every single function call</strong>—super detailed (counts every call), but adds noticeable overhead.</li>
+<li><strong><code>pyinstrument</code></strong> is a <strong>statistical call-stack recorder</strong>—only samples every 1 ms, hides noise, and prints a clean color-coded tree showing <em>where wall-clock time actually went</em> (great in dev/middleware).</li>
+<li><strong><code>py-spy</code></strong> is a <strong>non-invasive X-ray</strong>—attaches to a live production PID with near-zero overhead and builds an SVG flame graph.</li>
+</ul>
+</li>
+<li><strong>Exact Definition:</strong> <strong>Profiling</strong> measures CPU time, wall-clock time, or memory per function to pinpoint hot code paths. Deterministic profilers (<code>cProfile</code>) instrument every call; sampling profilers (<code>pyinstrument</code>, <code>py-spy</code>) inspect stack frames periodically.</li>
+</ul>
+<h3 id="35-load-testing-locust--k6"><a class="header" href="#35-load-testing-locust--k6">3.5 Load Testing (Locust &amp; k6)</a></h3>
+<ul>
+<li><strong>Analogy:</strong> Before opening a new bridge, engineers drive 100 heavy trucks across it and measure how much it bends. <strong>Locust</strong> (written in Python) and <strong>k6</strong> (written in Go, scripted in JS) simulate thousands of virtual users hammering your FastAPI endpoints and report <code>p50</code>, <code>p95</code>, <code>p99</code>, error rates, and RPS.</li>
+<li><strong>Exact Definition:</strong> <strong>Load testing</strong> applies synthetic concurrent traffic to an API to measure throughput, tail latency, and failure thresholds before real users hit them.</li>
+</ul>
+<h3 id="36-connection-pooling-asyncengine--pgbouncer"><a class="header" href="#36-connection-pooling-asyncengine--pgbouncer">3.6 Connection Pooling (<code>AsyncEngine</code> + PgBouncer)</a></h3>
+<ul>
+<li><strong>Analogy:</strong> Opening a brand-new TCP + TLS + Postgres authentication handshake takes ~20–50 ms—like <strong>building a new road for every single car</strong>. A <strong>connection pool</strong> keeps a set of already-open roads ready to reuse. <strong>PgBouncer</strong> sits in front of Postgres like a <strong>valet parking hub</strong> so 20 FastAPI pods don’t open 1,000 idle connections to Postgres.</li>
+<li><strong>Exact Definition:</strong> SQLAlchemy’s <code>AsyncEngine</code> maintains an in-process pool (<code>pool_size</code> persistent connections + <code>max_overflow</code> temporary burst connections). <strong>PgBouncer</strong> is a lightweight external connection pooler (typically in <code>transaction</code> pooling mode) that multiplexes thousands of app connections onto a small number of Postgres backend processes.</li>
+</ul>
+<h3 id="37-horizontal-vs-vertical-scaling--load-balancing"><a class="header" href="#37-horizontal-vs-vertical-scaling--load-balancing">3.7 Horizontal vs Vertical Scaling &amp; Load Balancing</a></h3>
+<ul>
+<li><strong>Analogy:</strong> Back to our <strong>highway toll plaza</strong>:
+<ul>
+<li><strong>Vertical scaling (scale up):</strong> Replace the human toll collector with a <strong>faster robot</strong> (bigger CPU/RAM machine). Simple, no code changes, but eventually hits a hardware ceiling.</li>
+<li><strong>Horizontal scaling (scale out):</strong> Open <strong>more toll lanes</strong> (run 10 FastAPI containers behind a Load Balancer). Virtually unlimited scale, provided your FastAPI app is <strong>stateless</strong> (sessions/state live in Postgres/Redis, not in Python memory).</li>
+<li><strong>Load Balancing Strategies:</strong>
+<ul>
+<li><strong>Round Robin:</strong> Send car 1 → Lane A, car 2 → Lane B, car 3 → Lane C. Fair when all requests cost the same.</li>
+<li><strong>Least Connections:</strong> Send the next car to whichever lane currently has the <em>fewest</em> cars waiting. Much better when some FastAPI requests take 10 ms and others take 2 seconds!</li>
+<li><strong>Health Checks:</strong> Automatically close a lane (<code>/readyz</code> returns <code>503</code>) so cars aren’t sent into a broken booth.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h3 id="38-choosing-worker-counts--the-effect-of-the-gil"><a class="header" href="#38-choosing-worker-counts--the-effect-of-the-gil">3.8 Choosing Worker Counts &amp; the Effect of the GIL</a></h3>
+<ul>
+<li><strong>Analogy:</strong> Python’s <strong>GIL (Global Interpreter Lock)</strong> means <strong>one Python process can only execute Python bytecode on one CPU core at a time</strong>—like a kitchen where only one chef can hold the knife at once, no matter how many stoves you have. To use an 8-core server for CPU work, you run <strong>8 separate Uvicorn worker processes</strong> (<code>--workers 8</code>), each with its own event loop and its own GIL.</li>
+<li><strong>Exact Definition:</strong> Because of the CPython GIL, a single <code>uvicorn</code> process is bound to 1 CPU core for Python execution. On a bare-metal/VM server, set <code>--workers</code> roughly equal to <strong>CPU cores</strong> (<code>nproc</code>). Inside <strong>Kubernetes</strong>, prefer <strong><code>--workers 1</code> per pod</strong> and let Kubernetes horizontally scale the number of pods!</li>
+</ul>
+<h3 id="39-bottleneck-identification--database-optimization"><a class="header" href="#39-bottleneck-identification--database-optimization">3.9 Bottleneck Identification &amp; Database Optimization</a></h3>
+<ul>
+<li><strong>Analogy:</strong> A chain is only as fast as its weakest link. Making your Python JSON serializer 2× faster won’t help if Postgres is doing a full table scan on 5 million rows!
+<ul>
+<li><strong>CPU-bound:</strong> <code>py-spy</code> shows 95% time in Python functions (e.g., Pydantic validation, <code>bcrypt</code>, image/PDF processing). Fix: cache, offload to Celery, use Rust-backed libs (<code>orjson</code>, <code>pydantic</code> v2), or add workers.</li>
+<li><strong>DB-bound:</strong> Slow spans in Postgres. Fix: run <code>EXPLAIN (ANALYZE, BUFFERS)</code>, add missing indexes, fix <strong>N+1 queries</strong> (<code>selectinload</code> / <code>joinedload</code>), and route heavy <code>SELECT</code>s to <strong>read replicas</strong>.</li>
+<li><strong>External API-bound:</strong> Slow spans in <code>httpx</code> (Stripe, OpenAI). Fix: reuse a single <code>httpx.AsyncClient</code> connection pool, set strict timeouts, cache responses, or move to background jobs.</li>
+<li><strong>Event loop-bound:</strong> High event loop lag, low CPU. Fix: hunt down blocking sync calls inside <code>async def</code> routes!</li>
+</ul>
+</li>
+</ul>
+<h3 id="310-backpressure-bounded-queues--429--503-load-shedding"><a class="header" href="#310-backpressure-bounded-queues--429--503-load-shedding">3.10 Backpressure (Bounded Queues &amp; <code>429</code> / <code>503</code> Load Shedding)</a></h3>
+<ul>
+<li><strong>Analogy:</strong> If 10,000 cars try to squeeze onto a 2-lane bridge at once, <strong>everyone sits in gridlock for 3 hours and nobody gets across</strong>. Smart highways put <strong>ramp meters</strong> (red/green lights at the on-ramp) and close the ramp when full so the cars already on the bridge keep moving at 60 mph!</li>
+<li><strong>Exact Definition:</strong> <strong>Backpressure</strong> prevents cascading failure by bounding work queues and <strong>shedding excess load</strong> early with <code>429 Too Many Requests</code> (rate limiting) or <code>503 Service Unavailable</code> (concurrency limit reached, e.g., <code>uvicorn --limit-concurrency</code> or an <code>asyncio.Semaphore</code> with immediate reject).</li>
+</ul>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>Performance engineering is never a one-shot guess—it’s a closed feedback loop:</p>
+<pre><code class="language-mermaid">flowchart TD
+    A["1. Run Load Test (Locust or k6)"] --&gt; B["2. Check Metrics (RPS, p95/p99, Error Rate)"]
+    B --&gt; C{"3. Meets SLO?"}
+    C --&gt;|"Yes"| D["Done: Document Capacity"]
+    C --&gt;|"No"| E["4. Diagnose Bottleneck"]
+    E --&gt; F["Event Loop Lag &gt; 20ms -&gt; Find sync call in async def"]
+    E --&gt; G["High CPU -&gt; Profile with py-spy / pyinstrument"]
+    E --&gt; H["Slow DB Spans -&gt; EXPLAIN ANALYZE + Fix N+1 / Pool"]
+    E --&gt; I["Pool Exhausted -&gt; Tune pool_size / PgBouncer / 503 Shedding"]
+    F --&gt; A
+    G --&gt; A
+    H --&gt; A
+    I --&gt; A
+</code></pre>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="51-measuring-event-loop-lag-in-fastapi"><a class="header" href="#51-measuring-event-loop-lag-in-fastapi">5.1 Measuring Event Loop Lag in FastAPI</a></h3>
+<p>Add a lightweight background task in FastAPI’s <code>lifespan</code> that sleeps for <code>0.1s</code> and measures how late it actually woke up. If <code>lag_ms</code> spikes, something is blocking your event loop!</p>
+<pre><code class="language-python">import asyncio
+from contextlib import asynccontextmanager, suppress
+import time
+
+from fastapi import FastAPI
+from prometheus_client import Gauge
+
+EVENT_LOOP_LAG_SECONDS = Gauge(
+    "fastapi_event_loop_lag_seconds",
+    "Measured asyncio event loop scheduling drift in seconds",
+)
+
+
+async def monitor_event_loop_lag(interval: float = 0.1) -&gt; None:
+    """Measure how late asyncio.sleep(interval) resumes."""
+    loop = asyncio.get_running_loop()
+    while True:
+        expected = loop.time() + interval
+        await asyncio.sleep(interval)
+        lag = max(0.0, loop.time() - expected)
+        EVENT_LOOP_LAG_SECONDS.set(lag)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    task = asyncio.create_task(monitor_event_loop_lag())
+    try:
+        yield
+    finally:
+        task.cancel()
+        with suppress(asyncio.CancelledError):
+            await task
+
+
+app = FastAPI(lifespan=lifespan)
+
+
+@app.get("/bad-blocking")
+async def bad_blocking() -&gt; dict[str, str]:
+    # WARNING: time.sleep() inside `async def` freezes the entire event loop!
+    time.sleep(0.5)
+    return {"warning": "event loop was blocked for 500ms"}
+
+
+@app.get("/good-async")
+async def good_async() -&gt; dict[str, str]:
+    await asyncio.sleep(0.5)
+    return {"status": "non-blocking"}
+</code></pre>
+<h3 id="52-profiling-a-slow-fastapi-request-with-pyinstrument--cprofile"><a class="header" href="#52-profiling-a-slow-fastapi-request-with-pyinstrument--cprofile">5.2 Profiling a Slow FastAPI Request with <code>pyinstrument</code> &amp; <code>cProfile</code></a></h3>
+<p>In staging/dev, you can attach a <code>?profile=1</code> middleware using <code>pyinstrument</code> to see the exact wall-clock breakdown of any slow endpoint.</p>
+<pre><code class="language-python">from fastapi import FastAPI, Request, Response
+from pyinstrument import Profiler
+
+app = FastAPI()
+
+
+@app.middleware("http")
+async def pyinstrument_middleware(request: Request, call_next) -&gt; Response:
+    """Profile a request when ?profile=1 is passed (dev/staging only)."""
+    if request.query_params.get("profile") != "1":
+        return await call_next(request)
+
+    profiler = Profiler(async_mode="enabled")
+    profiler.start()
+    try:
+        await call_next(request)
+    finally:
+        profiler.stop()
+    return Response(profiler.output_html(), media_type="text/html")
+</code></pre>
+<p>For quick local CPU micro-benchmarking of a pure Python function, use <strong><code>cProfile</code></strong>:</p>
+<pre><code class="language-python">import cProfile
+import pstats
+
+
+def compute_heavy() -&gt; int:
+    return sum(i * i for i in range(2_000_000))
+
+
+if __name__ == "__main__":
+    with cProfile.Profile() as pr:
+        compute_heavy()
+    stats = pstats.Stats(pr).sort_stats(pstats.SortKey.CUMULATIVE)
+    stats.print_stats(10)
+</code></pre>
+<h3 id="53-load-testing-fastapi-with-locust-python--k6-javascript"><a class="header" href="#53-load-testing-fastapi-with-locust-python--k6-javascript">5.3 Load Testing FastAPI with Locust (Python) &amp; k6 (JavaScript)</a></h3>
+<p><strong>Locust (<code>locustfile.py</code>):</strong></p>
+<pre><code class="language-python">from locust import HttpUser, between, task
+
+
+class FastAPIUser(HttpUser):
+    wait_time = between(0.1, 0.5)
+
+    @task(3)
+    def get_items(self) -&gt; None:
+        self.client.get("/items/42", name="/items/[id]")
+
+    @task(1)
+    def create_order(self) -&gt; None:
+        self.client.post("/orders", json={"item_id": 42, "qty": 1})
+</code></pre>
+<p>Run Locust headless (great for CI) and inspect <code>p50</code>, <code>p95</code>, <code>p99</code>, and <code>RPS</code>:</p>
+<pre><code class="language-bash">locust -f locustfile.py --headless -u 200 -r 20 --run-time 1m --host http://localhost:8000
+</code></pre>
+<p><strong>k6 (<code>load_test.js</code>):</strong></p>
+<pre><code class="language-javascript">import http from "k6/http";
+import { check, sleep } from "k6";
+
+export const options = {
+  stages: [
+    { duration: "15s", target: 50 },  // Ramp up to 50 virtual users
+    { duration: "30s", target: 200 }, // Hold at 200 VUs
+    { duration: "15s", target: 0 },   // Ramp down
+  ],
+  thresholds: {
+    http_req_duration: ["p(95)&lt;250", "p(99)&lt;500"], // Fail CI if SLO breached!
+    http_req_failed: ["rate&lt;0.01"],                // &lt;1% errors
+  },
+};
+
+export default function () {
+  const res = http.get("http://localhost:8000/items/42");
+  check(res, { "status is 200": (r) =&gt; r.status === 200 });
+  sleep(0.1);
+}
+</code></pre>
+<p>Run k6: <code>k6 run load_test.js</code>. Look at <code>http_req_duration</code> (<code>med</code> = <code>p50</code>, <code>p(95)</code>, <code>p(99)</code>) and <code>http_reqs</code> (<code>RPS</code>).</p>
+<h3 id="54-sqlalchemy-asyncengine-connection-pooling--tuning-anyio-threadpool"><a class="header" href="#54-sqlalchemy-asyncengine-connection-pooling--tuning-anyio-threadpool">5.4 SQLAlchemy <code>AsyncEngine</code> Connection Pooling &amp; Tuning <code>anyio</code> Threadpool</a></h3>
+<p>Configure <code>pool_size</code>, <code>max_overflow</code>, <code>pool_timeout</code>, and <code>pool_pre_ping</code> so your FastAPI workers reuse DB connections safely and fail fast instead of hanging forever.</p>
+<pre><code class="language-python">from contextlib import asynccontextmanager
+import anyio
+from fastapi import FastAPI
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+
+# If running behind PgBouncer in transaction mode, disable asyncpg's prepared statement cache
+# (prepared statements are per-connection, but transaction pooling rotates backend connections between transactions):
+# connect_args={"statement_cache_size": 0}
+engine = create_async_engine(
+    "postgresql+asyncpg://user:pass@localhost:5432/app",
+    pool_size=10,        # Steady-state open connections per worker
+    max_overflow=10,     # Extra burst connections (max 20 total per worker)
+    pool_timeout=5.0,    # Raise TimeoutError after 5s instead of hanging forever
+    pool_recycle=1800,   # Recycle connections every 30 min
+    pool_pre_ping=True,  # Check connection health before checkout
+)
+
+AsyncSessionLocal = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Optional: increase anyio's default 40-thread pool if you have many sync `def` routes
+    limiter = anyio.to_thread.current_default_thread_limiter()
+    limiter.total_tokens = 80
+    try:
+        yield
+    finally:
+        await engine.dispose()
+
+
+app = FastAPI(lifespan=lifespan)
+</code></pre>
+<blockquote>
+<p><strong>Math Check:</strong> If you run <code>4</code> Uvicorn workers on 2 pods (<code>8</code> total processes), each with <code>pool_size=10, max_overflow=10</code>, your app can open up to <code>8 × 20 = 160</code> Postgres connections! Keep <code>workers × (pool_size + max_overflow) &lt; Postgres max_connections</code>, or put <strong>PgBouncer</strong> in front of Postgres.</p>
+</blockquote>
+<h3 id="55-database-optimization-explain-analyze-buffers--fixing-n1-queries"><a class="header" href="#55-database-optimization-explain-analyze-buffers--fixing-n1-queries">5.5 Database Optimization: <code>EXPLAIN (ANALYZE, BUFFERS)</code> &amp; Fixing N+1 Queries</a></h3>
+<p><strong>1. Inspecting slow SQL with <code>EXPLAIN (ANALYZE, BUFFERS)</code>:</strong></p>
+<pre><code class="language-sql">EXPLAIN (ANALYZE, BUFFERS)
+SELECT * FROM orders WHERE user_id = 42 ORDER BY created_at DESC LIMIT 20;
+</code></pre>
+<p>Look for:</p>
+<ul>
+<li><code>Seq Scan</code> on a large table → add an index (<code>CREATE INDEX idx_orders_user_created ON orders (user_id, created_at DESC);</code>).</li>
+<li>High <code>Buffers: shared read=...</code> → reading from disk instead of RAM (<code>shared hit</code>).</li>
+<li><code>actual time=...</code> vs <code>rows=...</code> → verify the query planner isn’t scanning 500,000 rows just to return 20.</li>
+</ul>
+<p><strong>2. Fixing N+1 Queries (<em>1 query for N parents + N queries for each parent’s children</em>) in Async SQLAlchemy:</strong></p>
+<pre><code class="language-python">from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
+
+
+async def get_users_with_orders_fast(db: AsyncSession):
+    """Load users AND their orders in 2 queries total instead of 1 + N queries."""
+    stmt = (
+        select(User)
+        .options(selectinload(User.orders))  # Eager-load relationship in 1 extra IN(...) query
+        .limit(50)
+    )
+    result = await db.execute(stmt)
+    return result.scalars().all()
+</code></pre>
+<p>For read-heavy dashboards, create a second <code>AsyncEngine</code> pointing to a <strong>Postgres Read Replica</strong> and inject it via a <code>get_read_db</code> dependency so heavy <code>SELECT</code>s never slow down primary writes.</p>
+<h3 id="56-backpressure-bounded-concurrency--503-load-shedding"><a class="header" href="#56-backpressure-bounded-concurrency--503-load-shedding">5.6 Backpressure: Bounded Concurrency &amp; <code>503</code> Load Shedding</a></h3>
+<p>At the server level, run Uvicorn with <code>--limit-concurrency</code>:</p>
+<pre><code class="language-bash"># Reject requests above 200 concurrent connections with 503 Service Unavailable
+uvicorn app.main:app --workers 4 --limit-concurrency 200 --backlog 2048
+</code></pre>
+<p>Inside FastAPI, you can also protect an expensive endpoint (e.g., PDF export or ML inference) with a <strong>non-blocking <code>asyncio.Semaphore</code> + immediate <code>503</code></strong> so callers fail fast instead of piling up a 30-second queue:</p>
+<pre><code class="language-python">import asyncio
+from fastapi import FastAPI, HTTPException, status
+
+app = FastAPI()
+MAX_CONCURRENT_EXPORTS = asyncio.Semaphore(10)
+
+
+@app.post("/reports/export")
+async def export_report() -&gt; dict[str, str]:
+    """Shed excess load immediately with 503 instead of building an unbounded queue."""
+    if MAX_CONCURRENT_EXPORTS.locked():
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Export capacity full, please retry shortly",
+            headers={"Retry-After": "5"},
+        )
+
+    async with MAX_CONCURRENT_EXPORTS:
+        await asyncio.sleep(0.2)  # Simulate heavy export work
+        return {"status": "exported"}
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Calling <code>requests.get()</code> or <code>time.sleep()</code> inside <code>async def</code>:</strong> Because it doesn’t <code>await</code>, it blocks the entire Uvicorn worker’s event loop—dropping throughput from 2,000 RPS to 2 RPS.</li>
+<li><strong>Assuming <code>mean</code> latency represents user experience:</strong> A 40 ms average can hide a <code>p99</code> of 4,500 ms. Always track <code>p95</code> and <code>p99</code>.</li>
+<li><strong>Setting <code>uvicorn --workers 32</code> on a 2-core container:</strong> Too many workers cause constant CPU context-switching and multiply Postgres connection pool usage by 32×. Match workers to CPU cores (or <code>--workers 1</code> per Kubernetes pod).</li>
+<li><strong>Creating a new <code>httpx.AsyncClient()</code> inside every request:</strong> Every call opens a new TCP+TLS connection! Create <strong>one shared <code>httpx.AsyncClient</code></strong> in FastAPI’s <code>lifespan</code> so it reuses pooled connections.</li>
+<li><strong>Unbounded queues without backpressure:</strong> Letting 5,000 slow requests wait in memory until OOM-kill crashes the whole pod. Always set timeouts (<code>pool_timeout</code>, <code>httpx</code> timeout) and shed load with <code>429</code> or <code>503</code>.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<p>When preparing a FastAPI service for a major traffic spike:</p>
+<ul>
+<li><strong>Kubernetes Pod:</strong> Run <code>uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 1 --limit-concurrency 250</code> per pod, with a HorizontalPodAutoscaler (HPA) scaling pods out when CPU &gt; 70% or RPS rises.</li>
+<li><strong>Load Balancer:</strong> Nginx / AWS ALB using <strong>Least Connections</strong> + <code>/readyz</code> health checks.</li>
+<li><strong>Database:</strong> SQLAlchemy <code>AsyncEngine</code> (<code>pool_size=10, max_overflow=10</code>) talking to <strong>PgBouncer</strong> in <code>transaction</code> mode, with heavy analytics queries routed to a <strong>Read Replica</strong>.</li>
+<li><strong>CI Gate:</strong> Run <strong>k6</strong> in staging on every release and fail the pipeline if <code>p95 &gt; 250 ms</code> or error rate <code>&gt; 1%</code>.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Topic</th><th style="text-align: left">Key Rule / Tool</th><th style="text-align: left">FastAPI Action</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Tail Latency</strong></td><td style="text-align: left">Mean hides outliers</td><td style="text-align: left">Track <code>p50</code>, <code>p95</code>, <code>p99</code> &amp; RPS</td></tr>
+<tr><td style="text-align: left"><strong>Event Loop Lag</strong></td><td style="text-align: left">Drift &gt; 20 ms = blocked loop</td><td style="text-align: left">Never put sync I/O or heavy CPU in <code>async def</code></td></tr>
+<tr><td style="text-align: left"><strong>Sync vs Async</strong></td><td style="text-align: left"><code>def</code> uses 40-thread <code>anyio</code> pool</td><td style="text-align: left">Prefer <code>async def</code> + <code>asyncpg</code> + <code>httpx.AsyncClient</code></td></tr>
+<tr><td style="text-align: left"><strong>Profiling</strong></td><td style="text-align: left"><code>cProfile</code> / <code>pyinstrument</code> / <code>py-spy</code></td><td style="text-align: left">Use <code>py-spy</code> in prod, <code>pyinstrument</code> in dev</td></tr>
+<tr><td style="text-align: left"><strong>Load Testing</strong></td><td style="text-align: left"><strong>Locust</strong> (Python) / <strong>k6</strong> (JS)</td><td style="text-align: left">Assert <code>p95</code> / <code>p99</code> thresholds in CI</td></tr>
+<tr><td style="text-align: left"><strong>DB Pooling</strong></td><td style="text-align: left"><code>pool_size</code> + <code>max_overflow</code> + PgBouncer</td><td style="text-align: left">Keep total connections <code>&lt; Postgres max_connections</code></td></tr>
+<tr><td style="text-align: left"><strong>Workers &amp; GIL</strong></td><td style="text-align: left">1 GIL per process</td><td style="text-align: left"><code>--workers = CPU cores</code> (VM) or <code>1</code> per K8s pod</td></tr>
+<tr><td style="text-align: left"><strong>DB Optimization</strong></td><td style="text-align: left"><code>EXPLAIN (ANALYZE, BUFFERS)</code></td><td style="text-align: left">Add indexes, <code>selectinload</code> for N+1, read replicas</td></tr>
+<tr><td style="text-align: left"><strong>Backpressure</strong></td><td style="text-align: left">Fail fast &gt; cascading gridlock</td><td style="text-align: left"><code>--limit-concurrency</code>, <code>Semaphore</code> → <code>503</code> / <code>429</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Event Loop Lag Demo:</strong> Run the <code>monitor_event_loop_lag</code> FastAPI app from Section 5.1, hit <code>/good-async</code> and <code>/bad-blocking</code>, and watch <code>fastapi_event_loop_lag_seconds</code> on <code>/metrics</code> jump to <code>0.5s</code> when <code>/bad-blocking</code> is called.</li>
+<li><strong>Threadpool Saturation:</strong> Create a <code>def /slow-sync</code> route with <code>time.sleep(1.0)</code> and hit it with 60 concurrent requests in Locust or k6. Observe how the first 40 finish in ~1s and the remaining 20 wait for ~2s because of <code>anyio</code>’s 40-token limit.</li>
+<li><strong>k6 Threshold Gate:</strong> Write a <code>k6</code> script targeting a local FastAPI route with <code>thresholds: { http_req_duration: ["p(95)&lt;100"] }</code> and verify k6 exits with a non-zero status code when you add <code>await asyncio.sleep(0.15)</code>.</li>
+<li><strong>N+1 Fix:</strong> Log SQLAlchemy queries (<code>echo=True</code>) on a parent-child model without <code>selectinload</code>, count the <code>SELECT</code> statements, then add <code>selectinload(...)</code> and verify it drops to 2 queries.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving to the Capstone Project, make sure you can answer:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Why can an endpoint with a <code>40 ms</code> <strong>mean</strong> latency still give users a terrible experience?</li>
+<li><input disabled="" type="checkbox"> What happens when you put a synchronous <code>requests.get()</code> inside an <code>async def</code> FastAPI route vs a <code>def</code> FastAPI route?</li>
+<li><input disabled="" type="checkbox"> How does the Python <strong>GIL</strong> determine how many <code>uvicorn --workers</code> you should run?</li>
+<li><input disabled="" type="checkbox"> How do <code>pool_size</code>, <code>max_overflow</code>, and <strong>PgBouncer</strong> work together to protect Postgres?</li>
+<li><input disabled="" type="checkbox"> Why is returning <code>503 Service Unavailable</code> immediately (load shedding) better than letting requests wait in an unbounded queue?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./capstone-project.html">Capstone Project →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-11-advanced-backend-production/ch09-observability-and-reliability.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-11-advanced-backend-production/capstone-project.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-11-advanced-backend-production/ch09-observability-and-reliability.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-11-advanced-backend-production/capstone-project.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

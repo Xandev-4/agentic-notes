@@ -1,0 +1,732 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 2: AI Workload Management - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-2-ai-workload-management"><a class="header" href="#chapter-2-ai-workload-management">Chapter 2: AI Workload Management</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch01-production-ai-architecture.html">← Chapter 1: Production AI Architecture</a> | <a href="./README.html">Phase 16 Home</a> | <a href="./ch03-ai-observability.html">Chapter 3: AI Observability →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>In Chapter 1, you separated your FastAPI routers from your RAG and Agent services. Now imagine a user clicks <strong>“Analyze 150-page Legal PDF”</strong> or <strong>“Run Deep Research Agent”</strong>. That task takes <strong>4 minutes</strong>.</p>
+<p>If you run it inside <code>POST /v1/analyze</code> over a normal HTTP request:</p>
+<ul>
+<li><strong>Load balancers &amp; browsers time out</strong> (Nginx/ALB [Application Load Balancer]/Cloudflare cut connections at 30–120 seconds).</li>
+<li><strong>FastAPI worker slots block</strong> or burn memory until Uvicorn (the ASGI web server running FastAPI) kills the worker.</li>
+<li><strong>Deployments drop in-flight work:</strong> Restarting a container mid-agent-loop wipes the user’s progress.</li>
+<li><strong>Noisy neighbors starve interactive chat:</strong> A tenant uploading 500 PDFs clogs the queue so a user waiting for a 2-second summary gets stuck behind a 20-minute batch.</li>
+</ul>
+<p>Production AI backends solve this with <strong>asynchronous job orchestration</strong>: persistent job state in PostgreSQL, fast/slow Redis queues (Arq/Celery), cooperative cancellation, idempotent retries (safe to re-run without duplicating side effects), step-level checkpointing, graceful <code>SIGTERM</code> (the OS “please shut down cleanly” signal) draining, and durable workflow engines like <strong>Temporal</strong> for multi-day human-in-the-loop workflows.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, you should understand:</p>
+<ul>
+<li>Chapter 1’s service layer separation (<code>ApplicationService</code>, <code>AgentService</code>, <code>LLMGateway</code>).</li>
+<li>Async Python (<code>asyncio</code>, <code>async/await</code>) and FastAPI background/dependency patterns.</li>
+<li>Basic Redis operations (<code>SET</code>, <code>GET</code>, <code>LPUSH</code> [push to list], <code>BRPOP</code> [blocking pop from list]) and PostgreSQL state tables.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-long-running-ai-tasks--background-workers-arq--celery"><a class="header" href="#31-long-running-ai-tasks--background-workers-arq--celery">3.1 Long-Running AI Tasks &amp; Background Workers (Arq / Celery)</a></h3>
+<p>Think of a coffee shop vs. a custom bakery:</p>
+<ul>
+<li>An espresso (short chat) is handed to you at the counter (HTTP response or SSE stream).</li>
+<li>A 3-tier wedding cake (10-minute agent research or bulk PDF ingestion) gets an <strong>order ticket number</strong> (<code>job_id</code>) immediately (<code>202 Accepted</code>), while <strong>bakers in the back</strong> (Arq or Celery workers) build it asynchronously.</li>
+<li><strong>Arq</strong> is built on <code>asyncio</code> + Redis, making it a natural fit when your <code>AgentService</code> and <code>LLMGateway</code> are already <code>async def</code>. <strong>Celery</strong> is battle-tested for CPU-heavy/sync workloads (like OCR [Optical Character Recognition] or <code>pypdf</code> parsing).</li>
+</ul>
+<h3 id="32-fast-vs-slow-queues"><a class="header" href="#32-fast-vs-slow-queues">3.2 Fast vs. Slow Queues</a></h3>
+<p><strong>Analogy:</strong> Grocery store express lanes (“10 items or less”) vs. full-cart checkout lines—quick shoppers aren’t stuck behind someone with three overflowing carts.</p>
+<p>If you put 2-second interactive tasks and 10-minute bulk PDF jobs in the <strong>same</strong> queue, bulk uploads will starve interactive users.</p>
+<ul>
+<li><strong><code>queue:fast</code>:</strong> Short agent queries, single-doc summaries, high-priority interactive jobs.</li>
+<li><strong><code>queue:slow</code>:</strong> Bulk PDF ingestion, embedding backfills, batch evaluations.
+Dedicated worker pools subscribe to each queue so interactive latency stays predictable.</li>
+</ul>
+<h3 id="33-job-persistence--task-status-tracking"><a class="header" href="#33-job-persistence--task-status-tracking">3.3 Job Persistence &amp; Task Status Tracking</a></h3>
+<p><strong>Analogy:</strong> Tracking an online package on the carrier’s permanent website rather than relying on a sticky note on the delivery van.</p>
+<p>Never keep job status only in Redis (Redis can evict keys or restart). Store every job in a PostgreSQL <strong><code>ai_jobs</code></strong> table with an explicit state machine:</p>
+<ul>
+<li><code>queued</code> → <code>running</code> → <code>completed</code> / <code>failed</code> / <code>cancelled</code></li>
+<li>Plus <code>waiting_approval</code> when an agent pauses for human-in-the-loop sign-off.
+Clients track progress via <strong>polling</strong> (<code>GET /v1/jobs/{id}</code>) or <strong>Server-Sent Events (SSE)</strong> (<code>GET /v1/jobs/{id}/events</code>).</li>
+</ul>
+<h3 id="34-cooperative-cancellation"><a class="header" href="#34-cooperative-cancellation">3.4 Cooperative Cancellation</a></h3>
+<p><strong>Analogy:</strong> Leaving a note on the kitchen whiteboard saying “Order #42 cancelled” so the chef stops between courses instead of yanking the pan off the stove mid-sauté.</p>
+<p>In Python, you should never forcefully <code>task.cancel()</code> in the middle of a database commit or file write without cleanup. Instead, use <strong>cooperative cancellation</strong>:</p>
+<ol>
+<li><code>POST /v1/jobs/{id}/cancel</code> sets a Redis flag <code>cancel:job:{id} = 1</code> (with TTL [Time-To-Live auto-expiration]) and marks <code>cancel_requested = True</code> in Postgres.</li>
+<li>Between every agent step (before the next LLM or tool call), the worker checks <code>is_cancelled(job_id)</code>.</li>
+<li>If set, the worker saves its final checkpoint, marks the job <code>cancelled</code>, and exits cleanly.</li>
+</ol>
+<h3 id="35-retries-checkpointing--resumption"><a class="header" href="#35-retries-checkpointing--resumption">3.5 Retries, Checkpointing &amp; Resumption</a></h3>
+<p><strong>Analogy:</strong> Video game auto-saves after every boss fight—if the console unplugs, you restart from the last checkpoint instead of level 1.</p>
+<p>LLM APIs fail transiently (<code>429</code>, <code>502</code>, network timeouts).</p>
+<ul>
+<li><strong>Idempotent step retries:</strong> Retry individual LLM/tool steps with exponential backoff + jitter (doubling wait times plus small random delays to avoid retry spikes)—never blindly re-run already-completed side effects (like sending an email twice).</li>
+<li><strong>Checkpointing &amp; Resumption:</strong> After each completed step, persist <code>current_step</code> and <code>checkpoint_state</code> (<code>JSONB</code> — PostgreSQL’s binary JSON column) to PostgreSQL. If a worker crashes or restarts during a deploy, a new worker picks up the job and resumes from <code>current_step + 1</code>.</li>
+</ul>
+<h3 id="36-worker-scaling--concurrency-control"><a class="header" href="#36-worker-scaling--concurrency-control">3.6 Worker Scaling &amp; Concurrency Control</a></h3>
+<p><strong>Analogy:</strong> Opening extra toll booths during rush hour while limiting how many trucks from one company can enter the bridge at once.</p>
+<ul>
+<li><strong>Queue-depth autoscaling:</strong> Scale worker replicas up when <code>LLEN queue:fast</code> or <code>LLEN queue:slow</code> exceeds a threshold, and drain gracefully on <code>SIGTERM</code> (finish the current step, checkpoint, re-enqueue, then exit).</li>
+<li><strong>Per-tenant fairness &amp; provider semaphores:</strong> Limit each tenant to <code>N</code> concurrent jobs so one customer cannot monopolize all workers, and use an <code>asyncio.Semaphore</code> (an async concurrency cap) or Redis semaphore to stay under OpenAI/Anthropic RPM/TPM (Requests Per Minute / Tokens Per Minute) limits.</li>
+</ul>
+<h3 id="37-durable-workflow-engines-temporal-awareness"><a class="header" href="#37-durable-workflow-engines-temporal-awareness">3.7 Durable Workflow Engines (Temporal Awareness)</a></h3>
+<p><strong>Analogy:</strong> A flight logbook that records every completed leg of a multi-day trip so a replacement crew can pick up at the exact layover city without re-flying earlier legs.</p>
+<p>When an AI workflow spans <strong>hours or days</strong> (e.g., an agent drafts a contract, pauses <code>waiting_approval</code> for 3 days, then resumes), Redis queues + manual checkpoints become fragile. <strong>Temporal</strong> uses <strong>event-sourced replay</strong> (rebuilding state by re-reading saved history events): if a worker dies on day 2, Temporal replays the workflow’s deterministic history from the event log and resumes at the exact <code>await workflow.wait_condition(...)</code> line without re-running past LLM calls.</p>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<h3 id="41-async-job-lifecycle-with-cancellation--checkpointing"><a class="header" href="#41-async-job-lifecycle-with-cancellation--checkpointing">4.1 Async Job Lifecycle with Cancellation &amp; Checkpointing</a></h3>
+<pre><code class="language-mermaid">stateDiagram-v2
+    [*] --&gt; queued: "POST /v1/jobs (202 Accepted)"
+    queued --&gt; running: "Worker pops job_id"
+    running --&gt; running: "Step N done -&gt; Save Checkpoint"
+    running --&gt; waiting_approval: "Human-in-the-loop pause"
+    waiting_approval --&gt; running: "POST /v1/jobs/{id}/approve"
+    running --&gt; cancelled: "Cooperative cancel flag detected"
+    queued --&gt; cancelled: "Cancelled before start"
+    running --&gt; completed: "All steps finished"
+    running --&gt; failed: "Non-retryable error / max retries"
+    completed --&gt; [*]
+    failed --&gt; [*]
+    cancelled --&gt; [*]
+</code></pre>
+<h3 id="42-fastslow-queue-worker-scaling--fairness"><a class="header" href="#42-fastslow-queue-worker-scaling--fairness">4.2 Fast/Slow Queue Worker Scaling &amp; Fairness</a></h3>
+<pre><code class="language-mermaid">flowchart LR
+    API["FastAPI API (POST /v1/jobs)"] --&gt;|priority='fast'| QFast["Redis: queue:fast"]
+    API --&gt;|priority='slow'| QSlow["Redis: queue:slow"]
+
+    QFast --&gt; WFast["Fast Worker Pool (Autoscale on fast depth)"]
+    QSlow --&gt; WSlow["Slow Worker Pool (Autoscale on slow depth)"]
+
+    WFast --&gt; Sem["Provider &amp; Tenant Concurrency Guard"]
+    WSlow --&gt; Sem
+
+    Sem --&gt; GW["LLM Gateway"]
+    WFast --&gt; PG["PostgreSQL (ai_jobs + checkpoints)"]
+    WSlow --&gt; PG
+</code></pre>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): Graceful <code>SIGTERM</code> Drain in Kubernetes / ECS</strong>
+When Kubernetes scales down a worker pod or rolls out a new deploy, it sends <code>SIGTERM</code> and waits <code>terminationGracePeriodSeconds</code> (e.g., 60s) before <code>SIGKILL</code>. Your worker should catch <code>SIGTERM</code>, stop pulling <em>new</em> jobs from Redis immediately, finish the <em>current</em> atomic agent step, save its checkpoint to PostgreSQL, re-queue the <code>job_id</code> if more steps remain, and exit <code>0</code>.
+In custom <code>asyncio</code> workers, register <code>loop.add_signal_handler(signal.SIGTERM, ...)</code> to flip <code>worker.shutting_down = True</code>; in <strong>Arq</strong>, configure <code>WorkerSettings.on_shutdown</code> together with <code>job_completion_wait</code> so in-flight steps finish cleanly before exit. That guarantees zero lost work during deploys.</p>
+</blockquote>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<p>Below is a complete, runnable Python module implementing:</p>
+<ol>
+<li>A PostgreSQL-style <strong><code>AIJob</code> state machine</strong> (<code>queued</code>, <code>running</code>, <code>waiting_approval</code>, <code>completed</code>, <code>failed</code>, <code>cancelled</code>) with checkpoint persistence.</li>
+<li>FastAPI endpoints: <code>POST /v1/jobs</code>, <code>GET /v1/jobs/{job_id}</code>, and <code>POST /v1/jobs/{job_id}/cancel</code>.</li>
+<li>A <strong>cooperative Arq-style worker loop</strong> with fast/slow queues, per-tenant concurrency guard, idempotent step retries with backoff, cooperative cancellation, and mid-run checkpoint resumption.</li>
+</ol>
+<pre><code class="language-python">from __future__ import annotations
+
+import asyncio
+import enum
+import random
+import uuid
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from typing import Any
+
+from fastapi import Depends, FastAPI, Header, HTTPException, status
+from pydantic import BaseModel, Field
+
+
+# =============================================================================
+# 1. Job State Machine &amp; Persistence (PostgreSQL ai_jobs abstraction)
+# =============================================================================
+
+# Inheriting from `str` and `enum.Enum` lets Pydantic serialize statuses cleanly as JSON strings
+class JobStatus(str, enum.Enum):
+    QUEUED = "queued"
+    RUNNING = "running"
+    WAITING_APPROVAL = "waiting_approval"
+    COMPLETED = "completed"
+    FAILED = "failed"
+    CANCELLED = "cancelled"
+
+
+TERMINAL_STATUSES = {JobStatus.COMPLETED, JobStatus.FAILED, JobStatus.CANCELLED}
+
+
+@dataclass
+class AIJob:
+    job_id: str
+    tenant_id: str
+    queue_name: str  # "fast" or "slow"
+    prompt: str
+    total_steps: int = 3
+    status: JobStatus = JobStatus.QUEUED
+    current_step: int = 0
+    checkpoint_state: dict[str, Any] = field(default_factory=dict)
+    result: str | None = None
+    error: str | None = None
+    cancel_requested: bool = False
+    # default_factory evaluates the UTC timestamp per job instance rather than once at import time
+    updated_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+
+    def transition_to(self, new_status: JobStatus) -&gt; None:
+        if self.status in TERMINAL_STATUSES:
+            raise ValueError(f"Cannot transition from terminal status {self.status}")
+        self.status = new_status
+        self.updated_at = datetime.now(timezone.utc)
+
+
+class JobStore:
+    """Simulates PostgreSQL ai_jobs table + Redis queues &amp; cancel flags."""
+
+    def __init__(self) -&gt; None:
+        self.jobs: dict[str, AIJob] = {}
+        self.queues: dict[str, asyncio.Queue[str]] = {
+            "fast": asyncio.Queue(),
+            "slow": asyncio.Queue(),
+        }
+        self.cancel_flags: set[str] = set()
+        self.tenant_active_counts: dict[str, int] = {}
+
+    async def create_and_enqueue(
+        self,
+        tenant_id: str,
+        prompt: str,
+        priority: str,
+        total_steps: int = 3,
+    ) -&gt; AIJob:
+        job_id = str(uuid.uuid4())
+        queue_name = "fast" if priority == "fast" else "slow"
+        job = AIJob(
+            job_id=job_id,
+            tenant_id=tenant_id,
+            queue_name=queue_name,
+            prompt=prompt,
+            total_steps=total_steps,
+        )
+        self.jobs[job_id] = job
+        await self.queues[queue_name].put(job_id)
+        return job
+
+    def get_job_for_tenant(self, job_id: str, tenant_id: str) -&gt; AIJob:
+        job = self.jobs.get(job_id)
+        if not job or job.tenant_id != tenant_id:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Job not found",
+            )
+        return job
+
+    async def request_cancel(self, job_id: str, tenant_id: str) -&gt; AIJob:
+        job = self.get_job_for_tenant(job_id, tenant_id)
+        if job.status in TERMINAL_STATUSES:
+            return job
+        job.cancel_requested = True
+        self.cancel_flags.add(job_id)
+        if job.status == JobStatus.QUEUED:
+            job.transition_to(JobStatus.CANCELLED)
+        return job
+
+    def is_cancelled(self, job_id: str) -&gt; bool:
+        return job_id in self.cancel_flags
+
+
+# =============================================================================
+# 2. Cooperative Worker Loop (Retries, Checkpointing, Resumption, Concurrency)
+# =============================================================================
+
+class AIWorker:
+    """Arq-style async worker with cooperative cancellation and checkpointing."""
+
+    def __init__(
+        self,
+        store: JobStore,
+        max_provider_concurrency: int = 5,
+        max_tenant_concurrency: int = 2,
+    ) -&gt; None:
+        self._store = store
+        # Limits how many LLM calls this worker can run concurrently against upstream providers
+        self._provider_sem = asyncio.Semaphore(max_provider_concurrency)
+        self._max_tenant_concurrency = max_tenant_concurrency
+        self.shutting_down = False
+
+    async def _run_step_with_retry(
+        self,
+        job: AIJob,
+        step_index: int,
+        max_retries: int = 3,
+    ) -&gt; str:
+        """Idempotent step execution with exponential backoff + jitter."""
+        step_key = f"step_{step_index}"
+        # Idempotency check: if checkpoint already has this step's output, reuse it
+        if step_key in job.checkpoint_state:
+            return str(job.checkpoint_state[step_key])
+
+        for attempt in range(1, max_retries + 1):
+            try:
+                async with self._provider_sem:
+                    await asyncio.sleep(0.05)  # Simulate LLM/tool latency
+                    if "flaky" in job.prompt and attempt == 1:
+                        raise RuntimeError("Transient 429 Rate Limit")
+                    return f"Step {step_index} output for '{job.prompt[:25]}'"
+            except RuntimeError:
+                if attempt == max_retries:
+                    raise
+                # Exponential backoff (0.05s, 0.10s, ...) plus random jitter to prevent retry storms
+                backoff = (0.05 * (2 ** (attempt - 1))) + random.uniform(0.0, 0.02)
+                await asyncio.sleep(backoff)
+
+        raise RuntimeError("Unreachable retry state")
+
+    async def process_job(self, job_id: str) -&gt; None:
+        job = self._store.jobs.get(job_id)
+        if not job or job.status in TERMINAL_STATUSES:
+            return
+
+        # Per-tenant fairness check
+        active = self._store.tenant_active_counts.get(job.tenant_id, 0)
+        if active &gt;= self._max_tenant_concurrency:
+            # Re-enqueue briefly so another tenant isn't starved
+            await asyncio.sleep(0.02)
+            await self._store.queues[job.queue_name].put(job_id)
+            return
+
+        self._store.tenant_active_counts[job.tenant_id] = active + 1
+        try:
+            if self._store.is_cancelled(job_id):
+                job.transition_to(JobStatus.CANCELLED)
+                return
+
+            job.transition_to(JobStatus.RUNNING)
+
+            # Resume from job.current_step (supports worker crash/restart!)
+            while job.current_step &lt; job.total_steps:
+                if self._store.is_cancelled(job_id):
+                    job.transition_to(JobStatus.CANCELLED)
+                    return
+
+                if self.shutting_down:
+                    # Graceful SIGTERM drain: save progress and re-queue
+                    job.transition_to(JobStatus.QUEUED)
+                    await self._store.queues[job.queue_name].put(job_id)
+                    return
+
+                next_step = job.current_step + 1
+                step_output = await self._run_step_with_retry(job, next_step)
+
+                # Persist checkpoint atomically after each completed step
+                job.checkpoint_state[f"step_{next_step}"] = step_output
+                job.current_step = next_step
+                job.updated_at = datetime.now(timezone.utc)
+
+            job.result = " | ".join(
+                str(job.checkpoint_state[f"step_{i}"])
+                for i in range(1, job.total_steps + 1)
+            )
+            job.transition_to(JobStatus.COMPLETED)
+
+        except Exception as exc:
+            job.error = str(exc)
+            if job.status not in TERMINAL_STATUSES:
+                job.transition_to(JobStatus.FAILED)
+        finally:
+            self._store.tenant_active_counts[job.tenant_id] = max(
+                0, self._store.tenant_active_counts.get(job.tenant_id, 1) - 1
+            )
+
+
+# =============================================================================
+# 3. FastAPI Endpoints (POST /v1/jobs, GET /v1/jobs/{id}, POST /cancel)
+# =============================================================================
+
+app = FastAPI(title="AI Workload Management Demo")
+_job_store = JobStore()
+_worker = AIWorker(store=_job_store)
+
+
+def get_tenant_id(x_tenant_id: str = Header(...)) -&gt; str:
+    return x_tenant_id
+
+
+def get_store() -&gt; JobStore:
+    return _job_store
+
+
+class CreateJobRequest(BaseModel):
+    prompt: str = Field(..., min_length=1, max_length=2000)
+    priority: str = Field(default="fast", pattern="^(fast|slow)$")
+    total_steps: int = Field(default=3, ge=1, le=10)
+
+
+class JobResponse(BaseModel):
+    job_id: str
+    tenant_id: str
+    queue_name: str
+    status: JobStatus
+    current_step: int
+    total_steps: int
+    result: str | None = None
+    error: str | None = None
+
+
+def _to_response(job: AIJob) -&gt; JobResponse:
+    return JobResponse(
+        job_id=job.job_id,
+        tenant_id=job.tenant_id,
+        queue_name=job.queue_name,
+        status=job.status,
+        current_step=job.current_step,
+        total_steps=job.total_steps,
+        result=job.result,
+        error=job.error,
+    )
+
+
+@app.post(
+    "/v1/jobs",
+    response_model=JobResponse,
+    status_code=status.HTTP_202_ACCEPTED,
+)
+async def submit_job(
+    payload: CreateJobRequest,
+    tenant_id: str = Depends(get_tenant_id),
+    store: JobStore = Depends(get_store),
+) -&gt; JobResponse:
+    job = await store.create_and_enqueue(
+        tenant_id=tenant_id,
+        prompt=payload.prompt,
+        priority=payload.priority,
+        total_steps=payload.total_steps,
+    )
+    return _to_response(job)
+
+
+@app.get("/v1/jobs/{job_id}", response_model=JobResponse)
+async def get_job_status(
+    job_id: str,
+    tenant_id: str = Depends(get_tenant_id),
+    store: JobStore = Depends(get_store),
+) -&gt; JobResponse:
+    job = store.get_job_for_tenant(job_id, tenant_id)
+    return _to_response(job)
+
+
+@app.post("/v1/jobs/{job_id}/cancel", response_model=JobResponse)
+async def cancel_job(
+    job_id: str,
+    tenant_id: str = Depends(get_tenant_id),
+    store: JobStore = Depends(get_store),
+) -&gt; JobResponse:
+    job = await store.request_cancel(job_id, tenant_id)
+    return _to_response(job)
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Using FastAPI <code>BackgroundTasks</code> for 5-minute AI jobs:</strong>
+<code>BackgroundTasks</code> runs inside the API web process. If Kubernetes restarts the API pod or you scale API pods independently, those tasks vanish without checkpoints. Use Arq/Celery workers backed by Redis + Postgres.</li>
+<li><strong>Retrying an entire multi-step agent from Step 1 on a transient error:</strong>
+If Step 4 fails with a <code>429</code>, re-running Steps 1–3 wastes tokens and may duplicate external tool side effects. Checkpoint after every step and make each step idempotent.</li>
+<li><strong>Putting all jobs in one Redis queue:</strong>
+A single bulk PDF import of 1,000 files will block interactive user requests for minutes. Always separate <code>fast</code> and <code>slow</code> queues with dedicated worker pools.</li>
+<li><strong>Ignoring <code>SIGTERM</code> during worker deployments:</strong>
+Without a graceful drain handler, every deploy kills in-progress agent runs mid-step.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage-in-fastapi-backends"><a class="header" href="#7-real-world-usage-in-fastapi-backends">7. Real-World Usage in FastAPI Backends</a></h2>
+<p>In production:</p>
+<ul>
+<li><strong>PostgreSQL <code>ai_jobs</code> table</strong> is indexed on <code>(tenant_id, status, created_at)</code> so tenant dashboards load instantly.</li>
+<li><strong>SSE streaming for async jobs:</strong> Instead of polling <code>GET /v1/jobs/{id}</code> every second, workers publish step events to Redis Pub/Sub (Publish/Subscribe live messaging on <code>job_events:{job_id}</code>), and a FastAPI <code>StreamingResponse</code> (<code>text/event-stream</code>) streams progress to the browser.</li>
+<li><strong>Arq worker configuration</strong> runs separate deployments:
+<ul>
+<li><code>worker-fast</code>: <code>--queues fast --concurrency 20</code> (autoscales aggressively).</li>
+<li><code>worker-slow</code>: <code>--queues slow --concurrency 4</code> (bounded memory/CPU for PDF parsing).</li>
+</ul>
+</li>
+<li><strong>Temporal</strong> is introduced when workflows need multi-day timers, <code>waiting_approval</code> human-in-the-loop signals, or complex compensation logic across microservices.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept</th><th style="text-align: left">Purpose</th><th style="text-align: left">Implementation Pattern</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Async Job API</strong></td><td style="text-align: left">Avoid HTTP timeouts</td><td style="text-align: left"><code>POST /v1/jobs</code> → <code>202 Accepted</code> + <code>job_id</code></td></tr>
+<tr><td style="text-align: left"><strong>Queue Separation</strong></td><td style="text-align: left">Protect interactive latency</td><td style="text-align: left"><code>queue:fast</code> vs. <code>queue:slow</code> worker pools</td></tr>
+<tr><td style="text-align: left"><strong>Job Persistence</strong></td><td style="text-align: left">Survive Redis/pod restarts</td><td style="text-align: left">PostgreSQL <code>ai_jobs</code> table + state machine</td></tr>
+<tr><td style="text-align: left"><strong>Cooperative Cancel</strong></td><td style="text-align: left">Cleanly stop running agents</td><td style="text-align: left">Redis <code>cancel:job:{id}</code> checked every step</td></tr>
+<tr><td style="text-align: left"><strong>Step Checkpointing</strong></td><td style="text-align: left">Resume mid-run after crash</td><td style="text-align: left">Save <code>current_step</code> + <code>JSONB</code> state per step</td></tr>
+<tr><td style="text-align: left"><strong>Idempotent Retries</strong></td><td style="text-align: left">Handle <code>429</code>/<code>503</code> safely</td><td style="text-align: left">Backoff + jitter; skip already-saved steps</td></tr>
+<tr><td style="text-align: left"><strong>Concurrency Control</strong></td><td style="text-align: left">Fairness &amp; rate-limit safety</td><td style="text-align: left">Per-tenant caps + provider <code>Semaphore</code></td></tr>
+<tr><td style="text-align: left"><strong>Durable Workflows</strong></td><td style="text-align: left">Multi-day HITL (Human-in-the-Loop) workflows</td><td style="text-align: left">Temporal event-sourced replay</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Add <code>waiting_approval</code> &amp; <code>POST /v1/jobs/{job_id}/approve</code>:</strong> Modify <code>AIWorker.process_job</code> so that if <code>next_step == 2</code> and <code>"require_approval"</code> is in <code>job.prompt</code>, the job transitions to <code>WAITING_APPROVAL</code> and exits; then add an <code>/approve</code> endpoint that transitions it back to <code>QUEUED</code> and re-enqueues <code>job_id</code>.</li>
+<li><strong>Simulate Crash &amp; Resumption:</strong> Write a short test script that runs <code>job.current_step</code> to <code>1</code>, sets <code>worker.shutting_down = True</code> so it re-queues, then creates a <em>new</em> <code>AIWorker</code> instance and verifies it resumes at Step 2 without re-running Step 1.</li>
+<li><strong>Add SSE Progress Endpoint:</strong> Add <code>GET /v1/jobs/{job_id}/stream</code> using FastAPI <code>StreamingResponse</code> that yields <code>data: {"step": ..., "status": ...}\n\n</code> until the job reaches a terminal status.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving to Chapter 3, make sure you can answer:</p>
+<ul>
+<li>Why do HTTP request/response cycles fail for 30s–10m AI workloads, and how do <code>202 Accepted</code> + Arq/Celery solve this?</li>
+<li>How do fast vs. slow queues prevent bulk ingestion from starving interactive users?</li>
+<li>How does cooperative cancellation work without corrupting database state?</li>
+<li>What is the difference between Redis-backed Arq checkpointing and Temporal’s event-sourced replay?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch01-production-ai-architecture.html">← Chapter 1: Production AI Architecture</a> | <a href="./README.html">Phase 16 Home</a> | <a href="./ch03-ai-observability.html">Chapter 3: AI Observability →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-16-production-ai-systems/ch01-production-ai-architecture.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-16-production-ai-systems/ch03-ai-observability.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-16-production-ai-systems/ch01-production-ai-architecture.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-16-production-ai-systems/ch03-ai-observability.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

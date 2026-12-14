@@ -1,0 +1,734 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 6: Control Flow - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-6-control-flow"><a class="header" href="#chapter-6-control-flow">Chapter 6: Control Flow</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch05-strings-and-text.html">← Chapter 5: Strings and Text</a> | <a href="./README.html">Phase 1 README</a> | <a href="./ch07-loops-and-iteration.html">Chapter 7: Loops and Iteration →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Up until now, every line of Python you wrote ran straight from top to bottom like a train on a single track. <strong>Control flow</strong> is what adds <strong>railroad switches</strong> to that track—letting your program inspect data, make decisions, skip irrelevant steps, or take completely different routes depending on what happens at runtime.</p>
+<p>Think about logging into a website:</p>
+<ul>
+<li><em>If</em> your password is wrong, show an error.</li>
+<li><em>Else if</em> your account has two-factor authentication enabled, ask for a code.</li>
+<li><em>Else</em>, take you to your dashboard.</li>
+</ul>
+<p>In this chapter, you will learn Python’s classic <code>if</code>/<code>elif</code>/<code>else</code> statements, Python’s modern <strong>structural pattern matching</strong> (<code>match</code>/<code>case</code>, introduced in Python 3.10 via PEP 634), clean architectural patterns like <strong>guard clauses</strong> and <strong>dispatch dictionaries</strong>, and how Python’s <strong>indentation</strong> rules define the shape of your code.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, you should be comfortable with:</p>
+<ul>
+<li><strong>Truthiness and <code>bool</code> values</strong> (<a href="./ch02-built-in-scalar-types-and-values.html">Chapter 2</a>) — knowing what Python considers “truthy” vs “falsy” (<code>0</code>, <code>""</code>, <code>[]</code>, <code>None</code>, <code>False</code>).</li>
+<li><strong>Comparison and logical operators</strong> (<a href="./ch04-operators.html">Chapter 4</a>) — using <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>and</code>, <code>or</code>, <code>not</code>, <code>in</code>, <code>is</code>, and understanding short-circuit evaluation.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-if-elif-and-else"><a class="header" href="#31-if-elif-and-else">3.1 <code>if</code>, <code>elif</code>, and <code>else</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Imagine a <strong>sorting chute</strong> at a post office. A package slides down and hits the first gate (<code>if</code>): <em>“Is it Express?”</em> If yes, it drops into the Express bin and <strong>never visits the other gates</strong>. If no, it slides to the next gate (<code>elif</code>): <em>“Is it International?”</em> If none of the gates match, it falls into the catch-all bin at the bottom (<code>else</code>).</p>
+<p><strong>Official Definition:</strong> The <code>if</code> statement executes a suite (indented block) of code when its condition evaluates to true. Zero or more <code>elif</code> (“else if”) clauses test additional conditions only if all preceding conditions were false. An optional <code>else</code> clause runs if no condition matched. <strong>At most one</strong> branch executes.</p>
+<pre><code class="language-python">temperature = 22
+
+if temperature &gt;= 30:
+    print("It's hot! Turn on the AC.")
+elif temperature &gt;= 18:
+    print("Pleasant weather.")
+elif temperature &gt;= 10:
+    print("A bit chilly—grab a jacket.")
+else:
+    print("Freezing! Bundle up.")
+</code></pre>
+<p><strong>Key rules:</strong></p>
+<ol>
+<li>Every <code>if</code>, <code>elif</code>, and <code>else</code> header ends with a <strong>colon (<code>:</code>)</strong>.</li>
+<li>Python checks conditions <strong>top to bottom</strong> and stops at the <strong>first</strong> <code>True</code> branch.</li>
+<li>Put <strong>more specific</strong> conditions before <strong>more general</strong> ones (e.g., check <code>score &gt;= 90</code> before <code>score &gt;= 60</code>, otherwise <code>95</code> would match <code>&gt;= 60</code> first!).</li>
+</ol>
+<pre><code class="language-mermaid">flowchart TD
+    Start(["Start if / elif / else"]) --&gt; C1{"if condition 1"}
+    C1 -- "True" --&gt; B1["Run if block"] --&gt; Exit(["Exit statement"])
+    C1 -- "False" --&gt; C2{"elif condition 2"}
+    C2 -- "True" --&gt; B2["Run elif block"] --&gt; Exit
+    C2 -- "False" --&gt; B3["Run else block"] --&gt; Exit
+</code></pre>
+<hr>
+<h3 id="32-nested-conditions"><a class="header" href="#32-nested-conditions">3.2 Nested Conditions</a></h3>
+<p><strong>Everyday Analogy:</strong> A <strong>nested condition</strong> is a <strong>checkpoint inside a checkpoint</strong>. First you show your ticket to enter the airport terminal (<code>if has_ticket:</code>). Only <em>after</em> you’re inside do they check your passport at the international gate (<code>if is_international:</code>).</p>
+<p><strong>Official Definition:</strong> An <code>if</code> statement can be placed inside the indented block of another <code>if</code>, <code>elif</code>, or <code>else</code> block.</p>
+<pre><code class="language-python">is_logged_in = True
+is_admin = False
+
+if is_logged_in:
+    print("Welcome back!")
+    if is_admin:
+        print("Admin panel unlocked.")
+    else:
+        print("Standard user dashboard.")
+else:
+    print("Please log in first.")
+</code></pre>
+<blockquote>
+<p><strong>Design Warning:</strong> Deeply nested <code>if</code> blocks (3, 4, or 5 levels deep—the “arrow anti-pattern”) are hard to read. Often you can flatten them using <code>and</code> (e.g., <code>if is_logged_in and is_admin:</code>) or <strong>guard clauses</strong> (Section 3.7).</p>
+</blockquote>
+<hr>
+<h3 id="33-truthiness-based-conditions"><a class="header" href="#33-truthiness-based-conditions">3.3 Truthiness-Based Conditions</a></h3>
+<p><strong>Everyday Analogy:</strong> Instead of asking <em>“Is the number of apples in my basket strictly greater than zero?”</em>, in everyday English you just ask <em>“Do I have any apples?”</em> If the basket is empty, the answer is no.</p>
+<p><strong>Official Definition:</strong> An <code>if</code> condition does not have to be a <code>bool</code> (<code>True</code>/<code>False</code>). Python automatically calls <code>bool(expr)</code> on any condition. Empty containers (<code>""</code>, <code>[]</code>, <code>{}</code>, <code>set()</code>, <code>()</code>), zero numbers (<code>0</code>, <code>0.0</code>), and <code>None</code> are <strong>falsy</strong>; almost everything else is <strong>truthy</strong>.</p>
+<pre><code class="language-python">items = ["book", "pen"]
+username = ""
+
+# Idiomatic Python (truthiness-based):
+if items:
+    print(f"Processing {len(items)} items.")
+
+if not username:
+    print("Username cannot be empty!")
+</code></pre>
+<blockquote>
+<p><strong>Important Exception for <code>None</code>:</strong> Never check <code>if value:</code> when <code>0</code> or <code>""</code> is a valid value and you only want to check for <code>None</code>! Always use <code>if value is not None:</code> or <code>if value is None:</code>.</p>
+</blockquote>
+<hr>
+<h3 id="34-conditional-expressions-ternary-operator"><a class="header" href="#34-conditional-expressions-ternary-operator">3.4 Conditional Expressions (Ternary Operator)</a></h3>
+<p><strong>Everyday Analogy:</strong> A <strong>one-line label maker</strong>: <em>“Write <code>'Adult'</code> if age is 18 or more, otherwise write <code>'Minor'</code>.”</em></p>
+<p><strong>Official Definition:</strong> A <strong>conditional expression</strong> (<code>true_value if condition else false_value</code>) evaluates <code>condition</code> first. If truthy, it evaluates and returns <code>true_value</code>; otherwise it evaluates and returns <code>false_value</code> (short-circuiting the unused branch).</p>
+<pre><code class="language-python">age = 20
+status = "Adult" if age &gt;= 18 else "Minor"
+print(status)  # 'Adult'
+
+# Great for inline defaults or formatting:
+count = 1
+label = f"{count} {'item' if count == 1 else 'items'}"  # '1 item'
+</code></pre>
+<blockquote>
+<p><strong>Readability rule:</strong> Use conditional expressions for short, simple choices. Never nest multiple conditional expressions inside one line—use a normal <code>if</code>/<code>elif</code>/<code>else</code> block instead.</p>
+</blockquote>
+<hr>
+<h3 id="35-structural-pattern-matching-with-match-and-case-pep-634"><a class="header" href="#35-structural-pattern-matching-with-match-and-case-pep-634">3.5 Structural Pattern Matching with <code>match</code> and <code>case</code> (PEP 634)</a></h3>
+<p><strong>Everyday Analogy:</strong> <code>if</code>/<code>elif</code> is like asking a series of yes/no questions. <strong><code>match</code>/<code>case</code></strong> (added in Python 3.10) is like a <strong>shape sorter toy</strong> for toddlers: you drop a piece (a value, a list, a dictionary, or an object) onto the board, and it falls into the <strong>first slot whose shape AND values match</strong>—while automatically unpacking the pieces inside into variables for you!</p>
+<p><strong>Official Definition (PEP 634):</strong> The <code>match subject:</code> statement evaluates <code>subject</code> once and compares it top-to-bottom against each <code>case pattern:</code> block. The <strong>first</strong> matching pattern runs its block (there is <strong>no fall-through</strong> like in C/Java <code>switch</code> statements), and any bound variables stay in scope.</p>
+<pre><code class="language-python">http_status = 404
+
+match http_status:
+    case 200:
+        print("OK")
+    case 404:
+        print("Not Found")
+    case 500:
+        print("Server Error")
+    case _:
+        print(f"Other status: {http_status}")
+</code></pre>
+<p><em>(Notice <code>case _:</code> at the bottom—<code>_</code> is the <strong>wildcard pattern</strong> that matches anything and binds nothing, acting like <code>else:</code>.)</em></p>
+<hr>
+<h3 id="36-pattern-types-in-match--case"><a class="header" href="#36-pattern-types-in-match--case">3.6 Pattern Types in <code>match</code> / <code>case</code></a></h3>
+<p>PEP 634 supports seven core pattern building blocks that can even be <strong>nested</strong> inside each other:</p>
+<ol>
+<li>
+<p><strong>Literal Patterns:</strong> Match exact constants (<code>int</code>, <code>float</code>, <code>str</code>, <code>bytes</code>, <code>True</code>, <code>False</code>, <code>None</code>).</p>
+<pre><code class="language-python">match command:
+    case "quit":
+        print("Goodbye!")
+    case None:
+        print("No command received.")
+</code></pre>
+</li>
+<li>
+<p><strong>Capture Patterns:</strong> A bare variable name (other than <code>_</code>) <strong>matches anything</strong> and binds the value to that name.</p>
+<pre><code class="language-python">match point:
+    case (0, y):
+        print(f"On the Y-axis at {y}")  # Captures second element into y!
+</code></pre>
+<blockquote>
+<p><strong>Watch out!</strong> A bare name like <code>case x:</code> is a <strong>capture</strong> pattern, NOT a comparison to an existing variable <code>x</code>! To match against an existing constant’s value, it must be a <strong>dotted name</strong> (like <code>Color.RED</code> or <code>http.HTTPStatus.OK</code>).</p>
+</blockquote>
+</li>
+<li>
+<p><strong>Sequence Patterns:</strong> Match lists or tuples of a specific length and structure (supports <code>*rest</code> to capture remaining items):</p>
+<pre><code class="language-python">match command.split():
+    case ["go", direction]:
+        print(f"Moving {direction}")
+    case ["drop", *items]:
+        print(f"Dropping: {items}")
+    case []:
+        print("Empty command")
+</code></pre>
+</li>
+<li>
+<p><strong>Mapping Patterns:</strong> Match dictionaries containing at least the specified keys (extra keys in the dict are ignored by default unless you capture them with <code>**rest</code>):</p>
+<pre><code class="language-python">event = {"type": "click", "x": 120, "y": 45, "timestamp": 999}
+
+match event:
+    case {"type": "click", "x": x, "y": y}:
+        print(f"Clicked at ({x}, {y})")  # Matches even though 'timestamp' is extra!
+    case {"type": "keypress", "key": key}:
+        print(f"Pressed {key}")
+</code></pre>
+</li>
+<li>
+<p><strong>Class Patterns:</strong> Match instances of a specific class and optionally extract attributes (for built-ins like <code>int()</code>, <code>str()</code>, or <code>dataclasses</code> with positional/keyword attributes):
+<em>(Preview: <code>class</code> and <code>@dataclass</code> are covered in Phase 2 (OOP)—for now, just read <code>@dataclass class Point:</code> as a quick way to define a <code>Point(x, y)</code> data container.)</em></p>
+<pre><code class="language-python">from dataclasses import dataclass
+
+@dataclass
+class Point:
+    x: int
+    y: int
+
+def locate(p):
+    match p:
+        case Point(0, 0):
+            print("Origin!")
+        case Point(x=x, y=0):
+            print(f"On X-axis at {x}")
+        case Point(x, y):
+            print(f"Somewhere at ({x}, {y})")
+</code></pre>
+</li>
+<li>
+<p><strong>OR Patterns (<code>|</code>):</strong> Match if <strong>any</strong> of the sub-patterns match:</p>
+<pre><code class="language-python">match status:
+    case 401 | 403 | 404:
+        print("Client error")
+</code></pre>
+</li>
+<li>
+<p><strong>Guards (<code>if</code> inside a <code>case</code>):</strong> Add an extra boolean condition after a pattern. The <code>case</code> only succeeds if <strong>both</strong> the pattern matches <strong>and</strong> the guard is truthy:</p>
+<pre><code class="language-python">match point:
+    case (x, y) if x == y:
+        print(f"On the diagonal at {x}!")
+    case (x, y):
+        print(f"Regular point ({x}, {y})")
+</code></pre>
+</li>
+</ol>
+<hr>
+<h3 id="37-guard-clauses-and-early-returns"><a class="header" href="#37-guard-clauses-and-early-returns">3.7 Guard Clauses and Early Returns</a></h3>
+<p><strong>Everyday Analogy:</strong> Imagine a <strong>bouncer at a club door</strong>. Instead of letting someone walk through five hallways before checking their ID, the bouncer checks at the very entrance: <em>“No ID? Go home. Under 21? Go home. VIP list full? Go home.”</em> Everyone who gets past the door has a clean, straight path to the party.</p>
+<p><strong>Official Definition:</strong> A <strong>guard clause</strong> is an <code>if</code> check at the top of a function that handles an invalid, edge, or trivial case and exits immediately using <code>return</code> (or <code>raise</code>), keeping the main logic un-indented and easy to read.</p>
+<pre><code class="language-python"># HARD TO READ (deep nesting):
+def process_order(user, cart):
+    if user is not None:
+        if user.is_active:
+            if cart:
+                total = sum(item.price for item in cart)
+                return f"Charged ${total:.2f}"
+            else:
+                return "Cart is empty"
+        else:
+            return "User is inactive"
+    else:
+        return "Not logged in"
+
+# CLEAN &amp; PYTHONIC (guard clauses + early returns):
+def process_order(user, cart):
+    if user is None:
+        return "Not logged in"
+    if not user.is_active:
+        return "User is inactive"
+    if not cart:
+        return "Cart is empty"
+
+    total = sum(item.price for item in cart)
+    return f"Charged ${total:.2f}"
+</code></pre>
+<hr>
+<h3 id="38-dispatch-dictionaries-as-an-alternative-to-long-chains"><a class="header" href="#38-dispatch-dictionaries-as-an-alternative-to-long-chains">3.8 Dispatch Dictionaries as an Alternative to Long Chains</a></h3>
+<p><strong>Everyday Analogy:</strong> Instead of asking 15 <code>elif</code> questions in a row (<em>“Is it Monday? Is it Tuesday? Is it Wednesday?…”</em>), you open a <strong>directory / phonebook</strong> (<code>dict</code>) and jump straight to <code>"Wednesday"</code> in one instant lookup.</p>
+<p><strong>Official Definition:</strong> When you have a long <code>if</code>/<code>elif</code> chain mapping exact keys (like strings or status codes) to values or functions, a <strong>dispatch dictionary</strong> replaces the chain with an $O(1)$ dictionary lookup <em>(instant, constant-time lookup regardless of how many keys are in the dictionary)</em> and <code>.get()</code> for the default case.</p>
+<pre><code class="language-python"># Long elif chain:
+def get_role_label(role):
+    if role == "admin":
+        return "Full Access"
+    elif role == "editor":
+        return "Can Edit"
+    elif role == "viewer":
+        return "Read Only"
+    else:
+        return "Guest"
+
+# Dispatch dictionary:
+ROLE_LABELS = {
+    "admin": "Full Access",
+    "editor": "Can Edit",
+    "viewer": "Read Only",
+}
+
+def get_role_label_clean(role):
+    return ROLE_LABELS.get(role, "Guest")
+</code></pre>
+<p>You can even store <strong>functions</strong> as dictionary values (without parentheses!) and call the matched function: <code>handlers.get(action, handle_unknown)()</code>.</p>
+<hr>
+<h3 id="39-pass-and--ellipsis"><a class="header" href="#39-pass-and--ellipsis">3.9 <code>pass</code> and <code>...</code> (Ellipsis)</a></h3>
+<p><strong>Everyday Analogy:</strong> A <strong>“Under Construction” sign</strong> placed in an empty lot so the city knows you intend to build there later—without it, Python complains that an indented block is missing.</p>
+<p><strong>Official Definition:</strong></p>
+<ul>
+<li><strong><code>pass</code></strong> is a null statement: when executed, nothing happens. It is used as a syntactic placeholder where Python requires a statement (empty <code>if</code> branch, stub function, empty class).</li>
+<li><strong><code>...</code> (<code>Ellipsis</code>)</strong> is a built-in singleton object (<code>Ellipsis</code>) often used as an alternative placeholder in stub functions, type-hint <code>.pyi</code> files, or “to-do” blocks.</li>
+</ul>
+<pre><code class="language-python">def connect_to_database():
+    ...  # TODO: implement in Chapter 12
+
+if debug_mode:
+    pass  # Intentionally do nothing for now
+else:
+    run_production()
+</code></pre>
+<hr>
+<h3 id="310-common-logical-mistakes"><a class="header" href="#310-common-logical-mistakes">3.10 Common Logical Mistakes</a></h3>
+<p>Even experienced developers occasionally trip over these three logic traps:</p>
+<ol>
+<li>
+<p><strong>The <code>or</code> string trap (<code>if x == "a" or "b":</code>):</strong>
+In English, <em>“if x is ‘a’ or ‘b’”</em> makes sense. In Python, <code>or</code> separates <strong>two complete boolean expressions</strong>, so Python reads <code>(x == "a") or ("b")</code>. Since <code>"b"</code> is a non-empty string, <code>bool("b")</code> is <strong>always <code>True</code></strong>!</p>
+<ul>
+<li><strong>Wrong:</strong> <code>if role == "admin" or "editor":</code> <em>(Always True!)</em></li>
+<li><strong>Right:</strong> <code>if role == "admin" or role == "editor":</code> or even cleaner: <code>if role in {"admin", "editor"}:</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Chained comparisons vs <code>and</code>:</strong>
+Python <em>does</em> support math-style chained comparisons like <code>10 &lt;= age &lt;= 65</code> (equivalent to <code>10 &lt;= age and age &lt;= 65</code>). However, mixing <code>==</code> and <code>in</code> or <code>!=</code> in chains can be confusing—keep chains to <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>.</p>
+</li>
+<li>
+<p><strong>De Morgan’s Laws (<code>not (A or B)</code> vs <code>not A and not B</code>):</strong></p>
+<ul>
+<li><em>“Neither admin nor editor”</em> is <code>not (is_admin or is_editor)</code>, which equals <code>(not is_admin) and (not is_editor)</code>—<strong>not</strong> <code>not is_admin or not is_editor</code>!</li>
+<li><em>(Plain-English rule: <code>not</code> outside parentheses flips <code>or</code> to <code>and</code>—and <code>and</code> to <code>or</code>—when you distribute it inside.)</em></li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 id="311-indentation-rules-and-indentationerror"><a class="header" href="#311-indentation-rules-and-indentationerror">3.11 Indentation Rules and <code>IndentationError</code></a></h3>
+<p><strong>Everyday Analogy:</strong> In languages like JavaScript or C, curly braces <code>{ }</code> draw boxes around code blocks. In Python, <strong>whitespace on the left</strong> draws the boxes—just like bulleted sub-points in an outline.</p>
+<p><strong>Official Definition (PEP 8):</strong></p>
+<ul>
+<li>Python uses <strong>indentation</strong> to group statements into blocks (suites).</li>
+<li><strong>PEP 8 standard:</strong> Use <strong>4 spaces per indentation level</strong>. Never mix tabs and spaces in the same file (Python 3 raises <code>TabError</code>).</li>
+<li>Every line within the same block must have the <strong>exact same</strong> indentation.</li>
+<li>Violating these rules raises <strong><code>IndentationError</code></strong> (or <code>TabError</code>, a subclass of <code>IndentationError</code>) before the program even starts running.</li>
+</ul>
+<pre><code class="language-python"># IndentationError: expected an indented block
+if True:
+print("Oops!")
+
+# IndentationError: unexpected indent
+x = 1
+    y = 2  # Randomly indented!
+</code></pre>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<blockquote>
+<p><strong>Deep Dive (Optional — skim on your first read):</strong> This section peers into CPython’s internal bytecode (<code>POP_JUMP_IF_FALSE</code>, <code>MATCH_SEQUENCE</code>). You don’t need to memorize it to write great <code>if</code> or <code>match</code> statements.</p>
+</blockquote>
+<p>When Python compiles an <code>if</code>/<code>elif</code>/<code>else</code> chain into <strong>bytecode</strong>, it doesn’t evaluate all branches. Instead, it emits <strong>conditional jump instructions</strong> (like <code>POP_JUMP_IF_FALSE</code>). If the <code>if</code> condition is false, the Python Virtual Machine literally jumps its instruction pointer past the <code>if</code> block straight to the <code>elif</code> test. If <code>if</code> is true, it runs the block and then executes an unconditional <code>JUMP_FORWARD</code> straight past all remaining <code>elif</code> and <code>else</code> blocks.</p>
+<p>For <strong><code>match</code>/<code>case</code></strong>, Python compiles structural checks in order:</p>
+<ol>
+<li>First, check the <strong>type/shape</strong> (e.g., <code>MATCH_SEQUENCE</code>, <code>MATCH_MAPPING</code>, <code>MATCH_CLASS</code>) and length.</li>
+<li>Next, check <strong>literal values</strong> (<code>==</code>).</li>
+<li>Bind <strong>capture variables</strong>.</li>
+<li>Finally, evaluate any <strong><code>if</code> guard</strong>. If the guard is false, Python moves on to the next <code>case</code>.</li>
+</ol>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-cli-command-router-using-match--case"><a class="header" href="#example-1-cli-command-router-using-match--case">Example 1: CLI Command Router Using <code>match</code> / <code>case</code></a></h3>
+<pre><code class="language-python">def handle_command(raw_input: str) -&gt; str:
+    # Split user input into words: e.g., "move north 5" -&gt; ["move", "north", "5"]
+    parts = raw_input.strip().split()
+
+    match parts:
+        case ["help"] | ["?"]:
+            return "Commands: move &lt;dir&gt; [steps], look, quit"
+        case ["look"]:
+            return "You are standing in a quiet forest."
+        case ["move", ("north" | "south" | "east" | "west") as direction]:
+            return f"You walk 1 step {direction}."
+        case ["move", direction, steps] if steps.isdigit():
+            return f"You walk {steps} steps {direction}."
+        case ["quit" | "exit"]:
+            return "Goodbye!"
+        case []:
+            return "Please type a command."
+        case _:
+            return f"Unknown command: {' '.join(parts)}"
+
+print(handle_command("move north"))      # You walk 1 step north.
+print(handle_command("move east 10"))    # You walk 10 steps east.
+print(handle_command("?"))               # Commands: move &lt;dir&gt; [steps], look, quit
+</code></pre>
+<h3 id="example-2-guard-clauses--dispatch-dictionary-in-a-ticket-pricer"><a class="header" href="#example-2-guard-clauses--dispatch-dictionary-in-a-ticket-pricer">Example 2: Guard Clauses + Dispatch Dictionary in a Ticket Pricer</a></h3>
+<pre><code class="language-python">DISCOUNTS = {
+    "student": 0.20,
+    "senior": 0.30,
+    "vip": 0.50,
+}
+
+def calculate_ticket_price(base_price: float, age: int, tier: str = "standard") -&gt; str:
+    # Guard clauses handle invalid/edge cases immediately
+    if base_price &lt; 0:
+        return "Invalid base price"
+    if age &lt; 0:
+        return "Invalid age"
+    if age &lt; 5:
+        return "Free admission!"
+
+    # Dispatch dictionary lookup for tier discount
+    discount = DISCOUNTS.get(tier.casefold(), 0.0)
+    final_price = base_price * (1 - discount)
+    return f"Ticket price: ${final_price:.2f}"
+
+print(calculate_ticket_price(20.0, 3))             # Free admission!
+print(calculate_ticket_price(20.0, 21, "student")) # Ticket price: $16.00
+print(calculate_ticket_price(20.0, 35, "regular")) # Ticket price: $20.00
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li>
+<p><strong>Using <code>=</code> (assignment) instead of <code>==</code> (comparison) in <code>if</code>:</strong></p>
+<pre><code class="language-python"># SyntaxError: invalid syntax. Maybe you meant '=='?
+if x = 5:
+    print("Five")
+</code></pre>
+</li>
+<li>
+<p><strong>Forgetting the colon <code>:</code> at the end of <code>if</code>, <code>elif</code>, <code>else</code>, <code>match</code>, <code>case</code>:</strong>
+<code>if x &gt; 5</code> without <code>:</code> raises <code>SyntaxError: expected ':'</code>.</p>
+</li>
+<li>
+<p><strong>Writing <code>if x == 1 or 2:</code> instead of <code>if x in (1, 2):</code>:</strong>
+<code>2</code> is truthy, so <code>if x == 1 or 2:</code> is <strong>always</strong> <code>True</code>!</p>
+</li>
+<li>
+<p><strong>Using a bare variable name in <code>case</code> expecting it to match a variable’s value:</strong></p>
+<pre><code class="language-python">TARGET = 10
+match 5:
+    case TARGET:  # BUG! This OVERWRITES TARGET = 5 and matches!
+        print("Matched!")
+</code></pre>
+<p>Use <code>if val == TARGET:</code> or a dotted enum/namespace (<code>Config.TARGET</code>) in <code>case</code>.</p>
+</li>
+<li>
+<p><strong>Overlapping <code>if</code>/<code>elif</code> branches in the wrong order:</strong></p>
+<pre><code class="language-python"># WRONG:
+if score &gt;= 50:
+    grade = "Pass"
+elif score &gt;= 90:   # Never reached! 95 already matched &gt;= 50!
+    grade = "A"
+</code></pre>
+</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>API Request Routing &amp; Event Handling:</strong> Backend services receive JSON payloads (<code>dict</code>s) from webhooks (Stripe, GitHub, Slack). <code>match</code>/<code>case</code> with mapping patterns (<code>case {"event": "payment_succeeded", "amount": amt}:</code>) makes validating and unpacking webhook payloads concise and self-documenting.</li>
+<li><strong>Input Validation:</strong> Every backend endpoint starts with guard clauses (<code>if not token: return 401</code>) before touching the database.</li>
+<li><strong>Plugin / CLI Dispatch:</strong> Command-line tools use dispatch dictionaries to map subcommands (<code>"init"</code>, <code>"build"</code>, <code>"deploy"</code>) to handler functions cleanly without massive <code>elif</code> walls.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Construct</th><th style="text-align: left">Syntax</th><th style="text-align: left">When to Use</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Basic branch</td><td style="text-align: left"><code>if cond: ... elif cond2: ... else: ...</code></td><td style="text-align: left">General boolean decisions</td></tr>
+<tr><td style="text-align: left">Truthiness check</td><td style="text-align: left"><code>if items:</code> / <code>if not name:</code></td><td style="text-align: left">Checking non-empty / non-zero</td></tr>
+<tr><td style="text-align: left"><code>None</code> check</td><td style="text-align: left"><code>if val is None:</code></td><td style="text-align: left">Checking specifically for <code>None</code></td></tr>
+<tr><td style="text-align: left">Conditional expr</td><td style="text-align: left"><code>a if cond else b</code></td><td style="text-align: left">Simple one-line value selection</td></tr>
+<tr><td style="text-align: left">Pattern match</td><td style="text-align: left"><code>match x: case [a, b]: ... case _:</code></td><td style="text-align: left">Matching shapes, structures, enums</td></tr>
+<tr><td style="text-align: left">Guard on <code>case</code></td><td style="text-align: left"><code>case (x, y) if x &gt; 0:</code></td><td style="text-align: left">Structure + extra condition</td></tr>
+<tr><td style="text-align: left">Guard clause</td><td style="text-align: left"><code>if invalid: return err</code></td><td style="text-align: left">Flattening nested functions</td></tr>
+<tr><td style="text-align: left">Dispatch dict</td><td style="text-align: left"><code>HANDLERS.get(key, default)</code></td><td style="text-align: left">Mapping many exact keys to values/funcs</td></tr>
+<tr><td style="text-align: left">Placeholder</td><td style="text-align: left"><code>pass</code> or <code>...</code></td><td style="text-align: left">Empty stub blocks</td></tr>
+<tr><td style="text-align: left">Membership check</td><td style="text-align: left"><code>if x in {"a", "b"}:</code></td><td style="text-align: left">Checking against multiple options</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Beginner — Leap Year Checker:</strong>
+Write an <code>if</code>/<code>elif</code>/<code>else</code> block that checks if <code>year</code> is a leap year (divisible by 4, <em>except</em> centuries like 1900 unless divisible by 400 like 2000).</li>
+<li><strong>Beginner — Conditional Expression:</strong>
+Rewrite the following in 1 line using a conditional expression:
+<pre><code class="language-python">if balance &gt;= 0:
+    color = "green"
+else:
+    color = "red"
+</code></pre>
+</li>
+<li><strong>Challenge (uses <code>def</code>/<code>dict</code>/<code>lambda</code> from Ch 9–10) — Refactor with Guard Clauses:</strong>
+Take a 3-level nested <code>if</code> function that checks <code>if user:</code>, <code>if user["verified"]:</code>, and <code>if user["balance"] &gt;= cost:</code>, and flatten it using guard clauses and early <code>return</code>s.</li>
+<li><strong>Challenge (uses <code>def</code>/<code>dict</code>/<code>lambda</code> from Ch 9–10) — Dispatch Dictionary Calculator:</strong>
+Create a dictionary <code>OPS</code> mapping <code>"add"</code>, <code>"sub"</code>, <code>"mul"</code>, <code>"div"</code> to <code>lambda</code> functions (or regular functions) taking <code>(a, b)</code>, and look up the operation safely with <code>.get()</code>.</li>
+<li><strong>Challenge (uses <code>def</code>/<code>dict</code>/<code>lambda</code> from Ch 9–10) — JSON Event Matcher (<code>match</code>/<code>case</code>):</strong>
+Write a function <code>handle_event(event: dict)</code> using <code>match</code>/<code>case</code> that handles:
+<ul>
+<li><code>{"type": "login", "user": u}</code> → <code>"User &lt;u&gt; logged in"</code></li>
+<li><code>{"type": "purchase", "amount": amt}</code> with a guard <code>if amt &gt; 1000</code> → <code>"High-value purchase: $&lt;amt&gt;"</code></li>
+<li><code>{"type": "purchase", "amount": amt}</code> → <code>"Purchase: $&lt;amt&gt;"</code></li>
+<li>Anything else → <code>"Ignored event"</code></li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 7, make sure you can answer <strong>yes</strong> to every question below:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I explain why <code>elif</code> stops after the first <code>True</code> condition, unlike multiple independent <code>if</code> statements?</li>
+<li><input disabled="" type="checkbox"> Do I know why <code>if x == "a" or "b":</code> is a bug, and how to fix it with <code>in</code>?</li>
+<li><input disabled="" type="checkbox"> Can I distinguish when to use <code>if value:</code> (truthiness) vs <code>if value is not None:</code>?</li>
+<li><input disabled="" type="checkbox"> Can I write a <code>match</code>/<code>case</code> block using at least <strong>sequence</strong>, <strong>mapping</strong>, <strong>OR (<code>|</code>)</strong>, <strong>wildcard (<code>_</code>)</strong>, and <strong>guard (<code>if</code>)</strong> patterns?</li>
+<li><input disabled="" type="checkbox"> Can I flatten deeply nested <code>if</code> blocks using <strong>guard clauses</strong> and <strong>early returns</strong>?</li>
+<li><input disabled="" type="checkbox"> Do I understand how Python’s 4-space indentation rule works and what causes <code>IndentationError</code>?</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-01-programming-fundamentals/ch05-strings-and-text.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-01-programming-fundamentals/ch07-loops-and-iteration.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-01-programming-fundamentals/ch05-strings-and-text.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-01-programming-fundamentals/ch07-loops-and-iteration.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

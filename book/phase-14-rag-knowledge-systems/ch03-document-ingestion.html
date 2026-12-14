@@ -1,0 +1,600 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 3: Document Ingestion - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-3-document-ingestion"><a class="header" href="#chapter-3-document-ingestion">Chapter 3: Document Ingestion</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch02-embedding-models.html">← Chapter 2: Embedding Models</a> | <a href="./README.html">Phase 14 Home</a> | <a href="./ch04-vector-databases.html">Chapter 4: Vector Databases →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Remember the golden rule of RAG from Chapter 1: <em>“Garbage in, garbage out.”</em> Even the best embedding model and frontier LLM cannot recover an answer if your PDF parser scrambled a two-column table, left 500 pages of <code>"Confidential - Page 12"</code> headers inside every chunk, or sliced a policy sentence right in half across two chunks.</p>
+<p><strong>Document ingestion</strong> is the Offline Pipeline that turns messy real-world files—PDFs, Word docs, web pages, Markdown, and database rows—into clean, deduplicated, metadata-rich chunks with deterministic IDs. In this chapter, you will learn how to choose the right parser, handle scanned PDFs with OCR (<em>Optical Character Recognition</em>) awareness, clean text, attach rich metadata, compare four chunking strategies, preserve boundary context with overlap, and deduplicate content using SHA-256 (<em>a unique 64-character digital fingerprint of the text</em>) and MinHash/LSH.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, you should be comfortable with:</p>
+<ul>
+<li><strong>Chapter 1 &amp; 2</strong>: Offline ingestion vs. online query, and why embedding models have max token limits.</li>
+<li><strong>Python Standard Library</strong>: <code>hashlib</code>, <code>re</code>, <code>unicodedata</code>, <code>dataclasses</code>, and <code>datetime</code>.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="1-document-sources"><a class="header" href="#1-document-sources">1. Document Sources</a></h3>
+<p>Production RAG systems rarely ingest plain <code>.txt</code> files. Common sources include:</p>
+<ul>
+<li><strong>PDFs</strong> (contracts, manuals, invoices, research papers)</li>
+<li><strong>DOCX</strong> (internal SOPs, HR policies via <code>python-docx</code>)</li>
+<li><strong>HTML</strong> (help centers, scraped docs, wikis)</li>
+<li><strong>Markdown</strong> (engineering docs, READMEs, knowledge bases)</li>
+<li><strong>Database Rows</strong> (support tickets, product catalogs, CRM notes serialized into structured text)</li>
+</ul>
+<h3 id="2-pdf-processing-trade-offs"><a class="header" href="#2-pdf-processing-trade-offs">2. PDF Processing Trade-Offs</a></h3>
+<ul>
+<li><strong>Everyday Analogy:</strong> <strong>Document extraction</strong> is like transcribing a printed magazine: a simple PDF parser reads left-to-right like a ticker tape (mixing up two columns), whereas a layout-aware parser reads like a human—keeping sidebars, headings, and tables intact.</li>
+</ul>
+<p>PDFs store drawing instructions (<em>“put glyph A at x=120, y=450”</em>), not clean paragraphs. Choosing the wrong parser ruins tables and multi-column layouts:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Library</th><th style="text-align: left">Best For</th><th style="text-align: left">Trade-Offs</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong><code>pypdf</code></strong></td><td style="text-align: left">Simple single-column digital PDFs</td><td style="text-align: left">Lightweight pure Python, but struggles with multi-column reading order and tables</td></tr>
+<tr><td style="text-align: left"><strong><code>PyMuPDF</code> (<code>fitz</code>)</strong></td><td style="text-align: left">Very fast text + bounding-box extraction</td><td style="text-align: left">C-backed speed; requires careful block sorting for multi-column layouts</td></tr>
+<tr><td style="text-align: left"><strong><code>pdfplumber</code></strong></td><td style="text-align: left">Extracting structured tables &amp; cell coordinates</td><td style="text-align: left">Slower on huge files, but accurate for financial/tabular PDFs</td></tr>
+<tr><td style="text-align: left"><strong><code>Docling</code></strong></td><td style="text-align: left">Layout-aware conversion to clean Markdown (tables, headings)</td><td style="text-align: left">Heavier dependencies, great structural fidelity for complex docs</td></tr>
+<tr><td style="text-align: left"><strong><code>Unstructured</code></strong></td><td style="text-align: left">Unified element partitioning across PDF/DOCX/HTML/PPTX</td><td style="text-align: left">Feature-rich, heavier runtime &amp; external system dependencies</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="3-docx--html-extraction"><a class="header" href="#3-docx--html-extraction">3. DOCX &amp; HTML Extraction</a></h3>
+<ul>
+<li><strong>DOCX (<code>python-docx</code>):</strong> Reads <code>doc.paragraphs</code> (with heading styles like <code>Heading 1</code>) and <code>doc.tables</code> separately. Always iterate both so tabular data isn’t silently skipped!</li>
+<li><strong>HTML (<code>beautifulsoup4</code> vs. <code>trafilatura</code>):</strong> <code>beautifulsoup4</code> gives fine-grained CSS-selector control (<code>soup.select("article")</code>), while <code>trafilatura</code> automatically strips navigation bars, cookie banners, sidebars, and footers to extract just the main article body.</li>
+</ul>
+<h3 id="4-ocr-awareness-scanned-pdfs--charts"><a class="header" href="#4-ocr-awareness-scanned-pdfs--charts">4. OCR Awareness (Scanned PDFs &amp; Charts)</a></h3>
+<p>If a PDF is a scanned image, <code>pypdf</code> returns an empty string <code>""</code>.</p>
+<ul>
+<li><strong>Traditional OCR (Tesseract / PaddleOCR):</strong> Great for clean scanned text pages, fast and cheap on CPU.</li>
+<li><strong>Vision-Model Extraction:</strong> For complex charts, handwritten notes, or dense multi-column forms where OCR scrambles layout, sending page images to a multimodal vision LLM (or layout model like <code>Docling</code>) preserves table structure and visual meaning.</li>
+</ul>
+<h3 id="5-cleaning--normalization"><a class="header" href="#5-cleaning--normalization">5. Cleaning &amp; Normalization</a></h3>
+<p>Raw extracted text is noisy. Before chunking:</p>
+<ul>
+<li><strong>Strip Boilerplate:</strong> Remove repeated page headers/footers (<code>"Page 4 of 20"</code>, <code>"Acme Corp Confidential"</code>), nav links, and excessive blank lines.</li>
+<li><strong>Unicode Normalization:</strong> Apply <code>unicodedata.normalize("NFKC", text)</code> (<em>Normalization Form Compatibility Composition — turns fancy characters into standard equivalents</em>) to fix ligatures (<code>ﬁ</code> → <code>fi</code>), non-breaking spaces (<code>\xa0</code> → <code> </code>), and inconsistent smart quotes.</li>
+</ul>
+<h3 id="6-metadata-extraction"><a class="header" href="#6-metadata-extraction">6. Metadata Extraction</a></h3>
+<p>Every chunk should carry structured metadata for filtering, citations, and access control:</p>
+<ul>
+<li><code>doc_id</code>, <code>source</code> (filename or URL), <code>page</code> (1-indexed PDF page), <code>section</code> (nearest heading), <code>created_at</code> (ISO timestamp), and <code>tenant_id</code> (for multi-tenant isolation).</li>
+</ul>
+<h3 id="7-chunking-strategies"><a class="header" href="#7-chunking-strategies">7. Chunking Strategies</a></h3>
+<ul>
+<li><strong>Everyday Analogy:</strong> Imagine breaking a textbook into study flashcards: <strong>fixed-size</strong> cuts every 200 words (even mid-sentence), <strong>recursive</strong> tries to break at chapter, paragraph, and sentence boundaries first, and <strong>structure-aware</strong> keeps each titled section and its tables together on their own cards.</li>
+</ul>
+<p>How you split text determines what the retriever can find:</p>
+<ol>
+<li><strong>Fixed-Size Splitting:</strong> Slice every $N$ characters/tokens. Simple and fast, <em>but</em> cuts mid-sentence and mid-word.</li>
+<li><strong>Recursive Character Splitting:</strong> Try splitting on <code>["\n\n", "\n", ". ", " "]</code> in order—keeping paragraphs and sentences intact whenever possible while respecting a max chunk size.</li>
+<li><strong>Semantic Chunking:</strong> Embed individual sentences and split where the cosine similarity between adjacent sentences drops sharply (topic shift). Higher accuracy, but slower because it runs an embedding model <em>during</em> chunking.</li>
+<li><strong>Structure-Aware Chunking:</strong> Split along <strong>Markdown headings (<code>#</code>, <code>##</code>)</strong>, <strong>HTML <code>&lt;section&gt;</code> tags</strong>, or <strong>PDF table boundaries</strong>, preserving the parent heading in every child chunk’s metadata.</li>
+</ol>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph Pipeline["Ingestion and Chunking Pipeline"]
+        Raw["Raw File (PDF, DOCX, HTML, MD)"] --&gt; Ext["Extract Text + OCR if needed"]
+        Ext --&gt; Clean["Clean + NFKC Normalize"]
+        Clean --&gt; Dedup["SHA-256 Deduplication"]
+        Dedup --&gt; Chunk["Chunk + Overlap + Metadata"]
+        Chunk --&gt; Out["Deterministic doc_id + chunk_id"]
+    end
+</code></pre>
+<pre><code class="language-mermaid">flowchart TD
+    Doc["Source Document"] --&gt; Fixed["Fixed-Size: cuts every N chars, may break sentences"]
+    Doc --&gt; Rec["Recursive: splits by paragraphs, then lines, then sentences"]
+    Doc --&gt; Struct["Structure-Aware: splits by Markdown headings or PDF tables"]
+</code></pre>
+<h3 id="8-chunk-overlap"><a class="header" href="#8-chunk-overlap">8. Chunk Overlap</a></h3>
+<ul>
+<li><strong>Everyday Analogy:</strong> When photocopying a long recipe across two pages, you repeat the last two lines of page 1 at the top of page 2 so you don’t lose track of <em>“simmer for 10 minutes”</em> right at the page break.</li>
+<li><strong>In Software Terms:</strong> Adding <strong>10%–20% overlap</strong> (e.g., <code>chunk_size=500</code>, <code>overlap=80</code>) ensures a fact straddling a chunk boundary appears completely in at least one chunk.</li>
+</ul>
+<h3 id="9-deterministic-identifiers--deduplication"><a class="header" href="#9-deterministic-identifiers--deduplication">9. Deterministic Identifiers &amp; Deduplication</a></h3>
+<ul>
+<li><strong>Deterministic IDs:</strong> Derive <code>doc_id</code> from the canonical source URI (or content hash) and <code>chunk_id</code> as <code>f"{doc_id}#c{index}"</code> (or a hash of <code>doc_id + chunk_index + chunk_hash</code>). Deterministic IDs make re-ingestion <strong>idempotent</strong> (safe to re-run without creating duplicate rows).</li>
+<li><strong>Exact Deduplication:</strong> Compute <code>hashlib.sha256(normalized_text.encode("utf-8")).hexdigest()</code>. If the hash already exists in your index, skip re-embedding!</li>
+<li><strong>Near-Duplicate Awareness (MinHash / LSH):</strong> Two PDFs that differ only by a date stamp have different SHA-256 hashes. At scale (100k+ docs), <strong>MinHash + Locality-Sensitive Hashing (LSH)</strong> detects near-duplicates (e.g., &gt;90% Jaccard shingle similarity [<em>overlap ratio of small word/character sequences between two docs</em>]) so you don’t waste top-$k$ retrieval slots on 5 copies of the same draft.</li>
+</ul>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong>
+Notice the trade-off between <strong>content-addressed <code>doc_id</code></strong> (hash of file bytes) vs. <strong>source-addressed <code>doc_id</code></strong> (hash of canonical URL/path). Using a source-addressed <code>doc_id</code> plus a separate <code>content_hash</code> column lets you detect when <code>policy.pdf</code> was <em>updated</em>: <code>doc_id</code> stays the same (so old chunks for <code>doc_id</code> can be replaced cleanly), while <code>content_hash</code> changes (triggering re-embedding).</p>
+</blockquote>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>A structure-aware + recursive ingestion pipeline processes a document in two passes:</p>
+<ol>
+<li><strong>Structural Pass:</strong> Parse headings (<code>#</code>, <code>##</code>, <code>###</code>) or page boundaries to group text into logical sections, tracking the active <code>section</code> breadcrumb (<code>"Billing &gt; Refunds"</code>).</li>
+<li><strong>Size-Bounded Pass:</strong> Any section larger than <code>max_chars</code> is passed to a recursive splitter that tries paragraph breaks (<code>\n\n</code>), line breaks (<code>\n</code>), and sentence breaks (<code>. </code>) before falling back to hard character slices, sliding forward by <code>chunk_size - overlap</code> so boundary context is preserved.</li>
+</ol>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-structure-aware--recursive-markdown-chunker-with-overlap-metadata-and-sha-256-deduplication"><a class="header" href="#example-structure-aware--recursive-markdown-chunker-with-overlap-metadata-and-sha-256-deduplication">Example: Structure-Aware + Recursive Markdown Chunker with Overlap, Metadata, and SHA-256 Deduplication</a></h3>
+<p>This runnable module implements Unicode cleaning, SHA-256 exact deduplication, structure-aware Markdown heading splitting, recursive splitting with overlap, and deterministic <code>doc_id</code> / <code>chunk_id</code> generation.</p>
+<pre><code class="language-python">from dataclasses import dataclass, field
+from datetime import datetime, timezone
+import hashlib
+import re
+import unicodedata
+
+
+@dataclass(frozen=True)
+class Chunk:
+    doc_id: str
+    chunk_id: str
+    content_hash: str
+    text: str
+    metadata: dict[str, str | int]
+
+
+def clean_text(raw: str) -&gt; str:
+    """Normalize Unicode, strip common page footers, and collapse extra whitespace."""
+    # Normalize fancy Unicode (e.g. ligatures) and replace non-breaking spaces (\xa0) with normal spaces
+    normalized = unicodedata.normalize("NFKC", raw).replace("\xa0", " ")
+    # Strip boilerplate lines like "Page 3 of 12"
+    cleaned_lines = [
+        line for line in normalized.splitlines()
+        if not re.match(r"^\s*Page\s+\d+(\s+of\s+\d+)?\s*$", line, re.IGNORECASE)
+    ]
+    joined = "\n".join(cleaned_lines)
+    return re.sub(r"\n{3,}", "\n\n", joined).strip()
+
+
+def sha256_hex(text: str) -&gt; str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def split_markdown_sections(markdown_text: str) -&gt; list[tuple[str, str]]:
+    """Split Markdown by headings (#, ##, ###), returning (section_title, body)."""
+    sections: list[tuple[str, str]] = []
+    current_heading = "Introduction"
+    buffer: list[str] = []
+
+    for line in markdown_text.splitlines():
+        # Match Markdown headings (#, ##, or ###) to start a new section
+        heading_match = re.match(r"^(#{1,3})\s+(.+)$", line)
+        if heading_match:
+            body = "\n".join(buffer).strip()
+            if body:
+                sections.append((current_heading, body))
+            current_heading = heading_match.group(2).strip()
+            buffer = []
+        else:
+            buffer.append(line)
+
+    tail = "\n".join(buffer).strip()
+    if tail:
+        sections.append((current_heading, tail))
+    return sections
+
+
+def recursive_split(
+    text: str,
+    max_chars: int = 300,
+    overlap: int = 50,
+    separators: tuple[str, ...] = ("\n\n", "\n", ". ", " "),
+) -&gt; list[str]:
+    """Split text recursively along natural boundaries, then apply overlap."""
+    if overlap &gt;= max_chars:
+        raise ValueError("overlap must be smaller than max_chars")
+    if len(text) &lt;= max_chars:
+        return [text] if text else []
+
+    chosen_sep = ""
+    for sep in separators:
+        if sep in text:
+            chosen_sep = sep
+            break
+
+    parts = text.split(chosen_sep) if chosen_sep else list(text)
+    merged: list[str] = []
+    current = ""
+
+    for part in parts:
+        candidate = f"{current}{chosen_sep}{part}" if current else part
+        if len(candidate) &lt;= max_chars:
+            current = candidate
+        else:
+            if current:
+                merged.append(current.strip())
+            if len(part) &gt; max_chars:
+                # Hard slice oversized segments with overlap
+                step = max_chars - overlap
+                for start in range(0, len(part), step):
+                    merged.append(part[start : start + max_chars].strip())
+                current = ""
+            else:
+                # Carry the last 'overlap' chars from the previous chunk so boundary context isn't lost
+                tail = current[-overlap:] if overlap and current else ""
+                current = f"{tail}{chosen_sep}{part}".strip() if tail else part
+
+    if current:
+        merged.append(current.strip())
+    return [chunk for chunk in merged if chunk]
+
+
+@dataclass
+class DocumentIngestor:
+    max_chars: int = 280
+    overlap: int = 40
+    seen_doc_hashes: set[tuple[str, str]] = field(default_factory=set)
+    seen_chunk_hashes: set[tuple[str, str]] = field(default_factory=set)
+
+    def ingest_markdown(
+        self,
+        raw_text: str,
+        source: str,
+        tenant_id: str,
+        page: int = 1,
+    ) -&gt; list[Chunk]:
+        cleaned = clean_text(raw_text)
+        doc_hash = sha256_hex(cleaned)
+        doc_key = (tenant_id, doc_hash)
+        if doc_key in self.seen_doc_hashes:
+            return []  # Exact document duplicate skipped for this tenant
+        self.seen_doc_hashes.add(doc_key)
+
+        # Deterministic 16-char ID scoped to (tenant_id, source) so re-ingestion updates the same doc
+        doc_id = sha256_hex(f"{tenant_id}:{source}")[:16]
+        created_at = datetime.now(timezone.utc).isoformat()
+        chunks: list[Chunk] = []
+        chunk_idx = 0
+
+        for section, body in split_markdown_sections(cleaned):
+            for piece in recursive_split(body, self.max_chars, self.overlap):
+                piece_hash = sha256_hex(piece)
+                chunk_key = (tenant_id, piece_hash)
+                if chunk_key in self.seen_chunk_hashes:
+                    continue
+                self.seen_chunk_hashes.add(chunk_key)
+                chunks.append(
+                    Chunk(
+                        doc_id=doc_id,
+                        chunk_id=f"{doc_id}#c{chunk_idx}",
+                        content_hash=piece_hash,
+                        text=piece,
+                        metadata={
+                            "doc_id": doc_id,
+                            "source": source,
+                            "page": page,
+                            "section": section,
+                            "created_at": created_at,
+                            "tenant_id": tenant_id,
+                        },
+                    )
+                )
+                chunk_idx += 1
+        return chunks
+
+
+if __name__ == "__main__":
+    sample_md = """
+# Billing Policy
+Page 1 of 2
+
+Annual enterprise plans are eligible for a full refund within 30 days of purchase.
+Requests must be submitted through the billing portal with your invoice ID.
+
+## Late Renewals
+Page 2 of 2
+
+Renewal invoices are due within 15 days. Accounts past 30 days enter read-only mode until payment clears.
+"""
+    ingestor = DocumentIngestor(max_chars=140, overlap=25)
+    first_run = ingestor.ingest_markdown(sample_md, source="billing.md", tenant_id="acme")
+    second_run = ingestor.ingest_markdown(sample_md, source="billing.md", tenant_id="acme")
+
+    print(f"First run produced {len(first_run)} chunks; duplicate run produced {len(second_run)} chunks.")
+    for c in first_run:
+        print(f"  {c.chunk_id} | section={c.metadata['section']} | {c.text!r}")
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Using <code>pypdf</code> on Complex Multi-Column or Tabular PDFs:</strong> Columns get interleaved horizontally (<em>“Line 1 Col A + Line 1 Col B”</em>), destroying sentence meaning.</li>
+<li><strong>Ignoring Empty Extractions on Scanned PDFs:</strong> Treating <code>""</code> from a scanned PDF as “success” silently indexes zero chunks. Always check extracted character count per page and route low-text pages to OCR/vision extraction.</li>
+<li><strong>Random UUIDs for <code>doc_id</code> and <code>chunk_id</code>:</strong> Re-running ingestion with <code>uuid4()</code> creates duplicate chunks every time instead of updating existing records cleanly.</li>
+<li><strong>Zero Overlap with Small Chunks:</strong> Cutting right between <code>"Refunds are NOT available"</code> and <code>"after 30 days"</code> creates misleading partial chunks.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage-in-fastapi-backends"><a class="header" href="#7-real-world-usage-in-fastapi-backends">7. Real-World Usage in FastAPI Backends</a></h2>
+<p>In a FastAPI ingestion service:</p>
+<ul>
+<li>Accept file uploads via <code>POST /documents</code> (<code>UploadFile</code>), validate MIME type and file size, compute the SHA-256 of the raw bytes immediately, and enqueue an async background job (returning <code>202 Accepted</code> with <code>doc_id</code>).</li>
+<li>Store <code>doc_id</code>, <code>content_hash</code>, <code>tenant_id</code>, and <code>status</code> (<code>pending</code> / <code>indexed</code> / <code>failed</code>) in PostgreSQL so repeated uploads are idempotent and observable.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept</th><th style="text-align: left">Key Takeaway</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>PDF Parsers</strong></td><td style="text-align: left"><code>pypdf</code>/<code>PyMuPDF</code> = fast text; <code>pdfplumber</code> = tables; <code>Docling</code>/<code>Unstructured</code> = complex layouts</td></tr>
+<tr><td style="text-align: left"><strong>HTML Parsers</strong></td><td style="text-align: left"><code>trafilatura</code> = main article extraction; <code>beautifulsoup4</code> = custom CSS selectors</td></tr>
+<tr><td style="text-align: left"><strong>OCR</strong></td><td style="text-align: left">Detect 0-text PDF pages → route to Tesseract or Vision LLM</td></tr>
+<tr><td style="text-align: left"><strong>Cleaning</strong></td><td style="text-align: left">Strip headers/footers + <code>unicodedata.normalize("NFKC", text)</code></td></tr>
+<tr><td style="text-align: left"><strong>Chunking</strong></td><td style="text-align: left">Fixed (naive) → Recursive (good default) → Structure-aware (best for MD/HTML/tables)</td></tr>
+<tr><td style="text-align: left"><strong>Overlap</strong></td><td style="text-align: left">10%–20% overlap preserves boundary context</td></tr>
+<tr><td style="text-align: left"><strong>Dedup &amp; IDs</strong></td><td style="text-align: left">Deterministic <code>doc_id</code> + <code>chunk_id</code>; SHA-256 (exact), MinHash/LSH (near-duplicate)</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Add Page-Break Tracking:</strong> Extend <code>DocumentIngestor</code> to accept a <code>list[tuple[int, str]]</code> of <code>(page_number, page_text)</code> from a PDF and attach the exact <code>page</code> number to each chunk’s metadata.</li>
+<li><strong>Overlap Ratio Helper:</strong> Add a helper that sets <code>overlap = int(max_chars * 0.15)</code> automatically and verify no chunk exceeds <code>max_chars</code>.</li>
+<li><strong>FastAPI Upload Endpoint:</strong> Build a <code>POST /ingest/markdown</code> endpoint in FastAPI that accepts <code>source</code>, <code>tenant_id</code>, and <code>content</code>, runs <code>DocumentIngestor</code>, and returns <code>{ "doc_id": ..., "chunks_created": ..., "deduplicated": bool }</code>.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>You are ready for Chapter 4 when you can answer:</p>
+<ul>
+<li><input disabled="" type="checkbox"> When would you choose <code>pdfplumber</code> or <code>Docling</code> over <code>pypdf</code>?</li>
+<li><input disabled="" type="checkbox"> Why should you check extracted text length per PDF page before chunking?</li>
+<li><input disabled="" type="checkbox"> How does structure-aware chunking improve retrieval compared to fixed-size chunking?</li>
+<li><input disabled="" type="checkbox"> Why are deterministic IDs and SHA-256 hashing essential for production ingestion?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch02-embedding-models.html">← Chapter 2: Embedding Models</a> | <a href="./README.html">Phase 14 Home</a> | <a href="./ch04-vector-databases.html">Chapter 4: Vector Databases →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-14-rag-knowledge-systems/ch02-embedding-models.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-14-rag-knowledge-systems/ch04-vector-databases.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-14-rag-knowledge-systems/ch02-embedding-models.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-14-rag-knowledge-systems/ch04-vector-databases.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

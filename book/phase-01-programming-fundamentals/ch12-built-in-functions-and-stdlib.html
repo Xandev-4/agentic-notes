@@ -1,0 +1,632 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 12: Built-in Functions &amp; the Standard Library - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-12-built-in-functions--the-standard-library"><a class="header" href="#chapter-12-built-in-functions--the-standard-library">Chapter 12: Built-in Functions &amp; the Standard Library</a></h1>
+<blockquote>
+<p><strong>Phase 1: Programming Fundamentals</strong><br><strong>Target Python Version:</strong> Python 3.13 / 3.14</p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Imagine moving into a brand-new apartment. You could chop down trees to build your own table, forge your own forks, and sew your own curtains—or you could open the kitchen drawers and find that the apartment already came stocked with plates, knives, measuring cups, a toolbox, and a calendar.</p>
+<p>Python is famous for its <strong>“batteries included”</strong> philosophy. Even before you install a single third-party package, Python gives you two massive toolkits for free:</p>
+<ol>
+<li><strong>Built-in Functions:</strong> Tools sitting right on the kitchen counter (<code>len</code>, <code>sum</code>, <code>sorted</code>, <code>open</code>, <code>type</code>, etc.)—always available with zero <code>import</code> statements.</li>
+<li><strong>The Python Standard Library (stdlib):</strong> A well-organized pantry of modules (<code>math</code>, <code>datetime</code>, <code>pathlib</code>, <code>json</code>, <code>collections</code>, <code>logging</code>, and hundreds more) that you bring onto the counter whenever you need them with <code>import</code>.</li>
+</ol>
+<p>Mastering what Python already includes saves you from reinventing the wheel, makes your code shorter and faster, and helps you read real-world Python codebases with confidence.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before diving into this chapter, you should be comfortable with:</p>
+<ul>
+<li>Core data structures: <code>list</code>, <code>tuple</code>, <code>dict</code>, <code>set</code>, <code>str</code></li>
+<li>Loops (<code>for</code>, <code>while</code>) and comprehensions</li>
+<li>Functions, arguments, and <code>import</code> statements</li>
+<li>Basic exception handling (<code>try</code>/<code>except</code>) and <code>with</code> blocks (Chapter 11)</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-core-built-in-functions"><a class="header" href="#31-core-built-in-functions">3.1 Core Built-in Functions</a></h3>
+<p><strong>Everyday Analogy:</strong><br>These are the everyday kitchen utensils you reach for in almost every meal: a measuring tape (<code>len</code>), a scale (<code>min</code>, <code>max</code>, <code>sum</code>), a zipper (<code>zip</code>), and a numbered ticket dispenser (<code>enumerate</code>).</p>
+<p><strong>Official Technical Definitions (Python Docs):</strong></p>
+<ul>
+<li><strong><code>len(s)</code></strong>: Returns the number of items in a container/sequence (<code>str</code>, <code>list</code>, <code>dict</code>, <code>set</code>, etc.).</li>
+<li><strong><code>range(start, stop, step)</code></strong>: Returns an immutable, memory-efficient sequence of integers from <code>start</code> (default <code>0</code>) up to—but not including—<code>stop</code>.</li>
+<li><strong><code>sum(iterable, start=0)</code></strong>: Sums <code>start</code> and the items of an iterable from left to right.</li>
+<li><strong><code>min(iterable)</code> / <code>max(iterable)</code></strong>: Return the smallest or largest item (supports a <code>key=</code> function and <code>default=</code> for empty iterables).</li>
+<li><strong><code>any(iterable)</code> / <code>all(iterable)</code></strong>: <code>any</code> returns <code>True</code> if <em>at least one</em> element is truthy (short-circuits early); <code>all</code> returns <code>True</code> if <em>every</em> element is truthy (returns <code>True</code> on an empty iterable).</li>
+<li><strong><code>abs(x)</code></strong>: Returns the absolute value (magnitude without sign) of a number.</li>
+<li><strong><code>round(number, ndigits=None)</code></strong>: Rounds a number to <code>ndigits</code> decimal places using <strong>round-half-to-even</strong> (“banker’s rounding”, e.g., <code>round(2.5) == 2</code>, <code>round(3.5) == 4</code>).</li>
+<li><strong><code>sorted(iterable, key=None, reverse=False)</code></strong>: Returns a <strong>new</strong> sorted <code>list</code> from any iterable without modifying the original (uses Timsort, guaranteed stable).</li>
+<li><strong><code>zip(*iterables, strict=False)</code></strong>: Pairs up elements from multiple iterables tuple-by-tuple. Pass <code>strict=True</code> (Python 3.10+) to raise <code>ValueError</code> if lengths differ!</li>
+<li><strong><code>enumerate(iterable, start=0)</code></strong>: Yields <code>(index, item)</code> pairs so you never need manual <code>i = 0; i += 1</code> counters.</li>
+</ul>
+<pre><code class="language-python">names = ["Alice", "Bob", "Charlie"]
+scores = [88, 95, 72]
+
+for rank, (name, score) in enumerate(zip(names, scores, strict=True), start=1):
+    print(f"#{rank}: {name} -&gt; {score}")
+
+print("Top:", max(scores), "Total:", sum(scores), "Any &gt;= 90?", any(s &gt;= 90 for s in scores))
+</code></pre>
+<hr>
+<h3 id="32-introspection-built-ins-dir-vars-help-type-isinstance-callable-getattr"><a class="header" href="#32-introspection-built-ins-dir-vars-help-type-isinstance-callable-getattr">3.2 Introspection Built-ins (<code>dir</code>, <code>vars</code>, <code>help</code>, <code>type</code>, <code>isinstance</code>, <code>callable</code>, <code>getattr</code>)</a></h3>
+<p><strong>Everyday Analogy:</strong><br>Introspection is like holding a flashlight and asking an unknown machine: <em>“What buttons do you have? What model are you? Can I press this button?”</em></p>
+<p><strong>Official Technical Definitions:</strong></p>
+<ul>
+<li><strong><code>type(obj)</code></strong>: Returns the exact class/type of an object (e.g., <code>&lt;class 'list'&gt;</code>).</li>
+<li><strong><code>isinstance(obj, classinfo)</code></strong>: Returns <code>True</code> if <code>obj</code> is an instance of <code>classinfo</code> <strong>or any subclass of it</strong> (e.g., <code>isinstance(True, int)</code> is <code>True</code> because <code>bool</code> inherits from <code>int</code>). Prefer <code>isinstance()</code> over <code>type(x) == ...</code>!</li>
+<li><strong><code>dir(obj)</code></strong>: Returns a sorted list of valid attribute and method names on <code>obj</code> (great for exploring in the REPL).</li>
+<li><strong><code>vars(obj)</code></strong>: Returns the <code>__dict__</code> attribute dictionary of an object/module (or locals if called with no arguments).</li>
+<li><strong><code>help(obj)</code></strong>: Opens the interactive documentation viewer for any module, class, or function.</li>
+<li><strong><code>callable(obj)</code></strong>: Returns <code>True</code> if <code>obj</code> can be called like a function (<code>obj()</code>).</li>
+<li><strong><code>getattr(obj, name, default)</code></strong>: Dynamically fetches an attribute by its string <code>name</code> (e.g., <code>getattr(user, "email", "none")</code>), avoiding <code>AttributeError</code> when <code>default</code> is provided.</li>
+</ul>
+<hr>
+<h3 id="33-math-random-statistics-and-secrets"><a class="header" href="#33-math-random-statistics-and-secrets">3.3 <code>math</code>, <code>random</code>, <code>statistics</code>, and <code>secrets</code></a></h3>
+<p><strong>Everyday Analogy:</strong></p>
+<ul>
+<li><code>math</code> is a scientific calculator.</li>
+<li><code>statistics</code> is an analyst summarizing test scores.</li>
+<li><code>random</code> is a board-game dice roller (predictable if you know the seed—great for games and simulations, <strong>terrible for passwords</strong>).</li>
+<li><code>secrets</code> is a bank vault lockmaker (cryptographically secure randomness).</li>
+</ul>
+<p><strong>Official Technical Definitions:</strong></p>
+<ul>
+<li><strong><code>math</code></strong>: C-backed mathematical functions (<code>math.sqrt</code>, <code>math.floor</code>, <code>math.ceil</code>, <code>math.pi</code>, <code>math.isclose</code> for safe float comparison).</li>
+<li><strong><code>statistics</code></strong>: Descriptive statistics for real-valued data (<code>mean</code>, <code>median</code>, <code>mode</code>, <code>stdev</code>).</li>
+<li><strong><code>random</code></strong>: Pseudo-random number generator (Mersenne Twister) for simulations (<code>random.randint(1, 6)</code>, <code>random.choice(items)</code>, <code>random.shuffle(items)</code>). <strong>Never use for security tokens.</strong></li>
+<li><strong><code>secrets</code></strong>: Cryptographically strong random numbers suitable for passwords, API keys, and reset tokens (<code>secrets.token_urlsafe(32)</code>, <code>secrets.choice(alphabet)</code>).</li>
+</ul>
+<pre><code class="language-python">import math, statistics, random, secrets
+
+print(math.isclose(0.1 + 0.2, 0.3))        # True
+print(statistics.median([10, 2, 38, 23]))  # 16.5
+print(random.choice(["rock", "paper", "scissors"]))
+api_key = secrets.token_urlsafe(16)        # Safe for tokens/passwords
+</code></pre>
+<hr>
+<h3 id="34-datetime-zoneinfo-and-time"><a class="header" href="#34-datetime-zoneinfo-and-time">3.4 <code>datetime</code>, <code>zoneinfo</code>, and <code>time</code></a></h3>
+<p><strong>Everyday Analogy:</strong></p>
+<ul>
+<li><code>time</code> is a stopwatch (measuring elapsed seconds or pausing with <code>time.sleep</code>).</li>
+<li><code>datetime</code> is a wall calendar and clock (<code>2026-12-11 08:30:00</code>).</li>
+<li><code>zoneinfo</code> is the world-clock board at an airport, ensuring “9:00 AM” means 9:00 AM in Tokyo vs. New York, including Daylight Saving Time rules.</li>
+</ul>
+<p><strong>Official Technical Definitions:</strong></p>
+<ul>
+<li><strong><code>datetime</code></strong>: Provides <code>date</code>, <code>time</code>, <code>datetime</code>, <code>timedelta</code> (durations), and <code>timezone</code>. Always prefer <strong>timezone-aware</strong> datetimes (<code>datetime.now(timezone.utc)</code>) over naive datetimes.</li>
+<li><strong><code>zoneinfo</code> (Python 3.9+)</strong>: Uses the system’s IANA time zone database (<code>ZoneInfo("America/New_York")</code>, <code>ZoneInfo("Asia/Tokyo")</code>).</li>
+<li><strong><code>time</code></strong>: Low-level time access: <code>time.sleep(seconds)</code> pauses execution, and <code>time.perf_counter()</code> gives the highest-resolution monotonic timer for benchmarking code.</li>
+</ul>
+<pre><code class="language-python">from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+import time
+
+now_utc = datetime.now(timezone.utc)
+ny_time = now_utc.astimezone(ZoneInfo("America/New_York"))
+tomorrow = now_utc + timedelta(days=1)
+
+start = time.perf_counter()
+time.sleep(0.05)
+elapsed = time.perf_counter() - start
+print(f"NY: {ny_time.isoformat()} | Elapsed: {elapsed:.3f}s")
+</code></pre>
+<hr>
+<h3 id="35-pathlib-vs-ospath"><a class="header" href="#35-pathlib-vs-ospath">3.5 <code>pathlib</code> vs. <code>os.path</code></a></h3>
+<p><strong>Everyday Analogy:</strong><br><code>os.path</code> treats file paths like raw pieces of text you have to glue together with scissors and tape. <code>pathlib</code> gives you a smart <code>Path</code> object that already knows whether you’re on Windows (<code>\</code>) or Linux/macOS (<code>/</code>) and lets you join folders with a clean <code>/</code>.</p>
+<p><strong>Official Technical Definition:</strong><br><code>pathlib.Path</code> (modern standard since Python 3.4+) provides an <strong>object-oriented</strong> interface to filesystem paths, replacing most string-based <code>os.path</code> functions (<code>os.path.join</code>, <code>os.path.exists</code>, <code>os.path.splitext</code>).</p>
+<pre><code class="language-python">from pathlib import Path
+
+data_dir = Path("data") / "reports"   # Clean '/' operator joins paths cross-platform
+data_dir.mkdir(parents=True, exist_ok=True)
+report = data_dir / "summary.txt"
+report.write_text("All systems green.", encoding="utf-8")
+print(report.name, report.suffix, report.exists())
+</code></pre>
+<hr>
+<h3 id="36-os-sys-shutil-and-a-first-look-at-subprocess"><a class="header" href="#36-os-sys-shutil-and-a-first-look-at-subprocess">3.6 <code>os</code>, <code>sys</code>, <code>shutil</code>, and a First Look at <code>subprocess</code></a></h3>
+<p><strong>Everyday Analogy:</strong></p>
+<ul>
+<li><code>os</code>: Talking to the building manager (environment variables, current working directory).</li>
+<li><code>sys</code>: Checking the Python engine’s own dashboard (command-line args, Python version, module search path).</li>
+<li><code>shutil</code>: Heavy-duty moving trucks (copying/moving/deleting whole directory trees, zipping archives).</li>
+<li><code>subprocess</code>: Picking up the phone to ask an external program (like <code>git</code> or <code>ls</code>) to run a job and return its output.</li>
+</ul>
+<p><strong>Official Technical Definitions:</strong></p>
+<ul>
+<li><strong><code>os</code></strong>: Operating system interface (<code>os.environ.get("API_KEY")</code>, <code>os.getcwd()</code>).</li>
+<li><strong><code>sys</code></strong>: Interpreter-specific parameters (<code>sys.argv</code>, <code>sys.version</code>, <code>sys.path</code>, <code>sys.exit(code)</code>).</li>
+<li><strong><code>shutil</code></strong>: High-level file operations (<code>shutil.copy2</code>, <code>shutil.move</code>, <code>shutil.rmtree</code>, <code>shutil.make_archive</code>).</li>
+<li><strong><code>subprocess</code> <em>(Intermediate / Handle with Care)</em>:</strong> Spawns external processes safely. Always use <code>subprocess.run(["cmd", "arg"], capture_output=True, text=True, check=True)</code> with a <strong>list of strings</strong> (never <code>shell=True</code> with untrusted input, to prevent command injection!).</li>
+</ul>
+<hr>
+<h3 id="37-json-csv-and-tomllib"><a class="header" href="#37-json-csv-and-tomllib">3.7 <code>json</code>, <code>csv</code>, and <code>tomllib</code></a></h3>
+<p><strong>Everyday Analogy:</strong><br>Think of three common ways people share structured data:</p>
+<ul>
+<li><strong>JSON:</strong> Nested labeled boxes (dictionaries and lists)—the universal language of web APIs.</li>
+<li><strong>CSV:</strong> A plain spreadsheet table with comma-separated columns.</li>
+<li><strong>TOML:</strong> A clean, human-friendly settings notebook (used by Python’s <code>pyproject.toml</code>).</li>
+</ul>
+<p><strong>Official Technical Definitions:</strong></p>
+<ul>
+<li><strong><code>json</code></strong>: Encode/decode JSON (<code>json.dumps</code> / <code>json.loads</code> for strings; <code>json.dump</code> / <code>json.load</code> for files).</li>
+<li><strong><code>csv</code></strong>: Read and write tabular CSV files (<code>csv.DictReader</code>, <code>csv.DictWriter</code>). Always open CSV files with <code>newline=""</code> so <code>csv</code> handles line endings properly.</li>
+<li><strong><code>tomllib</code> (Python 3.11+)</strong>: Built-in <strong>read-only</strong> TOML parser (<code>tomllib.load(binary_file)</code> or <code>tomllib.loads(text)</code>). Note: <code>tomllib.load</code> requires opening the file in binary mode (<code>"rb"</code>).</li>
+</ul>
+<hr>
+<h3 id="38-collections-itertools-and-functools"><a class="header" href="#38-collections-itertools-and-functools">3.8 <code>collections</code>, <code>itertools</code>, and <code>functools</code></a></h3>
+<p><strong>Everyday Analogy:</strong></p>
+<ul>
+<li><code>collections</code>: Specialized containers (a tally counter, a double-ended queue, a dictionary with automatic defaults).</li>
+<li><code>itertools</code>: Factory conveyor-belt tools for combining or slicing streams of items without loading everything into RAM.</li>
+<li><code>functools</code>: Power-ups for functions (like remembering previous answers so a slow function doesn’t recalculate them).</li>
+</ul>
+<p><strong>Official Technical Definitions:</strong></p>
+<ul>
+<li><strong><code>collections</code></strong>:
+<ul>
+<li><code>Counter</code>: Counts hashable items (<code>Counter("banana")</code> -&gt; <code>{'a': 3, 'n': 2, 'b': 1}</code>).</li>
+<li><code>defaultdict(list)</code>: Automatically creates a default value when a missing key is accessed.</li>
+<li><code>deque</code>: Fast <code>O(1)</code> appends and pops from both left and right ends.</li>
+</ul>
+</li>
+<li><strong><code>itertools</code></strong>: Memory-efficient iterator building blocks (<code>chain</code>, <code>islice</code>, <code>batched</code> [3.12+], <code>groupby</code>, <code>product</code>).</li>
+<li><strong><code>functools</code></strong>: Higher-order function tools (<code>@lru_cache</code> / <code>@cache</code> for <strong>memoization</strong>—remembering past answers so a slow function doesn’t recalculate them, <code>partial</code> to pre-fill arguments, <code>wraps</code> for writing decorators).</li>
+</ul>
+<hr>
+<h3 id="39-argparse-and-cli-basics-typer--click-awareness"><a class="header" href="#39-argparse-and-cli-basics-typer--click-awareness">3.9 <code>argparse</code> and CLI Basics (Typer &amp; Click Awareness)</a></h3>
+<p><strong>Everyday Analogy:</strong><br>When you order coffee at a counter, you pass options: <em>“Latte, <code>--size large</code>, <code>--iced</code>.”</em> <code>argparse</code> is Python’s built-in order-taker for terminal commands (<code>python script.py --count 3</code>).</p>
+<p><strong>Official Technical Definition:</strong><br><code>argparse</code> is the standard library’s command-line option and argument parser. It automatically generates <code>--help</code> usage text, validates types, and parses <code>sys.argv</code>.</p>
+<p><em>(In industry, third-party libraries like <strong>Click</strong> and <strong>Typer</strong> build on top of this idea using decorators and type hints for large, ergonomic CLIs—knowing <code>argparse</code> first makes both effortless to learn.)</em></p>
+<hr>
+<h3 id="310-logging-basics"><a class="header" href="#310-logging-basics">3.10 <code>logging</code> Basics</a></h3>
+<p><strong>Everyday Analogy:</strong><br><code>print()</code> is shouting into a room—once the message is gone, you can’t filter it by urgency or easily redirect it to a file. <code>logging</code> is a flight data recorder: every event is stamped with a time, severity level (<code>DEBUG</code>, <code>INFO</code>, <code>WARNING</code>, <code>ERROR</code>, <code>CRITICAL</code>), and module name, and can be routed to the terminal, a file, or a monitoring service.</p>
+<p><strong>Official Technical Definition:</strong><br>The <code>logging</code> module provides a flexible event-logging system with 5 standard severity levels (<code>DEBUG &lt; INFO &lt; WARNING &lt; ERROR &lt; CRITICAL</code>). By default, Python logs <code>WARNING</code> and above.</p>
+<pre><code class="language-python">import logging
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
+logger = logging.getLogger(__name__)
+
+logger.debug("Hidden unless level=DEBUG")
+logger.info("Server started on port 8000")
+logger.warning("Disk usage at 85%")
+</code></pre>
+<hr>
+<h3 id="311-urllib-and-http-overview"><a class="header" href="#311-urllib-and-http-overview">3.11 <code>urllib</code> and <code>http</code> Overview</a></h3>
+<p><strong>Everyday Analogy:</strong><br><code>urllib</code> and <code>http</code> are the postal service built into Python: they know how to address an envelope (<code>urllib.parse</code>), send a letter to a web server (<code>urllib.request</code>), and read the status stamp on the reply (<code>http.HTTPStatus.OK</code> = <code>200</code>).</p>
+<p><strong>Official Technical Definition:</strong></p>
+<ul>
+<li><strong><code>urllib.request</code></strong>: Basic HTTP/HTTPS client (<code>urlopen(url)</code>).</li>
+<li><strong><code>urllib.parse</code></strong>: Safely parse and build URLs and query strings (<code>urlencode</code>, <code>urlparse</code>).</li>
+<li><strong><code>http</code></strong>: Defines <code>HTTPStatus</code> enum constants (<code>HTTPStatus.NOT_FOUND == 404</code>) and low-level <code>http.client</code> / <code>http.server</code>.<br><em>(Note: For complex real-world APIs, developers often use third-party <code>httpx</code> or <code>requests</code>, which are built on these same HTTP concepts.)</em></li>
+</ul>
+<hr>
+<h3 id="312-file-io-open-modes-encoding-and-context-managers"><a class="header" href="#312-file-io-open-modes-encoding-and-context-managers">3.12 File I/O: <code>open</code>, Modes, Encoding, and Context Managers</a></h3>
+<p><strong>Everyday Analogy:</strong><br>Opening a file is like checking a book out of a library: you state whether you just want to read it (<code>"r"</code>), write a brand-new book (<code>"w"</code>), or add notes to the end (<code>"a"</code>), what alphabet it uses (<code>encoding="utf-8"</code>), and you use a <code>with</code> block so the book is <strong>always</strong> returned to the shelf when you’re done.</p>
+<p><strong>Official Technical Definition:</strong><br><code>open(file, mode='r', encoding=None)</code> returns a file object:</p>
+<ul>
+<li><strong>Modes:</strong> <code>"r"</code> (read, default), <code>"w"</code> (write—<strong>truncates/erases existing file!</strong>), <code>"a"</code> (append), <code>"x"</code> (exclusive create—fails if file exists), plus <code>"b"</code> for binary (<code>"rb"</code>, <code>"wb"</code>) vs. <code>"t"</code> for text (default).</li>
+<li><strong>Encoding:</strong> Always pass <code>encoding="utf-8"</code> for text files! Otherwise, Python uses the OS locale default (which differs between Windows and Linux and causes <code>UnicodeDecodeError</code>).</li>
+<li><strong>Context Manager:</strong> Always wrap <code>open()</code> in <code>with open(...) as f:</code> so <code>f.close()</code> is guaranteed even if an exception occurs.</li>
+</ul>
+<hr>
+<h3 id="313-typing-preview"><a class="header" href="#313-typing-preview">3.13 <code>typing</code> Preview</a></h3>
+<p><strong>Everyday Analogy:</strong><br>Type hints are like labeling storage bins in your garage: <code>"Shoes"</code>, <code>"Tools"</code>, <code>"Holiday Lights"</code>. Python doesn’t lock the bin if you put a hammer in the <code>"Shoes"</code> bin at runtime, but your editor (VS Code / PyCharm) and tools like <code>mypy</code> or <code>pyright</code> will warn you immediately before you even run the code!</p>
+<p><strong>Official Technical Definition:</strong><br>Python is dynamically typed, but PEP 484+ <strong>type annotations</strong> (and the <code>typing</code> module) let you document expected types for variables, parameters, and return values. In modern Python (3.10+), built-ins like <code>list[str]</code>, <code>dict[str, int]</code>, and <code>int | None</code> replace older <code>typing.List</code>, <code>typing.Dict</code>, and <code>typing.Optional</code>.</p>
+<pre><code class="language-python">from typing import Any
+
+def greet(name: str, times: int = 1) -&gt; str:
+    return (f"Hello, {name}! " * times).strip()
+
+def debug_payload(payload: dict[str, Any]) -&gt; int | None:
+    return payload.get("id")
+</code></pre>
+<hr>
+<h3 id="314-reading-the-standard-library-documentation-and-source"><a class="header" href="#314-reading-the-standard-library-documentation-and-source">3.14 Reading the Standard Library Documentation and Source</a></h3>
+<p><strong>Everyday Analogy:</strong><br>Don’t memorize the whole encyclopedia—learn how to use the index!</p>
+<p><strong>Official Tips for Python 3.13/3.14 Docs (<code>docs.python.org/3/</code>):</strong></p>
+<ol>
+<li><strong>Use the Library Reference Index</strong> (<code>docs.python.org/3/library/</code>)—every module page starts with a clear summary, examples, and exact parameter signatures.</li>
+<li><strong>Watch for version badges:</strong> <em>“Added in version 3.12”</em> or <em>“Deprecated since version 3.13”</em> tells you immediately what works on your target Python version.</li>
+<li><strong>Read the actual stdlib source code:</strong> Many stdlib modules are written in pure Python! You can inspect where a module lives with:
+<pre><code class="language-python">import inspect, pathlib
+print(pathlib.__file__)             # Path to the .py source file
+print(inspect.getsource(pathlib))   # View source directly
+</code></pre>
+</li>
+</ol>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<blockquote>
+<p><strong>Deep Dive (Optional):</strong> These notes explain lazy iteration, file buffering, and module caching under the hood—helpful context, though not required to use the standard library effectively.</p>
+</blockquote>
+<ul>
+<li><strong>Lazy vs. Eager Built-ins:</strong> <code>range()</code>, <code>zip()</code>, <code>enumerate()</code>, and <code>itertools</code> functions are <strong>lazy iterators</strong>—they compute one item at a time on demand using almost zero memory, even for <code>range(1_000_000_000)</code>. In contrast, <code>sorted()</code> and <code>list(...)</code> are <strong>eager</strong>—they materialize all items in memory at once.</li>
+<li><strong>File Buffering &amp; <code>with</code>:</strong> When you write to a file with <code>f.write(...)</code>, the OS often holds data in a memory buffer before flushing to disk. Exiting a <code>with open(...)</code> block calls <code>f.__exit__()</code>, which flushes the buffer and releases the OS file descriptor immediately.</li>
+<li><strong>Why <code>import</code> is fast the second time:</strong> Python caches imported modules in <code>sys.modules</code>. The first <code>import json</code> loads and compiles the module; subsequent imports in any file simply grab the cached module object from <code>sys.modules</code>.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart LR
+    Code["Your Python Code"] --&gt; Text["TextIOWrapper (UTF-8)"]
+    Text --&gt; Buf["BufferedIOBase (RAM buffer)"]
+    Buf --&gt; Raw["RawIOBase (OS file descriptor)"]
+    Raw --&gt; Disk["Disk"]
+</code></pre>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-log-analyzer-using-pathlib-collectionscounter-json-and-logging"><a class="header" href="#example-1-log-analyzer-using-pathlib-collectionscounter-json-and-logging">Example 1: Log Analyzer Using <code>pathlib</code>, <code>collections.Counter</code>, <code>json</code>, and <code>logging</code></a></h3>
+<pre><code class="language-python">import json
+import logging
+from collections import Counter
+from pathlib import Path
+
+logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
+
+def summarize_events(input_path: Path, output_path: Path) -&gt; dict[str, int]:
+    if not input_path.exists():
+        logging.error("Input file not found: %s", input_path)
+        raise FileNotFoundError(input_path)
+
+    counts: Counter[str] = Counter()
+    with input_path.open("r", encoding="utf-8") as f:
+        for line in f:
+            event = line.strip()
+            if event:
+                counts[event] += 1
+
+    summary = dict(counts.most_common())
+    with output_path.open("w", encoding="utf-8") as f:
+        json.dump(summary, f, indent=2)
+
+    logging.info("Wrote summary of %d unique events to %s", len(summary), output_path)
+    return summary
+</code></pre>
+<h3 id="example-2-small-cli-tool-with-argparse-and-tomllib"><a class="header" href="#example-2-small-cli-tool-with-argparse-and-tomllib">Example 2: Small CLI Tool with <code>argparse</code> and <code>tomllib</code></a></h3>
+<pre><code class="language-python">import argparse
+import tomllib
+from pathlib import Path
+
+def main() -&gt; None:
+    parser = argparse.ArgumentParser(description="Inspect a TOML config file.")
+    parser.add_argument("config", type=Path, help="Path to the .toml file")
+    parser.add_argument("--section", default="project", help="Top-level section to display")
+    args = parser.parse_args()
+
+    with args.config.open("rb") as f:
+        data = tomllib.load(f)
+
+    print(data.get(args.section, f"Section {args.section!r} not found"))
+
+if __name__ == "__main__":
+    main()
+</code></pre>
+<blockquote>
+<p><strong>What does <code>if __name__ == "__main__":</code> do?</strong><br>It checks whether you ran this file directly—as opposed to importing it from another file—and only runs <code>main()</code> if you ran it directly.</p>
+</blockquote>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Omitting <code>encoding="utf-8"</code> in <code>open()</code></strong><br><em>Fix:</em> Always pass <code>encoding="utf-8"</code> for text files so your code doesn’t crash on emojis or accented characters across different operating systems.</li>
+<li><strong>Using <code>random</code> for passwords or API tokens</strong><br><em>Fix:</em> Use <code>secrets.token_urlsafe()</code> or <code>secrets.token_hex()</code> for anything security-related.</li>
+<li><strong>Comparing floats with <code>==</code> (e.g., <code>0.1 + 0.2 == 0.3</code> is <code>False</code>)</strong><br><em>Fix:</em> Use <code>math.isclose(a, b)</code>.</li>
+<li><strong>Using <code>subprocess.run("ls " + user_input, shell=True)</code></strong><br><em>Fix:</em> Pass a list of arguments <code>["ls", user_input]</code> without <code>shell=True</code> to avoid shell injection vulnerabilities.</li>
+<li><strong>Forgetting <code>newline=""</code> when opening CSV files</strong><br><em>Fix:</em> <code>with open("data.csv", "w", newline="", encoding="utf-8") as f:</code> prevents blank rows on Windows.</li>
+<li><strong>Using naive <code>datetime.now()</code> for timestamps stored in databases</strong><br><em>Fix:</em> Always use <code>datetime.now(timezone.utc)</code> so timestamps are unambiguous worldwide.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>Backend Web Services:</strong> <code>logging</code> records structured request/error trails; <code>json</code> serializes API payloads; <code>datetime</code> + <code>zoneinfo</code> converts UTC database timestamps to a user’s local timezone; <code>secrets</code> generates session tokens.</li>
+<li><strong>Automation &amp; DevOps Scripts:</strong> <code>pathlib</code> + <code>shutil</code> + <code>subprocess</code> automate backups, file cleanup, and running <code>git</code> or <code>docker</code> commands.</li>
+<li><strong>Data Engineering:</strong> <code>csv</code>, <code>itertools.batched</code>, and <code>collections.Counter</code> process gigabytes of rows in constant memory without crashing RAM.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Category</th><th style="text-align: left">Key Tools / Modules</th><th style="text-align: left">Primary Use Case</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Core Built-ins</strong></td><td style="text-align: left"><code>len</code>, <code>range</code>, <code>sum</code>, <code>min</code>, <code>max</code>, <code>any</code>, <code>all</code>, <code>abs</code>, <code>round</code>, <code>sorted</code>, <code>zip</code>, <code>enumerate</code></td><td style="text-align: left">Everyday iteration, math, pairing, sorting</td></tr>
+<tr><td style="text-align: left"><strong>Introspection</strong></td><td style="text-align: left"><code>type</code>, <code>isinstance</code>, <code>dir</code>, <code>vars</code>, <code>help</code>, <code>callable</code>, <code>getattr</code></td><td style="text-align: left">Inspecting objects &amp; dynamic attribute access</td></tr>
+<tr><td style="text-align: left"><strong>Numbers &amp; Security</strong></td><td style="text-align: left"><code>math</code>, <code>statistics</code>, <code>random</code>, <code>secrets</code></td><td style="text-align: left">Math/stats, simulations vs. crypto-safe tokens</td></tr>
+<tr><td style="text-align: left"><strong>Time &amp; Zones</strong></td><td style="text-align: left"><code>datetime</code>, <code>zoneinfo.ZoneInfo</code>, <code>time</code></td><td style="text-align: left">Aware timestamps, timezones, <code>perf_counter</code></td></tr>
+<tr><td style="text-align: left"><strong>Files &amp; OS</strong></td><td style="text-align: left"><code>pathlib.Path</code>, <code>os</code>, <code>sys</code>, <code>shutil</code>, <code>subprocess</code></td><td style="text-align: left">Paths, env vars, file trees, external commands</td></tr>
+<tr><td style="text-align: left"><strong>Data Formats</strong></td><td style="text-align: left"><code>json</code>, <code>csv</code>, <code>tomllib</code></td><td style="text-align: left">API JSON, spreadsheets, reading TOML configs</td></tr>
+<tr><td style="text-align: left"><strong>Power Modules</strong></td><td style="text-align: left"><code>collections</code>, <code>itertools</code>, <code>functools</code></td><td style="text-align: left"><code>Counter</code>, <code>deque</code>, lazy pipelines, <code>@cache</code></td></tr>
+<tr><td style="text-align: left"><strong>CLIs &amp; Logs</strong></td><td style="text-align: left"><code>argparse</code>, <code>logging</code></td><td style="text-align: left">Terminal flags (<code>--help</code>) &amp; leveled app logs</td></tr>
+<tr><td style="text-align: left"><strong>Web &amp; Types</strong></td><td style="text-align: left"><code>urllib</code>, <code>http</code>, <code>typing</code></td><td style="text-align: left">Basic HTTP requests/statuses &amp; type annotations</td></tr>
+<tr><td style="text-align: left"><strong>File I/O</strong></td><td style="text-align: left"><code>with open(p, mode, encoding="utf-8")</code></td><td style="text-align: left">Safe, auto-closing file reading and writing</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Top-3 Word Counter:</strong> Read a text file using <code>pathlib.Path.read_text(encoding="utf-8")</code>, normalize words to lowercase, count them with <code>collections.Counter</code>, and print the 3 most common words.</li>
+<li><strong>CSV to JSON Converter:</strong> Write a script using <code>csv.DictReader</code> and <code>json.dump</code> that reads a <code>users.csv</code> file and writes a formatted <code>users.json</code> file.</li>
+<li><strong>Timezone Meeting Planner:</strong> Given a UTC <code>datetime</code>, print what time it is in <code>"America/New_York"</code>, <code>"Europe/London"</code>, and <code>"Asia/Tokyo"</code> using <code>zoneinfo.ZoneInfo</code>.</li>
+<li><strong>CLI Password Generator:</strong> Use <code>argparse</code> and <code>secrets</code> to build a command-line tool <code>genpass.py --length 16</code> that prints a cryptographically secure random token.</li>
+</ol>
+<details>
+<summary>Sample Solution for Exercise 4</summary>
+<pre><code class="language-python">import argparse
+import secrets
+import string
+
+def generate_password(length: int) -&gt; str:
+    alphabet = string.ascii_letters + string.digits + "!@#$%^&amp;*"
+    return "".join(secrets.choice(alphabet) for _ in range(length))
+
+def main() -&gt; None:
+    parser = argparse.ArgumentParser(description="Generate a secure random password.")
+    parser.add_argument("--length", type=int, default=16, help="Password length")
+    args = parser.parse_args()
+    if args.length &lt; 8:
+        parser.error("--length must be at least 8")
+    print(generate_password(args.length))
+
+if __name__ == "__main__":
+    main()
+</code></pre>
+</details>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to Phase 2, verify you can answer these without looking back:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Why should you use <code>isinstance(x, int)</code> instead of <code>type(x) == int</code>, and <code>zip(..., strict=True)</code> instead of plain <code>zip(...)</code>?</li>
+<li><input disabled="" type="checkbox"> Why is <code>random</code> unsafe for generating password-reset tokens, and what module should you use instead?</li>
+<li><input disabled="" type="checkbox"> Why is <code>pathlib.Path</code> preferred over <code>os.path</code>, and <code>datetime.now(timezone.utc)</code> preferred over <code>datetime.now()</code>?</li>
+<li><input disabled="" type="checkbox"> What happens if you open an existing file with mode <code>"w"</code>, and why should you always specify <code>encoding="utf-8"</code>?</li>
+<li><input disabled="" type="checkbox"> Why is <code>subprocess.run([...])</code> with a list safer than <code>subprocess.run("...", shell=True)</code>?</li>
+<li><input disabled="" type="checkbox"> What is the difference between <code>print()</code> and <code>logging</code>, and what are the 5 standard logging levels?</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-01-programming-fundamentals/ch11-error-handling.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-01-programming-fundamentals/memory-model-visual-guide.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-01-programming-fundamentals/ch11-error-handling.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-01-programming-fundamentals/memory-model-visual-guide.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

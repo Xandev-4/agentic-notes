@@ -1,0 +1,664 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 8: Design Patterns in Python - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-8-design-patterns-in-python"><a class="header" href="#chapter-8-design-patterns-in-python">Chapter 8: Design Patterns in Python</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch07-git-and-github.html">← Chapter 7: Git and GitHub</a> | <a href="./README.html">Phase 6 Home</a> | <a href="./capstone-project.html">Capstone Project →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>In 1994, four authors (“the Gang of Four” or GoF) published <em>Design Patterns</em>, cataloging 23 reusable solutions to common object-oriented problems in C++ and Smalltalk. Many beginners read that book and immediately try to force heavy Java-style <code>AbstractFactoryBuilderProxy</code> hierarchies into Python—making their code 5x harder to read.</p>
+<p>Python is a <strong>multi-paradigm language</strong> with <strong>first-class functions, modules, <code>@dataclass</code>, protocols, and decorators</strong>. Half of the classic GoF patterns collapse into <strong>three lines of idiomatic Python</strong>, while a few architectural patterns—like <strong>Dependency Injection</strong>, <strong>Repository</strong>, <strong>Strategy</strong>, <strong>Adapter</strong>, and <strong>Middleware</strong>—are the secret sauce behind clean, testable FastAPI and Django backends.</p>
+<p>By the end of this chapter, you will know how to:</p>
+<ul>
+<li>Use <strong>modules as singletons</strong> (and understand <code>sys.modules</code> caching) instead of writing clunky Singleton classes.</li>
+<li>Apply <strong>Factory</strong>, <strong>Abstract Factory</strong>, and <strong>Builder</strong> patterns Pythonically.</li>
+<li>Swap behaviors cleanly with <strong>Strategy (first-class functions)</strong>, <strong>Adapter</strong>, <strong>Observer/Signals</strong>, and <strong>Decorators</strong> (pattern vs. <code>@decorator</code> syntax).</li>
+<li>Structure testable backends with <strong>Dependency Injection</strong> (manual, containers, FastAPI <code>Depends</code>), <strong>Repository</strong>, and <strong>Unit of Work</strong>.</li>
+<li>Recognize <strong>Command</strong>, <strong>State</strong>, <strong>Template Method</strong>, <strong>Middleware / Chain of Responsibility</strong>, <strong>Result types vs. exceptions</strong>, and <strong>Plugin architectures</strong>.</li>
+<li><strong>Avoid overengineering</strong> by choosing the simplest Pythonic tool that solves the real problem.</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong>Classes, inheritance, <code>@dataclass</code>, and <code>Protocol</code> / ABCs</strong> (Phase 2).</li>
+<li><strong>First-class functions, closures, and <code>@decorator</code> syntax</strong> (Phase 2–3).</li>
+<li><strong>Layered architecture and Dependency Inversion</strong> (Phase 6 Chapter 1).</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-modules-as-singletons-and-the-module-cache"><a class="header" href="#31-modules-as-singletons-and-the-module-cache">3.1 Modules as Singletons (and the Module Cache)</a></h3>
+<p>In Java or C++, you write a <strong>Singleton</strong> class with a private constructor and <code>getInstance()</code> so only <em>one</em> shared instance (like a database pool or config object) exists in memory.</p>
+<p>In Python, <strong>every module is already a singleton</strong>! The first time Python imports <code>config.py</code>, it executes the file once and caches the resulting module object in <strong><code>sys.modules</code></strong>. Every subsequent <code>import config</code> anywhere in your app returns that exact same cached module object.</p>
+<pre><code class="language-python"># db.py — imported everywhere, initialized once
+from dataclasses import dataclass
+
+
+@dataclass
+class DatabasePool:
+    dsn: str
+    connected: bool = False
+
+
+# Module-level instance: Python's natural singleton
+pool = DatabasePool(dsn="postgresql://localhost/app")
+</code></pre>
+<p>If you ever <em>do</em> need lazy initialization on a class, prefer a module-level factory with <code>@functools.lru_cache(maxsize=1)</code> over overriding <code>__new__</code>.</p>
+<hr>
+<h3 id="32-factory-and-abstract-factory"><a class="header" href="#32-factory-and-abstract-factory">3.2 Factory and Abstract Factory</a></h3>
+<p>A <strong>Factory</strong> is a function or method that decides <em>which</em> class or configured object to create based on input, hiding messy <code>if/elif</code> setup from callers.</p>
+<p>In Python, <strong>a plain function (or <code>@classmethod</code>) returning objects from a dictionary mapping</strong> is usually all you need:</p>
+<pre><code class="language-python">from typing import Protocol
+
+
+class Notifier(Protocol):
+    def send(self, message: str) -&gt; None: ...
+
+
+class EmailNotifier:
+    def send(self, message: str) -&gt; None:
+        print(f"Email: {message}")
+
+
+class SlackNotifier:
+    def send(self, message: str) -&gt; None:
+        print(f"Slack: {message}")
+
+
+NOTIFIERS: dict[str, type[Notifier]] = {
+    "email": EmailNotifier,
+    "slack": SlackNotifier,
+}
+
+
+def create_notifier(channel: str) -&gt; Notifier:
+    cls = NOTIFIERS.get(channel)
+    if cls is None:
+        raise ValueError(f"Unknown channel: {channel}")
+    return cls()
+</code></pre>
+<p>An <strong>Abstract Factory</strong> simply groups <em>families</em> of related factories together (for example, a <code>CloudStorageFactory</code> that creates matching <code>S3Uploader</code> + <code>S3Signer</code> in production vs. <code>LocalUploader</code> + <code>LocalSigner</code> in tests).</p>
+<hr>
+<h3 id="33-builder"><a class="header" href="#33-builder">3.3 Builder</a></h3>
+<p>The <strong>Builder</strong> pattern constructs a complex object step by step (like customizing a burger: bun -&gt; patty -&gt; cheese -&gt; sauce -&gt; <code>build()</code>).</p>
+<p>In Python, <strong>keyword arguments with sensible defaults</strong>, <strong><code>@dataclass</code></strong>, and <strong>Pydantic models</strong> replace 80% of Builder classes. You only reach for a fluent Builder (methods returning <code>self</code>) when building multi-step queries (like SQLAlchemy’s <code>select(...).where(...).limit(...)</code>) or complex test fixtures.</p>
+<pre><code class="language-python">class QueryBuilder:
+    def __init__(self, table: str) -&gt; None:
+        self._table = table
+        self._filters: list[str] = []
+        self._limit: int | None = None
+
+    def where(self, condition: str) -&gt; "QueryBuilder":
+        self._filters.append(condition)
+        return self
+
+    def limit(self, count: int) -&gt; "QueryBuilder":
+        self._limit = count
+        return self
+
+    def build(self) -&gt; str:
+        sql = f"SELECT * FROM {self._table}"
+        if self._filters:
+            sql += " WHERE " + " AND ".join(self._filters)
+        if self._limit is not None:
+            sql += f" LIMIT {self._limit}"
+        return sql
+</code></pre>
+<hr>
+<h3 id="34-strategy-the-interchangeable-coffee-pods-analogy"><a class="header" href="#34-strategy-the-interchangeable-coffee-pods-analogy">3.4 Strategy (The “Interchangeable Coffee Pods” Analogy)</a></h3>
+<p>Think of a <strong>pod coffee machine</strong>: the machine’s brew button stays the same, but you can swap in an Espresso pod, a Decaf pod, or a Chai pod at runtime. That is the <strong>Strategy</strong> pattern—defining a family of interchangeable algorithms behind a common interface.</p>
+<p>In Python, <strong>functions are first-class objects</strong>, so you rarely need a <code>DiscountStrategy</code> base class with 5 subclasses. Just pass a <strong>function (<code>Callable</code>)</strong>!</p>
+<pre><code class="language-python">from collections.abc import Callable
+
+DiscountFn = Callable[[float], float]
+
+
+def no_discount(total: float) -&gt; float:
+    return total
+
+
+def vip_discount(total: float) -&gt; float:
+    return total * 0.85
+
+
+def checkout(total: float, discount: DiscountFn = no_discount) -&gt; float:
+    return round(discount(total), 2)
+</code></pre>
+<hr>
+<h3 id="35-adapter-the-electrical-plug-adapter-analogy"><a class="header" href="#35-adapter-the-electrical-plug-adapter-analogy">3.5 Adapter (The “Electrical Plug Adapter” Analogy)</a></h3>
+<p>When you travel from the US to Europe, your laptop charger’s prongs don’t fit the wall socket. You don’t rewire the hotel wall or buy a new laptop—you snap on a small <strong>plug adapter</strong> that translates one shape into the other.</p>
+<p>In software, an <strong>Adapter</strong> wraps an incompatible third-party library or legacy class so it matches the clean <code>Protocol</code> your application expects:</p>
+<pre><code class="language-python">from typing import Protocol
+
+
+class PaymentGateway(Protocol):
+    def charge(self, cents: int) -&gt; bool: ...
+
+
+class LegacyStripeSDK:
+    def make_payment(self, dollars: float) -&gt; str:
+        return "OK"
+
+
+class StripeAdapter:
+    def __init__(self, sdk: LegacyStripeSDK) -&gt; None:
+        self._sdk = sdk
+
+    def charge(self, cents: int) -&gt; bool:
+        result = self._sdk.make_payment(dollars=cents / 100)
+        return result == "OK"
+</code></pre>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph Strategy["Strategy (Swappable Algorithm)"]
+        Checkout["Checkout"] --&gt; DiscountFn["discount_fn(total)"]
+        DiscountFn --&gt; VIP["vip_discount(total)"]
+        DiscountFn --&gt; Seasonal["seasonal_discount(total)"]
+    end
+    subgraph Adapter["Adapter (Incompatible Interface)"]
+        App["Your App: PaymentGateway.charge(cents)"] --&gt; SA["StripeAdapter.charge(cents)"]
+        SA --&gt; SDK["LegacyStripeSDK.make_payment(dollars)"]
+    end
+</code></pre>
+<hr>
+<h3 id="36-observer-and-signals"><a class="header" href="#36-observer-and-signals">3.6 Observer and Signals</a></h3>
+<p>The <strong>Observer</strong> pattern lets an object (<strong>subject</strong>) notify a list of subscribers (<strong>observers</strong>) whenever an event happens—without knowing who those subscribers are. Examples: Django’s <code>post_save</code> signals, <code>blinker</code>, or a simple list of callback functions:</p>
+<pre><code class="language-python">from collections.abc import Callable
+
+EventHandler = Callable[[str], None]
+
+
+class OrderEvents:
+    def __init__(self) -&gt; None:
+        self._subscribers: list[EventHandler] = []
+
+    def subscribe(self, handler: EventHandler) -&gt; None:
+        self._subscribers.append(handler)
+
+    def emit(self, order_id: str) -&gt; None:
+        for handler in self._subscribers:
+            handler(order_id)
+</code></pre>
+<hr>
+<h3 id="37-the-decorator-pattern-vs-python-decorators"><a class="header" href="#37-the-decorator-pattern-vs-python-decorators">3.7 The Decorator Pattern vs. Python <code>@decorator</code>s</a></h3>
+<p>Don’t confuse the <strong>GoF Decorator pattern</strong> with <strong>Python’s <code>@decorator</code> syntax</strong>—they are related, but distinct:</p>
+<ul>
+<li><strong>Python <code>@decorator</code> syntax:</strong> Wraps a <strong>function or class at definition time</strong> (<code>@lru_cache</code>, <code>@app.get("/users")</code>) to add cross-cutting behavior like timing, caching, or auth checks.</li>
+<li><strong>GoF Decorator pattern:</strong> Wraps an <strong>object instance at runtime</strong> with another object that implements the <em>same</em> interface (e.g., <code>LoggingRepository(CachingRepository(PostgresRepository()))</code>). Both are useful—use <code>@decorator</code> for functions, and object wrapping when stacking runtime behaviors on an instance.</li>
+</ul>
+<hr>
+<h3 id="38-dependency-injection-manual-containers-fastapi-depends"><a class="header" href="#38-dependency-injection-manual-containers-fastapi-depends">3.8 Dependency Injection (Manual, Containers, FastAPI <code>Depends</code>)</a></h3>
+<p>Instead of a service creating its own database connection (<code>self.db = PostgresDB()</code>), <strong>Dependency Injection (DI)</strong> means <strong>passing the dependency in from the outside</strong> (<code>def __init__(self, db: UserRepo)</code>).</p>
+<p>Three ways Python teams do DI:</p>
+<ol>
+<li><strong>Manual (Constructor) DI (Recommended default):</strong> Wire dependencies together in <code>main.py</code> or a <code>create_app()</code> factory. Zero magic, crystal-clear stack traces, trivial to test by passing a <code>FakeUserRepo()</code>.</li>
+<li><strong>DI Containers (<code>dependency-injector</code>, <code>punq</code>, <code>dishka</code>):</strong> Useful in very large apps with dozens of nested dependencies, though they add indirection.</li>
+<li><strong>FastAPI <code>Depends</code>:</strong> FastAPI has a built-in, lightweight DI system specifically for request handlers—it resolves, caches per-request, and cleans up dependencies (like DB sessions) automatically.</li>
+</ol>
+<hr>
+<h3 id="39-repository-and-unit-of-work"><a class="header" href="#39-repository-and-unit-of-work">3.9 Repository and Unit of Work</a></h3>
+<p>The <strong>Repository</strong> pattern puts a <strong>collection-like interface</strong> (<code>get(id)</code>, <code>add(user)</code>, <code>list_active()</code>) in front of your database queries so business logic never imports SQLAlchemy or raw SQL directly.</p>
+<pre><code class="language-mermaid">flowchart LR
+    Route["FastAPI Route (Depends)"] --&gt; Service["OrderService (Business Logic)"]
+    Service --&gt; Repo["OrderRepository (Protocol)"]
+    Repo -.-&gt; PgRepo["PostgresOrderRepo (Production)"]
+    Repo -.-&gt; FakeRepo["InMemoryOrderRepo (Unit Tests)"]
+</code></pre>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): Unit of Work (UoW)</strong></p>
+<p>What if creating an order must save to <em>two</em> repositories (<code>orders</code> and <code>inventory</code>) inside <strong>one atomic database transaction</strong>—so if inventory fails, the order rolls back? The <strong>Unit of Work</strong> pattern wraps a transaction in a Python context manager (<code>with uow:</code>):</p>
+<ul>
+<li>On <code>__enter__</code>, it opens a DB session and exposes <code>uow.orders</code> and <code>uow.inventory</code>.</li>
+<li>On normal exit, you call <code>uow.commit()</code>.</li>
+<li>On exception in <code>__exit__</code>, it automatically calls <code>uow.rollback()</code>.</li>
+</ul>
+</blockquote>
+<hr>
+<h3 id="310-command-state-and-template-method"><a class="header" href="#310-command-state-and-template-method">3.10 Command, State, and Template Method</a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now): Classic Behavioral GoF Patterns in Python</strong></p>
+<ul>
+<li><strong>Command:</strong> Encapsulate an action as an object (or <code>@dataclass</code> + <code>execute()</code> / <code>undo()</code>), useful for job queues (Celery/ARQ), CLI undo stacks, or audit logs. For simple callbacks, a closure or <code>functools.partial</code> is enough.</li>
+<li><strong>State:</strong> When an object’s behavior changes dramatically by state (e.g., <code>Order</code> in <code>DRAFT -&gt; PAID -&gt; SHIPPED -&gt; CANCELLED</code>), replace sprawling <code>if status == ...</code> chains with explicit state classes or a transition table (<code>dict[(State, Event), State]</code>).</li>
+<li><strong>Template Method:</strong> A base class defines a skeleton algorithm (<code>run()</code>) and subclasses override specific hook steps (<code>extract()</code>, <code>transform()</code>, <code>load()</code>). In Python, passing step functions (Strategy/composition) is often cleaner than inheritance.</li>
+</ul>
+</blockquote>
+<hr>
+<h3 id="311-middleware-and-chain-of-responsibility"><a class="header" href="#311-middleware-and-chain-of-responsibility">3.11 Middleware and Chain of Responsibility</a></h3>
+<p>Think of <strong>Chain of Responsibility</strong> like <strong>airport security checkpoints</strong>: your boarding pass, ID, and luggage pass through a sequence of stations—each station can inspect or stamp them, stop you immediately (e.g., <code>401 Unauthorized</code>), or wave you through to the next station (<code>next_handler(request)</code>).</p>
+<p>Web frameworks call this <strong>Middleware</strong> (<code>ASGI</code>—<em>Python’s async web server interface, covered in Phase 7/10</em>—Starlette/FastAPI middleware, or Django middleware). Logging, CORS, rate limiting, and authentication all live here so route handlers stay focused on business logic.</p>
+<hr>
+<h3 id="312-result-types-vs-exceptions"><a class="header" href="#312-result-types-vs-exceptions">3.12 Result Types vs. Exceptions</a></h3>
+<p>Python traditionally uses <strong>exceptions</strong> (<code>raise InsufficientFundsError(...)</code>) for errors, which is fast and idiomatic for unexpected failures.</p>
+<p>However, for <strong>expected domain outcomes</strong> (like validation or payment declines) where callers <em>must</em> handle both success and failure explicitly, some teams use <strong>Result types</strong> (returning <code>Ok(order) | Err(OutOfStock)</code> using <code>@dataclass</code> unions or the <code>returns</code> library) so type checkers (<code>mypy</code>/<code>pyright</code>) force you to handle the error branch.</p>
+<pre><code class="language-python">from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Ok[T]:
+    value: T
+
+
+@dataclass(frozen=True)
+class Err[E]:
+    error: E
+
+
+type Result[T, E] = Ok[T] | Err[E]
+
+# Caller handles both branches explicitly with match:
+match place_order(cart):
+    case Ok(order):
+        print(f"Confirmed {order}")
+    case Err(err):
+        print(f"Declined: {err}")
+</code></pre>
+<hr>
+<h3 id="313-plugin-architectures"><a class="header" href="#313-plugin-architectures">3.13 Plugin Architectures</a></h3>
+<p>A <strong>Plugin Architecture</strong> lets external packages or new modules add features to your app <em>without</em> modifying your core code:</p>
+<ul>
+<li><strong>Simple registry:</strong> A <code>@register_plugin("csv")</code> decorator adds handlers to a central dictionary.</li>
+<li><strong>Installed packages (<code>importlib.metadata.entry_points</code>):</strong> Tools like <code>pytest</code> and <code>flake8</code> discover third-party plugins automatically via <code>pyproject.toml</code> <code>[project.entry-points]</code>.</li>
+</ul>
+<hr>
+<h3 id="314-pythonic-alternatives--avoiding-overengineering"><a class="header" href="#314-pythonic-alternatives--avoiding-overengineering">3.14 Pythonic Alternatives &amp; Avoiding Overengineering</a></h3>
+<p>Before reaching for a named pattern, check the Pythonic alternative:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Classic GoF Pattern</th><th style="text-align: left">Pythonic Equivalent</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Singleton</strong></td><td style="text-align: left">A module (<code>import config</code>) or <code>@lru_cache(maxsize=1)</code></td></tr>
+<tr><td style="text-align: left"><strong>Strategy</strong></td><td style="text-align: left">Pass a function (<code>Callable</code>)</td></tr>
+<tr><td style="text-align: left"><strong>Command</strong></td><td style="text-align: left">A function, closure, or <code>functools.partial</code></td></tr>
+<tr><td style="text-align: left"><strong>Builder</strong></td><td style="text-align: left"><code>@dataclass</code> / keyword args with defaults</td></tr>
+<tr><td style="text-align: left"><strong>Iterator</strong></td><td style="text-align: left">Generators (<code>yield</code>) and <code>__iter__</code></td></tr>
+<tr><td style="text-align: left"><strong>Decorator</strong></td><td style="text-align: left"><code>@decorator</code> syntax for functions</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Avoiding Overengineering (YAGNI — “You Aren’t Gonna Need It”):</strong>
+Don’t add an <code>AbstractFactory</code>, <code>UnitOfWork</code>, and <code>DI Container</code> to a 150-line script. Start with clean functions and modules; introduce <code>Protocol</code> + Repository + DI when you actually have <strong>multiple implementations</strong> (e.g., Postgres + in-memory test fake) or <strong>complex business rules</strong> that need isolated unit tests.</p>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>Why do <strong>modules as singletons</strong> and <strong>first-class functions</strong> work so cleanly in Python?</p>
+<ol>
+<li><strong><code>sys.modules</code> dictionary:</strong> When Python executes <code>import myapp.db</code>, it checks <code>sys.modules["myapp.db"]</code>. If present, it returns the cached <code>ModuleType</code> object immediately without re-running the file.</li>
+<li><strong>Everything is an object:</strong> Functions are instances of <code>function</code> with <code>__call__</code>, <code>__name__</code>, and attributes—so storing functions in a <code>dict</code> (Factory/Plugin registry) or passing them as arguments (Strategy) has zero extra boilerplate.</li>
+<li><strong><code>Protocol</code> (PEP 544) structural subtyping:</strong> Unlike Java <code>interface</code>, your classes don’t need to inherit from a <code>Protocol</code> to satisfy it—if <code>InMemoryUserRepo</code> has <code>get(user_id: int) -&gt; User | None</code>, static type checkers accept it anywhere <code>UserRepo</code> is expected.</li>
+</ol>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-repository--manual-dependency-injection--fastapi-depends"><a class="header" href="#example-1-repository--manual-dependency-injection--fastapi-depends">Example 1: Repository + Manual Dependency Injection + FastAPI <code>Depends</code></a></h3>
+<p>This complete example shows how a service depends only on a <code>Protocol</code>, making it trivial to test without a real database:</p>
+<pre><code class="language-python">from dataclasses import dataclass
+from typing import Protocol
+
+
+@dataclass(frozen=True)
+class User:
+    id: int
+    email: str
+
+
+class UserRepository(Protocol):
+    def get_by_id(self, user_id: int) -&gt; User | None: ...
+
+
+class InMemoryUserRepo:
+    def __init__(self, users: dict[int, User]) -&gt; None:
+        self._users = users
+
+    def get_by_id(self, user_id: int) -&gt; User | None:
+        return self._users.get(user_id)
+
+
+class UserService:
+    def __init__(self, repo: UserRepository) -&gt; None:
+        self._repo = repo
+
+    def get_welcome_message(self, user_id: int) -&gt; str:
+        user = self._repo.get_by_id(user_id)
+        if user is None:
+            return "Guest"
+        return f"Welcome, {user.email}!"
+
+
+# In tests: zero database needed!
+repo = InMemoryUserRepo({1: User(id=1, email="ada@example.com")})
+service = UserService(repo=repo)
+assert service.get_welcome_message(1) == "Welcome, ada@example.com!"
+</code></pre>
+<p>In <strong>FastAPI</strong> <em>(a Phase 10 preview)</em>, you wire this with <code>Depends</code>:</p>
+<pre><code class="language-python">from typing import Annotated
+
+from fastapi import Depends, FastAPI
+
+app = FastAPI()
+
+
+def get_user_repo() -&gt; UserRepository:
+    return InMemoryUserRepo({1: User(id=1, email="ada@example.com")})
+
+
+def get_user_service(
+    repo: Annotated[UserRepository, Depends(get_user_repo)],
+) -&gt; UserService:
+    return UserService(repo=repo)
+
+
+@app.get("/users/{user_id}/welcome")
+def welcome(
+    user_id: int,
+    service: Annotated[UserService, Depends(get_user_service)],
+) -&gt; dict[str, str]:
+    return {"message": service.get_welcome_message(user_id)}
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Writing Java-style <code>Singleton</code> classes with <code>__new__</code>:</strong> It breaks pickling, complicates testing, and fights Python’s module cache. Use a module or pass a shared instance via DI.</li>
+<li><strong>Creating Strategy classes with a single <code>execute()</code> method:</strong> If a class only has <code>__init__</code> and one method, it should probably be a plain function.</li>
+<li><strong>Overengineering small scripts:</strong> Adding 6 layers of abstractions (Factory -&gt; Service -&gt; UnitOfWork -&gt; Repository -&gt; Adapter) for a 2-endpoint CRUD app slows everyone down.</li>
+<li><strong>Confusing <code>Protocol</code> with <code>ABC</code>:</strong> <code>Protocol</code> gives static structural typing without forcing inheritance; <code>ABC</code> enforces runtime instantiation checks. Pick one intentionally.</li>
+<li><strong>Hidden global imports inside services:</strong> Calling <code>from myapp.db import session</code> inside business logic instead of injecting it makes unit testing painful.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<p>In production Python backends:</p>
+<ul>
+<li><strong>FastAPI services</strong> rely heavily on <strong>Dependency Injection (<code>Depends</code>)</strong>, <strong>Repository</strong>, <strong>Adapter</strong> (wrapping Stripe, S3, or SendGrid SDKs), and <strong>Middleware</strong> (auth, logging, CORS).</li>
+<li><strong>Data &amp; ML pipelines</strong> use <strong>Strategy</strong> (swappable preprocessing functions), <strong>Factory</strong> (selecting model/loader by config), and <strong>Plugin registries</strong> (<code>@register_transform</code>).</li>
+<li><strong>Event-driven systems</strong> use <strong>Observer/Signals</strong> and <strong>Command</strong> objects serialized onto task queues.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Need</th><th style="text-align: left">Pattern to Use</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">One shared instance app-wide</td><td style="text-align: left">Python <strong>module</strong> or <code>@lru_cache(maxsize=1)</code></td></tr>
+<tr><td style="text-align: left">Pick implementation from config string</td><td style="text-align: left"><strong>Factory</strong> function + <code>dict</code> lookup</td></tr>
+<tr><td style="text-align: left">Swap an algorithm at runtime</td><td style="text-align: left"><strong>Strategy</strong> (pass a <code>Callable</code>)</td></tr>
+<tr><td style="text-align: left">Wrap an ugly third-party SDK</td><td style="text-align: left"><strong>Adapter</strong> class matching your <code>Protocol</code></td></tr>
+<tr><td style="text-align: left">Decouple business logic from SQL</td><td style="text-align: left"><strong>Repository</strong> (<code>Protocol</code>) + <strong>DI</strong></td></tr>
+<tr><td style="text-align: left">Atomic multi-repo DB transaction</td><td style="text-align: left"><strong>Unit of Work</strong> context manager</td></tr>
+<tr><td style="text-align: left">Request pipeline (auth, logging, CORS)</td><td style="text-align: left"><strong>Middleware / Chain of Responsibility</strong></td></tr>
+<tr><td style="text-align: left">Explicit, type-checked error returns</td><td style="text-align: left"><strong>Result type</strong> (<code>Ok[T] | Err[E]</code>)</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Refactor to Strategy:</strong> Write a <code>calculate_shipping(weight_kg: float, method: str)</code> function that uses <code>if/elif</code> for <code>"standard"</code>, <code>"express"</code>, and <code>"overnight"</code>, then refactor it to accept a <code>Callable[[float], float]</code> strategy function.</li>
+<li><strong>Write an Adapter:</strong> Imagine a third-party <code>LegacyWeatherAPI</code> with a method <code>fetch_temp_f(city: str) -&gt; float</code>. Write a <code>WeatherAdapter</code> that implements a <code>WeatherClient</code> <code>Protocol</code> with <code>get_celsius(city: str) -&gt; float</code>.</li>
+<li><strong>Test with Manual DI:</strong> Build a <code>NotificationService</code> that takes a <code>Notifier</code> <code>Protocol</code> via <code>__init__</code>, and write a unit test using a <code>FakeNotifier</code> list that records sent messages without touching the network.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to the Capstone Project, make sure you can answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I explain why Python <strong>modules act as singletons</strong> via <code>sys.modules</code>?</li>
+<li><input disabled="" type="checkbox"> Do I know how to implement <strong>Factory</strong>, <strong>Builder</strong>, <strong>Strategy</strong> (via functions), <strong>Observer</strong>, and <strong>Adapter</strong> in idiomatic Python?</li>
+<li><input disabled="" type="checkbox"> Can I distinguish the <strong>GoF Decorator pattern</strong> from Python’s <strong><code>@decorator</code> syntax</strong>?</li>
+<li><input disabled="" type="checkbox"> Can I wire dependencies cleanly using <strong>manual DI</strong> and <strong>FastAPI <code>Depends</code></strong>, and explain the <strong>Repository</strong> (and <strong>Unit of Work</strong>) pattern?</li>
+<li><input disabled="" type="checkbox"> Do I recognize <strong>Command</strong>, <strong>State</strong>, <strong>Template Method</strong>, <strong>Middleware / Chain of Responsibility</strong>, <strong>Result types vs. exceptions</strong>, and <strong>Plugin architectures</strong>?</li>
+<li><input disabled="" type="checkbox"> Do I know how to <strong>avoid overengineering</strong> by choosing simple Pythonic constructs first?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./capstone-project.html">Capstone Project →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-06-professional-software-engineering/ch07-git-and-github.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-06-professional-software-engineering/capstone-project.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-06-professional-software-engineering/ch07-git-and-github.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-06-professional-software-engineering/capstone-project.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

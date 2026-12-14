@@ -1,0 +1,647 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 5: Python Memory Management - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-5-python-memory-management"><a class="header" href="#chapter-5-python-memory-management">Chapter 5: Python Memory Management</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./README.html">← Phase 2 Home</a> | <a href="./ch04-namespaces-scope-and-name-binding.html">← Chapter 4</a> | <a href="./ch06-python-execution-internals.html">Chapter 6 →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Every variable you create, every list you append to, and every function you call takes up space in your computer’s RAM. In languages like C or C++, you manually ask the operating system for memory and manually hand it back when you are done—forget to hand it back and you leak memory; hand it back too early and your program crashes.</p>
+<p>Python takes that burden off your shoulders. You never call <code>malloc()</code> or <code>free()</code> yourself. Instead, Python runs an automated memory management system behind the scenes that allocates space for objects, tracks who is still using them, cleans up leftovers, and recycles small chunks of memory at high speed.</p>
+<p>Understanding how this system works turns mysterious production bugs—like a web worker whose RAM climbs endlessly or a tight loop that allocates millions of tiny objects—into problems you can diagnose and fix with precision.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before reading this chapter, you should be comfortable with:</p>
+<ul>
+<li><strong>Variables as name bindings (labels, not boxes)</strong> — covered in Phase 1, Chapter 1.</li>
+<li><strong>Objects, classes, and attributes (<code>__dict__</code>, <code>__slots__</code>)</strong> — covered in Phase 2, Chapter 1.</li>
+<li><strong>Scopes and namespaces</strong> — covered in Phase 2, Chapter 4.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-memory-allocation-overview"><a class="header" href="#31-memory-allocation-overview">3.1 Memory Allocation Overview</a></h3>
+<p>Think of Python’s memory manager as a <strong>multi-tier warehouse</strong>.</p>
+<ul>
+<li>When you need a huge pallet (a multi-megabyte NumPy buffer or giant string), the warehouse manager goes straight to the <strong>city’s central depot</strong> (the operating system’s <code>malloc</code> / <code>mmap</code>).</li>
+<li>When you need thousands of tiny cardboard boxes (integers, small tuples, class instances), going to the city depot every time would be painfully slow. So Python rents a few large <strong>shipping containers</strong> (arenas) from the city and runs its own fast, internal <strong>box-dispensing system</strong> (<code>pymalloc</code>) inside them.</li>
+</ul>
+<h3 id="32-stack-frames-vs-heap-objects"><a class="header" href="#32-stack-frames-vs-heap-objects">3.2 Stack Frames vs. Heap Objects</a></h3>
+<p>Imagine a <strong>chef’s workbench</strong> (the call stack) next to a <strong>giant pantry</strong> (the heap).</p>
+<ul>
+<li><strong>Stack frames:</strong> When a function is called, Python creates a frame representing that function’s active execution—its local variable slots, instruction pointer, and evaluation stack. In CPython, frames are allocated in a contiguous slab (one unbroken block of memory) for speed—specifically using lightweight <code>_PyInterpreterFrame</code> structs under the hood—and when the function returns, that frame disappears.</li>
+<li><strong>Heap objects:</strong> Every Python <em>value</em>—every <code>int</code>, <code>str</code>, <code>list</code>, <code>dict</code>, <code>function</code>, and even <code>None</code>—lives on the <strong>heap</strong> (the giant pantry). Local variables inside a stack frame do <strong>not</strong> hold the object’s bytes directly; they hold <strong>pointers</strong> (addresses) pointing to objects in the pantry.</li>
+</ul>
+<p>Because objects live on the heap, returning an object from a function is cheap and safe: the workbench (stack frame) is cleared, while the object in the pantry (heap) stays alive as long as the caller holds a label pointing to it.</p>
+<h3 id="33-everything-lives-on-the-heap-the-pyobject-layout"><a class="header" href="#33-everything-lives-on-the-heap-the-pyobject-layout">3.3 Everything Lives on the Heap: The <code>PyObject</code> Layout</a></h3>
+<p>Every Python object is stored in C as a struct that starts with a standard header called <code>PyObject</code>. Think of <code>PyObject</code> as a <strong>shipping label</strong> glued to the front of every box in the pantry. Regardless of whether the box holds an integer, a list, or a custom <code>User</code> instance, the shipping label always has two core fields:</p>
+<ol>
+<li><strong><code>ob_refcnt</code> (Reference Count):</strong> How many labels/pointers currently point to this object.</li>
+<li><strong><code>ob_type</code> (Type Pointer):</strong> A pointer to the object’s class/type object (e.g., <code>int</code>, <code>str</code>, <code>list</code>), which tells Python what operations are valid on it and how big it is.</li>
+</ol>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong>
+In CPython’s C headers (<code>Include/object.h</code>), a simplified view of <code>PyObject</code> looks like this:</p>
+<pre><code class="language-c">typedef struct _object {
+    Py_ssize_t ob_refcnt;   // In 3.12+, part of a union with immortal/flags; in 3.13+ free-threaded, split into local/shared refcounts
+    PyTypeObject *ob_type;
+} PyObject;
+</code></pre>
+<p>Variable-sized objects (like <code>str</code>, <code>bytes</code>, <code>tuple</code>, <code>list</code>) use <code>PyVarObject</code>, which adds a third field: <code>ob_size</code> (the number of items in the container). On a 64-bit machine, <code>ob_refcnt</code> (8 bytes) + <code>ob_type</code> (8 bytes) = <strong>16 bytes of header overhead</strong> on every single object before any payload data is even stored.</p>
+</blockquote>
+<h3 id="34-sysgetsizeof-and-its-limits"><a class="header" href="#34-sysgetsizeof-and-its-limits">3.4 <code>sys.getsizeof</code> and Its Limits</a></h3>
+<p><code>sys.getsizeof(obj)</code> asks an object: <em>“How many bytes do you, personally, occupy in memory?”</em></p>
+<pre><code class="language-python">import sys
+
+print(sys.getsizeof(0))       # 28 bytes (header + small digit payload)
+print(sys.getsizeof([]))      # 56 bytes (empty list header + pointer array metadata)
+print(sys.getsizeof({}))      # 64 bytes (empty dict header + table metadata)
+</code></pre>
+<p><strong>The crucial limit:</strong> <code>sys.getsizeof()</code> is <strong>shallow</strong>. It measures the container <em>shell</em>, <strong>not</strong> the objects inside it!</p>
+<p>Imagine weighing an empty cardboard envelope that contains three gift cards worth $500 each, or a folder holding addresses to three houses. <code>sys.getsizeof([big_string_1, big_string_2])</code> only measures the list’s array of pointers (~8 bytes per slot), <strong>not</strong> the megabytes inside <code>big_string_1</code> and <code>big_string_2</code>. To measure deep/recursive memory usage, you need a recursive walker (or tools like <code>pympler.asizeof</code> or <code>tracemalloc</code>).</p>
+<h3 id="35-reference-counting"><a class="header" href="#35-reference-counting">3.5 Reference Counting</a></h3>
+<p>Reference counting is Python’s primary, immediate cleanup mechanism.</p>
+<p>Think of a <strong>library book with a sign-out tally</strong> on the cover:</p>
+<ul>
+<li>Every time someone checks out a reference to the object (assigning to a variable, appending to a list, passing to a function), the tally (<code>ob_refcnt</code>) goes <strong>+1</strong>.</li>
+<li>Every time a reference disappears (a variable goes out of scope, <code>del x</code>, a list item is overwritten, a function returns), the tally goes <strong>-1</strong>.</li>
+<li>The instant the tally hits <strong>0</strong>, nobody can possibly reach that object anymore. Python <strong>immediately</strong> runs its destructor and reclaims its memory.</li>
+</ul>
+<p><strong>Pros:</strong> Deterministic, instant cleanup (files/locks close right away when unreferenced), no sudden stop-the-world pauses for normal objects.
+<strong>Cons:</strong></p>
+<ol>
+<li>Every assignment or function call has to increment/decrement a counter.</li>
+<li>It <strong>cannot</strong> detect <strong>reference cycles</strong> (Object A points to Object B, and Object B points to Object A—both have refcount ≥ 1 even when nothing in your program can reach either of them!).</li>
+</ol>
+<h3 id="36-sysgetrefcount"><a class="header" href="#36-sysgetrefcount">3.6 <code>sys.getrefcount</code></a></h3>
+<p>You can inspect an object’s current reference count with <code>sys.getrefcount(obj)</code>.</p>
+<pre><code class="language-python">import sys
+
+a = [1, 2, 3]
+print(sys.getrefcount(a))  # Prints 2, NOT 1!
+</code></pre>
+<p><strong>Why does it print 2 instead of 1?</strong> Because passing <code>a</code> as an argument into <code>sys.getrefcount(a)</code> temporarily creates a <strong>second</strong> reference (the parameter inside <code>getrefcount</code>) for the duration of the call! As soon as <code>getrefcount</code> returns, the count drops back to 1.</p>
+<h3 id="37-reference-cycles-and-the-cyclic-garbage-collector"><a class="header" href="#37-reference-cycles-and-the-cyclic-garbage-collector">3.7 Reference Cycles and the Cyclic Garbage Collector</a></h3>
+<p>Suppose two objects point to each other:</p>
+<pre><code class="language-python">a = []
+b = []
+a.append(b)
+b.append(a)
+del a
+del b
+</code></pre>
+<p>Now <code>a</code> and <code>b</code> are unreachable from your program, yet <code>a</code>’s refcount is <code>1</code> (held by <code>b</code>) and <code>b</code>’s refcount is <code>1</code> (held by <code>a</code>). Reference counting alone will <strong>never</strong> free them!</p>
+<p>To solve this, CPython includes a <strong>cyclic garbage collector</strong> (<code>gc</code> module). Think of it as a <strong>nighttime building inspector</strong>:</p>
+<ul>
+<li>It only tracks <strong>container objects</strong> that <em>could</em> possibly form cycles (<code>list</code>, <code>dict</code>, <code>set</code>, <code>tuple</code>, user-defined class instances, functions). Simple scalars like <code>int</code>, <code>float</code>, and <code>str</code> cannot hold references to other objects, so the cyclic GC completely ignores them.</li>
+<li>Periodically, the inspector walks through the tracked containers, tentatively subtracts internal references between tracked objects, and finds any isolated islands of objects that have <strong>zero external references</strong> from the rest of the program. Those islands are cyclic garbage and get collected.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart LR
+    P["Program Root (Stack / Globals)"] --&gt; X["Live Object X (refcount = 1)"]
+    subgraph CycleIsland ["Unreachable Cycle Island (Collected by Cyclic GC)"]
+        direction LR
+        A["List A (refcount = 1 from B)"] --&gt; B["List B (refcount = 1 from A)"]
+        B --&gt; A
+    end
+</code></pre>
+<h3 id="38-generational-collection-the-gc-module-thresholds-and-gccollect"><a class="header" href="#38-generational-collection-the-gc-module-thresholds-and-gccollect">3.8 Generational Collection, the <code>gc</code> Module, Thresholds, and <code>gc.collect</code></a></h3>
+<p>Scanning <em>every</em> container in a huge Python application every few milliseconds would be slow. Python uses the <strong>weak generational hypothesis</strong>: <em>most objects die young</em> (temporary lists, dicts, and instances created inside a function usually become garbage right away).</p>
+<p>CPython organizes tracked containers into <strong>three generations</strong>:</p>
+<ul>
+<li><strong>Generation 0 (Gen 0):</strong> Newly allocated containers. Checked very frequently.</li>
+<li><strong>Generation 1 (Gen 1):</strong> Survivors of Gen 0 collections. Checked less often.</li>
+<li><strong>Generation 2 (Gen 2):</strong> Long-lived survivors (modules, globals, caches). Checked rarely.</li>
+</ul>
+<p><em>(Note: In Python 3.14, CPython introduced incremental collection for the oldest generation to reduce pause times while keeping the same <code>gc</code> API.)</em></p>
+<p>You can inspect and control the collector via the <code>gc</code> module:</p>
+<ul>
+<li><code>gc.get_threshold()</code>: Returns <code>(threshold0, threshold1, threshold2)</code>—for example <code>(2000, 10, 0)</code> in Python 3.14, where <code>threshold2</code> is <code>0</code> because 3.14 replaced traditional Gen 2 sweeps with incremental collection of the old generation (historically <code>(700, 10, 10)</code> in older 3.x releases). When net allocations minus deallocations in Gen 0 exceed <code>threshold0</code>, Gen 0 is collected; after <code>threshold1</code> Gen 0 collections, Gen 1 is collected.</li>
+<li><code>gc.get_count()</code>: Returns the current <code>(count0, count1, count2)</code> counters.</li>
+<li><code>gc.collect(generation=2)</code>: Forces an immediate collection and returns the number of unreachable objects found and freed.</li>
+<li><code>gc.disable()</code> / <code>gc.enable()</code>: Turns automatic cyclic GC off/on (reference counting still runs!).</li>
+</ul>
+<h3 id="39-pymalloc-arenas-pools-and-blocks"><a class="header" href="#39-pymalloc-arenas-pools-and-blocks">3.9 <code>pymalloc</code>: Arenas, Pools, and Blocks</a></h3>
+<p>When Python needs a small object (≤ 512 bytes), it avoids calling the OS <code>malloc()</code> directly and uses <strong><code>pymalloc</code></strong>, its specialized small-object allocator.</p>
+<p>Think of <code>pymalloc</code> as a <strong>three-level apartment complex</strong>:</p>
+<ol>
+<li><strong>Arena (256 KiB, or 1 MiB on 64-bit systems in newer builds / historically 256 KiB; <code>KiB</code> = 1,024 bytes, <code>MiB</code> = 1,024 KiB):</strong> A whole apartment building requested from the OS via <code>mmap</code> (Linux/macOS) or <code>VirtualAlloc</code> (Windows)—system calls that reserve raw memory pages directly from the operating system.</li>
+<li><strong>Pool (4 KiB — typically 1 OS memory page):</strong> Each floor of the building. Every pool is dedicated to <strong>one specific size class</strong> (e.g., 16-byte blocks, 32-byte blocks, 64-byte blocks—multiples of 8 or 16 bytes).</li>
+<li><strong>Block:</strong> An individual apartment unit of fixed size inside a pool. When you allocate a 40-byte object, <code>pymalloc</code> hands you one free 40-byte (or 48-byte) block from a matching pool in O(1) time.</li>
+</ol>
+<pre><code class="language-mermaid">flowchart TD
+    OS["Operating System (mmap / malloc)"] --&gt;|"Allocates large chunks"| Arena["Arena (256 KiB / 1 MiB)"]
+    Arena --&gt;|"Divided into 4 KiB pages"| Pool1["Pool A (4 KiB, 32-byte size class)"]
+    Arena --&gt;|"Divided into 4 KiB pages"| Pool2["Pool B (4 KiB, 64-byte size class)"]
+    Pool1 --&gt; B1["Block 1 (32 B)"]
+    Pool1 --&gt; B2["Block 2 (32 B)"]
+    Pool2 --&gt; B3["Block 1 (64 B)"]
+    Pool2 --&gt; B4["Block 2 (64 B)"]
+</code></pre>
+<p><strong>Important side effect:</strong> When a small object is freed, its block goes back into its <strong>Pool’s free list</strong> (a linked list of available empty slots waiting to be reused) so Python can hand it out again immediately. Python only returns memory to the OS when an <strong>entire Arena</strong> becomes completely empty! That is why a Python process’s <strong>RSS</strong> (Resident Set Size—the actual physical RAM currently held by the process, as shown in <code>top</code> or <code>htop</code>) often stays high after a big temporary burst: Python is holding onto those arenas for future small objects rather than returning them to the OS.</p>
+<h3 id="310-small-object-allocator-vs-system-malloc"><a class="header" href="#310-small-object-allocator-vs-system-malloc">3.10 Small-Object Allocator vs. System <code>malloc</code></a></h3>
+<p>Python routes allocation requests based on size:</p>
+<ul>
+<li><strong>≤ 512 bytes:</strong> Handled by <code>pymalloc</code> (fast, zero OS syscalls for individual objects, minimal fragmentation).</li>
+<li><strong>&gt; 512 bytes:</strong> Routed directly to the system <code>malloc()</code> (or <code>mmap()</code> for huge allocations). When freed, the system allocator can return large chunks directly to the OS.</li>
+</ul>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong>
+CPython actually exposes three allocator domains in <code>Include/cpython/pymem.h</code>:</p>
+<ul>
+<li><code>PyMem_RawMalloc</code>: Thin wrapper over OS <code>malloc</code> (thread-safe without the GIL).</li>
+<li><code>PyMem_Malloc</code>: General-purpose Python memory (uses <code>pymalloc</code> for small sizes).</li>
+<li><code>PyObject_Malloc</code>: Object allocator (also backed by <code>pymalloc</code> for ≤ 512 bytes).
+Under free-threaded builds (PEP 703, Python 3.13t/3.14t), <code>pymalloc</code> is replaced by <strong>mimalloc</strong>, a high-performance thread-safe allocator, because traditional <code>pymalloc</code> relied on the GIL for lock-free pool access.</li>
+</ul>
+</blockquote>
+<h3 id="311-interning-and-the-small-integer-cache"><a class="header" href="#311-interning-and-the-small-integer-cache">3.11 Interning and the Small-Integer Cache</a></h3>
+<p>To save memory and speed up equality checks on very common immutable values, CPython reuses pre-built or cached objects:</p>
+<ul>
+<li><strong>Small-integer cache:</strong> Integers from <strong><code>-5</code> to <code>256</code></strong> are pre-allocated at interpreter startup. Whenever you compute <code>10 + 5</code>, Python hands you a reference to the existing <code>15</code> object instead of allocating a new one.</li>
+<li><strong>String interning:</strong> Short identifier-like strings (such as variable names, dictionary keys, and compile-time string literals made of ASCII letters, digits, and underscores) are often <strong>interned</strong>—stored in a global intern table so identical strings share the same memory address. You can also request this explicitly with <code>sys.intern(s)</code>.</li>
+</ul>
+<p><em>Warning:</em> Interning is an <strong>implementation optimization</strong>, not a language guarantee! Always compare values with <code>==</code>, never <code>is</code> (except for singletons like <code>None</code>, <code>True</code>, <code>False</code>).</p>
+<h3 id="312-immortal-objects-pep-683"><a class="header" href="#312-immortal-objects-pep-683">3.12 Immortal Objects (PEP 683)</a></h3>
+<p>Before Python 3.12, even <code>None</code>, <code>True</code>, <code>False</code>, small integers (<code>-5</code> to <code>256</code>), and interned strings had normal reference counts—meaning every time any function used <code>None</code>, Python had to increment and decrement <code>None</code>’s <code>ob_refcnt</code>.</p>
+<p><strong>PEP 683 (Python 3.12+)</strong> solved this with <strong>Immortal Objects</strong>. An immortal object has a special sentinel bit pattern in <code>ob_refcnt</code>. When <code>Py_INCREF</code> or <code>Py_DECREF</code> sees that an object is immortal, it <strong>skips modifying <code>ob_refcnt</code> completely</strong>. <code>None</code>, <code>True</code>, <code>False</code>, small ints <code>-5..256</code>, and static types are immortal—they live forever and never get freed.</p>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong>
+Skipping <code>ob_refcnt</code> updates on immortal objects also solved two subtle multi-core and multi-process performance problems:</p>
+<ol>
+<li><strong>Copy-on-write (CoW) breakage in multi-process servers (<code>fork</code>):</strong> Worker processes shared read-only memory pages with the parent until they incremented <code>None</code>’s refcount—dirtying the page and forcing the OS to copy it!</li>
+<li><strong>Multi-core cache-line bouncing:</strong> In subinterpreters or multi-threaded code, millions of threads modifying <code>None</code>’s refcount fought over the same CPU cache line.</li>
+</ol>
+</blockquote>
+<h3 id="313-weak-references-weakref-weakvaluedictionary-weakset"><a class="header" href="#313-weak-references-weakref-weakvaluedictionary-weakset">3.13 Weak References (<code>weakref</code>, <code>WeakValueDictionary</code>, <code>WeakSet</code>)</a></h3>
+<p>Normally, holding a reference to an object keeps it alive (<code>ob_refcnt &gt;= 1</code>). A <strong>weak reference</strong> is like writing down a friend’s <strong>hotel room number</strong> without putting your name on the hotel reservation: you can visit them if they are still checked in, but you don’t stop the hotel from checking them out when everyone else leaves.</p>
+<ul>
+<li><code>weakref.ref(obj)</code>: Creates a weak reference. Calling <code>r()</code> returns <code>obj</code> if it is still alive, or <code>None</code> if it has been garbage-collected.</li>
+<li><code>weakref.WeakValueDictionary()</code>: A dictionary where values are held weakly. Great for <strong>caches</strong>: if the rest of your program drops an object, it automatically vanishes from the cache instead of leaking memory!</li>
+<li><code>weakref.WeakSet()</code>: A set of weak references (useful for observer/listener registries so dead listeners don’t stay pinned in memory).</li>
+</ul>
+<p><em>(Note: Built-in <code>int</code>, <code>str</code>, <code>list</code>, <code>dict</code>, and <code>tuple</code> do not support weak references directly, though custom classes and subclasses of <code>list</code>/<code>dict</code> do unless they define <code>__slots__</code> without <code>'__weakref__'</code>.)</em></p>
+<h3 id="314-memory-leaks-in-python"><a class="header" href="#314-memory-leaks-in-python">3.14 Memory Leaks in Python</a></h3>
+<p>Wait—if Python has automatic reference counting <em>and</em> a cyclic garbage collector, how can a Python program leak memory?</p>
+<p>A <strong>Python memory leak</strong> happens whenever objects stay <strong>reachable</strong> (so Python <em>cannot</em> free them) even though your code will never use them again:</p>
+<ol>
+<li><strong>Unbounded globals &amp; module-level lists/dicts:</strong> Appending request logs or events to a global list and never clearing it.</li>
+<li><strong>Unbounded caches:</strong> Using <code>@functools.lru_cache(maxsize=None)</code> or <code>@functools.cache</code> on functions called with unique user IDs or timestamps—the cache grows forever.</li>
+<li><strong>Closures capturing large objects:</strong> A small callback function stored long-term (e.g., an event handler) that accidentally captures a 50 MB DataFrame in its enclosing scope.</li>
+<li><strong>Reference cycles with problematic finalizers or uncollectable C objects:</strong> Historically (pre-PEP 442 in Python 3.4), cycles with <code>__del__</code> couldn’t be collected at all; today Python handles most <code>__del__</code> cycles, <em>unless</em> a finalizer resurrects the object or a C extension holds a cycle without <code>tp_traverse</code> (the C-level helper that lists an object’s references so the cyclic GC can trace them).</li>
+<li><strong>C extensions:</strong> C/C++ libraries (database drivers, image processors) that allocate raw <code>malloc()</code> memory and forget to <code>free()</code> it, or forget <code>Py_DECREF</code>.</li>
+</ol>
+<h3 id="315-__slots__-for-memory-savings"><a class="header" href="#315-__slots__-for-memory-savings">3.15 <code>__slots__</code> for Memory Savings</a></h3>
+<p>By default, every instance of a Python class stores its attributes in a per-instance dictionary (<code>obj.__dict__</code>). A <code>dict</code> is flexible, but an empty <code>dict</code> takes <strong>64 bytes</strong> (plus the <code>PyObject</code> and hash table overhead—often 100+ bytes per instance!).</p>
+<p>If you have 1,000,000 <code>Point(x, y)</code> instances, 1,000,000 dictionaries waste over 100 MB of RAM.</p>
+<p>Adding <code>__slots__ = ("x", "y")</code> tells Python: <em>“Do not create a <code>__dict__</code> for each instance. Instead, store <code>x</code> and <code>y</code> in fixed, compact slots directly inside the object’s C struct.”</em></p>
+<ul>
+<li><strong>Savings:</strong> Typically cuts per-instance memory by <strong>40%–60%</strong> and speeds up attribute access slightly.</li>
+<li><strong>Trade-off:</strong> Instances cannot have arbitrary new attributes added at runtime unless <code>'__dict__'</code> is included in <code>__slots__</code>, and weak references require <code>'__weakref__'</code> in <code>__slots__</code>.</li>
+</ul>
+<h3 id="316-tracemalloc-and-snapshot-diffs"><a class="header" href="#316-tracemalloc-and-snapshot-diffs">3.16 <code>tracemalloc</code> and Snapshot Diffs</a></h3>
+<p>Python’s built-in <code>tracemalloc</code> module tracks <strong>where</strong> memory was allocated (exact file and line number). Think of it as an <strong>accounting ledger</strong> that records the receipt for every allocation.</p>
+<p>Typical workflow:</p>
+<ol>
+<li><code>tracemalloc.start()</code></li>
+<li>Take a baseline snapshot: <code>snap1 = tracemalloc.take_snapshot()</code></li>
+<li>Run the suspicious workload.</li>
+<li>Take a second snapshot: <code>snap2 = tracemalloc.take_snapshot()</code></li>
+<li>Compare them: <code>diff = snap2.compare_to(snap1, "lineno")</code> and print the top 10 offenders.</li>
+</ol>
+<h3 id="317-objgraph-pympler-and-memray-awareness"><a class="header" href="#317-objgraph-pympler-and-memray-awareness">3.17 <code>objgraph</code>, <code>pympler</code>, and <code>memray</code> Awareness</a></h3>
+<p>When built-in tools aren’t enough, the Python ecosystem has three standout memory tools:</p>
+<ul>
+<li><strong><code>objgraph</code>:</strong> Visualizes object reference graphs—great for answering <em>“Why is this object still alive? What is pointing to it?”</em> (<code>objgraph.show_backrefs()</code>).</li>
+<li><strong><code>pympler</code>:</strong> Provides <code>asizeof()</code> for <strong>deep</strong> recursive object sizing and <code>SummaryTracker</code> to see which types (<code>dict</code>, <code>str</code>, <code>User</code>) grew between two points.</li>
+<li><strong><code>memray</code> (by Bloomberg):</strong> A high-speed profiler for Linux/macOS that tracks <strong>both Python and native C/C++ allocations</strong> (e.g., inside NumPy or C extensions) with <strong>flamegraphs</strong> (stacked visual charts showing which call paths consumed the most memory) and leak tables.</li>
+</ul>
+<h3 id="318-the-resource-module-and-memory-limits"><a class="header" href="#318-the-resource-module-and-memory-limits">3.18 The <code>resource</code> Module and Memory Limits</a></h3>
+<p>On Unix/Linux systems, the standard-library <code>resource</code> module lets a process inspect or cap its own resource usage (like <code>RLIMIT_AS</code> for the <strong>virtual address space</strong> limit—the total memory range the OS lets a process map—or <code>getrusage(RUSAGE_SELF).ru_maxrss</code> for peak resident memory).</p>
+<pre><code class="language-python">import resource
+
+# Peak RSS in kilobytes on Linux (bytes on macOS)
+peak_kb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+print(f"Peak RSS: {peak_kb} KB")
+</code></pre>
+<p>Setting a hard cap (<code>resource.setrlimit(resource.RLIMIT_AS, (limit, limit))</code>) causes <code>MemoryError</code> when exceeded—useful in sandboxes or worker processes so one runaway job doesn’t <strong>OOM-kill</strong> (Out-Of-Memory kill, where the OS kernel forcibly terminates processes when system RAM runs out) the entire server.</p>
+<h3 id="319-object-lifetime-and-finalization"><a class="header" href="#319-object-lifetime-and-finalization">3.19 Object Lifetime and Finalization</a></h3>
+<p>An object’s lifetime follows a clear lifecycle:</p>
+<ol>
+<li><strong>Creation:</strong> <code>__new__</code> allocates the object (refcount starts at 1).</li>
+<li><strong>Initialization:</strong> <code>__init__</code> populates its attributes.</li>
+<li><strong>Active life:</strong> References are copied, passed around, and dropped (<code>ob_refcnt</code> rises and falls).</li>
+<li><strong>Death &amp; Finalization:</strong> When <code>ob_refcnt</code> hits 0 (or the cyclic GC breaks an unreachable cycle), Python runs <code>__del__(self)</code> if defined, then deallocates the object’s memory.</li>
+</ol>
+<p><strong>Best practice:</strong> Never rely on <code>__del__</code> for critical cleanup like closing files, sockets, or database connections! In Python, <code>__del__</code> timing is not guaranteed for cyclic objects or at interpreter shutdown. Always use <strong><code>with</code> statements (context managers)</strong> or <code>weakref.finalize()</code> for deterministic cleanup.</p>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>Let’s trace what happens in CPython when you execute:</p>
+<pre><code class="language-python">def make_pair(n):
+    items = [n, n + 1]
+    return items
+</code></pre>
+<ol>
+<li><strong>Frame setup:</strong> Calling <code>make_pair(1000)</code> pushes an interpreter frame onto CPython’s contiguous frame stack.</li>
+<li><strong>Small-int vs. heap int:</strong> <code>1000</code> is outside the <code>-5..256</code> small-int cache, so it was allocated as a 28-byte <code>PyLongObject</code> (starting with <code>PyObject</code> header: <code>ob_refcnt</code> + <code>ob_type</code>) inside a 32-byte <code>pymalloc</code> block.</li>
+<li><strong>List creation:</strong> <code>items = [n, n + 1]</code> requests a <code>PyListObject</code> (56 bytes, also from <code>pymalloc</code>) plus a small pointer array of 2 <code>PyObject *</code> slots (16 bytes on 64-bit).</li>
+<li><strong>Refcounts updated:</strong> Both <code>1000</code> and <code>1001</code> have their <code>ob_refcnt</code> incremented because the list’s pointer array now points to them.</li>
+<li><strong>Return:</strong> <code>make_pair</code> returns <code>items</code> to the caller. The frame is popped, its local reference to <code>items</code> is dropped, and the caller now holds the reference—so <code>items</code>, <code>1000</code>, and <code>1001</code> stay alive on the heap.</li>
+</ol>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-sysgetsizeof-vs-deep-size--sysgetrefcount"><a class="header" href="#example-1-sysgetsizeof-vs-deep-size--sysgetrefcount">Example 1: <code>sys.getsizeof</code> vs. Deep Size &amp; <code>sys.getrefcount</code></a></h3>
+<pre><code class="language-python">import sys
+
+big_str = "x" * 100_000
+container = [big_str]
+
+print("Shallow size of container:", sys.getsizeof(container), "bytes")
+print("Size of big_str itself:", sys.getsizeof(big_str), "bytes")
+
+x = [1, 2, 3]
+print("Refcount inside getrefcount:", sys.getrefcount(x))  # 2 (x + getrefcount arg)
+y = x
+print("Refcount after y = x:", sys.getrefcount(x))         # 3
+del y
+print("Refcount after del y:", sys.getrefcount(x))         # 2
+</code></pre>
+<h3 id="example-2-breaking-reference-cycles-with-gc"><a class="header" href="#example-2-breaking-reference-cycles-with-gc">Example 2: Breaking Reference Cycles with <code>gc</code></a></h3>
+<pre><code class="language-python">import gc
+
+class Node:
+    def __init__(self, name):
+        self.name = name
+        self.partner = None
+
+a = Node("A")
+b = Node("B")
+a.partner = b
+b.partner = a  # Reference cycle!
+
+del a, b       # Refcounts are still 1 each!
+
+collected = gc.collect()
+# Often prints 4 (the 2 Node instances + their 2 __dict__ objects) rather than 2!
+print("Unreachable cyclic objects collected:", collected)
+</code></pre>
+<h3 id="example-3-__slots__-memory-savings"><a class="header" href="#example-3-__slots__-memory-savings">Example 3: <code>__slots__</code> Memory Savings</a></h3>
+<pre><code class="language-python">import sys
+
+class RegularPoint:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+class SlottedPoint:
+    __slots__ = ("x", "y")
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+p1 = RegularPoint(1, 2)
+p2 = SlottedPoint(1, 2)
+
+print("RegularPoint + __dict__:", sys.getsizeof(p1) + sys.getsizeof(p1.__dict__))
+print("SlottedPoint (no __dict__):", sys.getsizeof(p2))
+</code></pre>
+<h3 id="example-4-weak-references-for-a-self-cleaning-cache"><a class="header" href="#example-4-weak-references-for-a-self-cleaning-cache">Example 4: Weak References for a Self-Cleaning Cache</a></h3>
+<pre><code class="language-python">import weakref
+
+class ExpensiveAsset:
+    def __init__(self, name):
+        self.name = name
+
+cache = weakref.WeakValueDictionary()
+
+asset = ExpensiveAsset("hero_texture.png")
+cache["hero"] = asset
+print("In cache while alive:", "hero" in cache)  # True
+
+del asset  # Last strong reference dropped!
+print("In cache after del:", "hero" in cache)    # False (auto-removed!)
+</code></pre>
+<h3 id="example-5-finding-allocations-with-tracemalloc"><a class="header" href="#example-5-finding-allocations-with-tracemalloc">Example 5: Finding Allocations with <code>tracemalloc</code></a></h3>
+<pre><code class="language-python">import tracemalloc
+
+tracemalloc.start()
+snap1 = tracemalloc.take_snapshot()
+
+# Simulate a leak/large allocation
+leaked = [f"item-{i}" for i in range(50_000)]
+
+snap2 = tracemalloc.take_snapshot()
+top_stats = snap2.compare_to(snap1, "lineno")
+
+for stat in top_stats[:3]:
+    print(stat)
+
+tracemalloc.stop()
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Trusting <code>sys.getsizeof()</code> on containers:</strong> Beginners run <code>sys.getsizeof(my_list)</code> and think a list of 10,000 dicts only uses 80 KB—forgetting it only counts the pointer array, not the 10,000 dicts.</li>
+<li><strong>Using <code>is</code> to check integer or string equality:</strong> <code>a = 257; b = 257; a is b</code> can be <code>False</code> in the REPL because <code>257</code> is outside the <code>-5..256</code> cache. Always use <code>==</code> for value equality.</li>
+<li><strong>Expecting RSS memory to drop immediately after <code>del big_list</code>:</strong> <code>pymalloc</code> keeps freed small-object pools inside its arenas for reuse. High RSS doesn’t always mean a leak—check whether memory keeps growing on repeated runs.</li>
+<li><strong>Relying on <code>__del__</code> to close files or DB connections:</strong> Use <code>with</code> context managers; <code>__del__</code> may run late or behave unpredictably during interpreter shutdown.</li>
+<li><strong>Forgetting <code>'__weakref__'</code> in <code>__slots__</code>:</strong> If you use <code>__slots__</code> and later try to put instances into a <code>WeakValueDictionary</code> or <code>WeakSet</code>, Python raises <code>TypeError: cannot create weak reference</code> unless <code>'__weakref__'</code> is listed in <code>__slots__</code>.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>Web servers (<code>gunicorn</code>, <code>uvicorn</code>):</strong> Pre-loading code before <code>fork()</code> takes advantage of PEP 683 immortal objects so worker processes don’t copy-on-write shared memory pages just by touching <code>None</code> or <code>True</code>.</li>
+<li><strong>High-volume data pipelines &amp; ORMs:</strong> Libraries like <code>SQLAlchemy</code>, <code>Pydantic</code>, and <code>attrs</code> use <code>__slots__</code> on millions of row/model objects to cut RAM usage in half.</li>
+<li><strong>Production leak hunting:</strong> Engineers enable <code>tracemalloc</code> on staging or run <code>memray</code> in production-like loads to pinpoint exact lines of code—or native C extensions—holding onto memory.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept / Tool</th><th style="text-align: left">What It Does</th><th style="text-align: left">Key Gotcha / Note</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>PyObject</code></td><td style="text-align: left">Base C header (<code>ob_refcnt</code>, <code>ob_type</code>)</td><td style="text-align: left">16 bytes overhead on 64-bit</td></tr>
+<tr><td style="text-align: left"><code>sys.getsizeof(x)</code></td><td style="text-align: left">Shallow byte size of <code>x</code></td><td style="text-align: left">Does <strong>not</strong> include referenced children</td></tr>
+<tr><td style="text-align: left"><code>sys.getrefcount(x)</code></td><td style="text-align: left">Current reference count</td><td style="text-align: left">Always +1 higher due to call argument</td></tr>
+<tr><td style="text-align: left"><code>gc.collect()</code></td><td style="text-align: left">Runs cyclic garbage collector</td><td style="text-align: left">Only needed for reference cycles</td></tr>
+<tr><td style="text-align: left"><code>pymalloc</code></td><td style="text-align: left">Arenas → Pools → Blocks (≤ 512 B)</td><td style="text-align: left">Keeps arenas until completely empty</td></tr>
+<tr><td style="text-align: left">Small-int cache</td><td style="text-align: left">Pre-allocates <code>-5</code> to <code>256</code></td><td style="text-align: left">Use <code>==</code>, never <code>is</code>, for numbers</td></tr>
+<tr><td style="text-align: left">PEP 683 Immortals</td><td style="text-align: left">Objects with frozen <code>ob_refcnt</code></td><td style="text-align: left"><code>None</code>, <code>True</code>, <code>False</code>, small ints</td></tr>
+<tr><td style="text-align: left"><code>weakref</code></td><td style="text-align: left">Non-owning reference</td><td style="text-align: left">Auto-clears when strong refs hit 0</td></tr>
+<tr><td style="text-align: left"><code>__slots__</code></td><td style="text-align: left">Replaces per-instance <code>__dict__</code></td><td style="text-align: left">Saves ~40–60% RAM on many instances</td></tr>
+<tr><td style="text-align: left"><code>tracemalloc</code></td><td style="text-align: left">Tracks Python allocation lines</td><td style="text-align: left">Use <code>snap2.compare_to(snap1, "lineno")</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Refcount Detective:</strong> Write a short script that creates a list <code>nums = [10, 20]</code>, prints <code>sys.getrefcount(nums)</code>, appends <code>nums</code> to another list <code>outer = [nums]</code>, prints the refcount again, and then deletes <code>outer</code> to watch it drop back down.</li>
+<li><strong>Cycle Breaker:</strong> Create two class instances that reference each other, disable automatic GC with <code>gc.disable()</code>, delete both variables, and verify with <code>gc.collect()</code> that the cycle is still there until you collect it manually. Re-enable GC afterward with <code>gc.enable()</code>.</li>
+<li><strong><code>__slots__</code> Benchmark:</strong> Create 100,000 instances of a 3-attribute class with and without <code>__slots__</code>, and use <code>tracemalloc</code> to measure the exact peak memory difference.</li>
+<li><strong>Leak Finder:</strong> Write a function that accidentally appends strings to a module-level cache list on every call. Use <code>tracemalloc</code> snapshots before and after 10,000 calls to pinpoint the exact line causing the growth.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving to Chapter 6, make sure you can answer these without peeking:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Why does <code>sys.getsizeof(my_list)</code> underreport the true memory used by a list of strings?</li>
+<li><input disabled="" type="checkbox"> What problem does the cyclic garbage collector solve that reference counting cannot?</li>
+<li><input disabled="" type="checkbox"> How do <code>pymalloc</code> arenas, pools, and blocks work together for objects ≤ 512 bytes?</li>
+<li><input disabled="" type="checkbox"> Why were immortal objects (PEP 683) introduced in Python 3.12+?</li>
+<li><input disabled="" type="checkbox"> Name three common ways a Python program can leak memory despite having garbage collection.</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch06-python-execution-internals.html">Chapter 6: Python Execution Internals →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-02-objects-data-model-internals/ch04-namespaces-scope-and-name-binding.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-02-objects-data-model-internals/ch06-python-execution-internals.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-02-objects-data-model-internals/ch04-namespaces-scope-and-name-binding.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-02-objects-data-model-internals/ch06-python-execution-internals.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

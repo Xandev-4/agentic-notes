@@ -1,0 +1,852 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 5: Functional Patterns and Context Managers - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-5-functional-patterns-and-context-managers"><a class="header" href="#chapter-5-functional-patterns-and-context-managers">Chapter 5: Functional Patterns and Context Managers</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch04-modules-packages-and-import-system.html">← Chapter 4: Modules, Packages and the Import System</a> | <a href="./README.html">Phase 3 Home</a> | <a href="./ch06-metaclasses-descriptors-and-metaprogramming.html">Chapter 6: Metaclasses, Descriptors and Metaprogramming →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Python is a <strong>multi-paradigm</strong> language: you can write procedural scripts, object-oriented class hierarchies, or <strong>functional</strong> data-transformation pipelines—often inside the same project. Understanding functional patterns gives you a cleaner way to transform data without hidden bugs from shared mutable state.</p>
+<p>At the same time, real-world Python programs do not live in a pure mathematical bubble—they open files, hold database connections, acquire thread locks, and talk to networks. Whenever you open something, you must guarantee it gets closed, <em>even if an exception crashes your code halfway through</em>. That is the job of <strong>context managers</strong> and the <code>with</code> statement.</p>
+<p>In this chapter, you will learn:</p>
+<ul>
+<li>How to write predictable, bug-resistant code using <strong>pure functions</strong>, <strong>immutability</strong>, <code>functools</code>, <code>operator</code>, function composition, currying, memoization, and callable objects.</li>
+<li>When <em>not</em> to force functional style in Python (and why Python favors comprehensions and generators over heavy functional chains).</li>
+<li>How the <strong><code>with</code> statement</strong> and the context-manager protocol (<code>__enter__</code> / <code>__exit__</code>) guarantee safe resource cleanup, and how <code>contextlib</code> (<code>@contextmanager</code>, <code>ExitStack</code>, <code>suppress</code>, <code>closing</code>, <code>redirect_stdout</code>) plus <code>async with</code> make resource management effortless.</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong>Functions, closures, and decorators</strong> (Phase 2, Chapter 7) — <code>def</code>, <code>*args</code>, <code>**kwargs</code>, closures, and decorator syntax (<code>@my_decorator</code>).</li>
+<li><strong>The Python Data Model</strong> (Phase 2, Chapter 3) — dunder methods like <code>__call__</code> and <code>__eq__</code>/<code>__lt__</code>.</li>
+<li><strong>Iterables and Generators</strong> (<a href="./ch01-iterables-and-iterators.html">Chapter 1</a> &amp; <a href="./ch02-generators.html">Chapter 2</a>) — lazy evaluation, <code>yield</code>, and generator expressions.</li>
+<li><strong>Comprehensions</strong> (<a href="./ch03-comprehensions-unpacking-and-idioms.html">Chapter 3</a>) — list/set/dict comprehensions as Python’s idiomatic alternative to <code>map</code>/<code>filter</code>.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-pure-functions"><a class="header" href="#31-pure-functions">3.1 Pure Functions</a></h3>
+<p><strong>Everyday Analogy:</strong> Think of a <strong>pocket calculator</strong>. If you type <code>2 + 3</code>, it always displays <code>5</code>. It does not change the temperature in the room, it does not remember what you typed yesterday, and it does not secretly send a message over Wi-Fi. Same input, same output, zero side effects.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong> A <strong>pure function</strong> obeys two strict rules:</p>
+<ol>
+<li><strong>Deterministic:</strong> Given the exact same arguments, it always returns the exact same result (it does not depend on global variables, system time, random numbers, or file contents).</li>
+<li><strong>No side effects:</strong> It does not mutate its input arguments, modify global state, print to stdout, write to disk, or make network calls.</li>
+</ol>
+<pre><code class="language-python"># IMPURE: mutates the input list AND reads a global variable
+tax_rate = 0.08
+
+def add_tax_impure(prices: list[float]) -&gt; list[float]:
+    for i in range(len(prices)):
+        prices[i] *= (1 + tax_rate)  # side effect + external dependency!
+    return prices
+
+# PURE: depends only on arguments, returns a new list without mutating inputs
+def add_tax_pure(prices: tuple[float, ...], rate: float) -&gt; tuple[float, ...]:
+    return tuple(p * (1 + rate) for p in prices)
+</code></pre>
+<p>Pure functions are trivial to unit test (no mocking needed), safe to run concurrently across threads, and safe to cache/memoize.</p>
+<hr>
+<h3 id="32-immutability-tuple-frozenset-and-frozen-dataclass"><a class="header" href="#32-immutability-tuple-frozenset-and-frozen-dataclass">3.2 Immutability: <code>tuple</code>, <code>frozenset</code>, and Frozen <code>dataclass</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Writing on a <strong>stone tablet</strong> instead of a whiteboard. Once carved, nobody can accidentally erase or scribble over your data while you are reading it. If you need an updated version, you carve a new tablet.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong> Python’s core immutable containers and record types prevent accidental in-place mutation and are <strong>hashable</strong> (so they can serve as dictionary keys or set elements, provided their contents are also hashable):</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Type</th><th style="text-align: left">What It Is</th><th style="text-align: left">How to “Update” It</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>tuple</code></td><td style="text-align: left">Immutable ordered sequence.</td><td style="text-align: left">Slice/concatenate or unpack: <code>(*t, new_item)</code></td></tr>
+<tr><td style="text-align: left"><code>frozenset</code></td><td style="text-align: left">Immutable unordered collection of unique hashable items.</td><td style="text-align: left">Set operations return new frozensets: `fs</td></tr>
+<tr><td style="text-align: left"><code>@dataclass(frozen=True)</code></td><td style="text-align: left">Immutable structured record; attempting <code>obj.x = 1</code> raises <code>FrozenInstanceError</code> (a subclass of <code>AttributeError</code>).</td><td style="text-align: left"><code>dataclasses.replace(obj, field=new_val)</code></td></tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-python">from dataclasses import dataclass, replace
+
+@dataclass(frozen=True, slots=True)
+class Point:
+    x: float
+    y: float
+
+p1 = Point(1.0, 2.0)
+# p1.x = 5.0  # FrozenInstanceError: cannot assign to field 'x'
+p2 = replace(p1, x=5.0)  # Point(x=5.0, y=2.0)
+
+tags = frozenset({"python", "backend"})
+more_tags = tags | {"async"}  # original `tags` is untouched
+</code></pre>
+<p><em>(Note: <code>slots=True</code> saves memory by disabling per-instance <code>__dict__</code>.)</em></p>
+<blockquote>
+<p><strong>Note:</strong> A <code>tuple</code> is <em>shallowly</em> immutable—if a tuple contains a <code>list</code> (<code>([1, 2], 3)</code>), the tuple cannot swap out the list for another object, but the list <em>itself</em> can still be mutated (<code>t[0].append(99)</code>). True immutability requires immutable elements all the way down.</p>
+</blockquote>
+<hr>
+<h3 id="33-map-filter-and-functoolsreduce"><a class="header" href="#33-map-filter-and-functoolsreduce">3.3 <code>map</code>, <code>filter</code>, and <code>functools.reduce</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Picture a <strong>factory conveyor belt</strong>:</p>
+<ul>
+<li><strong><code>map</code></strong> puts every item through a stamping machine (transforms each item 1-to-1).</li>
+<li><strong><code>filter</code></strong> runs items past an inspector who removes defective ones (keeps only items matching a condition).</li>
+<li><strong><code>reduce</code></strong> feeds all items into a compactor, combining them two at a time into a single final block (like summing a list into one total).</li>
+</ul>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong></p>
+<ul>
+<li><code>map(func, *iterables)</code> returns a <strong>lazy iterator</strong> yielding <code>func(item)</code> for each item.</li>
+<li><code>filter(predicate, iterable)</code> returns a <strong>lazy iterator</strong> yielding items where <code>predicate(item)</code> is truthy (if <code>predicate</code> is <code>None</code>, it filters out falsy items).</li>
+<li><code>functools.reduce(func, iterable[, initial])</code> eagerly folds an iterable from left to right using a two-argument function <code>func(accumulator, item)</code> and returns a single value.</li>
+</ul>
+<pre><code class="language-python">from functools import reduce
+
+nums = [1, 2, 3, 4, 5]
+
+# Lazy iterators — nothing runs until consumed by list(), sum(), or a for loop
+doubled = list(map(lambda x: x * 2, nums))        # [2, 4, 6, 8, 10]
+evens = list(filter(lambda x: x % 2 == 0, nums))  # [2, 4]
+
+# Eager fold: ((((1 * 2) * 3) * 4) * 5) = 120
+product = reduce(lambda acc, x: acc * x, nums, 1)
+</code></pre>
+<blockquote>
+<p><strong>Pythonic Tip:</strong> In idiomatic Python, <code>[x * 2 for x in nums if x % 2 == 0]</code> is almost always preferred over <code>list(map(..., filter(...)))</code>, and <code>sum(nums)</code> / <code>math.prod(nums)</code> are clearer and faster than <code>reduce</code>.</p>
+</blockquote>
+<hr>
+<h3 id="34-functools-power-tools-partial-lru_cache-cache-singledispatch-wraps-total_ordering"><a class="header" href="#34-functools-power-tools-partial-lru_cache-cache-singledispatch-wraps-total_ordering">3.4 <code>functools</code> Power Tools (<code>partial</code>, <code>lru_cache</code>, <code>cache</code>, <code>singledispatch</code>, <code>wraps</code>, <code>total_ordering</code>)</a></h3>
+<p><strong>Everyday Analogy:</strong> <code>functools</code> is your <strong>function workshop</strong>: it has clamps to lock in knobs (<code>partial</code>), a sticky-note pad to remember previous answers (<code>cache</code> / <code>lru_cache</code>), a smart receptionist who routes visitors by badge type (<code>singledispatch</code>), a label-preserver for gift-wrapped functions (<code>wraps</code>), and an auto-completer for comparison operators (<code>total_ordering</code>).</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong></p>
+<ol>
+<li><strong><code>functools.partial(func, /, *args, **keywords)</code>:</strong> Freezes some positional or keyword arguments of <code>func</code> and returns a new callable expecting only the remaining arguments.</li>
+</ol>
+<pre><code class="language-python">from functools import partial
+
+base2 = partial(int, base=2)
+print(base2("1010"))  # 10
+</code></pre>
+<ol start="2">
+<li>
+<p><strong><code>functools.lru_cache(maxsize=128, typed=False)</code> &amp; <code>functools.cache</code>:</strong> Memoization decorators that cache return values keyed by arguments (arguments must be <strong>hashable</strong>).</p>
+<ul>
+<li><code>@cache</code> (added in Python 3.9) is an unbounded cache—equivalent to <code>@lru_cache(maxsize=None)</code>, and slightly faster because it skips eviction bookkeeping.</li>
+<li><code>@lru_cache(maxsize=128)</code> keeps at most 128 recent entries, evicting the <strong>Least Recently Used</strong> entry when full. Both expose <code>.cache_info()</code> and <code>.cache_clear()</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong><code>functools.singledispatch</code>:</strong> Turns a function into a <strong>generic function</strong> that dispatches to different implementations based on the <strong>type of the first argument</strong> (single-argument polymorphism without modifying existing classes).</p>
+</li>
+</ol>
+<pre><code class="language-python">from functools import singledispatch
+
+@singledispatch
+def serialize(value) -&gt; str:
+    return str(value)
+
+@serialize.register(list)
+def _(value: list) -&gt; str:
+    return "[" + ", ".join(serialize(v) for v in value) + "]"
+
+@serialize.register(dict)
+def _(value: dict) -&gt; str:
+    return "{" + ", ".join(f"{k}: {serialize(v)}" for k, v in value.items()) + "}"
+</code></pre>
+<p><em>(For methods inside a class, use <code>@functools.singledispatchmethod</code>.)</em></p>
+<ol start="4">
+<li>
+<p><strong><code>functools.wraps(wrapped)</code>:</strong> A decorator used inside custom decorators on the inner <code>wrapper</code> function. It copies <code>__name__</code>, <code>__doc__</code>, <code>__qualname__</code>, <code>__annotations__</code>, <code>__module__</code>, and sets <code>__wrapped__ = wrapped</code> so introspection (<code>help()</code>, <code>inspect.signature()</code>, pytest) sees the original function instead of <code>"wrapper"</code>.</p>
+</li>
+<li>
+<p><strong><code>functools.total_ordering</code>:</strong> Class decorator that fills in all missing rich comparison methods (<code>__lt__</code>, <code>__le__</code>, <code>__gt__</code>, <code>__ge__</code>) as long as the class defines <code>__eq__</code> and <strong>at least one</strong> ordering method (e.g., <code>__lt__</code>). <em>(Slightly slower than hand-writing all four, but great for rapid prototyping.)</em></p>
+</li>
+</ol>
+<hr>
+<h3 id="35-function-composition-and-pipelines"><a class="header" href="#35-function-composition-and-pipelines">3.5 Function Composition and Pipelines</a></h3>
+<p><strong>Everyday Analogy:</strong> An <strong>assembly line</strong> or <strong>Unix shell pipe</strong> (<code>cat log.txt | grep ERROR | wc -l</code>). Raw material enters one end, passes through small, single-purpose stations in order, and exits at the other end transformed.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong> Python has no built-in composition operator (<code>f . g</code>), because nested calls <code>f(g(h(x)))</code> read inside-out. You can build a clean <code>pipe()</code> or <code>compose()</code> helper:</p>
+<ul>
+<li><strong><code>pipe(value, f1, f2, f3)</code></strong> applies functions <strong>left-to-right</strong>: <code>f3(f2(f1(value)))</code>.</li>
+<li><strong><code>compose(f3, f2, f1)</code></strong> applies functions <strong>right-to-left</strong> (matching math notation $(f_3 \circ f_2 \circ f_1)(x)$).</li>
+</ul>
+<pre><code class="language-python">from functools import reduce
+from typing import Any, Callable
+
+def pipe(value: Any, *funcs: Callable[[Any], Any]) -&gt; Any:
+    return reduce(lambda acc, fn: fn(acc), funcs, value)
+
+clean = pipe(
+    "  Hello, World!  ",
+    str.strip,
+    str.lower,
+    lambda s: s.replace("world", "python"),
+)
+# 'hello, python!'
+</code></pre>
+<hr>
+<h3 id="36-currying-and-partial-application"><a class="header" href="#36-currying-and-partial-application">3.6 Currying and Partial Application</a></h3>
+<p><strong>Everyday Analogy:</strong> Ordering a custom coffee in stages:</p>
+<ul>
+<li><strong>Partial application</strong> is pre-filling half an order form (“always make it Oat Milk”) so next time you only fill in the size and flavor.</li>
+<li><strong>Currying</strong> is turning a 3-question form into 3 separate 1-question booths: Booth 1 asks size and hands you a ticket to Booth 2, Booth 2 asks milk and hands you a ticket to Booth 3, Booth 3 asks syrup and gives you the coffee.</li>
+</ul>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong></p>
+<ul>
+<li><strong>Partial application:</strong> Fixing $k$ arguments of an $n$-argument function to produce an $(n - k)$-argument function (<code>functools.partial</code>).</li>
+<li><strong>Currying:</strong> Transforming a multi-argument function $f(a, b, c)$ into a chain of single-argument functions $f(a)(b)(c)$.</li>
+</ul>
+<pre><code class="language-python"># Curried function: each call takes ONE argument and returns the next function
+def make_multiplier(factor: int):
+    def multiply(number: int) -&gt; int:
+        return factor * number
+    return multiply
+
+double = make_multiplier(2)
+print(double(7))               # 14
+print(make_multiplier(3)(7))   # 21
+</code></pre>
+<hr>
+<h3 id="37-operatoritemgetter-attrgetter-and-methodcaller"><a class="header" href="#37-operatoritemgetter-attrgetter-and-methodcaller">3.7 <code>operator.itemgetter</code>, <code>attrgetter</code>, and <code>methodcaller</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Instead of writing a custom sticky-note <code>lambda</code> every time you want to sort a shelf of boxes by their <code>"price"</code> tag or <code>.weight</code> attribute, the <code>operator</code> module gives you <strong>pre-built C-speed grabber claws</strong>.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong> The <code>operator</code> module exports fast C-implemented callables for Python’s built-in operators and lookups:</p>
+<ul>
+<li><code>operator.itemgetter(key_or_index, *more)</code>: Returns a callable that fetches <code>obj[key]</code> (or a tuple of values if multiple keys are given). Works on dicts, lists, and tuples.</li>
+<li><code>operator.attrgetter(attr, *more)</code>: Returns a callable that fetches <code>obj.attr</code> (supports dotted paths like <code>"address.city"</code>).</li>
+<li><code>operator.methodcaller(name, /, *args, **kwargs)</code>: Returns a callable that calls <code>obj.name(*args, **kwargs)</code>.</li>
+</ul>
+<pre><code class="language-python">from operator import itemgetter, attrgetter, methodcaller
+
+users = [{"name": "Bob", "age": 30}, {"name": "Alice", "age": 25}]
+sorted_by_age = sorted(users, key=itemgetter("age"))  # [{'name': 'Alice', ...}, ...]
+
+words = ["  alpha ", "  beta  "]
+cleaned = list(map(methodcaller("strip"), words))     # ['alpha', 'beta']
+</code></pre>
+<hr>
+<h3 id="38-memoization"><a class="header" href="#38-memoization">3.8 Memoization</a></h3>
+<p><strong>Everyday Analogy:</strong> Doing a hard math problem on scratch paper and writing the answer on a <strong>sticky note</strong> on your monitor. Next time someone asks the exact same problem, you read the sticky note in 1 millisecond instead of recalculating for 10 minutes.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong> <strong>Memoization</strong> is an optimization technique where a pure function caches its return value keyed by its input arguments. In Python, you can either use <code>@functools.cache</code> / <code>@functools.lru_cache</code> or write a custom dictionary-backed decorator:</p>
+<pre><code class="language-python">from functools import cache
+
+@cache
+def fib(n: int) -&gt; int:
+    if n &lt; 2:
+        return n
+    return fib(n - 1) + fib(n - 2)
+
+print(fib(100))  # Instant! Without memoization, O(2^n) would hang forever.
+</code></pre>
+<blockquote>
+<p><strong>Watch Out:</strong> Memoization only works safely on <strong>pure functions</strong> with <strong>hashable arguments</strong> (e.g., <code>int</code>, <code>str</code>, <code>tuple</code>). Passing a <code>list</code> or <code>dict</code> raises <code>TypeError: unhashable type</code>.</p>
+</blockquote>
+<hr>
+<h3 id="39-retry-and-timing-wrapper-decorators"><a class="header" href="#39-retry-and-timing-wrapper-decorators">3.9 Retry and Timing Wrapper Decorators</a></h3>
+<p><strong>Everyday Analogy:</strong></p>
+<ul>
+<li>A <strong>timing decorator</strong> is a <strong>stopwatch</strong> clicked right before a runner starts and clicked again the moment they cross the finish line.</li>
+<li>A <strong>retry decorator</strong> is a <strong>redial button</strong> on a phone: if the line is busy (transient network error), wait a moment and try again up to $N$ times before giving up.</li>
+</ul>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong> Both are classic higher-order decorator patterns using <code>@functools.wraps</code> and <code>time.perf_counter()</code> (monotonic, high-resolution timer—never use <code>time.time()</code> for elapsed durations!). <em>(In the type annotations below, <code>ParamSpec("P")</code>, <code>TypeVar("R")</code>, and <code>TypeVar("T")</code> are placeholder type variables for decorators and generic functions — covered fully in Phase 5.)</em></p>
+<pre><code class="language-python">import time
+from functools import wraps
+from typing import Callable, TypeVar, ParamSpec
+
+P = ParamSpec("P")
+R = TypeVar("R")
+
+def timed(func: Callable[P, R]) -&gt; Callable[P, R]:
+    @wraps(func)
+    def wrapper(*args: P.args, **kwargs: P.kwargs) -&gt; R:
+        start = time.perf_counter()
+        try:
+            return func(*args, **kwargs)
+        finally:
+            elapsed = time.perf_counter() - start
+            print(f"{func.__name__} took {elapsed:.4f}s")
+    return wrapper
+
+def retry(max_attempts: int = 3, delay: float = 0.5, exceptions=(Exception,)):
+    def decorator(func: Callable[P, R]) -&gt; Callable[P, R]:
+        @wraps(func)
+        def wrapper(*args: P.args, **kwargs: P.kwargs) -&gt; R:
+            for attempt in range(1, max_attempts + 1):
+                try:
+                    return func(*args, **kwargs)
+                except exceptions:
+                    if attempt == max_attempts:
+                        raise
+                    time.sleep(delay * (2 ** (attempt - 1)))  # exponential backoff
+            raise RuntimeError("Unreachable")
+        return wrapper
+    return decorator
+</code></pre>
+<hr>
+<h3 id="310-callable-objects"><a class="header" href="#310-callable-objects">3.10 Callable Objects</a></h3>
+<p><strong>Everyday Analogy:</strong> A <strong>vending machine</strong> with a single big button on the front. Even though it is a full machine (an object with internal state like coin count and inventory), you can interact with it just by “pressing” it like a function: <code>machine()</code>.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong> Any class that implements <code>__call__(self, *args, **kwargs)</code> produces <strong>callable instances</strong>. Calling <code>obj(x)</code> translates to <code>type(obj).__call__(obj, x)</code>. Built-in <code>callable(obj)</code> returns <code>True</code> for functions, lambdas, classes, bound methods, and any instance whose class defines <code>__call__</code>.</p>
+<pre><code class="language-python">class RateLimiter:
+    def __init__(self, max_calls: int) -&gt; None:
+        self.max_calls = max_calls
+        self.calls = 0
+
+    def __call__(self, action: str) -&gt; str:
+        if self.calls &gt;= self.max_calls:
+            raise RuntimeError("Rate limit exceeded")
+        self.calls += 1
+        return f"Executed: {action} ({self.calls}/{self.max_calls})"
+
+limiter = RateLimiter(max_calls=2)
+print(limiter("fetch"))   # Executed: fetch (1/2)
+print(callable(limiter))  # True
+</code></pre>
+<p>Callable objects are ideal when you need a function-like interface <em>plus</em> inspectable, mutable state or helper methods (something a plain closure hides).</p>
+<hr>
+<h3 id="311-the-with-statement-and-the-context-manager-protocol-__enter__-__exit__"><a class="header" href="#311-the-with-statement-and-the-context-manager-protocol-__enter__-__exit__">3.11 The <code>with</code> Statement and the Context-Manager Protocol (<code>__enter__</code>, <code>__exit__</code>)</a></h3>
+<p><strong>Everyday Analogy:</strong> Think of a <strong>self-locking hotel room door</strong> (or an automatic fridge door). When you walk in (<code>__enter__</code>), you get the room key/resource. When you walk out—whether calmly at checkout or running out during a fire alarm (an exception)—the door <strong>automatically clicks shut and locks behind you</strong> (<code>__exit__</code>). You never have to remember to lock it manually.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong> The <code>with</code> statement manages setup and guaranteed teardown around a block of code using the <strong>context-manager protocol</strong>:</p>
+<ul>
+<li><code>__enter__(self)</code>: Runs when entering the <code>with</code> block. Its return value is bound to the <code>as &lt;var&gt;</code> target (if present).</li>
+<li><code>__exit__(self, exc_type, exc_val, exc_tb)</code>: <strong>Always</strong> runs when leaving the <code>with</code> block—whether the block finished normally, hit <code>return</code>/<code>break</code>, or raised an exception.
+<ul>
+<li>If no exception occurred, all three arguments are <code>None</code>.</li>
+<li>If an exception occurred, <code>exc_type</code> is the exception class, <code>exc_val</code> is the exception instance, and <code>exc_tb</code> is the traceback object.</li>
+</ul>
+</li>
+</ul>
+<pre><code class="language-python">class ManagedConnection:
+    def __init__(self, dsn: str) -&gt; None:
+        self.dsn = dsn
+
+    def __enter__(self) -&gt; "ManagedConnection":
+        print(f"Opening {self.dsn}")
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb) -&gt; bool:
+        print(f"Closing {self.dsn}")
+        return False  # Do NOT suppress exceptions
+</code></pre>
+<hr>
+<h3 id="312-contextlib-contextmanager-closing-suppress-exitstack-redirect_stdout"><a class="header" href="#312-contextlib-contextmanager-closing-suppress-exitstack-redirect_stdout">3.12 <code>contextlib</code>: <code>contextmanager</code>, <code>closing</code>, <code>suppress</code>, <code>ExitStack</code>, <code>redirect_stdout</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Instead of building a whole custom class with <code>__enter__</code> and <code>__exit__</code> every time, <code>contextlib</code> is a <strong>Swiss Army knife</strong> of ready-made context managers:</p>
+<ul>
+<li><code>@contextmanager</code>: Write a single generator function with <code>yield</code> in the middle—code before <code>yield</code> is <code>__enter__</code>, code after <code>yield</code> (in <code>try...finally</code>) is <code>__exit__</code>.</li>
+<li><code>closing(thing)</code>: Wraps any object that has a <code>.close()</code> method (like an older library socket or <code>urllib</code> response) so it closes on exit.</li>
+<li><code>suppress(*exceptions)</code>: Cleanly ignores specific expected exceptions (replaces <code>try: ... except FileNotFoundError: pass</code>).</li>
+<li><code>ExitStack</code>: A <strong>coat check</strong> for a <em>dynamic</em> number of context managers—register as many resources as you need at runtime (in a loop or conditionally), and <code>ExitStack</code> unwinds all of them in reverse (LIFO) order on exit.</li>
+<li><code>redirect_stdout(new_target)</code>: Temporarily points <code>sys.stdout</code> to a buffer (like <code>io.StringIO</code>) inside the <code>with</code> block, then restores it.</li>
+</ul>
+<pre><code class="language-python">import io
+from contextlib import contextmanager, suppress, ExitStack, redirect_stdout
+from pathlib import Path
+
+@contextmanager
+def timer(label: str):
+    import time
+    start = time.perf_counter()
+    try:
+        yield  # control passes to the `with` body here
+    finally:
+        print(f"{label}: {time.perf_counter() - start:.4f}s")
+
+# Suppress FileNotFoundError cleanly
+with suppress(FileNotFoundError):
+    Path("temp_cache.json").unlink()
+
+# Capture stdout
+buf = io.StringIO()
+with redirect_stdout(buf):
+    print("Captured!")
+assert buf.getvalue() == "Captured!\n"
+
+# Dynamic number of files with ExitStack
+def read_all(paths: list[Path]) -&gt; list[str]:
+    with ExitStack() as stack:
+        files = [stack.enter_context(p.open()) for p in paths]
+        return [f.read() for f in files]
+</code></pre>
+<hr>
+<h3 id="313-exception-handling-inside-__exit__"><a class="header" href="#313-exception-handling-inside-__exit__">3.13 Exception Handling Inside <code>__exit__</code></a></h3>
+<p><strong>Everyday Analogy:</strong> A security guard at the exit door. When an alarm (exception) goes off inside the room, the guard sees it (<code>exc_type</code>, <code>exc_val</code>, <code>exc_tb</code>). The guard can either <strong>silence the alarm and let the program continue</strong> (<code>return True</code>), or <strong>log the incident and let the alarm keep ringing</strong> (<code>return False</code> or <code>return None</code>).</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong></p>
+<ul>
+<li>Returning a <strong>truthy</strong> value (<code>True</code>) from <code>__exit__</code> <strong>suppresses</strong> the exception—execution resumes right after the <code>with</code> block as if nothing went wrong.</li>
+<li>Returning <strong><code>False</code> or <code>None</code></strong> (the default if there is no <code>return</code> statement) lets the exception <strong>propagate</strong> normally after cleanup finishes.</li>
+<li><strong>Never</strong> re-raise <code>exc_val</code> manually inside <code>__exit__</code> unless you want to replace it—simply return <code>False</code>/<code>None</code>.</li>
+<li>In <code>@contextmanager</code> generators, if the <code>with</code> body raises an exception, Python injects that exception at the <code>yield</code> line! That is why cleanup <strong>must</strong> be wrapped in <code>try: yield ... finally: cleanup()</code>.</li>
+</ul>
+<hr>
+<h3 id="314-parenthesized-multi-item-with-statements"><a class="header" href="#314-parenthesized-multi-item-with-statements">3.14 Parenthesized Multi-Item <code>with</code> Statements</a></h3>
+<p><strong>Everyday Analogy:</strong> Walking through <strong>multiple security doors</strong> in one smooth motion, neatly listed on separate lines so it is easy to read.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong> Since <strong>Python 3.10</strong>, you can group multiple context managers inside parentheses across multiple lines (instead of ugly backslashes <code>\</code> or nested <code>with</code> blocks). They are entered left-to-right and exited right-to-left (LIFO):</p>
+<pre><code class="language-python">with (
+    open("input.txt", "r", encoding="utf-8") as src,
+    open("output.txt", "w", encoding="utf-8") as dst,
+):
+    dst.write(src.read().upper())
+</code></pre>
+<hr>
+<h3 id="315-async-context-managers-preview-async-with"><a class="header" href="#315-async-context-managers-preview-async-with">3.15 Async Context Managers Preview (<code>async with</code>)</a></h3>
+<p><strong>Everyday Analogy:</strong> Checking into a hotel where unlocking the door or locking it behind you requires waiting for a remote server (an <code>await</code>-able network call, like opening/closing an <code>aiohttp</code> session or <code>asyncpg</code> database pool).</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong> Asynchronous context managers implement <code>__aenter__</code> and <code>__aexit__</code> (both <code>async def</code> coroutines) and are used with <code>async with</code> inside <code>async def</code> functions. <code>contextlib</code> provides <code>@asynccontextmanager</code> and <code>AsyncExitStack</code> as async counterparts. <em>(We will explore <code>asyncio</code> in depth in Phase 4.)</em></p>
+<pre><code class="language-python">from contextlib import asynccontextmanager
+
+@asynccontextmanager
+async def async_session():
+    print("await connect()")
+    try:
+        yield "session"
+    finally:
+        print("await close()")
+
+# Inside an async def function:
+# async with async_session() as s:
+#     ...
+</code></pre>
+<hr>
+<h3 id="316-resource-cleanup-patterns"><a class="header" href="#316-resource-cleanup-patterns">3.16 Resource-Cleanup Patterns</a></h3>
+<ol>
+<li><strong>Always prefer <code>with</code> over manual <code>open()</code>/<code>close()</code>:</strong> Even if you write <code>try...finally</code>, <code>with</code> is shorter, impossible to forget, and handles multiple resources cleanly.</li>
+<li><strong>Use <code>ExitStack</code> for dynamic or conditional resources:</strong> Don’t open 5 files with nested <code>try...finally</code> blocks; push each <code>stack.enter_context(...)</code> as you go. If opening the 3rd file fails, <code>ExitStack</code> automatically closes the 1st and 2nd.</li>
+<li><strong>Never rely on <code>__del__</code> (garbage collection) for closing files/sockets/locks:</strong> <code>__del__</code> timing is unpredictable (especially with reference cycles or alternative Python runtimes). Context managers give <strong>deterministic</strong> cleanup.</li>
+</ol>
+<hr>
+<h3 id="317-when-not-to-be-functional-in-python"><a class="header" href="#317-when-not-to-be-functional-in-python">3.17 When Not to Be Functional in Python</a></h3>
+<p>Python is <strong>not</strong> Haskell. Pushing pure functional style too far in Python causes real problems:</p>
+<ol>
+<li><strong>No Tail-Call Optimization (TCO):</strong> Python does not optimize tail recursion. Deep recursion hits <code>RecursionError</code> (default limit <code>1000</code>). Use <code>for</code>/<code>while</code> loops or <code>collections.deque</code> instead.</li>
+<li><strong>Readability of <code>map</code>/<code>filter</code>/<code>reduce</code>:</strong> Nested <code>map(lambda ..., filter(lambda ..., ...))</code> is harder to read than a list/generator comprehension or a clear <code>for</code> loop.</li>
+<li><strong>Mutation for Performance:</strong> Rebuilding a million-element dictionary or list on every step to stay “immutable” wastes memory and CPU. Mutating a local list inside a function (that nobody outside can see) is still <strong>externally pure</strong> and far faster.</li>
+</ol>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<h3 id="41-the-with-statement-execution-lifecycle"><a class="header" href="#41-the-with-statement-execution-lifecycle">4.1 The <code>with</code> Statement Execution Lifecycle</a></h3>
+<p>Under the hood, Python translates a <code>with</code> block into a <code>try...finally</code>-like bytecode sequence (<code>BEFORE_WITH</code>, <code>WITH_EXCEPT_START</code>, etc. in Python 3.11–3.14). Notice how <code>__exit__</code> is guaranteed to run on <strong>both</strong> the normal path and the exception path:</p>
+<pre><code class="language-mermaid">flowchart TD
+    A["Evaluate context expression: cm = expr"] --&gt; B["Call cm.__enter__()"]
+    B --&gt; C["Bind return value to 'as target'"]
+    C --&gt; D["Execute body of 'with' block"]
+    D --&gt;|"Normal completion (or return/break)"| E["Call cm.__exit__(None, None, None)"]
+    D --&gt;|"Exception raised"| F["Call cm.__exit__(exc_type, exc_val, exc_tb)"]
+    E --&gt; G["Continue after 'with' block"]
+    F --&gt;|"Returns truthy (True)"| G
+    F --&gt;|"Returns falsy (False / None)"| H["Re-raise exception"]
+</code></pre>
+<h3 id="42-why-try-yield-is-required-in-contextmanager"><a class="header" href="#42-why-try-yield-is-required-in-contextmanager">4.2 Why <code>try: yield</code> Is Required in <code>@contextmanager</code></a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong>
+<code>@contextlib.contextmanager</code> wraps your generator function in <code>_GeneratorContextManager</code>.</p>
+<ul>
+<li><code>__enter__()</code> calls <code>next(self.gen)</code>, running code up to <code>yield</code> and returning the yielded value.</li>
+<li>On normal exit, <code>__exit__(None, None, None)</code> calls <code>next(self.gen)</code> again, expecting <code>StopIteration</code>.</li>
+<li>On exception, <code>__exit__(typ, val, tb)</code> calls <code>self.gen.throw(val)</code>—which injects the exception <strong>at the <code>yield</code> line</strong> inside your generator! If you did not wrap <code>yield</code> in <code>try...finally</code>, your cleanup code after <code>yield</code> would be skipped.</li>
+</ul>
+</blockquote>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-functional-data-pipeline-with-dataclassfrozentrue-partial-and-pipe"><a class="header" href="#example-1-functional-data-pipeline-with-dataclassfrozentrue-partial-and-pipe">Example 1: Functional Data Pipeline with <code>dataclass(frozen=True)</code>, <code>partial</code>, and <code>pipe</code></a></h3>
+<pre><code class="language-python">from dataclasses import dataclass
+from functools import partial, reduce
+from operator import attrgetter
+from typing import Callable, TypeVar
+
+T = TypeVar("T")
+
+@dataclass(frozen=True, slots=True)
+class Order:
+    id: int
+    customer: str
+    total: float
+    paid: bool
+
+def pipe(data: T, *steps: Callable) -&gt; T:
+    return reduce(lambda acc, fn: fn(acc), steps, data)
+
+def min_total(threshold: float, orders: tuple[Order, ...]) -&gt; tuple[Order, ...]:
+    return tuple(o for o in orders if o.total &gt;= threshold)
+
+def only_paid(orders: tuple[Order, ...]) -&gt; tuple[Order, ...]:
+    return tuple(o for o in orders if o.paid)
+
+orders = (
+    Order(1, "Alice", 120.0, True),
+    Order(2, "Bob", 35.0, True),
+    Order(3, "Carol", 200.0, False),
+    Order(4, "Dave", 90.0, True),
+)
+
+high_value_paid = pipe(
+    orders,
+    only_paid,
+    partial(min_total, 50.0),
+    lambda seq: sorted(seq, key=attrgetter("total"), reverse=True),
+)
+
+print([o.customer for o in high_value_paid])  # ['Alice', 'Dave']
+</code></pre>
+<h3 id="example-2-custom-context-manager-for-transactional-state-rollback"><a class="header" href="#example-2-custom-context-manager-for-transactional-state-rollback">Example 2: Custom Context Manager for Transactional State Rollback</a></h3>
+<pre><code class="language-python">class Transaction:
+    """In-memory dict transaction: commits on success, rolls back on error."""
+
+    def __init__(self, store: dict) -&gt; None:
+        self._store = store
+        self._snapshot: dict = {}
+
+    def __enter__(self) -&gt; dict:
+        self._snapshot = self._store.copy()
+        return self._store
+
+    def __exit__(self, exc_type, exc_val, exc_tb) -&gt; bool:
+        if exc_type is not None:
+            self._store.clear()
+            self._store.update(self._snapshot)
+            print(f"Rolled back due to {exc_type.__name__}: {exc_val}")
+        return False  # propagate exception if one occurred
+
+db = {"balance": 100}
+try:
+    with Transaction(db) as tx:
+        tx["balance"] -= 40
+        raise ValueError("Network timeout!")
+except ValueError:
+    pass
+
+print(db)  # {'balance': 100} — cleanly rolled back!
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li>
+<p><strong>Forgetting <code>@wraps(func)</code> in decorators:</strong></p>
+<ul>
+<li><em>Symptom:</em> <code>my_func.__name__</code> becomes <code>"wrapper"</code> and docstrings disappear, breaking FastAPI/Click/pytest introspection.</li>
+<li><em>Fix:</em> Always decorate the inner function with <code>@wraps(func)</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Passing mutable arguments to <code>@lru_cache</code> / <code>@cache</code>:</strong></p>
+<ul>
+<li><em>Symptom:</em> <code>TypeError: unhashable type: 'list'</code>.</li>
+<li><em>Fix:</em> Convert <code>list</code> to <code>tuple</code> or <code>dict</code> to <code>frozenset(d.items())</code> before calling the cached function.</li>
+</ul>
+</li>
+<li>
+<p><strong>Returning <code>True</code> from <code>__exit__</code> by accident:</strong></p>
+<ul>
+<li><em>Symptom:</em> Real bugs and <code>ZeroDivisionError</code>s inside the <code>with</code> block silently vanish!</li>
+<li><em>Fix:</em> Only return <code>True</code> when you <em>intentionally</em> want to suppress a specific exception. Otherwise return <code>False</code> (or omit <code>return</code>).</li>
+</ul>
+</li>
+<li>
+<p><strong>Forgetting <code>try...finally</code> around <code>yield</code> in <code>@contextmanager</code>:</strong></p>
+<ul>
+<li><em>Symptom:</em> Cleanup code after <code>yield</code> is skipped whenever an exception happens inside the <code>with</code> block.</li>
+<li><em>Fix:</em> Always write <code>try: yield resource</code> followed by <code>finally: cleanup(resource)</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Exhausting <code>map</code> / <code>filter</code> iterators twice:</strong></p>
+<ul>
+<li><em>Symptom:</em> <code>list(m)</code> works the first time, then returns <code>[]</code> the second time because <code>map</code> and <code>filter</code> return one-shot iterators.</li>
+<li><em>Fix:</em> Materialize into a <code>tuple</code>/<code>list</code> if you need multiple passes, or use a comprehension.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>Web Frameworks &amp; ORMs:</strong> SQLAlchemy <code>with Session(engine) as session:</code> and <code>with session.begin():</code> use context managers to commit or roll back database transactions automatically.</li>
+<li><strong>Testing (<code>pytest</code>):</strong> <code>with pytest.raises(ValueError):</code> is a context manager whose <code>__exit__</code> checks that the expected exception occurred and returns <code>True</code> to suppress it!</li>
+<li><strong>Caching &amp; Dispatch:</strong> <code>@functools.cache</code> is heavily used for config loaders (e.g., FastAPI <code>get_settings()</code>), and <code>@singledispatch</code> powers custom JSON serializers.</li>
+<li><strong>Observability:</strong> Timing and retry decorators (<code>tenacity</code> library) wrap external API calls in production backends.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Tool / Concept</th><th style="text-align: left">Purpose</th><th style="text-align: left">Key Detail</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>tuple</code> / <code>frozenset</code> / <code>dataclass(frozen=True)</code></td><td style="text-align: left">Immutable data</td><td style="text-align: left">Safe from accidental mutation; hashable</td></tr>
+<tr><td style="text-align: left"><code>map</code> / <code>filter</code> / <code>functools.reduce</code></td><td style="text-align: left">Transform / filter / fold</td><td style="text-align: left"><code>map</code> &amp; <code>filter</code> are lazy; <code>reduce</code> is eager</td></tr>
+<tr><td style="text-align: left"><code>functools.partial</code></td><td style="text-align: left">Pre-fill arguments</td><td style="text-align: left">Returns a new callable</td></tr>
+<tr><td style="text-align: left"><code>functools.cache</code> / <code>lru_cache</code></td><td style="text-align: left">Memoization</td><td style="text-align: left">Needs hashable args &amp; pure function</td></tr>
+<tr><td style="text-align: left"><code>functools.singledispatch</code></td><td style="text-align: left">Type-based dispatch</td><td style="text-align: left">Dispatches on 1st argument’s type</td></tr>
+<tr><td style="text-align: left"><code>functools.wraps</code></td><td style="text-align: left">Preserve metadata</td><td style="text-align: left">Always put on decorator’s <code>wrapper</code></td></tr>
+<tr><td style="text-align: left"><code>functools.total_ordering</code></td><td style="text-align: left">Auto-generate comparisons</td><td style="text-align: left">Define <code>__eq__</code> + one of <code>__lt__</code>/<code>__le__</code>/<code>__gt__</code>/<code>__ge__</code></td></tr>
+<tr><td style="text-align: left"><code>operator.itemgetter</code> / <code>attrgetter</code> / <code>methodcaller</code></td><td style="text-align: left">Fast key/attr/method access</td><td style="text-align: left">Cleaner &amp; faster than <code>lambda</code> for <code>sorted()</code>/<code>map()</code></td></tr>
+<tr><td style="text-align: left"><code>__call__</code></td><td style="text-align: left">Callable objects</td><td style="text-align: left"><code>obj()</code> invokes <code>type(obj).__call__(obj)</code></td></tr>
+<tr><td style="text-align: left"><code>__enter__</code> / <code>__exit__</code></td><td style="text-align: left">Context-manager protocol</td><td style="text-align: left"><code>__exit__</code> returning <code>True</code> suppresses exception</td></tr>
+<tr><td style="text-align: left"><code>@contextmanager</code></td><td style="text-align: left">Generator-based CM</td><td style="text-align: left">Wrap <code>yield</code> in <code>try...finally</code></td></tr>
+<tr><td style="text-align: left"><code>ExitStack</code></td><td style="text-align: left">Dynamic CM stack</td><td style="text-align: left">Unwinds registered CMs in LIFO order</td></tr>
+<tr><td style="text-align: left"><code>suppress</code> / <code>closing</code> / <code>redirect_stdout</code></td><td style="text-align: left">Built-in <code>contextlib</code> helpers</td><td style="text-align: left">Ignore specific errors / call <code>.close()</code> / capture stdout</td></tr>
+<tr><td style="text-align: left"><code>async with</code></td><td style="text-align: left">Async context managers</td><td style="text-align: left">Uses <code>__aenter__</code> / <code>__aexit__</code> (<code>@asynccontextmanager</code>)</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Pure Refactoring:</strong> Take a function that mutates a <code>list[dict]</code> in-place to add a <code>"discounted_price"</code> key and rewrite it as a pure function returning a <code>tuple</code> of frozen <code>dataclass</code> instances.</li>
+<li><strong>Custom <code>timed</code> + <code>retry</code> Stack:</strong> Write a <code>@retry(max_attempts=3)</code> decorator and a <code>@timed</code> decorator, stack them on a flaky function that fails twice before succeeding, and verify <code>func.__name__</code> and <code>func.__doc__</code> are preserved.</li>
+<li><strong>Directory-Switcher Context Manager:</strong> Using <code>@contextlib.contextmanager</code>, write <code>working_directory(path: Path)</code> that saves <code>Path.cwd()</code>, calls <code>os.chdir(path)</code>, yields, and <strong>always</strong> restores the original working directory in <code>finally</code>.</li>
+<li><strong>Dynamic File Merger with <code>ExitStack</code>:</strong> Write a function <code>merge_files(sources: list[Path], dest: Path)</code> that opens all <code>sources</code> dynamically using <code>ExitStack</code> and writes their contents to <code>dest</code>.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on, verify you can answer “yes” to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> I can explain the two rules of a <strong>pure function</strong> and why immutability (<code>tuple</code>, <code>frozenset</code>, <code>frozen=True</code> dataclasses) prevents shared-state bugs.</li>
+<li><input disabled="" type="checkbox"> I know when to use <code>functools.partial</code>, <code>cache</code>/<code>lru_cache</code>, <code>singledispatch</code>, <code>wraps</code>, and <code>total_ordering</code>.</li>
+<li><input disabled="" type="checkbox"> I can use <code>operator.itemgetter</code>, <code>attrgetter</code>, and <code>methodcaller</code> instead of verbose lambdas.</li>
+<li><input disabled="" type="checkbox"> I understand how <code>with</code> calls <code>__enter__</code> and <code>__exit__</code>, and what returning <code>True</code> vs <code>False</code>/<code>None</code> from <code>__exit__</code> does to exceptions.</li>
+<li><input disabled="" type="checkbox"> I can use <code>contextlib</code> tools (<code>@contextmanager</code> with <code>try...finally</code>, <code>ExitStack</code>, <code>suppress</code>, <code>closing</code>, <code>redirect_stdout</code>) and parenthesized multi-item <code>with</code> statements.</li>
+<li><input disabled="" type="checkbox"> I know when <em>not</em> to force functional programming in Python (e.g., deep recursion without TCO, unreadable <code>map</code>/<code>filter</code> chains).</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch06-metaclasses-descriptors-and-metaprogramming.html">Chapter 6: Metaclasses, Descriptors and Metaprogramming →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-03-advanced-python/ch04-modules-packages-and-import-system.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-03-advanced-python/ch06-metaclasses-descriptors-and-metaprogramming.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-03-advanced-python/ch04-modules-packages-and-import-system.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-03-advanced-python/ch06-metaclasses-descriptors-and-metaprogramming.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

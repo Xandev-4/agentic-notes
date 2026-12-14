@@ -1,0 +1,714 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 6: Coroutines and asyncio Fundamentals - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-6-coroutines-and-asyncio-fundamentals"><a class="header" href="#chapter-6-coroutines-and-asyncio-fundamentals">Chapter 6: Coroutines and <code>asyncio</code> Fundamentals</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch05-executors-and-concurrent-futures.html">← Chapter 5: Executors and <code>concurrent.futures</code></a> | <a href="./README.html">Phase 4 Home</a> | <a href="./ch07-the-asyncio-event-loop-internals.html">Chapter 7: The <code>asyncio</code> Event Loop Internals →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Threads let you wait on multiple I/O operations at once, but each OS thread carries memory overhead (typically megabytes of stack space) and forces the OS to preemptively switch between threads. If your backend needs to handle <strong>10,000 concurrent HTTP requests, WebSockets, or LLM API streams</strong>, spawning 10,000 OS threads is slow and wasteful.</p>
+<p>Python’s answer is <strong><code>asyncio</code></strong>: single-threaded, cooperative concurrency powered by <strong>coroutines</strong> and an <strong>event loop</strong>. Instead of hiring 10,000 workers, you have <strong>one</strong> ultra-fast coordinator who switches tasks only at explicit <code>await</code> points—the exact moments a task is waiting on the network or a timer.</p>
+<p>In this chapter, you will learn:</p>
+<ul>
+<li>What coroutines are (coroutine functions vs. coroutine objects) and how <code>async def</code> and <code>await</code> work.</li>
+<li>The three awaitable types: coroutines, <code>Task</code>s, and <code>Future</code>s.</li>
+<li>How <code>asyncio.run()</code>, <code>asyncio.create_task()</code>, <code>asyncio.gather()</code>, and <code>asyncio.TaskGroup</code> run tasks concurrently.</li>
+<li>Why <code>await a(); await b()</code> is sequential, why <code>time.sleep()</code> freezes the entire event loop, and what “coroutine was never awaited” means.</li>
+<li>How to write <code>async for</code>, <code>async with</code>, async comprehensions, and async generators.</li>
+<li>The function-colouring problem, mixing sync and async code, debug mode (<code>PYTHONASYNCIODEBUG</code> / <code>-X dev</code>), and <strong>structured concurrency</strong>.</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong>Execution models</strong> (<a href="./ch01-execution-models.html">Chapter 1</a>) — the difference between concurrency (overlapping waits) and parallelism (simultaneous CPU execution).</li>
+<li><strong>Iterators and generators</strong> (Phase 3, <a href="../phase-03-advanced-python/ch01-iterables-and-iterators.html">Chapter 1</a> &amp; <a href="../phase-03-advanced-python/ch02-generators.html">Chapter 2</a>) — <code>yield</code>, <code>StopIteration</code>, and functions that pause and resume.</li>
+<li><strong>Executors &amp; <code>asyncio.to_thread</code></strong> (<a href="./ch05-executors-and-concurrent-futures.html">Chapter 5</a>) — offloading blocking sync work to a thread pool.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-what-is-a-coroutine-coroutine-functions-vs-coroutine-objects"><a class="header" href="#31-what-is-a-coroutine-coroutine-functions-vs-coroutine-objects">3.1 What Is a Coroutine? Coroutine Functions vs. Coroutine Objects</a></h3>
+<p><strong>Everyday Analogy:</strong> Think of a <strong>cooking recipe</strong> versus <strong>an active cooking session</strong>.</p>
+<ul>
+<li>Writing <code>async def make_pasta(): ...</code> writes the <strong>recipe</strong> (a <strong>coroutine function</strong>). Nothing is boiling yet.</li>
+<li>Calling <code>coro = make_pasta()</code> prints out a <strong>personal checklist</strong> (a <strong>coroutine object</strong>) ready to be cooked, <em>still without turning on the stove</em>.</li>
+<li>Handing that checklist to the kitchen (<code>await coro</code> or <code>asyncio.run(coro)</code>) actually <strong>cooks</strong> the pasta, pausing whenever the recipe says “wait 8 minutes for water to boil” (<code>await</code>).</li>
+</ul>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong></p>
+<ul>
+<li>A <strong>coroutine function</strong> is defined with <code>async def</code>. Inspecting it with <code>inspect.iscoroutinefunction(fn)</code> returns <code>True</code>.</li>
+<li>Calling a coroutine function <strong>does not execute its body</strong>. Instead, it returns a <strong>coroutine object</strong> (<code>inspect.iscoroutine(obj)</code> is <code>True</code>).</li>
+<li>A coroutine object only runs when driven by an event loop (via <code>await</code>, <code>asyncio.create_task()</code>, or <code>asyncio.run()</code>).</li>
+</ul>
+<pre><code class="language-python">import asyncio
+import inspect
+
+async def greet(name: str) -&gt; str:
+    return f"Hello, {name}!"
+
+print(inspect.iscoroutinefunction(greet))  # True
+
+coro = greet("Ada")  # Does NOT run greet() yet!
+print(inspect.iscoroutine(coro))           # True
+
+result = asyncio.run(coro)                 # Now it runs
+print(result)                              # Hello, Ada!
+</code></pre>
+<hr>
+<h3 id="32-async-def-and-await"><a class="header" href="#32-async-def-and-await">3.2 <code>async def</code> and <code>await</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Imagine a <strong>chess grandmaster playing 20 amateurs at once</strong> (simultaneous exhibition).
+The grandmaster does <em>not</em> stand at Board #1 staring into space for 3 minutes while Amateur #1 thinks. Instead:</p>
+<ol>
+<li>The grandmaster makes a move on Board #1.</li>
+<li>Amateur #1 starts thinking (<strong>I/O wait</strong>).</li>
+<li>The grandmaster says <em>“I’ll wait here (<code>await</code>)”</em> and immediately walks to Board #2, makes a move, then Board #3, and so on.</li>
+<li>Whenever an amateur finishes thinking and raises their hand, the grandmaster comes back to that board.</li>
+</ol>
+<p><strong>One person (one thread)</strong> finishes 20 games in the time of ~1 game, because they never sit idle waiting for someone else!</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong></p>
+<ul>
+<li><code>async def</code> marks a function as asynchronous so it can pause and resume.</li>
+<li><code>await expr</code> pauses the <em>current</em> coroutine until <code>expr</code> finishes, <strong>yielding control back to the event loop</strong> so other tasks can run on the same thread in the meantime.</li>
+<li>You can only use <code>await</code> inside an <code>async def</code> function (or top-level REPL with <code>python -m asyncio</code>).</li>
+</ul>
+<hr>
+<h3 id="33-awaitables-coroutines-tasks-and-futures"><a class="header" href="#33-awaitables-coroutines-tasks-and-futures">3.3 Awaitables: Coroutines, <code>Task</code>s, and <code>Future</code>s</a></h3>
+<p>An object is <strong>awaitable</strong> if it can be used in an <code>await</code> expression (technically, it implements <code>__await__()</code> or is a <code>collections.abc.Awaitable</code>). There are three main awaitable types in <code>asyncio</code>:</p>
+<ol>
+<li><strong>Coroutine objects:</strong> Returned by calling <code>async def</code> functions. Lazily wait until awaited; awaiting a coroutine directly runs it <em>within the current task</em> (sequentially).</li>
+<li><strong><code>asyncio.Task</code>:</strong> A wrapper around a coroutine that <strong>schedules it on the event loop immediately</strong> so it can run concurrently alongside other tasks. Created via <code>asyncio.create_task(coro)</code> or <code>TaskGroup.create_task(coro)</code>.</li>
+<li><strong><code>asyncio.Future</code>:</strong> A low-level promise-like object representing an eventual result (similar in concept to <code>concurrent.futures.Future</code>, but single-threaded and awaitable). Application code rarely creates <code>asyncio.Future</code> directly—library internals and <code>loop.run_in_executor()</code> return them.</li>
+</ol>
+<hr>
+<h3 id="34-asynciorun"><a class="header" href="#34-asynciorun">3.4 <code>asyncio.run</code></a></h3>
+<p><strong>Everyday Analogy:</strong> <code>asyncio.run(main())</code> is the <strong>venue manager</strong> who unlocks the chess hall, sets up the clock, lets the grandmaster play until the main tournament finishes, tidies up any leftover boards, and locks the doors on the way out.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong>
+<code>asyncio.run(coro, *, debug=None, loop_factory=None)</code>:</p>
+<ol>
+<li>Creates a brand-new event loop (using <code>loop_factory</code> if provided).</li>
+<li>Runs <code>coro</code> until it completes and returns its result (or raises its exception).</li>
+<li>Cancels any remaining tasks, shuts down async generators (<code>aclose</code>), and shuts down the default thread executor.</li>
+<li>Closes the event loop.</li>
+</ol>
+<p><strong>Rule of thumb:</strong> Call <code>asyncio.run()</code> <strong>once</strong> at the top-level entry point of your program (e.g., inside <code>if __name__ == "__main__":</code>). Never call <code>asyncio.run()</code> from inside an already-running <code>async def</code> function—that raises <code>RuntimeError: asyncio.run() cannot be called from a running event loop</code>.</p>
+<hr>
+<h3 id="35-tasks-and-asynciocreate_task"><a class="header" href="#35-tasks-and-asynciocreate_task">3.5 Tasks and <code>asyncio.create_task</code></a></h3>
+<p><strong>Everyday Analogy:</strong> Simply writing <code>await make_coffee(); await toast_bread()</code> means you stand watching the coffee machine until it’s done <em>before</em> you even put bread in the toaster. Wrapping them in <strong><code>asyncio.create_task(...)</code></strong> is like pressing <strong>Start</strong> on both appliances right now, and then collecting both results.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong>
+<code>task = asyncio.create_task(coro, *, name=None, context=None)</code> schedules <code>coro</code> to run on the current event loop on the next tick.</p>
+<pre><code class="language-python">import asyncio
+
+async def fetch(name: str, delay: float) -&gt; str:
+    await asyncio.sleep(delay)
+    return f"{name} done"
+
+async def main() -&gt; None:
+    # Both tasks are scheduled immediately!
+    t1 = asyncio.create_task(fetch("users", 0.3), name="fetch-users")
+    t2 = asyncio.create_task(fetch("orders", 0.3), name="fetch-orders")
+
+    res1 = await t1
+    res2 = await t2
+    print(res1, "|", res2)
+
+asyncio.run(main())  # Takes ~0.3s total, not 0.6s!
+</code></pre>
+<blockquote>
+<p><strong>Important GC Gotcha:</strong> The event loop only keeps a <em>weak</em> reference to tasks! If you write <code>asyncio.create_task(bg_job())</code> without saving the returned <code>Task</code> object in a variable or set, Python’s garbage collector can destroy it mid-flight. Always keep a strong reference (or use <code>TaskGroup</code>).</p>
+</blockquote>
+<hr>
+<h3 id="36-sequential-vs-concurrent-awaiting"><a class="header" href="#36-sequential-vs-concurrent-awaiting">3.6 Sequential vs. Concurrent Awaiting</a></h3>
+<p>A very common beginner mistake is thinking <code>async</code>/<code>await</code> automatically makes lines run in parallel. It does <strong>not</strong>—<code>await</code> means <em>“pause right here until this finishes.”</em></p>
+<pre><code class="language-mermaid">sequenceDiagram
+    participant M as "main()"
+    participant L as "Event Loop"
+
+    Note over M,L: "Sequential: await fetch(A); await fetch(B) -&gt; 0.6s"
+    M-&gt;&gt;L: "await fetch(A) (0.3s)"
+    L--&gt;&gt;M: "A done"
+    M-&gt;&gt;L: "await fetch(B) (0.3s)"
+    L--&gt;&gt;M: "B done"
+
+    Note over M,L: "Concurrent: TaskGroup / gather -&gt; 0.3s"
+    M-&gt;&gt;L: "schedule fetch(A) &amp; fetch(B) together"
+    L--&gt;&gt;M: "both A and B finish at ~0.3s"
+</code></pre>
+<p>Compare the two in code:</p>
+<pre><code class="language-python"># Sequential (~0.6s):
+a = await fetch("A", 0.3)
+b = await fetch("B", 0.3)
+
+# Concurrent (~0.3s):
+a, b = await asyncio.gather(fetch("A", 0.3), fetch("B", 0.3))
+</code></pre>
+<hr>
+<h3 id="37-asynciogather-vs-taskgroup"><a class="header" href="#37-asynciogather-vs-taskgroup">3.7 <code>asyncio.gather</code> vs. <code>TaskGroup</code></a></h3>
+<p><strong>Everyday Analogy:</strong></p>
+<ul>
+<li><strong><code>asyncio.gather</code></strong> is like sending 3 kids to buy groceries and saying <em>“Bring me all 3 bags.”</em> If Kid #2 drops the eggs and runs home crying, Kids #1 and #3 might still be wandering around the store unsupervised.</li>
+<li><strong><code>asyncio.TaskGroup</code></strong> <em>(Python 3.11+)</em> is a <strong>field-trip chaperone</strong>: all kids stay inside the <code>async with</code> group. If Kid #2 has an emergency, the chaperone immediately calls Kids #1 and #3 back (cancels sibling tasks), waits for everyone to return safely, and reports <em>all</em> errors together in an <code>ExceptionGroup</code>.</li>
+</ul>
+<p><strong>Technical Comparison (Python 3.13 / 3.14):</strong></p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Feature</th><th style="text-align: left"><code>asyncio.gather(*aws, return_exceptions=False)</code></th><th style="text-align: left"><code>async with asyncio.TaskGroup() as tg:</code> <em>(3.11+)</em></th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>On first exception</strong></td><td style="text-align: left">Raises the 1st exception immediately, <strong>leaving sibling tasks running as orphans</strong></td><td style="text-align: left">Automatically <strong>cancels all sibling tasks</strong>, awaits their cleanup, then raises <code>ExceptionGroup</code></td></tr>
+<tr><td style="text-align: left"><strong>Multiple exceptions</strong></td><td style="text-align: left">Only raises the first (unless <code>return_exceptions=True</code>)</td><td style="text-align: left">Preserves all failures inside an <code>ExceptionGroup</code> (<code>except* ValueError:</code>)</td></tr>
+<tr><td style="text-align: left"><strong>Dynamic task spawning</strong></td><td style="text-align: left">Fixed list passed upfront</td><td style="text-align: left">Call <code>tg.create_task(...)</code> dynamically inside the block</td></tr>
+<tr><td style="text-align: left"><strong>Lifetime guarantee</strong></td><td style="text-align: left">None if cancelled/errored early</td><td style="text-align: left"><strong>Guaranteed</strong> all tasks are finished before <code>async with</code> exits</td></tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-python">import asyncio
+
+async def work(item: int) -&gt; int:
+    await asyncio.sleep(0.1)
+    if item == 2:
+        raise ValueError(f"Bad item: {item}")
+    return item * 10
+
+async def main() -&gt; None:
+    try:
+        async with asyncio.TaskGroup() as tg:
+            t1 = tg.create_task(work(1))
+            t2 = tg.create_task(work(2))
+            t3 = tg.create_task(work(3))
+        print(t1.result(), t2.result(), t3.result())
+    except* ValueError as eg:
+        print("Caught errors from TaskGroup:", eg.exceptions)
+
+asyncio.run(main())
+</code></pre>
+<p><strong>Recommendation for Python 3.11+ / 3.13 / 3.14:</strong> Prefer <code>TaskGroup</code> over <code>asyncio.gather</code> for new code unless you specifically want <code>gather(..., return_exceptions=True)</code> to collect partial successes without cancelling siblings.</p>
+<hr>
+<h3 id="38-asynciosleep-vs-timesleep-the-blocking-trap"><a class="header" href="#38-asynciosleep-vs-timesleep-the-blocking-trap">3.8 <code>asyncio.sleep</code> vs. <code>time.sleep</code> (The Blocking Trap)</a></h3>
+<p><strong>Everyday Analogy:</strong> Remember our chess grandmaster?</p>
+<ul>
+<li><code>await asyncio.sleep(2)</code> is the grandmaster saying <em>“I’ll set a 2-second timer on this board and go play the other 19 boards.”</em></li>
+<li><code>time.sleep(2)</code> is the grandmaster <strong>sitting down on a chair and taking a 2-second nap</strong>. <em>All 20 boards freeze.</em></li>
+</ul>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong>
+<code>time.sleep()</code>, <code>requests.get()</code>, <code>open().read()</code>, and synchronous database drivers <strong>block the OS thread</strong>. Because <code>asyncio</code> runs all tasks on that single thread, any blocking call freezes the entire event loop—no timers fire, no sockets are read, and no other tasks make progress.</p>
+<p>Always use async equivalents (<code>await asyncio.sleep(...)</code>, <code>httpx.AsyncClient</code>, <code>asyncpg</code>)—or offload unavoidable sync calls with <code>await asyncio.to_thread(...)</code>.</p>
+<hr>
+<h3 id="39-forgetting-to-await-the-never-awaited-warning"><a class="header" href="#39-forgetting-to-await-the-never-awaited-warning">3.9 Forgetting to <code>await</code> (The Never-Awaited Warning)</a></h3>
+<p>If you call an <code>async def</code> function and forget <code>await</code>:</p>
+<pre><code class="language-python">async def save_record() -&gt; None:
+    print("Saved!")
+
+async def main() -&gt; None:
+    save_record()  # BUG: forgot 'await'!
+</code></pre>
+<p>Python prints:</p>
+<pre><code class="language-text">RuntimeWarning: coroutine 'save_record' was never awaited
+</code></pre>
+<p>And <code>"Saved!"</code> is <strong>never printed</strong> because the coroutine object was created and immediately garbage-collected without ever running. If you assigned <code>res = save_record()</code>, <code>res</code> is a coroutine object, not the return value!</p>
+<hr>
+<h3 id="310-async-iterators-and-async-for"><a class="header" href="#310-async-iterators-and-async-for">3.10 Async Iterators and <code>async for</code></a></h3>
+<p><strong>Everyday Analogy:</strong> A normal <code>for line in file:</code> reads from a local book where the next page is always ready instantly. An <strong><code>async for chunk in stream:</code></strong> is like reading a live chat transcript—between each message, you may have to <code>await</code> for the next packet to arrive over the network.</p>
+<p><strong>Technical Definition (Python 3.13 / 3.14):</strong></p>
+<ul>
+<li>An <strong>async iterable</strong> implements <code>__aiter__(self)</code> returning an <strong>async iterator</strong>.</li>
+<li>An <strong>async iterator</strong> implements <code>__aiter__(self)</code> and <code>async def __anext__(self)</code> (which returns the next item or raises <code>StopAsyncIteration</code>).</li>
+<li><code>async for item in obj:</code> awaits <code>__anext__()</code> on each iteration.</li>
+</ul>
+<pre><code class="language-python">import asyncio
+
+class Countdown:
+    def __init__(self, start: int) -&gt; None:
+        self.current = start
+
+    def __aiter__(self):
+        return self
+
+    async def __anext__(self) -&gt; int:
+        if self.current &lt;= 0:
+            raise StopAsyncIteration
+        await asyncio.sleep(0.05)
+        val = self.current
+        self.current -= 1
+        return val
+
+async def main() -&gt; None:
+    async for n in Countdown(3):
+        print(n)
+
+asyncio.run(main())
+</code></pre>
+<hr>
+<h3 id="311-async-context-managers-and-async-with"><a class="header" href="#311-async-context-managers-and-async-with">3.11 Async Context Managers and <code>async with</code></a></h3>
+<p>When opening or closing a resource requires network I/O (like connecting to PostgreSQL, starting an <code>aiohttp</code>/<code>httpx.AsyncClient</code> session, or acquiring an <code>asyncio.Lock</code>), <code>__enter__</code> and <code>__exit__</code> can’t <code>await</code>.</p>
+<p>Instead, an <strong>async context manager</strong> implements <code>async def __aenter__(self)</code> and <code>async def __aexit__(self, exc_type, exc, tb)</code> (or uses <code>@contextlib.asynccontextmanager</code>):</p>
+<pre><code class="language-python">import asyncio
+from contextlib import asynccontextmanager
+
+@asynccontextmanager
+async def db_connection(dsn: str):
+    print(f"Connecting to {dsn}...")
+    await asyncio.sleep(0.05)
+    conn = {"dsn": dsn, "connected": True}
+    try:
+        yield conn
+    finally:
+        await asyncio.sleep(0.05)
+        print("Closed connection.")
+
+async def main() -&gt; None:
+    async with db_connection("postgres://localhost/app") as conn:
+        print("Using:", conn)
+
+asyncio.run(main())
+</code></pre>
+<hr>
+<h3 id="312-async-comprehensions"><a class="header" href="#312-async-comprehensions">3.12 Async Comprehensions</a></h3>
+<p>Python supports <code>async for</code> and <code>await</code> inside list, set, and dict comprehensions (inside an <code>async def</code> function):</p>
+<pre><code class="language-python"># Consuming an async iterator into a list:
+items = [n async for n in Countdown(3)]
+
+# Awaiting inside a comprehension (NOTE: runs SEQUENTIALLY, not concurrently!):
+results = [await fetch(url, 0.1) for url in ["a", "b", "c"]]
+</code></pre>
+<blockquote>
+<p><strong>Watch out:</strong> <code>[await fetch(u) for u in urls]</code> awaits each item one-by-one! If you want them to run <em>concurrently</em>, use <code>await asyncio.gather(*(fetch(u) for u in urls))</code> or a <code>TaskGroup</code>.</p>
+</blockquote>
+<hr>
+<h3 id="313-async-generators"><a class="header" href="#313-async-generators">3.13 Async Generators</a></h3>
+<p>Just as a regular generator uses <code>yield</code> inside <code>def</code>, an <strong>async generator</strong> uses <code>yield</code> inside <code>async def</code>—giving you both <code>await</code> and <code>yield</code> without writing <code>__aiter__</code>/<code>__anext__</code> classes by hand:</p>
+<pre><code class="language-python">import asyncio
+from contextlib import aclosing
+
+async def token_stream(prompt: str):
+    for word in f"Response to {prompt}".split():
+        await asyncio.sleep(0.05)
+        yield word
+
+async def main() -&gt; None:
+    # aclosing() guarantees cleanup if you break early!
+    async with aclosing(token_stream("hello")) as stream:
+        async for token in stream:
+            print(token, end=" ", flush=True)
+
+asyncio.run(main())
+</code></pre>
+<hr>
+<h3 id="314-the-function-colouring-problem"><a class="header" href="#314-the-function-colouring-problem">3.14 The Function-Colouring Problem</a></h3>
+<p><strong>Everyday Analogy:</strong> Imagine two kinds of functions: <strong>Red</strong> (<code>async def</code>) and <strong>Blue</strong> (<code>def</code>).</p>
+<ul>
+<li>Blue functions can call Blue functions freely.</li>
+<li>Red functions can call Red functions (with <code>await</code>) and Blue functions (as long as they don’t block).</li>
+<li><strong>Blue functions CANNOT directly <code>await</code> Red functions!</strong></li>
+</ul>
+<p>If you convert one deep helper function <code>get_user()</code> from <code>def</code> to <code>async def</code>, its caller must become <code>async def</code> to <code>await</code> it, and <em>that</em> caller’s caller must become <code>async def</code> too—spreading “redness” all the way up the call stack.</p>
+<p><strong>How to handle it cleanly:</strong></p>
+<ol>
+<li>Keep pure business logic and CPU-only transformations <strong>Blue (<code>def</code>)</strong>—they are easier to test and reuse everywhere.</li>
+<li>Keep I/O boundaries <strong>Red (<code>async def</code>)</strong> at the edges (HTTP handlers, DB clients, API calls).</li>
+<li>Use <code>asyncio.run()</code> at the top entry point and <code>asyncio.to_thread()</code> when Red must call blocking Blue code.</li>
+</ol>
+<hr>
+<h3 id="315-debug-mode-pythonasynciodebug--x-dev"><a class="header" href="#315-debug-mode-pythonasynciodebug--x-dev">3.15 Debug Mode (<code>PYTHONASYNCIODEBUG</code>, <code>-X dev</code>)</a></h3>
+<p><code>asyncio</code> has a built-in debug mode you can enable in three ways:</p>
+<ul>
+<li>Environment variable: <code>PYTHONASYNCIODEBUG=1 python app.py</code></li>
+<li>Python development mode flag: <code>python -X dev app.py</code></li>
+<li>Code flag: <code>asyncio.run(main(), debug=True)</code></li>
+</ul>
+<p><strong>What Debug Mode catches for you:</strong></p>
+<ol>
+<li><strong>Unawaited coroutines</strong> with the <em>exact file and line number</em> where the coroutine was created.</li>
+<li><strong>Slow callbacks / blocking calls:</strong> logs a warning whenever any coroutine step or callback holds the event loop for longer than <strong>100ms</strong> (<code>Executing &lt;Task ...&gt; took 0.502 seconds</code>)—instantly catching accidental <code>time.sleep()</code> or <code>requests.get()</code> calls!</li>
+<li><strong>Wrong-thread access:</strong> raises an error if non-thread-safe <code>asyncio</code> APIs are called from another thread.</li>
+</ol>
+<hr>
+<h3 id="316-mixing-sync-and-async-code"><a class="header" href="#316-mixing-sync-and-async-code">3.16 Mixing Sync and Async Code</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Direction</th><th style="text-align: left">How to Bridge Safely</th><th style="text-align: left">What NOT to Do</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Sync entry → Async</strong></td><td style="text-align: left"><code>asyncio.run(main())</code> at top level</td><td style="text-align: left">Don’t call <code>asyncio.run()</code> inside an already-running loop</td></tr>
+<tr><td style="text-align: left"><strong>Async → Blocking Sync I/O</strong></td><td style="text-align: left"><code>await asyncio.to_thread(blocking_fn, *args)</code></td><td style="text-align: left">Don’t call <code>time.sleep()</code> or <code>requests.get()</code> directly in <code>async def</code></td></tr>
+<tr><td style="text-align: left"><strong>Async → Heavy CPU Sync</strong></td><td style="text-align: left"><code>await loop.run_in_executor(process_pool, cpu_fn, *args)</code></td><td style="text-align: left">Don’t run heavy CPU loops directly on the event loop</td></tr>
+<tr><td style="text-align: left"><strong>Background Thread → Running Loop</strong></td><td style="text-align: left"><code>asyncio.run_coroutine_threadsafe(coro, loop)</code></td><td style="text-align: left">Don’t call <code>loop.create_task()</code> from another thread</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong><code>asyncio.run_coroutine_threadsafe(coro, loop)</code>:</strong> Safely schedules <code>coro</code> onto a running event loop from another OS thread and returns a thread-safe <code>concurrent.futures.Future</code>, so the calling thread can wait on the result with <code>future.result(timeout=...)</code>.</li>
+</ul>
+<hr>
+<h3 id="317-structured-concurrency-introduction"><a class="header" href="#317-structured-concurrency-introduction">3.17 Structured Concurrency Introduction</a></h3>
+<p><strong>Everyday Analogy:</strong> Old-school concurrency (<code>create_task</code> without tracking, or <code>gather</code> when one task fails) is like launching fireworks—once lit, tasks fly off on their own, and if the parent function exits or crashes, orphaned tasks keep running in the background leaking connections or hiding errors.</p>
+<p><strong>Structured concurrency</strong> brings the same discipline to concurrent tasks that <code>if</code>/<code>for</code>/<code>with</code> brought to control flow:</p>
+<ol>
+<li><strong>Scoped lifetimes:</strong> Every child task is born inside a parent scope (<code>async with asyncio.TaskGroup() as tg:</code>) and <strong>cannot outlive that scope</strong>.</li>
+<li><strong>Top-down cancellation:</strong> Cancelling the parent scope cancels all remaining children.</li>
+<li><strong>Bottom-up error propagation:</strong> If any child fails, siblings are cancelled, the group waits for clean teardown, and errors surface cleanly via <code>ExceptionGroup</code>.</li>
+</ol>
+<pre><code class="language-mermaid">flowchart TD
+    Parent["Parent Coroutine enters async with TaskGroup()"] --&gt; T1["Child Task 1 (running)"]
+    Parent --&gt; T2["Child Task 2 (raises ValueError)"]
+    Parent --&gt; T3["Child Task 3 (running)"]
+    T2 --&gt;|"1. error triggers group abort"| Cancel["TaskGroup cancels T1 and T3"]
+    Cancel --&gt; Wait["TaskGroup awaits T1, T2, T3 cleanup"]
+    Wait --&gt; Exit["Exits async with and raises ExceptionGroup"]
+</code></pre>
+<hr>
+<h2 id="4-real-world-backend-example-concurrent-llm--api-fan-out-with-taskgroup"><a class="header" href="#4-real-world-backend-example-concurrent-llm--api-fan-out-with-taskgroup">4. Real-World Backend Example: Concurrent LLM / API Fan-Out with <code>TaskGroup</code></a></h2>
+<p>Here is a clean backend service pattern that fetches a user profile, recent orders, and an async stream of recommendations concurrently using <code>TaskGroup</code>, while safely offloading a legacy synchronous audit logger via <code>asyncio.to_thread</code>.</p>
+<pre><code class="language-python">import asyncio
+import time
+from dataclasses import dataclass
+
+@dataclass
+class DashboardData:
+    user: dict
+    orders: list[str]
+    recommendations: list[str]
+
+async def fetch_user(user_id: int) -&gt; dict:
+    await asyncio.sleep(0.15)
+    return {"id": user_id, "tier": "pro"}
+
+async def fetch_orders(user_id: int) -&gt; list[str]:
+    await asyncio.sleep(0.20)
+    return [f"order-{user_id}-A", f"order-{user_id}-B"]
+
+async def stream_recommendations(user_id: int):
+    for rec in ["item-1", "item-2", "item-3"]:
+        await asyncio.sleep(0.05)
+        yield f"{rec}-for-{user_id}"
+
+def sync_write_audit_log(user_id: int) -&gt; None:
+    time.sleep(0.05)  # Simulates blocking disk/legacy SDK write
+
+async def collect_recs(user_id: int) -&gt; list[str]:
+    return [item async for item in stream_recommendations(user_id)]
+
+async def build_dashboard(user_id: int) -&gt; DashboardData:
+    async with asyncio.TaskGroup() as tg:
+        user_task = tg.create_task(fetch_user(user_id))
+        orders_task = tg.create_task(fetch_orders(user_id))
+        recs_task = tg.create_task(collect_recs(user_id))
+        tg.create_task(asyncio.to_thread(sync_write_audit_log, user_id))
+
+    return DashboardData(
+        user=user_task.result(),
+        orders=orders_task.result(),
+        recommendations=recs_task.result(),
+    )
+
+if __name__ == "__main__":
+    start = time.perf_counter()
+    data = asyncio.run(build_dashboard(42))
+    elapsed = time.perf_counter() - start
+    print(f"Built dashboard in {elapsed:.2f}s:", data)
+</code></pre>
+<hr>
+<h2 id="5-common-pitfalls--anti-patterns"><a class="header" href="#5-common-pitfalls--anti-patterns">5. Common Pitfalls &amp; Anti-Patterns</a></h2>
+<ol>
+<li><strong>Calling <code>time.sleep()</code> or <code>requests.get()</code> inside <code>async def</code>:</strong> Freezes the entire event loop. Use <code>asyncio.sleep()</code> / <code>httpx.AsyncClient</code> or <code>asyncio.to_thread()</code>.</li>
+<li><strong>Awaiting sequentially in a loop or comprehension:</strong> <code>[await fetch(u) for u in urls]</code> runs one at a time. Use <code>TaskGroup</code> or <code>gather</code> for concurrency.</li>
+<li><strong>Forgetting <code>await</code>:</strong> Produces <code>RuntimeWarning: coroutine '...' was never awaited</code> and skips execution.</li>
+<li><strong>Fire-and-forget <code>asyncio.create_task(coro)</code> without storing a reference:</strong> Python’s garbage collector may destroy the running task prematurely.</li>
+<li><strong>Calling <code>asyncio.run()</code> inside an async function:</strong> Raises <code>RuntimeError: asyncio.run() cannot be called from a running event loop</code>.</li>
+<li><strong>Using <code>gather</code> without handling sibling cleanup on error:</strong> Prefer <code>asyncio.TaskGroup</code> so failures automatically cancel sibling tasks.</li>
+</ol>
+<hr>
+<h2 id="6-quick-cheat-sheet"><a class="header" href="#6-quick-cheat-sheet">6. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept / Tool</th><th style="text-align: left">What It Does</th><th style="text-align: left">Key Gotcha</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>async def</code> / <code>await</code></td><td style="text-align: left">Defines &amp; pauses a coroutine</td><td style="text-align: left">Calling <code>async def</code> returns a coroutine object; it doesn’t run until awaited</td></tr>
+<tr><td style="text-align: left"><code>asyncio.run(main())</code></td><td style="text-align: left">Starts event loop, runs <code>main()</code>, closes loop</td><td style="text-align: left">Call once at top level; never inside a running loop</td></tr>
+<tr><td style="text-align: left"><code>asyncio.create_task(coro)</code></td><td style="text-align: left">Schedules <code>coro</code> concurrently on loop</td><td style="text-align: left">Keep a strong reference to the <code>Task</code></td></tr>
+<tr><td style="text-align: left"><code>asyncio.TaskGroup()</code> <em>(3.11+)</em></td><td style="text-align: left">Structured concurrency scope</td><td style="text-align: left">Auto-cancels siblings on error; raises <code>ExceptionGroup</code></td></tr>
+<tr><td style="text-align: left"><code>asyncio.gather(*aws)</code></td><td style="text-align: left">Runs awaitables concurrently</td><td style="text-align: left">Doesn’t auto-cancel siblings if one raises</td></tr>
+<tr><td style="text-align: left"><code>asyncio.sleep(s)</code></td><td style="text-align: left">Non-blocking pause</td><td style="text-align: left">Never use <code>time.sleep(s)</code> in <code>async def</code></td></tr>
+<tr><td style="text-align: left"><code>async for</code> / <code>async with</code></td><td style="text-align: left">Async iteration &amp; context management</td><td style="text-align: left">Uses <code>__aiter__</code>/<code>__anext__</code> and <code>__aenter__</code>/<code>__aexit__</code></td></tr>
+<tr><td style="text-align: left"><code>asyncio.to_thread(fn)</code></td><td style="text-align: left">Offloads blocking sync I/O to thread pool</td><td style="text-align: left">Copies <code>contextvars</code> automatically</td></tr>
+<tr><td style="text-align: left"><code>PYTHONASYNCIODEBUG=1</code> / <code>-X dev</code></td><td style="text-align: left">Enables <code>asyncio</code> debug mode</td><td style="text-align: left">Warns on &gt;100ms blocking callbacks &amp; unawaited coroutines</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="7-practice-exercises"><a class="header" href="#7-practice-exercises">7. Practice Exercises</a></h2>
+<ol>
+<li><strong>Sequential vs. Concurrent Timing:</strong> Write two async functions that each <code>await asyncio.sleep(0.5)</code> and return a value. Measure total runtime with <code>time.perf_counter()</code> when awaiting them sequentially vs. inside <code>asyncio.TaskGroup()</code>.</li>
+<li><strong>Spot the Blocking Bug:</strong> Intentionally replace <code>asyncio.sleep(0.5)</code> with <code>time.sleep(0.5)</code> inside one of two concurrent tasks, run with <code>python -X dev</code>, and observe both the doubled total runtime and the slow-callback warning.</li>
+<li><strong>Async Generator Pipeline:</strong> Write an <code>async def</code> generator that yields numbers <code>1..5</code> with a <code>0.05s</code> <code>asyncio.sleep</code> between items, and consume it using <code>async for</code> and an async list comprehension.</li>
+<li><strong><code>TaskGroup</code> Error Handling:</strong> Launch 3 tasks in a <code>TaskGroup</code> where Task #2 raises <code>ValueError</code> after <code>0.1s</code> and Task #3 sleeps for <code>1.0s</code>. Catch the <code>ExceptionGroup</code> with <code>except* ValueError:</code> and verify Task #3 was cancelled instead of waiting the full <code>1.0s</code>.</li>
+</ol>
+<hr>
+<h2 id="8-mastery-checkpoint"><a class="header" href="#8-mastery-checkpoint">8. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 7, make sure you can answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I explain the difference between a <strong>coroutine function</strong> and a <strong>coroutine object</strong>?</li>
+<li><input disabled="" type="checkbox"> Can I explain <code>asyncio</code>’s single-threaded concurrency using the chess grandmaster analogy?</li>
+<li><input disabled="" type="checkbox"> Do I know the three awaitable types (coroutines, <code>Task</code>s, <code>Future</code>s)?</li>
+<li><input disabled="" type="checkbox"> Can I avoid sequential <code>await</code> traps and use <code>create_task</code>, <code>gather</code>, and <code>TaskGroup</code> appropriately?</li>
+<li><input disabled="" type="checkbox"> Do I know why <code>time.sleep()</code> breaks <code>asyncio</code> and how to use <code>asyncio.to_thread()</code> or <code>PYTHONASYNCIODEBUG=1</code> to fix/catch it?</li>
+<li><input disabled="" type="checkbox"> Can I write <code>async for</code>, <code>async with</code>, async comprehensions, and async generators?</li>
+<li><input disabled="" type="checkbox"> Do I understand the function-colouring problem and the core guarantees of structured concurrency?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch07-the-asyncio-event-loop-internals.html">Chapter 7: The <code>asyncio</code> Event Loop Internals →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-04-concurrency-parallelism-asyncio/ch05-executors-and-concurrent-futures.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-04-concurrency-parallelism-asyncio/ch07-the-asyncio-event-loop-internals.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-04-concurrency-parallelism-asyncio/ch05-executors-and-concurrent-futures.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-04-concurrency-parallelism-asyncio/ch07-the-asyncio-event-loop-internals.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,672 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 1: Python Runtime Architecture - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-1-python-runtime-architecture"><a class="header" href="#chapter-1-python-runtime-architecture">Chapter 1: Python Runtime Architecture</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="../phase-07-networking-web-fundamentals/capstone-project.html">← Phase 7 Capstone</a> | <a href="./README.html">Phase 8 Home</a> | <a href="./ch02-file-system-and-paths.html">Chapter 2: File System and Paths →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>When you type <code>python app.py</code> or <code>uvicorn main:app --reload</code> in your terminal, Python feels like a single magic box that reads your <code>.py</code> file and runs it.</p>
+<p>Underneath that single command, however, <strong>CPython</strong> (the standard Python runtime written in C) runs a carefully ordered pipeline:</p>
+<ul>
+<li>It boots the C runtime, initializes memory allocators, and sets up interpreter and thread state.</li>
+<li>It discovers your virtual environment (<code>site</code>), builds <code>sys.path</code>, and loads <code>builtins</code>.</li>
+<li>It parses your source code into an Abstract Syntax Tree (AST), compiles it into <strong>bytecode</strong>, and executes that bytecode inside the <strong>evaluation loop</strong>.</li>
+<li>It resolves <code>import</code> statements across pure-Python <code>.py</code> files, bytecode caches (<code>__pycache__/*.pyc</code>), and compiled native extensions (<code>.so</code> on Linux/macOS, <code>.pyd</code> on Windows).</li>
+</ul>
+<p>Understanding this runtime architecture turns mysterious backend errors—like <code>ModuleNotFoundError</code>, <code>ImportError: ... undefined symbol</code>, <code>GIL</code> CPU bottlenecks, or why <code>pydantic-core</code> and <code>orjson</code> are so fast—into predictable, debuggable mechanics.</p>
+<p>By the end of this chapter, you will clearly understand:</p>
+<ul>
+<li><strong>CPython’s four-stage architecture:</strong> parser, compiler, interpreter, and runtime.</li>
+<li><strong>The interpreter startup sequence</strong> (<code>site</code>, <code>sys.path</code>, and <code>__main__</code>).</li>
+<li><strong>Core runtime modules:</strong> <code>builtins</code>, <code>sys</code> (<code>argv</code>, <code>path</code>, <code>modules</code>, <code>flags</code>, <code>implementation</code>), and <code>__main__</code>.</li>
+<li><strong>The module import resolution algorithm</strong> (<code>sys.modules</code>, finders, loaders, and <code>__pycache__</code>).</li>
+<li><strong>Standard library layout and C extensions</strong> (<code>.so</code>, <code>.pyd</code>, <code>Python.h</code>, Stable ABI, and Limited API).</li>
+<li><strong>GIL, thread state, and interpreter state</strong> (including Python 3.13/3.14 free-threaded awareness).</li>
+<li><strong>Native extension routes</strong> (<code>Cython</code>, <code>cffi</code>, <code>ctypes</code>, <code>PyO3</code>, <code>pybind11</code>, <code>nanobind</code>) and <strong>the baseline one-process-plus-threads execution model</strong>.</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, make sure you are comfortable with:</p>
+<ul>
+<li><strong>Basic Python syntax, functions, classes, and modules</strong> (Phase 1 &amp; Phase 2).</li>
+<li><strong>Virtual environments (<code>venv</code>) and <code>pip</code></strong> (Phase 0).</li>
+<li><strong>Basic concurrency concepts: processes vs. threads vs. <code>asyncio</code></strong> (Phase 4).</li>
+<li>All code examples in this chapter use Python 3.13/3.14’s built-in standard library (<code>sys</code>, <code>builtins</code>, <code>importlib</code>, <code>sysconfig</code>, <code>dis</code>, <code>ctypes</code>, <code>threading</code>)—no third-party installations required.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-cpython-architecture-parser-compiler-interpreter-runtime"><a class="header" href="#31-cpython-architecture-parser-compiler-interpreter-runtime">3.1 CPython Architecture: Parser, Compiler, Interpreter, Runtime</a></h3>
+<p><strong>Everyday Analogy: A Restaurant Kitchen Pipeline</strong>
+Imagine an order written on a paper ticket in English:</p>
+<ol>
+<li><strong>Parser (Order Reader):</strong> Checks that the handwriting and grammar make sense and organizes the ticket into a structured order tree.</li>
+<li><strong>Compiler (Head Chef’s Prep Plan):</strong> Translates the structured order into a numbered list of simple kitchen steps (“1. Chop onions, 2. Heat pan, 3. Sear steak”).</li>
+<li><strong>Interpreter (Line Cook):</strong> Walks down the numbered list one instruction at a time and executes each step.</li>
+<li><strong>Runtime (The Kitchen Building):</strong> Provides the stove, pantry, plates, electricity, and dishwashers (memory management, objects, OS threads, garbage collection) so the line cook can work.</li>
+</ol>
+<p><strong>Exact Definition:</strong>
+<strong>CPython</strong> is the reference implementation of Python, written in C. Its execution pipeline consists of four cooperating layers:</p>
+<ol>
+<li><strong>Parser:</strong> Tokenizes <code>.py</code> source text and builds an <strong>Abstract Syntax Tree (AST)</strong> using CPython’s <strong>PEG (Parsing Expression Grammar) parser</strong> (introduced in Python 3.9, replacing the older LL(1) parser). If your syntax is invalid, the parser raises <code>SyntaxError</code> before a single line runs.</li>
+<li><strong>Compiler:</strong> Traverses the AST, builds symbol tables (local vs. global vs. free variables—variables captured from an enclosing scope, covered in Ch 8), and emits <strong>code objects</strong> (<code>PyCodeObject</code>) containing <strong>bytecode</strong>—compact, platform-independent instructions for CPython’s stack-based virtual machine. (It also writes <code>.pyc</code> files into <code>__pycache__/</code> so future runs can skip parsing and compiling.)</li>
+<li><strong>Interpreter (Evaluation Loop):</strong> The C function <code>_PyEval_EvalFrameDefault()</code> reads bytecode instructions one by one (<code>LOAD_FAST</code>, <code>CALL</code>, <code>RETURN_VALUE</code>, etc.) and manipulates a <strong>value stack</strong> inside each <strong>frame</strong> (<code>PyFrameObject</code>).</li>
+<li><strong>Runtime:</strong> The C-level foundation supporting everything: <code>PyObject</code> memory layout, reference counting + cyclic garbage collector, <code>pymalloc</code>/<code>mimalloc</code> small-object memory allocators (covered in Ch 8), the GIL (or free-threaded locks), built-in types (<code>int</code>, <code>str</code>, <code>dict</code>, <code>list</code>), and OS/C library bindings.</li>
+</ol>
+<pre><code class="language-mermaid">flowchart LR
+    Src["Source Code (.py)"] --&gt;|"1. Tokenize &amp; Parse (PEG)"| AST["AST (Syntax Tree)"]
+    AST --&gt;|"2. Compile &amp; Optimize"| BC["Bytecode (.pyc / Code Object)"]
+    BC --&gt;|"3. Execute Frame Stack"| Eval["Interpreter Loop (_PyEval_EvalFrameDefault)"]
+    Eval &lt;--&gt;|"4. Allocate, GC, Locks, OS I/O"| RT["CPython Runtime (PyObject, Memory, GIL, C Stdlib)"]
+</code></pre>
+<hr>
+<h3 id="32-the-interpreter-startup-sequence-site-syspath-__main__"><a class="header" href="#32-the-interpreter-startup-sequence-site-syspath-__main__">3.2 The Interpreter Startup Sequence (<code>site</code>, <code>sys.path</code>, <code>__main__</code>)</a></h3>
+<p><strong>Everyday Analogy: Booting Up an Office Building</strong>
+Before the first employee can answer a phone call, the building must turn on the power, unlock the supply closet, check the employee directory, and open the front reception desk.</p>
+<p><strong>Exact Definition:</strong>
+When you run <code>python script.py</code> (or <code>python -m uvicorn main:app</code>), CPython executes a strict startup sequence:</p>
+<ol>
+<li><strong>Pre-initialization &amp; Config:</strong> Reads CLI flags (<code>-O</code> for optimize, <code>-u</code> for unbuffered stdout/stderr, <code>-I</code> for isolated mode, <code>-X</code> for implementation options), environment variables (<code>PYTHONPATH</code>, <code>PYTHONHOME</code>, <code>PYTHONUTF8</code>), and determines <code>sys.executable</code> and <code>sys.prefix</code>.</li>
+<li><strong>Runtime &amp; Main Interpreter Init:</strong> Creates the process-wide <code>PyRuntimeState</code>, the main <code>PyInterpreterState</code>, and the main <code>PyThreadState</code>.</li>
+<li><strong>Core Builtins &amp; <code>sys</code> Init:</strong> Initializes the <code>builtins</code> and <code>sys</code> modules and populates <code>sys.modules</code> with frozen/built-in modules (like <code>_io</code>, <code>marshal</code>, <code>posix</code>/<code>nt</code>).</li>
+<li><strong><code>importlib</code> Bootstrap:</strong> Initializes Python’s import machinery (<code>_frozen_importlib</code>) so <code>.py</code> files can be imported from disk.</li>
+<li><strong><code>site</code> Module Execution:</strong> Unless <code>-S</code> is passed, Python automatically imports <code>site</code>. <code>site</code> inspects <code>pyvenv.cfg</code> (if inside a virtual environment), appends <code>site-packages</code> to <code>sys.path</code>, processes <code>.pth</code> path-configuration files (plain text files listing extra directories to add to <code>sys.path</code>, used by editable installs like <code>pip install -e .</code>), and adds helper builtins like <code>quit()</code>, <code>exit()</code>, and <code>help()</code>.</li>
+<li><strong>Executing <code>__main__</code>:</strong> Finally, Python runs your target script, <code>-m module</code>, <code>-c "code"</code>, or starts the interactive REPL inside the <code>__main__</code> module namespace.</li>
+</ol>
+<pre><code class="language-mermaid">flowchart TD
+    Start["OS launches python executable"] --&gt; InitRT["1. Init PyRuntime, PyInterpreterState, PyThreadState"]
+    InitRT --&gt; CoreMods["2. Init builtins, sys, frozen importlib"]
+    CoreMods --&gt; Site["3. Import site.py (unless -S): detect venv &amp; add site-packages to sys.path"]
+    Site --&gt; Target{"4. What was passed on CLI?"}
+    Target --&gt;|"script.py"| RunFile["Run script.py as __main__"]
+    Target --&gt;|"-m pkg.mod"| RunMod["Resolve pkg.mod via importlib &amp; run as __main__"]
+    Target --&gt;|"-c code"| RunStr["Compile &amp; exec string in __main__"]
+    Target --&gt;|"no args"| REPL["Start Interactive REPL in __main__"]
+</code></pre>
+<hr>
+<h3 id="33-the-builtins-module"><a class="header" href="#33-the-builtins-module">3.3 The <code>builtins</code> Module</a></h3>
+<p><strong>Everyday Analogy: Tools Already Sitting on Your Workbench</strong>
+When you walk into a workshop, you do not have to walk to the supply warehouse to fetch a hammer or a measuring tape—they are already sitting on your workbench.</p>
+<p><strong>Exact Definition:</strong>
+<code>builtins</code> is the module that holds Python’s always-available functions, types, constants, and exceptions: <code>len</code>, <code>print</code>, <code>int</code>, <code>str</code>, <code>dict</code>, <code>list</code>, <code>True</code>, <code>False</code>, <code>None</code>, <code>ValueError</code>, <code>Exception</code>, <code>__import__</code>, and more.</p>
+<ul>
+<li>Every module’s global namespace has a hidden <code>__builtins__</code> reference pointing to the <code>builtins</code> module (or its dict).</li>
+<li>When Python looks up a name using the <strong>LEGB rule</strong> (<strong>L</strong>ocal → <strong>E</strong>nclosing → <strong>G</strong>lobal → <strong>B</strong>uilt-in), <code>builtins</code> is the final <strong>B</strong> stop before raising <code>NameError</code>.</li>
+<li><strong>Important rule:</strong> Never shadow built-in names with your own variables (for example, naming a variable <code>list = [1, 2]</code> or <code>id = 42</code> in a FastAPI handler hides the built-in <code>list()</code> or <code>id()</code> in that scope).</li>
+</ul>
+<hr>
+<h3 id="34-the-sys-module-argv-path-modules-flags-implementation"><a class="header" href="#34-the-sys-module-argv-path-modules-flags-implementation">3.4 The <code>sys</code> Module: <code>argv</code>, <code>path</code>, <code>modules</code>, <code>flags</code>, <code>implementation</code></a></h3>
+<p><strong>Everyday Analogy: The Pilot’s Cockpit Instrument Panel</strong>
+<code>sys</code> gives your running Python program direct read/write access to the interpreter’s own dashboard—where it was launched from, what arguments it received, where it searches for code, and what is currently loaded.</p>
+<p><strong>Exact Definition:</strong>
+<code>sys</code> is a built-in C module exposing interpreter-level state and configuration:</p>
+<ul>
+<li><strong><code>sys.argv</code>:</strong> A <code>list[str]</code> of command-line arguments passed to the script. <code>sys.argv[0]</code> is the script path (or <code>"-c"</code> / <code>""</code> in REPL); <code>sys.argv[1:]</code> are the user arguments.</li>
+<li><strong><code>sys.path</code>:</strong> A <code>list[str]</code> of directory paths (and <code>.zip</code> files) that <code>import</code> searches in order. Index <code>0</code> is usually the directory containing the running script (or <code>""</code> for the current working directory in the REPL / <code>-m</code>).</li>
+<li><strong><code>sys.modules</code>:</strong> A <code>dict[str, ModuleType]</code> mapping module names to already-imported module objects. This is Python’s <strong>import cache</strong>—if <code>"json"</code> is already in <code>sys.modules</code>, <code>import json</code> returns the cached object immediately without touching the disk again.</li>
+<li><strong><code>sys.flags</code>:</strong> A read-only struct sequence showing the CLI flags active on this interpreter (e.g., <code>sys.flags.optimize</code> for <code>-O</code>, <code>sys.flags.debug</code>, <code>sys.flags.isolated</code> for <code>-I</code>, <code>sys.flags.utf8_mode</code> for <code>-X utf8</code>).</li>
+<li><strong><code>sys.implementation</code>:</strong> Identifies the Python runtime itself—<code>name</code> (<code>"cpython"</code>, <code>"pypy"</code>), <code>version</code>, <code>hexversion</code>, and <code>cache_tag</code> (e.g., <code>"cpython-313"</code> used in <code>__pycache__/foo.cpython-313.pyc</code>).</li>
+</ul>
+<hr>
+<h3 id="35-the-__main__-module"><a class="header" href="#35-the-__main__-module">3.5 The <code>__main__</code> Module</a></h3>
+<p><strong>Everyday Analogy: The “Front Door” of a Building</strong>
+A building has many rooms (modules), but only one room is designated as the <strong>entrance</strong> where visitors walk in first.</p>
+<p><strong>Exact Definition:</strong>
+<code>__main__</code> is the name of the top-level environment where the program starts executing.</p>
+<ul>
+<li>If you run <code>python server.py</code>, Python executes <code>server.py</code> with <code>__name__ == "__main__"</code>.</li>
+<li>If another file runs <code>import server</code>, Python executes <code>server.py</code> with <code>__name__ == "server"</code>.</li>
+<li>That is why <code>if __name__ == "__main__":</code> works: it lets a file act <strong>both</strong> as an importable library module and as a runnable CLI script without triggering <code>uvicorn.run(...)</code> or test code on import.</li>
+<li>When you run a package with <code>python -m mypkg</code>, Python looks for <code>mypkg/__main__.py</code> and executes it as <code>__main__</code>. (That is how <code>python -m pip</code>, <code>python -m venv</code>, and <code>python -m uvicorn</code> work!)</li>
+</ul>
+<hr>
+<h3 id="36-the-module-import-resolution-algorithm"><a class="header" href="#36-the-module-import-resolution-algorithm">3.6 The Module Import Resolution Algorithm</a></h3>
+<p><strong>Everyday Analogy: Checking Your Desk Before Going to the Library</strong>
+If you need a reference book, you first check if it is already open on your desk (<code>sys.modules</code>). If not, you ask a librarian (<code>sys.meta_path</code> finders) which shelf it lives on, then have them fetch and open it (loader).</p>
+<p><strong>Exact Definition:</strong>
+When Python executes <code>import foo.bar</code>, <code>importlib._bootstrap</code> runs this exact algorithm:</p>
+<ol>
+<li><strong>Check <code>sys.modules</code> cache:</strong> If <code>"foo.bar"</code> is already a key in <code>sys.modules</code>, return that object immediately (if its value is <code>None</code>, raise <code>ModuleNotFoundError</code>).</li>
+<li><strong>Ensure parent package is loaded:</strong> For dotted imports (<code>foo.bar</code>), Python imports <code>"foo"</code> first so it knows <code>foo.__path__</code>.</li>
+<li><strong>Query <code>sys.meta_path</code> finders:</strong> Python asks each finder in <code>sys.meta_path</code> in order:
+<ul>
+<li><code>BuiltinImporter</code> (modules compiled directly into the <code>python</code> binary, like <code>sys</code>, <code>builtins</code>, <code>time</code>).</li>
+<li><code>FrozenImporter</code> (frozen bytecode baked into the binary, like <code>importlib._bootstrap</code>).</li>
+<li><code>PathFinder</code> (searches <code>sys.path</code> or <code>parent.__path__</code> using <code>FileFinder</code> for <code>.py</code>, <code>.pyc</code>, or C extensions <code>.so</code>/<code>.pyd</code>).</li>
+</ul>
+</li>
+<li><strong>Create a <code>ModuleSpec</code>:</strong> The first finder that locates <code>foo.bar</code> returns a <code>ModuleSpec</code> describing the module’s name, origin file path, and <strong>loader</strong>.</li>
+<li><strong>Create, Cache, and Execute:</strong>
+<ul>
+<li>The loader creates an empty module object and <strong>inserts it into <code>sys.modules["foo.bar"]</code> BEFORE executing its body</strong> (this is why circular imports partially work—and why accessing an uninitialized attribute during a circular import raises <code>AttributeError</code>).</li>
+<li>The loader executes the module’s top-level code (or calls <code>PyInit_&lt;name&gt;()</code> for a C extension).</li>
+<li>If execution raises an exception, Python removes the failed entry from <code>sys.modules</code> and propagates the error.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 id="37-standard-library-layout-and-c-extension-modules-so-and-pyd"><a class="header" href="#37-standard-library-layout-and-c-extension-modules-so-and-pyd">3.7 Standard Library Layout and C Extension Modules (<code>.so</code> and <code>.pyd</code>)</a></h3>
+<p><strong>Everyday Analogy: Pre-Fab Parts vs. Custom Machined Steel</strong>
+Most parts of a house can be built quickly from standard wood (pure Python <code>.py</code> files in the standard library). High-stress parts like engine pistons or door locks are machined out of solid steel (compiled C extensions).</p>
+<p><strong>Exact Definition:</strong>
+CPython’s standard library (<code>sysconfig.get_paths()["stdlib"]</code>) is a mix of:</p>
+<ul>
+<li><strong>Pure-Python <code>.py</code> modules:</strong> e.g., <code>pathlib.py</code>, <code>json/__init__.py</code>, <code>asyncio/</code>, <code>http/</code>. You can open and read their source code directly on disk!</li>
+<li><strong>Built-in C modules:</strong> Compiled directly into the <code>python</code> binary (<code>sys.builtin_module_names</code>), e.g., <code>sys</code>, <code>builtins</code>, <code>_io</code>, <code>itertools</code>, <code>time</code>.</li>
+<li><strong>Dynamically loaded C extension modules (<code>lib-dynload/</code> or <code>site-packages/</code>):</strong> Shared libraries compiled from C/C++/Rust that Python loads at runtime via the OS dynamic library loaders <code>dlopen()</code> (POSIX) or <code>LoadLibrary()</code> (Windows):
+<ul>
+<li><strong>Linux / macOS:</strong> <code>.so</code> files, often tagged with ABI (<em>Application Binary Interface</em>—the compiled binary layout of structs and function calls, as opposed to source-level API) and platform, e.g. <code>_ssl.cpython-313-x86_64-linux-gnu.so</code>.</li>
+<li><strong>Windows:</strong> <code>.pyd</code> files (which are standard Windows DLLs with a <code>.pyd</code> extension), e.g. <code>_ssl.cp313-win_amd64.pyd</code>.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="38-the-c-api-and-pythonh-awareness"><a class="header" href="#38-the-c-api-and-pythonh-awareness">3.8 The C API and <code>Python.h</code> Awareness</a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> You do not need to write C to build FastAPI backends, but knowing what <code>Python.h</code> is explains why <code>pip install</code> sometimes asks for a C compiler (<code>gcc</code> / <code>clang</code> / MSVC) and why wheels exist.</p>
+</blockquote>
+<p><strong>Exact Definition:</strong>
+The <strong>CPython C API</strong> is the set of C functions, macros, and structs declared in <code>#include &lt;Python.h&gt;</code> that lets C/C++/Rust code:</p>
+<ul>
+<li>Create and inspect Python objects (<code>PyObject *</code>, <code>PyLong_FromLong()</code>, <code>PyUnicode_AsUTF8()</code>).</li>
+<li>Manage reference counts (<code>Py_INCREF()</code>, <code>Py_DECREF()</code>).</li>
+<li>Export a module entry point (<code>PyInit_mymodule(void)</code>) so Python can <code>import mymodule</code> from a <code>.so</code> or <code>.pyd</code> file.</li>
+</ul>
+<hr>
+<h3 id="39-the-stable-abi-and-limited-api"><a class="header" href="#39-the-stable-abi-and-limited-api">3.9 The Stable ABI and Limited API</a></h3>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> This is why packages like <code>cryptography</code> or <code>pydantic-core</code> can ship fewer binary wheels across multiple Python 3.x releases.</p>
+</blockquote>
+<p><strong>Everyday Analogy: A Universal USB-C Port vs. Soldering Wires to the Motherboard</strong>
+If you solder a device directly to one laptop’s motherboard, it breaks when a new laptop model rearranges internal chips. If you plug into a standardized USB-C port, the same device works across generations.</p>
+<p><strong>Exact Definition:</strong>
+Normally, C extensions compiled against Python 3.12’s headers are tied to Python 3.12’s exact internal struct layouts—you must recompile a separate wheel (<code>cp312</code>, <code>cp313</code>, <code>cp314</code>) for every Python minor version.</p>
+<ul>
+<li><strong>Limited API (<code>Py_LIMITED_API</code>):</strong> A curated subset of <code>Python.h</code> that hides internal CPython struct details and exposes only opaque function calls.</li>
+<li><strong>Stable ABI (<code>abi3</code>):</strong> The binary compatibility guarantee for extensions compiled against the Limited API. An <code>abi3</code> wheel (e.g., <code>mypkg-1.0-cp311-abi3-manylinux_2_17_x86_64.whl</code>) compiled once on Python 3.11 runs unmodified on Python 3.12, 3.13, 3.14, and future 3.x releases.</li>
+</ul>
+<hr>
+<h3 id="310-gil-thread-state-and-interpreter-state"><a class="header" href="#310-gil-thread-state-and-interpreter-state">3.10 GIL, Thread State, and Interpreter State</a></h3>
+<p><strong>Everyday Analogy: A Kitchen with One Head Chef’s Clipboard</strong>
+Even if five cooks stand in the kitchen (OS threads), only the cook holding the <strong>clipboard</strong> (the GIL) can update the shared order board (Python object reference counts) at any instant. While one cook waits on the oven (network/disk I/O), they hand the clipboard to another cook.</p>
+<p><strong>Exact Definition:</strong>
+CPython organizes execution state in a three-level hierarchy:</p>
+<ol>
+<li><strong><code>PyRuntimeState</code> (Process-wide):</strong> One per OS process. Holds global allocators, runtime flags, and the linked list of interpreters.</li>
+<li><strong><code>PyInterpreterState</code> (Per-interpreter):</strong> Holds <code>sys.modules</code>, <code>builtins</code>, import state, and the GIL. Usually there is one per process, though <strong>subinterpreters</strong> (PEP 684, per-interpreter GIL; exposed in Python 3.12+ C API and <code>concurrent.interpreters</code> in 3.14 via PEP 734) allow multiple isolated interpreters inside one process.</li>
+<li><strong><code>PyThreadState</code> (Per-thread):</strong> Every Python <code>threading.Thread</code> has its own <code>PyThreadState</code> storing its current call stack (<code>PyFrameObject</code> chain), active exception state, and recursion depth.</li>
+</ol>
+<p><strong>The Global Interpreter Lock (GIL):</strong></p>
+<ul>
+<li>In standard CPython builds, the <strong>GIL</strong> is a mutex (a mutual-exclusion lock) inside <code>PyInterpreterState</code> ensuring only <strong>one thread executes Python bytecode at a time</strong> per interpreter. This protects non-atomic <code>Py_INCREF</code>/<code>Py_DECREF</code> reference counting and internal C structures from data races (concurrent, unsynchronized memory writes that corrupt state).</li>
+<li><strong>I/O releases the GIL:</strong> When a thread calls blocking I/O (<code>socket.recv</code>, <code>file.read</code>, <code>time.sleep</code>) or well-behaved C/Rust extensions (<code>numpy</code>, <code>hashlib</code>, <code>orjson</code>), it explicitly releases the GIL so other Python threads can run.</li>
+<li><strong>Free-Threaded Python (PEP 703, Python 3.13t / 3.14t):</strong> Python 3.13 introduced an optional experimental <strong>free-threaded</strong> build (<code>--disable-gil</code>, executable <code>python3.13t</code>) that replaces the global GIL with biased reference counting and fine-grained per-object locks (<code>sys._is_gil_enabled()</code>). Python 3.14 continues stabilizing this mode for true multi-core CPU parallelism across threads.</li>
+</ul>
+<hr>
+<h3 id="311-native-extension-routes-cython-cffi-ctypes-pyo3-pybind11-nanobind"><a class="header" href="#311-native-extension-routes-cython-cffi-ctypes-pyo3-pybind11-nanobind">3.11 Native Extension Routes: <code>Cython</code>, <code>cffi</code>, <code>ctypes</code>, <code>PyO3</code>, <code>pybind11</code>, <code>nanobind</code></a></h3>
+<p>When pure Python is too slow for CPU-heavy work (JSON parsing, schema validation, cryptography, linear algebra) or you need to call an existing C/C++/Rust library, Python ecosystems use six main native bridges:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Tool / Bridge</th><th style="text-align: left">Language</th><th style="text-align: left">How It Works</th><th style="text-align: left">Famous Real-World Users</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong><code>ctypes</code></strong></td><td style="text-align: left">Pure Python → C</td><td style="text-align: left">Built into stdlib; loads existing <code>.so</code>/<code>.dll</code> at runtime with no compiler needed.</td><td style="text-align: left">Quick OS API calls, wrapping legacy C DLLs</td></tr>
+<tr><td style="text-align: left"><strong><code>cffi</code></strong></td><td style="text-align: left">Python + C ABI/API</td><td style="text-align: left">Cleaner, faster C foreign function interface; supports ABI or compiled API mode.</td><td style="text-align: left"><code>cryptography</code> (historically), <code>bcrypt</code></td></tr>
+<tr><td style="text-align: left"><strong><code>Cython</code></strong></td><td style="text-align: left">Python-like <code>.pyx</code> → C</td><td style="text-align: left">Compiles typed Python-like syntax into CPython C extensions.</td><td style="text-align: left"><code>pandas</code>, <code>scikit-learn</code>, <code>uvloop</code> (wrappers), <code>lxml</code></td></tr>
+<tr><td style="text-align: left"><strong><code>pybind11</code></strong></td><td style="text-align: left">C++11+</td><td style="text-align: left">Header-only C++ library exposing C++ classes/functions to Python cleanly.</td><td style="text-align: left"><code>PyTorch</code>, <code>scipy</code> components</td></tr>
+<tr><td style="text-align: left"><strong><code>nanobind</code></strong></td><td style="text-align: left">C++17+</td><td style="text-align: left">Modern, ultra-lightweight successor to <code>pybind11</code> with tiny binaries and fast builds.</td><td style="text-align: left">Modern C++ ML/graphics bindings</td></tr>
+<tr><td style="text-align: left"><strong><code>PyO3</code> / <code>pyo3-ffi</code></strong></td><td style="text-align: left"><strong>Rust</strong></td><td style="text-align: left">Safe, ergonomic Rust bindings (<code>PyO3</code>) or raw low-level FFI (<code>pyo3-ffi</code>) to CPython’s C API (often built with <code>maturin</code>).</td><td style="text-align: left"><strong><code>pydantic-core</code> (FastAPI!)</strong> &amp; <strong><code>watchfiles</code> (Uvicorn <code>--reload</code>!)</strong> (<code>PyO3</code>), <strong><code>orjson</code></strong> (<code>pyo3-ffi</code>), <code>ruff</code>, <code>polars</code>, <code>cryptography</code></td></tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<p><strong>FastAPI Connection:</strong> Every time FastAPI validates a request body with <strong>Pydantic v2</strong>, <code>pydantic-core</code> runs compiled <strong>Rust via PyO3</strong> under the hood. And when you run <code>uvicorn main:app --reload</code>, Uvicorn uses <strong><code>watchfiles</code></strong>—another Rust/PyO3 library—to watch your filesystem with near-zero CPU overhead!</p>
+</blockquote>
+<hr>
+<h3 id="312-one-process-plus-threads-the-baseline-execution-model"><a class="header" href="#312-one-process-plus-threads-the-baseline-execution-model">3.12 One Process Plus Threads: The Baseline Execution Model</a></h3>
+<p><strong>Everyday Analogy: One Food Truck with One Driver and Several Prep Cooks</strong>
+One OS process is one food truck with its own isolated kitchen (memory space). Inside that truck, you can have one main event-loop thread or a small pool of worker threads sharing the same pantry. To scale across 4 CPU cores for CPU-bound Python work, you park 4 food trucks side by side (<code>uvicorn --workers 4</code>).</p>
+<p><strong>Exact Definition:</strong>
+By default, running <code>python app.py</code> starts <strong>one OS process</strong> containing <strong>one <code>PyInterpreterState</code></strong> and <strong>one main <code>PyThreadState</code></strong> (plus optional helper threads like <code>asyncio</code>’s default <code>ThreadPoolExecutor</code> or background monitoring threads).</p>
+<ul>
+<li><strong>For I/O-bound web backends (FastAPI + Uvicorn):</strong> A single process runs an <code>asyncio</code> event loop on the main thread (handling thousands of concurrent HTTP connections) plus a small thread pool for blocking sync endpoints (<code>def route():</code> instead of <code>async def route():</code>).</li>
+<li><strong>For multi-core scaling in production:</strong> Because of the GIL in standard CPython, a single process cannot saturate 8 CPU cores with pure-Python bytecode. Production deployments run <strong>multiple independent OS processes</strong> behind a socket/load balancer (for example, <code>uvicorn main:app --workers 4</code> or Gunicorn with Uvicorn workers), each with its own memory space, <code>sys.modules</code>, and GIL.</li>
+</ul>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>When you run <code>python -m uvicorn main:app --workers 1</code> in your project directory, here is the exact chain of runtime events:</p>
+<ol>
+<li><strong>OS Process &amp; CPython Boot:</strong> The OS loads the <code>python</code> binary from your <code>.venv/bin/python</code> (which links to the system <code>libpython</code> or statically embeds it). <code>PyRuntimeState</code>, the main <code>PyInterpreterState</code>, and the main <code>PyThreadState</code> are initialized.</li>
+<li><strong><code>site</code> Discovers Your Virtualenv:</strong> <code>site.py</code> sees <code>pyvenv.cfg</code> next to <code>sys.executable</code>, sets <code>sys.prefix</code> to <code>.venv</code>, and appends <code>.venv/lib/python3.13/site-packages</code> to <code>sys.path</code>.</li>
+<li><strong><code>__main__</code> Launches <code>uvicorn</code>:</strong> Because you passed <code>-m uvicorn</code>, <code>importlib</code> finds <code>uvicorn/__main__.py</code> and executes it with <code>__name__ == "__main__"</code>. <code>sys.argv</code> holds <code>['.../uvicorn/__main__.py', 'main:app', '--workers', '1']</code>.</li>
+<li><strong>Importing <code>main:app</code> &amp; Native Extensions:</strong> Uvicorn calls <code>importlib.import_module("main")</code>. When <code>main.py</code> imports <code>fastapi</code> and <code>pydantic</code>, <code>PathFinder</code> loads pure-Python <code>.py</code> files (compiling them to <code>__pycache__/*.pyc</code> if needed) AND loads compiled <strong>PyO3 Rust extensions</strong> (<code>_pydantic_core.*.so</code> or <code>.pyd</code>) via <code>dlopen()</code> / <code>LoadLibrary()</code>.</li>
+<li><strong>Single Process + Event Loop + Thread Pool:</strong> Your single CPython process starts an <code>asyncio</code> event loop on the main <code>PyThreadState</code>. Async endpoints (<code>async def</code>) run cooperatively on that thread, while sync endpoints (<code>def</code>) are dispatched to AnyIO’s worker thread pool (where each thread has its own <code>PyThreadState</code> sharing the GIL).</li>
+</ol>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<p>Let’s inspect the live CPython runtime using standard library modules so every concept above becomes concrete.</p>
+<h3 id="51-inspecting-sys-builtins-and-startup-state"><a class="header" href="#51-inspecting-sys-builtins-and-startup-state">5.1 Inspecting <code>sys</code>, <code>builtins</code>, and Startup State</a></h3>
+<pre><code class="language-python">import builtins
+import sys
+import sysconfig
+
+
+def inspect_runtime() -&gt; None:
+    print("=== Interpreter Implementation ===")
+    print("Name:       ", sys.implementation.name)
+    print("Version:    ", sys.version.splitlines()[0])
+    print("Cache tag:  ", sys.implementation.cache_tag)
+    print("Executable: ", sys.executable)
+    print("Prefix:     ", sys.prefix)
+    print("Base prefix:", sys.base_prefix)
+    print("In venv?:   ", sys.prefix != sys.base_prefix)
+
+    print("\n=== CLI &amp; Flags ===")
+    print("sys.argv:   ", sys.argv)
+    print("Optimize:   ", sys.flags.optimize)
+    print("UTF-8 mode: ", sys.flags.utf8_mode)
+
+    print("\n=== Module Search Path (first 5) ===")
+    for idx, entry in enumerate(sys.path[:5]):
+        print(f"  [{idx}] {entry!r}")
+
+    print("\n=== Runtime Counts ===")
+    print("Loaded sys.modules count:", len(sys.modules))
+    print("Built-in C modules count:", len(sys.builtin_module_names))
+    print("Exports in builtins:     ", len(dir(builtins)))
+    print("Stdlib directory:        ", sysconfig.get_paths()["stdlib"])
+
+
+if __name__ == "__main__":
+    inspect_runtime()
+</code></pre>
+<h3 id="52-watching-bytecode-compilation--import-resolution"><a class="header" href="#52-watching-bytecode-compilation--import-resolution">5.2 Watching Bytecode Compilation &amp; Import Resolution</a></h3>
+<pre><code class="language-python">import dis
+import importlib.util
+import sys
+
+
+def add_numbers(a: int, b: int) -&gt; int:
+    return a + b
+
+
+def inspect_bytecode_and_imports() -&gt; None:
+    print("=== Disassembled Bytecode for add_numbers ===")
+    dis.dis(add_numbers)
+
+    print("\n=== Import Resolution Specs ===")
+    for mod_name in ("sys", "json", "pathlib", "math"):
+        spec = importlib.util.find_spec(mod_name)
+        if spec is not None:
+            print(f"  {mod_name:8s} -&gt; origin={spec.origin!r}, loader={type(spec.loader).__name__}")
+
+    print("\n=== sys.meta_path Finders ===")
+    for finder in sys.meta_path:
+        print(" ", finder)
+
+
+if __name__ == "__main__":
+    inspect_bytecode_and_imports()
+</code></pre>
+<h3 id="53-calling-a-c-library-with-ctypes-and-checking-gil--thread-state"><a class="header" href="#53-calling-a-c-library-with-ctypes-and-checking-gil--thread-state">5.3 Calling a C Library with <code>ctypes</code> and Checking GIL / Thread State</a></h3>
+<pre><code class="language-python">import ctypes
+import sys
+import threading
+
+
+def inspect_threads_and_ctypes() -&gt; None:
+    current = threading.current_thread()
+    print("Main thread name:", current.name)
+    print("OS thread ID:    ", current.native_id)
+    print("Active threads:  ", threading.active_count())
+
+    gil_check = getattr(sys, "_is_gil_enabled", None)
+    if callable(gil_check):
+        print("GIL enabled?:    ", gil_check())
+    else:
+        print("GIL enabled?:     True (standard GIL build)")
+
+    # Demonstrate calling the C standard library via ctypes (no compiler needed)
+    if sys.platform.startswith("linux"):
+        libc = ctypes.CDLL("libc.so.6")
+        pid = libc.getpid()
+        print("PID from libc.getpid() via ctypes:", pid)
+
+
+if __name__ == "__main__":
+    inspect_threads_and_ctypes()
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li>
+<p><strong>Expecting <code>sys.path</code> to stay the same between <code>python dir/app.py</code> and <code>python -m dir.app</code>:</strong></p>
+<ul>
+<li><strong>Symptom:</strong> <code>ModuleNotFoundError: No module named 'dir'</code> when running <code>python dir/app.py</code>, even though <code>python -m dir.app</code> works.</li>
+<li><strong>Fix:</strong> <code>python dir/app.py</code> puts <code>dir/</code> on <code>sys.path[0]</code>, whereas <code>python -m dir.app</code> puts the <strong>current working directory</strong> on <code>sys.path[0]</code>. Always run package modules with <code>python -m ...</code> from the project root.</li>
+</ul>
+</li>
+<li>
+<p><strong>Shadowing standard library or built-in names:</strong></p>
+<ul>
+<li><strong>Symptom:</strong> Creating a file named <code>json.py</code>, <code>email.py</code>, or <code>asyncio.py</code> in your project root causes <code>AttributeError: partially initialized module 'json' has no attribute 'loads'</code>.</li>
+<li><strong>Fix:</strong> Because <code>sys.path[0]</code> comes <em>before</em> the standard library, your local file wins import resolution. Never name project files after stdlib modules.</li>
+</ul>
+</li>
+<li>
+<p><strong>Assuming <code>threading.Thread</code> speeds up CPU-bound Python loops:</strong></p>
+<ul>
+<li><strong>Symptom:</strong> Spawning 8 threads to compute hashes or parse Python dicts runs at the same speed (or slower) than 1 thread.</li>
+<li><strong>Fix:</strong> In standard GIL CPython, only one thread executes Python bytecode at a time. Use <code>multiprocessing</code> / multiple worker processes (<code>uvicorn --workers N</code>), or offload CPU work to native extensions (<code>PyO3</code>, <code>Cython</code>, <code>numpy</code>) that release the GIL.</li>
+</ul>
+</li>
+<li>
+<p><strong>Mutating <code>sys.modules</code> or relying on <code>reload()</code> in production:</strong></p>
+<ul>
+<li><strong>Symptom:</strong> Stale class references (<code>isinstance</code> returning <code>False</code> for the “same” class) after <code>importlib.reload()</code>.</li>
+<li><strong>Fix:</strong> <code>importlib.reload()</code> re-executes the module in place, creating new class objects while old instances still reference the old class. Only use auto-reload (<code>uvicorn --reload</code> / <code>watchfiles</code>) in local development, which restarts the worker process cleanly.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>FastAPI + Pydantic v2 + Uvicorn:</strong> FastAPI relies on <code>pydantic-core</code> (Rust + <code>PyO3</code>) for request/response validation, <code>orjson</code> (Rust + <code>pyo3-ffi</code>, low-level Rust FFI) for ultra-fast JSON serialization, and <code>watchfiles</code> (Rust + <code>PyO3</code>) for <code>--reload</code> in development.</li>
+<li><strong>Multi-Worker Production Deployments:</strong> A typical FastAPI container runs <code>uvicorn main:app --workers 4</code> (or Gunicorn managing 4 Uvicorn processes) so each CPU core gets its own CPython process, <code>PyInterpreterState</code>, and GIL.</li>
+<li><strong>Wheel Distribution (<code>abi3</code>):</strong> Libraries like <code>cryptography</code> ship <code>abi3</code> wheels using the <strong>Limited API / Stable ABI</strong> so one compiled binary works across Python 3.11, 3.12, 3.13, and 3.14 without requiring users to install a C compiler.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Component</th><th style="text-align: left">Role in CPython</th><th style="text-align: left">Where to Inspect</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Parser &amp; Compiler</strong></td><td style="text-align: left"><code>.py</code> → PEG AST → Bytecode (<code>PyCodeObject</code>)</td><td style="text-align: left"><code>ast</code>, <code>dis</code>, <code>__pycache__/*.pyc</code></td></tr>
+<tr><td style="text-align: left"><strong>Interpreter Loop</strong></td><td style="text-align: left">Executes bytecode frames (<code>_PyEval_EvalFrameDefault</code>)</td><td style="text-align: left"><code>sys._getframe()</code>, <code>traceback</code></td></tr>
+<tr><td style="text-align: left"><strong><code>site</code> module</strong></td><td style="text-align: left">Detects venv (<code>pyvenv.cfg</code>), adds <code>site-packages</code> to <code>sys.path</code></td><td style="text-align: left"><code>python -S</code> skips it; <code>python -m site</code></td></tr>
+<tr><td style="text-align: left"><strong><code>builtins</code></strong></td><td style="text-align: left">Always-available functions/types (<code>len</code>, <code>dict</code>, <code>ValueError</code>)</td><td style="text-align: left"><code>import builtins; dir(builtins)</code></td></tr>
+<tr><td style="text-align: left"><strong><code>sys</code></strong></td><td style="text-align: left">Runtime dashboard (<code>argv</code>, <code>path</code>, <code>modules</code>, <code>flags</code>, <code>implementation</code>)</td><td style="text-align: left"><code>import sys</code></td></tr>
+<tr><td style="text-align: left"><strong><code>__main__</code></strong></td><td style="text-align: left">Entry-point module namespace (<code>__name__ == "__main__"</code>)</td><td style="text-align: left"><code>if __name__ == "__main__":</code></td></tr>
+<tr><td style="text-align: left"><strong>C Extensions</strong></td><td style="text-align: left">Compiled native modules loaded dynamically</td><td style="text-align: left"><code>.so</code> (Linux/macOS), <code>.pyd</code> (Windows)</td></tr>
+<tr><td style="text-align: left"><strong>Stable ABI (<code>abi3</code>)</strong></td><td style="text-align: left">Cross-version binary compatibility via Limited API</td><td style="text-align: left"><code>#define Py_LIMITED_API</code></td></tr>
+<tr><td style="text-align: left"><strong>GIL &amp; States</strong></td><td style="text-align: left"><code>PyRuntimeState</code> → <code>PyInterpreterState</code> (GIL) → <code>PyThreadState</code></td><td style="text-align: left"><code>threading</code>, <code>sys._is_gil_enabled()</code></td></tr>
+<tr><td style="text-align: left"><strong>Native Bridges</strong></td><td style="text-align: left">Speed up Python or wrap C/C++/Rust</td><td style="text-align: left"><code>PyO3</code> (Rust), <code>Cython</code>, <code>nanobind</code>, <code>pybind11</code>, <code>cffi</code>, <code>ctypes</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Venv &amp; <code>sys.path</code> Detective:</strong> Run <code>python -S -c "import sys; print(len(sys.path))"</code> and compare it with <code>python -c "import sys; print(len(sys.path))"</code>. Explain which paths <code>site</code> added.</li>
+<li><strong>Import Cache Experiment:</strong> Write a small script that imports <code>json</code>, prints <code>sys.modules["json"]</code>, deletes <code>sys.modules["json"]</code>, and imports <code>json</code> again—verify whether <code>id(json)</code> changed.</li>
+<li><strong>Bytecode Explorer:</strong> Write two functions—one using a <code>for</code> loop to build a list of squares, and one using a list comprehension—and compare their bytecode with <code>dis.dis()</code>.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on to Chapter 2, make sure you can answer <strong>yes</strong> to every item:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Can I trace a <code>.py</code> file through CPython’s <strong>parser</strong>, <strong>compiler</strong>, <strong>interpreter loop</strong>, and <strong>runtime</strong>?</li>
+<li><input disabled="" type="checkbox"> Do I know what happens during <strong>startup</strong> (<code>site</code>, <code>sys.path</code>, <code>builtins</code>, <code>__main__</code>)?</li>
+<li><input disabled="" type="checkbox"> Can I explain what <code>sys.argv</code>, <code>sys.path</code>, <code>sys.modules</code>, <code>sys.flags</code>, and <code>sys.implementation</code> hold?</li>
+<li><input disabled="" type="checkbox"> Can I walk through the <strong>module import resolution algorithm</strong> (<code>sys.modules</code> → <code>sys.meta_path</code> → <code>ModuleSpec</code> → loader)?</li>
+<li><input disabled="" type="checkbox"> Do I know what <code>.so</code> and <code>.pyd</code> files are, and what <strong>Limited API / Stable ABI (<code>abi3</code>)</strong> solves?</li>
+<li><input disabled="" type="checkbox"> Can I explain how <code>PyInterpreterState</code>, <code>PyThreadState</code>, and the <strong>GIL</strong> relate to one process + threads?</li>
+<li><input disabled="" type="checkbox"> Can I name when you would use <strong>PyO3</strong>, <strong>Cython</strong>, <strong>nanobind/pybind11</strong>, <strong>cffi</strong>, or <strong>ctypes</strong>?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch02-file-system-and-paths.html">Chapter 2: File System and Paths →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-08-runtime-stdlib-internals/index.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-08-runtime-stdlib-internals/ch02-file-system-and-paths.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-08-runtime-stdlib-internals/index.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-08-runtime-stdlib-internals/ch02-file-system-and-paths.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

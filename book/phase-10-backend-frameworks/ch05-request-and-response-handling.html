@@ -1,0 +1,674 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 5: Request and Response Handling - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-5-request-and-response-handling"><a class="header" href="#chapter-5-request-and-response-handling">Chapter 5: Request and Response Handling</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch04-validation-and-serialization.html">← Chapter 4: Validation and Serialization</a> | <a href="./README.html">Phase 10 Home</a> | <a href="./ch06-authentication-and-security.html">Chapter 6: Authentication and Security →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Real-world APIs do much more than accept a JSON dictionary and return a JSON dictionary. Clients send custom HTTP headers, browser cookies, multipart file uploads, and HTML forms. In return, your server might need to stream a 500 MB CSV export without running out of memory, push live AI tokens over Server-Sent Events (SSE), serve a file download, redirect a user to S3 with a presigned URL, or open a bidirectional WebSocket.</p>
+<p>In this chapter, you’ll learn every request and response primitive FastAPI and Starlette give you—and how to use them safely in production without blocking your event loop or crashing your server with an Out-Of-Memory (OOM) error.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<ul>
+<li><a href="./ch02-fastapi-routing-and-requests.html">Chapter 2: FastAPI Routing and Requests</a> — route decorators, status codes, and basic request parameters.</li>
+<li><a href="./ch04-validation-and-serialization.html">Chapter 4: Validation and Serialization</a> — <code>Annotated</code>, Pydantic v2 DTOs, and <code>ORJSONResponse</code>.</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="1-headers-header-responseheaders"><a class="header" href="#1-headers-header-responseheaders">1. Headers (<code>Header</code>, <code>Response.headers</code>)</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> Headers are the shipping label on the outside of a package—metadata like tracking IDs, API versions, or client user-agents—separate from the JSON payload inside.</li>
+<li><strong>Technical meaning:</strong>
+<ul>
+<li>Read incoming headers with <code>Annotated[str | None, Header()]</code>. FastAPI automatically converts Python underscores to HTTP hyphens (e.g., <code>x_request_id</code> reads <code>X-Request-Id</code>; pass <code>convert_underscores=False</code> if a header literally uses underscores).</li>
+<li>Set outgoing headers by injecting <code>response: Response</code> into your endpoint and assigning <code>response.headers["X-Request-Id"] = "..."</code>, or passing <code>headers={...}</code> to a custom <code>Response</code>.</li>
+</ul>
+</li>
+</ul>
+<h3 id="2-cookies-cookie-responseset_cookie"><a class="header" href="#2-cookies-cookie-responseset_cookie">2. Cookies (<code>Cookie</code>, <code>response.set_cookie</code>)</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> A cookie is a stamped wristband a theme park gives you at the gate so every ride knows you already paid, without asking for your ticket again.</li>
+<li><strong>Technical meaning:</strong> Read cookies with <code>Annotated[str | None, Cookie()]</code>. Set cookies via <code>response.set_cookie(key="theme", value="dark", httponly=True, secure=True, samesite="lax")</code> and remove them with <code>response.delete_cookie("theme")</code>.</li>
+</ul>
+<h3 id="3-json-responses--custom-responses"><a class="header" href="#3-json-responses--custom-responses">3. JSON Responses &amp; Custom Responses</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> By default, FastAPI packs every response in a standard JSON box. Sometimes you need a webpage, plain text, a redirect sign, or a faster box.</li>
+<li><strong>Technical meaning:</strong>
+<ul>
+<li><strong><code>JSONResponse</code>:</strong> FastAPI’s default; serializes Python dicts/lists via <code>jsonable_encoder</code>.</li>
+<li><strong><code>ORJSONResponse</code>:</strong> Drop-in replacement powered by <code>orjson</code> for much faster JSON encoding.</li>
+<li><strong><code>HTMLResponse</code>:</strong> Returns <code>text/html</code> (useful for HTML snippets or server-rendered pages).</li>
+<li><strong><code>PlainTextResponse</code>:</strong> Returns <code>text/plain</code> (great for <code>/healthz</code> or <code>robots.txt</code>).</li>
+<li><strong><code>RedirectResponse</code>:</strong> Returns <code>307</code> (default) or <code>302</code>/<code>303</code>/<code>301</code> with a <code>Location</code> header.</li>
+</ul>
+</li>
+</ul>
+<h3 id="4-form-data-form"><a class="header" href="#4-form-data-form">4. Form Data (<code>Form</code>)</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> HTML <code>&lt;form&gt;</code> submissions send key-value pairs like a paper form rather than nested JSON.</li>
+<li><strong>Technical meaning:</strong> Use <code>Annotated[str, Form()]</code> to parse <code>application/x-www-form-urlencoded</code> or <code>multipart/form-data</code> fields. Requires the <code>python-multipart</code> package (<code>uv add python-multipart</code>).</li>
+</ul>
+<h3 id="5-file-uploads-uploadfile-chunked-streaming"><a class="header" href="#5-file-uploads-uploadfile-chunked-streaming">5. File Uploads (<code>UploadFile</code>, Chunked Streaming)</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> If someone mails you a 2 GB encyclopedia, you don’t try to memorize the whole book in your head at once—you read and copy it one page at a time.</li>
+<li><strong>Technical meaning:</strong> Never use <code>file: bytes = File(...)</code> for large uploads—that loads the entire file into RAM and will OOM your worker on a 2 GB upload! Instead, use <code>file: UploadFile</code> (backed by Starlette’s <code>SpooledTemporaryFile</code>, which spills to disk after a small threshold) and read in fixed chunks (<code>await file.read(1024 * 1024)</code>). Requires <code>python-multipart</code>.</li>
+</ul>
+<h3 id="6-streaming-responses-streamingresponse"><a class="header" href="#6-streaming-responses-streamingresponse">6. Streaming Responses (<code>StreamingResponse</code>)</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> Instead of waiting to fill a 10,000-gallon tanker before driving it to the customer, you connect a hose and start flowing water immediately.</li>
+<li><strong>Technical meaning:</strong> <code>StreamingResponse(async_generator(), media_type="text/csv")</code> sends chunks to the client as they are produced, keeping memory usage flat (<code>O(1)</code>) for large exports, logs, or proxied downloads.</li>
+</ul>
+<h3 id="7-server-sent-events-sse--textevent-stream"><a class="header" href="#7-server-sent-events-sse--textevent-stream">7. Server-Sent Events (SSE — <code>text/event-stream</code>)</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> SSE is a one-way radio broadcast from server to client—perfect for live stock tickers, progress bars, or AI token streaming.</li>
+<li><strong>Technical meaning:</strong> Built on <code>StreamingResponse(..., media_type="text/event-stream")</code>, each event is formatted as <code>data: &lt;payload&gt;\n\n</code> (optionally with <code>event:</code>, <code>id:</code>, and <code>retry:</code> lines). Set <code>Cache-Control: no-cache</code> and <code>X-Accel-Buffering: no</code> so reverse proxies like Nginx don’t buffer chunks.</li>
+</ul>
+<h3 id="8-content-negotiation-accept-header"><a class="header" href="#8-content-negotiation-accept-header">8. Content Negotiation (<code>Accept</code> Header)</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> A bilingual receptionist checks which language you asked for (<code>Accept: application/json</code> vs <code>text/csv</code>) and replies in that format.</li>
+<li><strong>Technical meaning:</strong> Inspect <code>accept: Annotated[str, Header()] = "application/json"</code> (or <code>request.headers.get("accept")</code>) and return JSON, CSV, or HTML from the same endpoint—or <code>406 Not Acceptable</code> if unsupported.</li>
+</ul>
+<h3 id="9-pagination-implementation-offset-vs-cursor"><a class="header" href="#9-pagination-implementation-offset-vs-cursor">9. Pagination Implementation (Offset vs. Cursor)</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> Offset pagination says “skip the first 10,000 people and give me 20.” Cursor pagination says “find Alice (who I just saw) and give me the next 20 people after her.”</li>
+<li><strong>Technical meaning:</strong>
+<ul>
+<li><strong>Offset (<code>limit</code> + <code>offset</code>):</strong> Simple (<code>OffsetPage</code> with <code>items</code>, <code>total</code>, <code>limit</code>, <code>offset</code>), great for small datasets or jump-to-page UIs, but slow on deep pages (<code>OFFSET 100000</code>) and drifts if new rows are inserted.</li>
+<li><strong>Cursor (<code>cursor</code> + <code>limit</code>):</strong> Uses an opaque token (e.g., last seen <code>created_at</code> + <code>id</code>) and returns <code>items</code>, <code>next_cursor</code>, <code>has_more</code>. Constant-time index lookup and no duplicate/skipped items on live feeds.</li>
+</ul>
+</li>
+</ul>
+<h3 id="10-etag-and-caching-headers-if-none-match---304-not-modified"><a class="header" href="#10-etag-and-caching-headers-if-none-match---304-not-modified">10. ETag and Caching Headers (<code>If-None-Match</code> -&gt; <code>304 Not Modified</code>)</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> Instead of downloading a 5 MB menu every morning, you ask the restaurant: “Is the menu still version <code>v42</code>?” If yes, they just say “Still <code>v42</code>!” (<code>304 Not Modified</code>).</li>
+<li><strong>Technical meaning:</strong> Compute a content hash/version as the <code>ETag</code> header. On repeat requests, clients send <code>If-None-Match: "&lt;etag&gt;"</code>. If it matches, return <code>Response(status_code=304)</code> with no body, saving bandwidth and serialization CPU.</li>
+</ul>
+<h3 id="11-file-downloads-fileresponse-and-presigned-object-storage-s3r2"><a class="header" href="#11-file-downloads-fileresponse-and-presigned-object-storage-s3r2">11. File Downloads (<code>FileResponse</code>) and Presigned Object Storage (S3/R2)</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> <code>FileResponse</code> is handing a file from your own office desk. A <strong>presigned URL</strong> is handing the user a temporary VIP pass to pick up or drop off their box directly at the warehouse (S3/R2), so your office doesn’t become a bottleneck.</li>
+<li><strong>Technical meaning:</strong>
+<ul>
+<li><code>FileResponse(path, filename="report.pdf", media_type="application/pdf")</code> streams a local file efficiently with <code>Content-Disposition: attachment</code>.</li>
+<li>For large user uploads/downloads in production, your FastAPI endpoint generates a short-lived <strong>presigned S3/R2 URL</strong> (<code>boto3</code> / <code>aioboto3</code>) and returns it to the client, keeping 2 GB binary transfers completely off your Python workers.</li>
+</ul>
+</li>
+</ul>
+<h3 id="12-websocket-endpoints-introduction-appwebsocket"><a class="header" href="#12-websocket-endpoints-introduction-appwebsocket">12. WebSocket Endpoints Introduction (<code>@app.websocket</code>)</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> HTTP is a walkie-talkie (one speaks, then waits for a reply). A WebSocket is a phone call—both sides can talk at any time.</li>
+<li><strong>Technical meaning:</strong> Declare <code>@app.websocket("/ws")</code>, accept the handshake with <code>await websocket.accept()</code>, loop on <code>await websocket.receive_text()</code> / <code>send_text()</code>, and catch <code>WebSocketDisconnect</code>. (We’ll dive deep into rooms, auth, and Redis Pub/Sub scaling in Chapter 7.)</li>
+</ul>
+<h3 id="13-templating-with-jinja2-jinja2templates"><a class="header" href="#13-templating-with-jinja2-jinja2templates">13. Templating with Jinja2 (<code>Jinja2Templates</code>)</a></h3>
+<ul>
+<li><strong>Plain analogy:</strong> A Jinja2 template is a mail-merge letter—an HTML file with <code>{{ user_name }}</code> placeholders filled in by your Python endpoint.</li>
+<li><strong>Technical meaning:</strong> Use <code>templates = Jinja2Templates(directory="templates")</code> and return <code>templates.TemplateResponse(request=request, name="home.html", context={"title": "Dashboard"})</code> (note Starlette/FastAPI’s modern <code>request=</code> first signature).</li>
+</ul>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<p>Here is how FastAPI handles streaming uploads, Server-Sent Events, and presigned S3/R2 offloading without exhausting worker memory:</p>
+<pre><code class="language-mermaid">flowchart TB
+    subgraph UploadFlow["1. Chunked UploadFlow (No OOM)"]
+        U1["Client 2GB File"] --&gt;|"multipart/form-data"| U2["UploadFile (SpooledTemporaryFile)"]
+        U2 --&gt;|"await file.read(1MB)"| U3["Async Chunk Loop -&gt; Disk / Stream"]
+    end
+
+    subgraph SSEFlow["2. Server-Sent Events (SSE)"]
+        S1["Async Generator"] --&gt;|"yield 'data: token\\n\\n'"| S2["StreamingResponse (text/event-stream)"]
+        S2 --&gt;|"Live Chunks"| S3["Browser EventSource"]
+    end
+
+    subgraph S3Flow["3. Presigned S3 / R2 Offload"]
+        P1["Client"] --&gt;|"POST /uploads/presign"| P2["FastAPI (Auth + Metadata)"]
+        P2 --&gt;|"Short-lived Signed URL"| P1
+        P1 --&gt;|"Direct PUT Binary"| P3["S3 / Cloudflare R2"]
+    end
+</code></pre>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-headers-cookies-forms-and-custom-responses"><a class="header" href="#example-1-headers-cookies-forms-and-custom-responses">Example 1: Headers, Cookies, Forms, and Custom Responses</a></h3>
+<pre><code class="language-python">import html
+from typing import Annotated
+
+from fastapi import Cookie, FastAPI, Form, Header, Response
+from fastapi.responses import HTMLResponse, PlainTextResponse, RedirectResponse
+
+app = FastAPI()
+
+
+@app.get("/whoami")
+async def whoami(
+    response: Response,
+    user_agent: Annotated[str | None, Header()] = None,
+    session_theme: Annotated[str | None, Cookie()] = None,
+) -&gt; dict[str, str | None]:
+    response.headers["X-API-Version"] = "1.0"
+    response.set_cookie(
+        key="session_theme",
+        value=session_theme or "light",
+        httponly=True,
+        secure=True,
+        samesite="lax",
+    )
+    return {"user_agent": user_agent, "theme": session_theme}
+
+
+@app.post("/contact")
+async def submit_contact(
+    name: Annotated[str, Form()],
+    message: Annotated[str, Form()],
+) -&gt; HTMLResponse:
+    safe_name = html.escape(name)
+    safe_message = html.escape(message)
+    return HTMLResponse(f"&lt;h1&gt;Thanks, {safe_name}!&lt;/h1&gt;&lt;p&gt;Received: {safe_message}&lt;/p&gt;")
+
+
+@app.get("/healthz", response_class=PlainTextResponse)
+async def healthz() -&gt; str:
+    return "ok"
+
+
+@app.get("/old-docs")
+async def old_docs() -&gt; RedirectResponse:
+    return RedirectResponse(url="/docs", status_code=307)
+</code></pre>
+<h3 id="example-2-safe-chunked-uploadfile--fileresponse--streamingresponse--sse"><a class="header" href="#example-2-safe-chunked-uploadfile--fileresponse--streamingresponse--sse">Example 2: Safe Chunked <code>UploadFile</code> + <code>FileResponse</code> + <code>StreamingResponse</code> + SSE</a></h3>
+<pre><code class="language-python">import asyncio
+from collections.abc import AsyncIterator
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException, UploadFile
+from fastapi.responses import FileResponse, StreamingResponse
+
+app = FastAPI()
+UPLOAD_DIR = Path("/tmp/fastapi_uploads")
+UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+CHUNK_SIZE = 1024 * 1024  # 1 MiB
+
+
+@app.post("/upload")
+async def upload_large_file(file: UploadFile) -&gt; dict[str, object]:
+    if not file.filename:
+        raise HTTPException(status_code=400, detail="Missing filename")
+
+    safe_name = Path(file.filename).name
+    dest = UPLOAD_DIR / safe_name
+    total_bytes = 0
+
+    with dest.open("wb") as out:
+        while chunk := await file.read(CHUNK_SIZE):
+            out.write(chunk)
+            total_bytes += len(chunk)
+
+    await file.close()
+    return {"filename": safe_name, "bytes_written": total_bytes}
+
+
+@app.get("/download/{filename}")
+async def download_file(filename: str) -&gt; FileResponse:
+    path = UPLOAD_DIR / Path(filename).name
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail="File not found")
+    return FileResponse(path=path, filename=path.name, media_type="application/octet-stream")
+
+
+@app.get("/export.csv")
+async def stream_csv() -&gt; StreamingResponse:
+    async def generate_rows() -&gt; AsyncIterator[str]:
+        yield "id,name\n"
+        for i in range(1, 1001):
+            yield f"{i},item_{i}\n"
+            await asyncio.sleep(0)  # Yield control to the event loop so a large loop doesn't starve other requests
+
+    return StreamingResponse(
+        generate_rows(),
+        media_type="text/csv",
+        headers={"Content-Disposition": 'attachment; filename="export.csv"'},
+    )
+
+
+@app.get("/events")
+async def sse_stream() -&gt; StreamingResponse:
+    async def event_generator() -&gt; AsyncIterator[str]:
+        for step in range(1, 6):
+            yield f"id: {step}\nevent: progress\ndata: {{\"step\": {step}}}\n\n"
+            await asyncio.sleep(0.5)
+
+    return StreamingResponse(
+        event_generator(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
+</code></pre>
+<h3 id="example-3-content-negotiation-etag-caching-and-offset-vs-cursor-pagination"><a class="header" href="#example-3-content-negotiation-etag-caching-and-offset-vs-cursor-pagination">Example 3: Content Negotiation, ETag Caching, and Offset vs. Cursor Pagination</a></h3>
+<pre><code class="language-python">import hashlib
+import html
+from typing import Annotated, Generic, TypeVar
+
+from fastapi import FastAPI, Header, Query, Response
+from fastapi.responses import JSONResponse, PlainTextResponse
+from pydantic import BaseModel
+
+app = FastAPI()
+T = TypeVar("T")
+
+
+class OffsetPage(BaseModel, Generic[T]):
+    items: list[T]
+    total: int
+    limit: int
+    offset: int
+
+
+class CursorPage(BaseModel, Generic[T]):
+    items: list[T]
+    next_cursor: str | None
+    has_more: bool
+
+
+class NoteOut(BaseModel):
+    id: int
+    text: str
+
+
+NOTES = [NoteOut(id=i, text=f"Note {i}") for i in range(1, 26)]
+
+
+@app.get("/notes/offset", response_model=OffsetPage[NoteOut])
+async def list_notes_offset(
+    limit: Annotated[int, Query(ge=1, le=50)] = 10,
+    offset: Annotated[int, Query(ge=0)] = 0,
+) -&gt; OffsetPage[NoteOut]:
+    return OffsetPage(
+        items=NOTES[offset : offset + limit],
+        total=len(NOTES),
+        limit=limit,
+        offset=offset,
+    )
+
+
+@app.get("/notes/cursor", response_model=CursorPage[NoteOut])
+async def list_notes_cursor(
+    limit: Annotated[int, Query(ge=1, le=50)] = 10,
+    cursor: Annotated[int | None, Query(ge=0)] = None,
+) -&gt; CursorPage[NoteOut]:
+    start_id = cursor or 0
+    filtered = [n for n in NOTES if n.id &gt; start_id]
+    page_items = filtered[:limit]
+    has_more = len(filtered) &gt; limit
+    next_cursor = str(page_items[-1].id) if has_more and page_items else None
+    return CursorPage(items=page_items, next_cursor=next_cursor, has_more=has_more)
+
+
+@app.get("/config")
+async def get_config(
+    if_none_match: Annotated[str | None, Header()] = None,
+    accept: Annotated[str, Header()] = "application/json",
+) -&gt; Response:
+    payload = '{"feature_x": true, "version": 3}'
+    etag = f'"{hashlib.sha256(payload.encode()).hexdigest()[:16]}"'
+
+    if if_none_match == etag:
+        return Response(status_code=304, headers={"ETag": etag})
+
+    if "text/plain" in accept:
+        return PlainTextResponse("feature_x=true\nversion=3\n", headers={"ETag": etag})
+
+    return JSONResponse(
+        content={"feature_x": True, "version": 3},
+        headers={"ETag": etag, "Cache-Control": "public, max-age=60"},
+    )
+</code></pre>
+<h3 id="example-4-presigned-s3r2-upload-url-websocket-intro-and-jinja2-templates"><a class="header" href="#example-4-presigned-s3r2-upload-url-websocket-intro-and-jinja2-templates">Example 4: Presigned S3/R2 Upload URL, WebSocket Intro, and Jinja2 Templates</a></h3>
+<pre><code class="language-python">from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
+from fastapi.responses import HTMLResponse
+from fastapi.templating import Jinja2Templates
+from pydantic import BaseModel
+
+app = FastAPI()
+templates = Jinja2Templates(directory="templates")
+
+
+class PresignRequest(BaseModel):
+    filename: str
+    content_type: str
+
+
+@app.post("/uploads/presign")
+async def create_presigned_upload(body: PresignRequest) -&gt; dict[str, str]:
+    # In production, call boto3/aioboto3 s3_client.generate_presigned_url("put_object", ...)
+    object_key = f"uploads/{body.filename}"
+    presigned_url = f"https://my-bucket.s3.amazonaws.com/{object_key}?X-Amz-Expires=300"
+    return {"upload_url": presigned_url, "object_key": object_key}
+
+
+@app.websocket("/ws/echo")
+async def websocket_echo(websocket: WebSocket) -&gt; None:
+    await websocket.accept()
+    try:
+        while True:
+            message = await websocket.receive_text()
+            await websocket.send_text(f"echo: {message}")
+    except WebSocketDisconnect:
+        pass
+
+
+@app.get("/dashboard", response_class=HTMLResponse)
+async def dashboard(request: Request) -&gt; HTMLResponse:
+    return templates.TemplateResponse(
+        request=request,
+        name="dashboard.html",
+        context={"username": "Ada", "active_jobs": 3},
+    )
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Using <code>file: bytes = File(...)</code> for large uploads:</strong> Reading a 2 GB file into <code>bytes</code> buffers the entire file in RAM and crashes the process. Always use <code>UploadFile</code> and read in chunks—or offload to S3/R2 with presigned URLs.</li>
+<li><strong>Writing <code>await file.read()</code> with no size argument:</strong> Calling <code>await file.read()</code> on an <code>UploadFile</code> still reads the whole file into memory at once! Always pass a chunk size like <code>await file.read(1024 * 1024)</code>.</li>
+<li><strong>Forgetting <code>\n\n</code> at the end of SSE messages:</strong> Browsers’ <code>EventSource</code> waits for a blank line (<code>\n\n</code>) to dispatch an event. Missing the double newline makes the stream appear frozen.</li>
+<li><strong>Using offset pagination on fast-changing feeds:</strong> If new items are inserted while a user paginates with <code>offset</code>, they will see duplicate items on the next page. Use cursor pagination for feeds and infinite scroll.</li>
+<li><strong>Trusting <code>file.filename</code> directly in file paths:</strong> A malicious client can send <code>../../etc/passwd</code> as <code>file.filename</code> (path traversal). Always sanitize with <code>Path(file.filename).name</code> or generate a UUID filename.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>AI Chat &amp; Streaming APIs:</strong> LLM backends return <code>StreamingResponse(..., media_type="text/event-stream")</code> so users see tokens appear in real time.</li>
+<li><strong>Media &amp; Document Platforms:</strong> APIs never proxy 500 MB videos through FastAPI workers; they issue presigned S3/Cloudflare R2 URLs so clients upload and download directly from object storage.</li>
+<li><strong>High-Traffic Read Endpoints:</strong> Public configuration and catalog endpoints pair <code>ETag</code> + <code>If-None-Match</code> (<code>304 Not Modified</code>) with CDN <code>Cache-Control</code> headers to cut bandwidth and server CPU dramatically.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Feature</th><th style="text-align: left">FastAPI / Starlette Primitive</th><th style="text-align: left">Key Note</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Read header</td><td style="text-align: left"><code>Annotated[str | None, Header()]</code></td><td style="text-align: left">Auto-converts <code>_</code> to <code>-</code></td></tr>
+<tr><td style="text-align: left">Set header</td><td style="text-align: left"><code>response.headers["X-Key"] = "val"</code></td><td style="text-align: left">Inject <code>Response</code> parameter</td></tr>
+<tr><td style="text-align: left">Read / set cookie</td><td style="text-align: left"><code>Cookie()</code> / <code>response.set_cookie(...)</code></td><td style="text-align: left">Use <code>httponly=True, secure=True</code></td></tr>
+<tr><td style="text-align: left">Form fields</td><td style="text-align: left"><code>Annotated[str, Form()]</code></td><td style="text-align: left">Needs <code>python-multipart</code></td></tr>
+<tr><td style="text-align: left">Chunked upload</td><td style="text-align: left"><code>file: UploadFile</code> + <code>await file.read(1MB)</code></td><td style="text-align: left">Avoids OOM on huge files</td></tr>
+<tr><td style="text-align: left">Stream response</td><td style="text-align: left"><code>StreamingResponse(async_gen())</code></td><td style="text-align: left"><code>O(1)</code> memory for exports</td></tr>
+<tr><td style="text-align: left">SSE stream</td><td style="text-align: left"><code>media_type="text/event-stream"</code></td><td style="text-align: left">End events with <code>\n\n</code></td></tr>
+<tr><td style="text-align: left">File download</td><td style="text-align: left"><code>FileResponse(path, filename=...)</code></td><td style="text-align: left">Sets <code>Content-Disposition</code></td></tr>
+<tr><td style="text-align: left">ETag cache</td><td style="text-align: left">Compare <code>If-None-Match</code> -&gt; <code>304</code></td><td style="text-align: left">Return empty <code>Response(status_code=304)</code></td></tr>
+<tr><td style="text-align: left">Jinja2 HTML</td><td style="text-align: left"><code>templates.TemplateResponse(request=..., ...)</code></td><td style="text-align: left">Requires <code>jinja2</code> installed</td></tr>
+<tr><td style="text-align: left">WebSocket</td><td style="text-align: left"><code>@app.websocket("/ws")</code></td><td style="text-align: left"><code>accept()</code>, <code>receive_text()</code>, <code>send_text()</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Chunked Uploader with Size Limit:</strong> Extend the <code>/upload</code> endpoint so it tracks <code>total_bytes</code> as chunks arrive and aborts with <code>413 Content Too Large</code> if the upload exceeds 5 MiB.</li>
+<li><strong>SSE Progress Stream:</strong> Build a <code>/jobs/{job_id}/events</code> SSE endpoint that emits <code>progress</code> events from <code>0%</code> to <code>100%</code> every 0.2 seconds and finishes with a <code>done</code> event.</li>
+<li><strong>ETag Endpoint:</strong> Add <code>ETag</code> and <code>If-None-Match</code> support to a <code>GET /announcements</code> endpoint so repeated requests with a matching ETag return <code>304 Not Modified</code>.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<ul>
+<li><input disabled="" type="checkbox"> Can I read and set HTTP headers and cookies in FastAPI?</li>
+<li><input disabled="" type="checkbox"> Do I know when to use <code>JSONResponse</code>, <code>ORJSONResponse</code>, <code>HTMLResponse</code>, <code>PlainTextResponse</code>, and <code>RedirectResponse</code>?</li>
+<li><input disabled="" type="checkbox"> Can I stream an <code>UploadFile</code> in chunks so a 2 GB upload never OOMs my server?</li>
+<li><input disabled="" type="checkbox"> Can I build a <code>StreamingResponse</code> and an SSE (<code>text/event-stream</code>) endpoint?</li>
+<li><input disabled="" type="checkbox"> Do I understand offset vs. cursor pagination schemas and when to choose each?</li>
+<li><input disabled="" type="checkbox"> Can I implement <code>ETag</code> + <code>If-None-Match</code> -&gt; <code>304 Not Modified</code> caching?</li>
+<li><input disabled="" type="checkbox"> Do I know why presigned S3/R2 URLs beat proxying large files through FastAPI?</li>
+<li><input disabled="" type="checkbox"> Can I write a basic <code>@app.websocket</code> endpoint and render HTML with <code>Jinja2Templates</code>?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch06-authentication-and-security.html">Chapter 6: Authentication and Security →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-10-backend-frameworks/ch04-validation-and-serialization.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-10-backend-frameworks/ch06-authentication-and-security.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-10-backend-frameworks/ch04-validation-and-serialization.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-10-backend-frameworks/ch06-authentication-and-security.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

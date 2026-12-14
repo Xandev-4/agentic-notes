@@ -1,0 +1,654 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 2: Caching Engineering - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-2-caching-engineering"><a class="header" href="#chapter-2-caching-engineering">Chapter 2: Caching Engineering</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch01-backend-architecture.html">← Chapter 1: Backend Architecture</a> | <a href="./README.html">Phase 11 Home</a> | <a href="./ch03-background-jobs-with-celery-and-friends.html">Chapter 3: Background Jobs with Celery and Friends →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Database queries are often the slowest part of a FastAPI request—reading a complex product catalog or user profile from Postgres might take 15–80 ms, while reading the same JSON from in-memory <strong>Redis</strong> takes under <strong>1 ms</strong>. Even more importantly, a database can only handle so many queries per second before CPU and disk I/O saturate.</p>
+<p>Caching stores frequently requested data in a faster layer so your FastAPI app does less redundant work. But caching introduces the famous hard problem in computer science: <strong>knowing when cached data is stale and preventing stampedes when it expires</strong>. In this chapter, you will master caching strategies, TTL jitter, invalidation, stampede protection, <code>redis.asyncio</code> with FastAPI <code>Depends</code>, in-process cache pitfalls under multi-worker Uvicorn, and HTTP/CDN caching.</p>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<ul>
+<li><a href="../phase-10-backend-frameworks/ch03-dependency-injection-middleware-and-lifecycle.html">Phase 10, Chapter 3: Dependency Injection, Middleware, and Lifecycle</a> — <code>lifespan</code> startup/shutdown and <code>Annotated[..., Depends(...)]</code>.</li>
+<li><a href="../phase-10-backend-frameworks/ch09-fastapi-database-integration.html">Phase 10, Chapter 9: FastAPI Database Integration</a> — async SQLAlchemy queries.</li>
+<li><a href="../phase-07-networking-web-fundamentals/README.html">Phase 7: HTTP Fundamentals</a> — HTTP headers and status codes (<code>200</code>, <code>304</code>).</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-caching-fundamentals"><a class="header" href="#31-caching-fundamentals">3.1 Caching Fundamentals</a></h3>
+<p><strong>Everyday Analogy:</strong> Imagine you’re writing a research paper using books from a library across town (the <strong>Database</strong>). Instead of driving 30 minutes every time you need a quote, you keep the 5 most-used books on your <strong>desk</strong> (the <strong>Cache</strong>). Fetching from your desk takes 2 seconds (<strong>Cache Hit</strong>); if the book isn’t on your desk (<strong>Cache Miss</strong>), you drive to the library, read it, and place it on your desk for next time.</p>
+<p><strong>Technical Definition:</strong> A <strong>cache</strong> is a high-speed, bounded-capacity data store (RAM in Redis, local process memory, or CDN edge servers) that holds a copy of expensive-to-compute or frequently read data.</p>
+<ul>
+<li><strong>Hit Ratio:</strong> <code>cache_hits / (cache_hits + cache_misses)</code>. Higher is better (aim for 80–99% on hot read endpoints).</li>
+<li><strong>Eviction Policy:</strong> Because RAM is finite, Redis evicts old keys when full—most commonly <strong><code>allkeys-lru</code></strong> (Least Recently Used) or <strong><code>volatile-ttl</code></strong> (keys closest to expiring).</li>
+</ul>
+<hr>
+<h3 id="32-cache-aside-lazy-loading"><a class="header" href="#32-cache-aside-lazy-loading">3.2 Cache-Aside (Lazy Loading)</a></h3>
+<p><strong>Everyday Analogy:</strong> You only buy milk when you open the fridge, see it’s empty, and walk to the store. You don’t pre-stock things nobody asks for.</p>
+<p><strong>Technical Definition:</strong> In <strong>Cache-Aside</strong>, your <strong>FastAPI application code</strong> manages both the cache and the database:</p>
+<ol>
+<li>App checks Redis (<code>GET key</code>).</li>
+<li><strong>Hit:</strong> Return cached data immediately.</li>
+<li><strong>Miss:</strong> Query Postgres, write the result into Redis with a TTL (<code>SET key val EX 300</code>), and return it.</li>
+</ol>
+<ul>
+<li><strong>Pros:</strong> Only requested data is cached; if Redis goes down, the app can still fall back to Postgres.</li>
+<li><strong>Cons:</strong> The first request after a miss/expiration pays the full DB latency; data can become stale until TTL expires or you explicitly invalidate it.</li>
+</ul>
+<hr>
+<h3 id="33-read-through"><a class="header" href="#33-read-through">3.3 Read-Through</a></h3>
+<p><strong>Everyday Analogy:</strong> Hiring a <strong>personal assistant</strong> to fetch books. You always ask the assistant; if the book isn’t on the desk, <em>the assistant</em> goes to the library, puts it on the desk, and hands it to you. You never talk to the library directly.</p>
+<p><strong>Technical Definition:</strong> In <strong>Read-Through</strong>, the application talks <strong>only to the cache provider</strong>, and the cache layer itself knows how to load missing keys from the database on a miss. (Redis doesn’t do this natively out of the box—you either use a cache library wrapper or a proxy/service like DynamoDB DAX.)</p>
+<hr>
+<h3 id="34-write-through"><a class="header" href="#34-write-through">3.4 Write-Through</a></h3>
+<p><strong>Everyday Analogy:</strong> Every time you update your address, you update your phone’s contacts <strong>and</strong> your paper address book at the exact same moment before moving on.</p>
+<p><strong>Technical Definition:</strong> In <strong>Write-Through</strong>, every write goes to the <strong>cache and the database synchronously</strong> in the same request flow.</p>
+<ul>
+<li><strong>Pros:</strong> Cache is always fresh (no stale reads for written keys).</li>
+<li><strong>Cons:</strong> Higher write latency (two writes per mutation), and you may cache data that is never read again.</li>
+</ul>
+<hr>
+<h3 id="35-write-behind-write-back"><a class="header" href="#35-write-behind-write-back">3.5 Write-Behind (Write-Back)</a></h3>
+<p><strong>Everyday Analogy:</strong> Taking notes on a <strong>scratchpad</strong> during a fast meeting and typing them into the official company binder once every 5 minutes. Super fast, but if you spill coffee on the scratchpad before typing them up, those notes are lost.</p>
+<p><strong>Technical Definition:</strong> In <strong>Write-Behind</strong>, the app writes <strong>only to the cache</strong> and returns <code>200 OK</code> immediately. A background worker asynchronously flushes batched writes to Postgres later.</p>
+<ul>
+<li><strong>Pros:</strong> Extreme write throughput (great for view counters, like counts, IoT telemetry).</li>
+<li><strong>Cons:</strong> <strong>Risk of data loss</strong> if the cache crashes before flushing, and temporary inconsistency between cache and DB.</li>
+</ul>
+<hr>
+<h3 id="36-ttl-time-to-live-and-jitter"><a class="header" href="#36-ttl-time-to-live-and-jitter">3.6 TTL (Time-To-Live) and Jitter</a></h3>
+<p><strong>Everyday Analogy:</strong> Putting a <strong>“Best By”</strong> sticker on milk—except if 1,000 cartons all expire at 12:00:00 sharp, all 1,000 customers storm the store at 12:00:01. Adding a random ±10% offset spreads the rush out.</p>
+<p><strong>Technical Definition:</strong> <strong>TTL</strong> (<code>EX seconds</code> in Redis) automatically deletes a key after a fixed duration so stale data cannot live forever.</p>
+<ul>
+<li><strong>Synchronized Expiration Problem:</strong> If you warm 10,000 product keys at startup with <code>EX 3600</code>, all 10,000 expire at the exact same second an hour later, hammering Postgres.</li>
+<li><strong>TTL Jitter:</strong> Add a small random offset to every TTL:
+<code>ttl = base_ttl + random.randint(-jitter, jitter)</code> (e.g., <code>300 + random.randint(-30, 30)</code>).</li>
+</ul>
+<hr>
+<h3 id="37-invalidation-explicit-del--key-versioning--prefixes"><a class="header" href="#37-invalidation-explicit-del--key-versioning--prefixes">3.7 Invalidation (Explicit <code>DEL</code> &amp; Key Versioning / Prefixes)</a></h3>
+<p><strong>Everyday Analogy:</strong> When a restaurant changes its menu prices, it either <strong>throws away the old printed menus (<code>DEL</code>)</strong> or prints <strong>“Menu v2” (<code>key versioning</code>)</strong> and stops handing out v1.</p>
+<p><strong>Technical Definition:</strong></p>
+<ol>
+<li><strong>Explicit <code>DEL</code>:</strong> Whenever a FastAPI <code>PATCH</code>/<code>PUT</code>/<code>DELETE</code> endpoint updates a record in Postgres, it immediately calls <code>await redis.delete(f"product:{product_id}")</code>.</li>
+<li><strong>Key Versioning / Prefixes:</strong> Include a schema or epoch version in your key: <code>v2:product:{id}</code>. When you deploy a breaking Pydantic schema change or need to invalidate an entire category of keys at once, bump <code>v2</code> → <code>v3</code> instead of running a dangerous <code>KEYS *</code> scan in production!</li>
+</ol>
+<hr>
+<h3 id="38-cache-stampedes-dogpile-effect"><a class="header" href="#38-cache-stampedes-dogpile-effect">3.8 Cache Stampedes (Dogpile Effect)</a></h3>
+<p><strong>Everyday Analogy:</strong> A famous concert’s ticket page goes down for 1 second. At 10:00:00, 5,000 fans all hit “Refresh” at once, crashing the box office server. If one person checks the box office while the other 4,999 wait 50 ms for that one answer, the server survives easily.</p>
+<p><strong>Technical Definition:</strong> A <strong>cache stampede (dogpile)</strong> happens when a hot key expires (or is deleted) and hundreds of concurrent FastAPI requests simultaneously get a cache miss, all running the same expensive Postgres query at once.</p>
+<p><strong>Three Standard Defenses:</strong></p>
+<ol>
+<li><strong>Singleflight / Distributed Lock:</strong> On a miss, a request tries to acquire a short-lived Redis lock (<code>SET lock:{key} 1 NX EX 5</code>). The <strong>winner</strong> queries Postgres and populates the cache; <strong>losers</strong> wait briefly (<code>await asyncio.sleep(0.05)</code>) and retry reading from Redis.</li>
+<li><strong>Probabilistic Early Expiration (XFetch):</strong> Before a key’s TTL actually hits 0, requests randomly refresh it <em>early</em> in the background with a probability that grows as expiration approaches—so only 1 request refreshes it before it ever expires.</li>
+<li><strong>Background Refresh:</strong> Keep a longer TTL in Redis and let a periodic worker refresh hot keys before they expire.</li>
+</ol>
+<hr>
+<h3 id="39-cache-consistency-stale-reads--updatedelete-races"><a class="header" href="#39-cache-consistency-stale-reads--updatedelete-races">3.9 Cache Consistency (Stale Reads &amp; Update/Delete Races)</a></h3>
+<p><strong>Everyday Analogy:</strong> Person A reads the old price tag ($10) and walks to the register. Meanwhile, the manager updates the database to $12 and erases the chalkboard. Person A writes “$10” back onto the chalkboard—now the chalkboard is stuck showing $10!</p>
+<p><strong>Technical Definition:</strong> Even with explicit <code>DEL</code>, a classic <strong>race condition</strong> can happen between two concurrent requests:</p>
+<ol>
+<li>Request 1 (Read) gets a cache miss and reads <code>price=10</code> from Postgres.</li>
+<li>Request 2 (Write) updates Postgres to <code>price=12</code> and deletes the cache key.</li>
+<li>Request 1 (Read) finishes slowly and writes its stale <code>price=10</code> into Redis!</li>
+</ol>
+<p><strong>Mitigations:</strong></p>
+<ul>
+<li>Always <strong>update DB first, then <code>DEL</code> cache</strong> (Cache-Aside).</li>
+<li>Keep a reasonable <strong>TTL</strong> as a safety net so any rare race self-heals.</li>
+<li>For strict consistency, use <strong>delayed double-delete</strong> or <strong>Change Data Capture (CDC / Outbox — covered in Ch 5)</strong>—or don’t cache that specific field (e.g., bank account balances during checkout).</li>
+</ul>
+<hr>
+<h3 id="310-redis-caching-patterns-with-redis-py-redisasyncio"><a class="header" href="#310-redis-caching-patterns-with-redis-py-redisasyncio">3.10 Redis Caching Patterns with <code>redis-py</code> (<code>redis.asyncio</code>)</a></h3>
+<p>In FastAPI, <strong>never</strong> create a new Redis connection per request. Instead, create one <code>redis.asyncio.Redis</code> client (backed by an async connection pool) inside FastAPI’s <code>lifespan</code>, store it on <code>app.state.redis</code>, and inject it into routes using <code>Annotated[Redis, Depends(get_redis)]</code>.</p>
+<hr>
+<h3 id="311-in-process-caches-cachetools-functoolscache--multi-worker-pitfalls"><a class="header" href="#311-in-process-caches-cachetools-functoolscache--multi-worker-pitfalls">3.11 In-Process Caches (<code>cachetools</code>, <code>functools.cache</code>) &amp; Multi-Worker Pitfalls</a></h3>
+<p><strong>Everyday Analogy:</strong> Four cashiers each keep a sticky note on their own register with today’s discount code. When the manager tells Cashier 1 to change the code, Cashiers 2, 3, and 4 still have the old sticky note!</p>
+<p><strong>Technical Definition:</strong> Python’s <code>@functools.lru_cache</code> / <code>@functools.cache</code> and <code>cachetools.TTLCache</code> store data in <strong>local Python process RAM</strong> (nanosecond access, zero network hop).</p>
+<ul>
+<li><strong>The Multi-Worker Pitfall:</strong> In production, you run <code>uvicorn app.main:app --workers 4</code> (or Gunicorn with 4 Uvicorn workers). That spawns <strong>4 separate OS processes</strong>, meaning <strong>4 separate in-process caches</strong>:
+<ol>
+<li>Updating/invalidating a key in Worker 1 does <strong>not</strong> invalidate Workers 2, 3, or 4 (stale reads!).</li>
+<li>Memory usage is multiplied by 4.</li>
+<li>Cache warm-up happens 4 times.</li>
+</ol>
+</li>
+<li><strong>When in-process cache IS safe:</strong> Truly static/immutable data (e.g., country codes, compiled regexes, JWT public JWKS (<em>JSON Web Key Set</em>) keys with a short <code>TTLCache</code> of 60s), or as an ultra-fast <strong>L1 cache</strong> in front of Redis (<strong>L2</strong>) for tiny, hot config values.</li>
+</ul>
+<hr>
+<h3 id="312-http-caching-and-cdns-cache-control-etag-vary-cloudflarecloudfront"><a class="header" href="#312-http-caching-and-cdns-cache-control-etag-vary-cloudflarecloudfront">3.12 HTTP Caching and CDNs (<code>Cache-Control</code>, <code>ETag</code>, <code>Vary</code>, Cloudflare/CloudFront)</a></h3>
+<p><strong>Everyday Analogy:</strong> Instead of every customer flying to the factory in Germany (your FastAPI origin server), local warehouses in New York, Tokyo, and London (<strong>CDN Edge Nodes</strong>) keep copies of popular items and check a quick barcode (<strong><code>ETag</code></strong>) to see if anything changed.</p>
+<p><strong>Technical Definition:</strong> HTTP caching lets <strong>browsers</strong> and <strong>CDNs</strong> (Cloudflare, AWS CloudFront) serve responses <strong>before the request even reaches FastAPI</strong>:</p>
+<ul>
+<li><strong><code>Cache-Control</code>:</strong>
+<ul>
+<li><code>public, max-age=60, s-maxage=300</code>: Browsers cache for 60s; CDNs (<code>s-maxage</code>) cache for 300s.</li>
+<li><code>private, no-store</code>: Never cache (use for <code>/me</code>, bank balances, tokens!).</li>
+<li><code>stale-while-revalidate=30</code>: Serve slightly stale response instantly while CDN refreshes in background.</li>
+</ul>
+</li>
+<li><strong><code>ETag</code> + <code>If-None-Match</code>:</strong> Server sends <code>ETag: "abc123"</code> (a hash of the payload). On the next request, the client sends <code>If-None-Match: "abc123"</code>. If unchanged, FastAPI returns <strong><code>304 Not Modified</code></strong> with an empty body, saving bandwidth.</li>
+<li><strong><code>Vary</code>:</strong> Tells CDNs which request headers change the response (e.g., <code>Vary: Accept-Encoding, Accept-Language</code>). Never put <code>Authorization</code> in a public CDN-cached response!</li>
+</ul>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> CDNs like Cloudflare and CloudFront also support <strong>origin shielding</strong> (collapsing cache misses from 100 edge POPs (<em>Points of Presence</em>) into a single regional shield node before hitting your FastAPI origin), which acts as a global stampede protector for public GET endpoints.</p>
+</blockquote>
+<hr>
+<h2 id="4-visual--mental-model"><a class="header" href="#4-visual--mental-model">4. Visual / Mental Model</a></h2>
+<h3 id="cache-aside--cache-stampede-singleflight-flow"><a class="header" href="#cache-aside--cache-stampede-singleflight-flow">Cache-Aside &amp; Cache Stampede Singleflight Flow</a></h3>
+<pre><code class="language-mermaid">flowchart TD
+    Req["FastAPI GET /products/42"] --&gt; Check{"Redis GET v1:product:42"}
+    Check --&gt;|"Cache Hit"| RetFast["Return JSON (under 1ms)"]
+    Check --&gt;|"Cache Miss"| Lock{"Acquire Redis Lock (SET NX EX 5)"}
+    Lock --&gt;|"Lock Acquired (Winner)"| DB["Query Postgres DB"]
+    DB --&gt; SetCache["Redis SET with TTL + Jitter"]
+    SetCache --&gt; Unlock["Release Lock (DEL)"]
+    Unlock --&gt; RetSlow["Return JSON"]
+    Lock --&gt;|"Lock Busy (Loser)"| Wait["Sleep 50ms &amp; Retry Redis GET"]
+    Wait --&gt; Check
+</code></pre>
+<hr>
+<h2 id="5-complete-code-examples"><a class="header" href="#5-complete-code-examples">5. Complete Code Examples</a></h2>
+<h3 id="example-1-production-redisasyncio-setup-with-lifespan--annotatedredis-dependsget_redis"><a class="header" href="#example-1-production-redisasyncio-setup-with-lifespan--annotatedredis-dependsget_redis">Example 1: Production <code>redis.asyncio</code> Setup with <code>lifespan</code> &amp; <code>Annotated[Redis, Depends(get_redis)]</code></a></h3>
+<pre><code class="language-python">import json
+import random
+from contextlib import asynccontextmanager
+from typing import Annotated
+
+from fastapi import Depends, FastAPI, HTTPException, Request
+from pydantic import BaseModel
+from redis.asyncio import Redis
+
+
+class ProductOut(BaseModel):
+    id: int
+    name: str
+    price_cents: int
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # One shared async Redis connection pool for the entire FastAPI worker
+    redis_client = Redis.from_url(
+        "redis://localhost:6379/0",
+        encoding="utf-8",
+        decode_responses=True,
+        max_connections=50,
+    )
+    app.state.redis = redis_client
+    try:
+        yield
+    finally:
+        await redis_client.aclose()
+
+
+app = FastAPI(lifespan=lifespan)
+
+
+def get_redis(request: Request) -&gt; Redis:
+    return request.app.state.redis
+
+
+RedisDep = Annotated[Redis, Depends(get_redis)]
+
+CACHE_VERSION = "v1"
+
+
+def product_key(product_id: int) -&gt; str:
+    return f"{CACHE_VERSION}:product:{product_id}"
+
+
+def ttl_with_jitter(base_seconds: int = 300, jitter_seconds: int = 30) -&gt; int:
+    return base_seconds + random.randint(-jitter_seconds, jitter_seconds)
+
+
+async def fake_db_get_product(product_id: int) -&gt; ProductOut | None:
+    if product_id &lt;= 0:
+        return None
+    return ProductOut(id=product_id, name=f"Mechanical Keyboard #{product_id}", price_cents=12900)
+
+
+@app.get("/products/{product_id}", response_model=ProductOut)
+async def get_product(product_id: int, redis: RedisDep) -&gt; ProductOut:
+    key = product_key(product_id)
+
+    # 1. Check cache
+    cached = await redis.get(key)
+    if cached is not None:
+        return ProductOut.model_validate_json(cached)
+
+    # 2. Cache miss -&gt; query DB
+    product = await fake_db_get_product(product_id)
+    if product is None:
+        raise HTTPException(status_code=404, detail="Product not found")
+
+    # 3. Store with TTL + jitter
+    await redis.set(key, product.model_dump_json(), ex=ttl_with_jitter(300, 30))
+    return product
+
+
+@app.patch("/products/{product_id}", response_model=ProductOut)
+async def update_product_price(
+    product_id: int,
+    new_price_cents: int,
+    redis: RedisDep,
+) -&gt; ProductOut:
+    # 1. Update DB first
+    updated = ProductOut(
+        id=product_id,
+        name=f"Mechanical Keyboard #{product_id}",
+        price_cents=new_price_cents,
+    )
+    # 2. Explicit invalidation via DEL
+    await redis.delete(product_key(product_id))
+    return updated
+</code></pre>
+<hr>
+<h3 id="example-2-stampede-protection-distributed-singleflight-lock--http-etag--cache-control"><a class="header" href="#example-2-stampede-protection-distributed-singleflight-lock--http-etag--cache-control">Example 2: Stampede Protection (Distributed Singleflight Lock) + HTTP <code>ETag</code> / <code>Cache-Control</code></a></h3>
+<pre><code class="language-python">import asyncio
+import hashlib
+import random
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, Header, Request, Response, status
+from redis.asyncio import Redis
+
+router = APIRouter(prefix="/catalog", tags=["catalog"])
+
+
+async def get_redis_stub(request: Request) -&gt; Redis:
+    # Shared pool initialized once in FastAPI lifespan (never call Redis.from_url() per request)
+    return request.app.state.redis
+
+
+async def expensive_catalog_query() -&gt; str:
+    await asyncio.sleep(0.2)  # Simulate slow DB aggregation
+    return '{"featured": ["item-1", "item-2", "item-3"]}'
+
+
+async def get_with_singleflight(
+    redis: Redis,
+    key: str,
+    base_ttl: int = 120,
+) -&gt; str:
+    """Prevent cache stampede using a short-lived Redis NX lock."""
+    for _ in range(10):
+        cached = await redis.get(key)
+        if cached is not None:
+            return cached
+
+        lock_key = f"lock:{key}"
+        acquired = await redis.set(lock_key, "1", nx=True, ex=5)
+        if acquired:
+            try:
+                # Double-check after acquiring lock
+                cached = await redis.get(key)
+                if cached is not None:
+                    return cached
+
+                data = await expensive_catalog_query()
+                ttl = base_ttl + random.randint(-15, 15)
+                await redis.set(key, data, ex=ttl)
+                return data
+            finally:
+                # Note: If work exceeds the 5s TTL, a naive DEL could release another worker's lock.
+                # For critical sections, use Ch 6's Lua owner-token release script instead.
+                await redis.delete(lock_key)
+        else:
+            # Another worker is rebuilding the cache; wait briefly and retry
+            await asyncio.sleep(0.05)
+
+    # Fallback if lock contention timed out
+    return await expensive_catalog_query()
+
+
+@router.get("/featured")
+async def get_featured_catalog(
+    redis: Annotated[Redis, Depends(get_redis_stub)],
+    if_none_match: Annotated[str | None, Header()] = None,
+) -&gt; Response:
+    payload = await get_with_singleflight(redis, "v1:catalog:featured")
+    etag = f'"{hashlib.sha256(payload.encode()).hexdigest()[:16]}"'
+
+    headers = {
+        "Cache-Control": "public, max-age=30, s-maxage=120, stale-while-revalidate=30",
+        "ETag": etag,
+        "Vary": "Accept-Encoding",
+    }
+
+    if if_none_match == etag:
+        return Response(status_code=status.HTTP_304_NOT_MODIFIED, headers=headers)
+
+    return Response(content=payload, media_type="application/json", headers=headers)
+</code></pre>
+<hr>
+<h3 id="example-3-safe-vs-unsafe-in-process-caching-cachetoolsttlcache"><a class="header" href="#example-3-safe-vs-unsafe-in-process-caching-cachetoolsttlcache">Example 3: Safe vs. Unsafe In-Process Caching (<code>cachetools.TTLCache</code>)</a></h3>
+<pre><code class="language-python">from cachetools import TTLCache
+
+
+# SAFE: Immutable/global config with short TTL (even across 4 Uvicorn workers)
+_feature_flag_cache: TTLCache[str, bool] = TTLCache(maxsize=256, ttl=15)
+
+
+def is_flag_enabled(flag_name: str) -&gt; bool:
+    if flag_name in _feature_flag_cache:
+        return _feature_flag_cache[flag_name]
+    # Simulate fetching from config/env
+    value = flag_name == "new_checkout_ui"
+    _feature_flag_cache[flag_name] = value
+    return value
+
+
+# UNSAFE IN MULTI-WORKER UVICORN:
+# Caching mutable user sessions or shopping carts in TTLCache or @functools.cache!
+# Worker 1 updates cart -&gt; Worker 2 still serves old cart from its own RAM.
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Using <code>redis.Redis</code> (sync) inside <code>async def</code> FastAPI routes:</strong> Sync Redis blocks the entire Uvicorn event loop while waiting for network I/O. Always use <code>redis.asyncio.Redis</code>.</li>
+<li><strong>Creating a <code>Redis(...)</code> client inside every endpoint:</strong> Opening a new TCP connection per request exhausts ports and kills latency. Create one pooled client in <code>lifespan</code>.</li>
+<li><strong>Using <code>@functools.cache</code> for user-specific or mutable data:</strong> First, it has no TTL (memory leak!). Second, with <code>--workers 4</code>, each worker has its own stale copy.</li>
+<li><strong>Running <code>await redis.keys("product:*")</code> in production:</strong> <code>KEYS</code> blocks the single-threaded Redis server while scanning millions of keys. Use <strong>key versioning</strong> (<code>v2:product:...</code>) or <code>SCAN</code> if you must iterate.</li>
+<li><strong>Caching <code>None</code> / 404s carelessly (Cache Penetration):</strong> Attackers requesting <code>/products/99999999</code> bypass the cache every time and hit Postgres. Cache negative results (<code>"__NULL__"</code>) with a short TTL (e.g., 30s) when needed.</li>
+<li><strong>Setting <code>Cache-Control: public</code> on authenticated endpoints:</strong> A CDN will cache User A’s private profile and serve it to User B! Always use <code>Cache-Control: private, no-store</code> on user-specific endpoints.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<ul>
+<li><strong>API Read Scaling:</strong> High-traffic FastAPI services (e-commerce product pages, leaderboards, user permissions) sit in front of Postgres with a Redis Cache-Aside layer + <code>s-maxage</code> CDN rules, cutting database CPU by 70–90%.</li>
+<li><strong>Rate Limiting &amp; Session Stores:</strong> Redis’s atomic <code>INCR</code> + <code>EXPIRE</code> and <code>SET NX</code> primitives power both distributed rate limiters and singleflight locks.</li>
+<li><strong>CDN Offloading:</strong> Static or semi-static JSON endpoints (<code>/api/v1/countries</code>, <code>/api/v1/catalog</code>) served with <code>Cache-Control: public, s-maxage=300</code> and <code>ETag</code> through Cloudflare/CloudFront absorb massive traffic spikes before a single packet reaches Uvicorn.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Pattern / Tool</th><th style="text-align: left">How It Works</th><th style="text-align: left">Best For</th><th style="text-align: left">Watch Out For</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Cache-Aside</strong></td><td style="text-align: left">App reads Redis → miss → reads DB → writes Redis</td><td style="text-align: left">General FastAPI reads</td><td style="text-align: left">Stampedes, stale reads</td></tr>
+<tr><td style="text-align: left"><strong>Read-Through</strong></td><td style="text-align: left">Cache layer itself loads DB on miss</td><td style="text-align: left">Abstracted data layers</td><td style="text-align: left">Less control in Redis</td></tr>
+<tr><td style="text-align: left"><strong>Write-Through</strong></td><td style="text-align: left">App writes Cache + DB synchronously</td><td style="text-align: left">Strong freshness needed</td><td style="text-align: left">Slower writes</td></tr>
+<tr><td style="text-align: left"><strong>Write-Behind</strong></td><td style="text-align: left">App writes Cache; worker flushes DB later</td><td style="text-align: left">Counters, analytics</td><td style="text-align: left">Data loss on crash</td></tr>
+<tr><td style="text-align: left"><strong>TTL + Jitter</strong></td><td style="text-align: left"><code>base_ttl + random(-j, +j)</code></td><td style="text-align: left">Preventing mass expiry</td><td style="text-align: left">Tuning TTL vs freshness</td></tr>
+<tr><td style="text-align: left"><strong>Key Versioning</strong></td><td style="text-align: left"><code>v1:user:42</code> → <code>v2:user:42</code></td><td style="text-align: left">Instant bulk invalidation</td><td style="text-align: left">Old keys wait for LRU/TTL</td></tr>
+<tr><td style="text-align: left"><strong>Singleflight (<code>SET NX</code>)</strong></td><td style="text-align: left">Only 1 winner queries DB; losers wait</td><td style="text-align: left">Hot keys under high QPS</td><td style="text-align: left">Lock timeout / deadlock</td></tr>
+<tr><td style="text-align: left"><strong><code>cachetools.TTLCache</code></strong></td><td style="text-align: left">In-process RAM cache with TTL</td><td style="text-align: left">Static/global config</td><td style="text-align: left">4 Uvicorn workers = 4 caches</td></tr>
+<tr><td style="text-align: left"><strong><code>Cache-Control</code> / <code>ETag</code></strong></td><td style="text-align: left">Browser &amp; CDN edge caching</td><td style="text-align: left">Public GETs, bandwidth</td><td style="text-align: left">Never <code>public</code> for auth data</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Add Jitter &amp; Versioning:</strong> Modify Example 1 to read <code>CACHE_VERSION</code> from a <code>pydantic-settings</code> <code>Settings</code> object and add a <code>/products/{id}</code> <code>DELETE</code> endpoint that invalidates the cache.</li>
+<li><strong>Test Singleflight Concurrency:</strong> Write an <code>asyncio.gather(*(get_with_singleflight(redis, "test:key") for _ in range(20)))</code> script and count how many times <code>expensive_catalog_query()</code> actually executes (it should be <strong>1</strong>, not 20!).</li>
+<li><strong>Implement <code>ETag</code> 304:</strong> Hit the <code>/catalog/featured</code> endpoint with <code>curl -i</code>, copy the <code>ETag</code> header, and send a second request with <code>-H 'If-None-Match: "&lt;etag&gt;"'</code> to verify FastAPI returns <code>304 Not Modified</code> with 0 body bytes.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving on, make sure you can answer:</p>
+<ul>
+<li><input disabled="" type="checkbox"> What is the difference between <strong>Cache-Aside</strong>, <strong>Read-Through</strong>, <strong>Write-Through</strong>, and <strong>Write-Behind</strong>?</li>
+<li><input disabled="" type="checkbox"> Why should you add <strong>jitter</strong> to Redis TTLs?</li>
+<li><input disabled="" type="checkbox"> What is a <strong>cache stampede</strong>, and how does <strong>singleflight (<code>SET NX</code>)</strong> stop it?</li>
+<li><input disabled="" type="checkbox"> Why does <code>@functools.cache</code> or <code>cachetools.TTLCache</code> break when you run Uvicorn with <code>--workers 4</code>?</li>
+<li><input disabled="" type="checkbox"> What do <code>Cache-Control: s-maxage=300</code>, <code>ETag</code>, and <code>Vary</code> tell a CDN like Cloudflare or CloudFront?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch03-background-jobs-with-celery-and-friends.html">Chapter 3: Background Jobs with Celery and Friends →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-11-advanced-backend-production/ch01-backend-architecture.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-11-advanced-backend-production/ch03-background-jobs-with-celery-and-friends.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-11-advanced-backend-production/ch01-backend-architecture.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-11-advanced-backend-production/ch03-background-jobs-with-celery-and-friends.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

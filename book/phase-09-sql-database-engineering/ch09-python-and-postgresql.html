@@ -1,0 +1,827 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Chapter 9: Python and PostgreSQL (with FastAPI) - The Road To Agentic</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-044d2589.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-c4566573.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Road To Agentic</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="chapter-9-python-and-postgresql-with-fastapi"><a class="header" href="#chapter-9-python-and-postgresql-with-fastapi">Chapter 9: Python and PostgreSQL (with FastAPI)</a></h1>
+<blockquote>
+<p><strong>Navigation:</strong> <a href="./ch08-transactions-and-concurrency.html">← Chapter 8: Transactions and Concurrency</a> | <a href="./README.html">Phase 9 Home</a> | <a href="./ch10-mongodb.html">Chapter 10: MongoDB (with FastAPI) →</a></p>
+</blockquote>
+<hr>
+<h2 id="1-introduction"><a class="header" href="#1-introduction">1. Introduction</a></h2>
+<p>Up to Chapter 8, you learned how PostgreSQL stores data, builds indexes, and isolates concurrent transactions—all from inside <code>psql</code>. In real backend engineering, your <strong>Python application</strong> (especially a FastAPI service) is the one talking to PostgreSQL thousands of times per second.</p>
+<p>Connecting Python to PostgreSQL badly is one of the fastest ways to crash a production API: opening a new connection per request exhausts Postgres RAM, f-string SQL invites SQL injection, lazy-loading in async SQLAlchemy triggers cryptic <code>MissingGreenlet</code> errors, and N+1 loops turn one endpoint into 101 round-trips.</p>
+<p>In this chapter, you will learn:</p>
+<ul>
+<li><strong>DB-API 2.0 (PEP 249):</strong> Python’s universal database driver contract.</li>
+<li><strong><code>psycopg</code> 3 (sync &amp; async) and <code>asyncpg</code>:</strong> modern PostgreSQL drivers and when to use each.</li>
+<li><strong>Connection pooling:</strong> <code>psycopg_pool</code>, SQLAlchemy <code>QueuePool</code>/<code>AsyncAdaptedQueuePool</code>, <strong>PgBouncer</strong>, <code>pool_pre_ping=True</code>, <code>pool_size</code>, and <code>max_overflow</code>.</li>
+<li><strong>Parameterized queries</strong> and preventing SQL injection.</li>
+<li><strong>SQLAlchemy 2.0:</strong> Core vs. ORM, engines, sessions, <code>select()</code>, <code>Mapped[]</code>, and <code>mapped_column</code>.</li>
+<li><strong>Async SQLAlchemy:</strong> <code>AsyncSession</code> and why <code>expire_on_commit=False</code> is critical in async code.</li>
+<li><strong>Relationships &amp; loading:</strong> <code>selectinload</code>, <code>joinedload</code>, <code>lazy="raise"</code>, and defeating the <strong>N+1 query problem</strong>.</li>
+<li><strong>Transactions, session lifecycle, and raw SQL</strong> with <code>text()</code>.</li>
+<li><strong>Alembic migrations:</strong> autogenerate, async <code>env.py</code>, and <strong>zero-downtime migration safety</strong>.</li>
+<li><strong>Ecosystem awareness:</strong> Django ORM, SQLModel, Tortoise ORM, Peewee, and <strong>schema as code</strong>.</li>
+<li><strong>Testing against real databases</strong> (<code>pytest</code> fixtures and Testcontainers).</li>
+<li><strong>Complete FastAPI + Async SQLAlchemy 2.0 integration:</strong> <code>lifespan</code>, <code>Annotated[AsyncSession, Depends(get_db)]</code>, and a runnable CRUD router.</li>
+</ul>
+<hr>
+<h2 id="2-prerequisites"><a class="header" href="#2-prerequisites">2. Prerequisites</a></h2>
+<p>Before starting this chapter, you should understand:</p>
+<ul>
+<li>PostgreSQL architecture, connections, and <code>postmaster</code> (<a href="./ch06-postgresql-internals.html">Chapter 6</a>).</li>
+<li>Transactions, <code>COMMIT</code>, <code>ROLLBACK</code>, and locks (<a href="./ch08-transactions-and-concurrency.html">Chapter 8</a>).</li>
+<li>Python <code>async</code> / <code>await</code>, context managers (<code>with</code> / <code>async with</code>), and FastAPI basics (<code>FastAPI</code>, <code>Depends</code>, Pydantic models).</li>
+</ul>
+<hr>
+<h2 id="3-simple-point-by-point-explanations"><a class="header" href="#3-simple-point-by-point-explanations">3. Simple Point-by-Point Explanations</a></h2>
+<h3 id="31-db-api-20-pep-249"><a class="header" href="#31-db-api-20-pep-249">3.1 DB-API 2.0 (PEP 249)</a></h3>
+<p><strong>Analogy:</strong> Every car manufacturer builds different engines, yet every car has the same steering wheel, gas pedal, and brake pedal. Once you know how to drive one car, you can drive any car.</p>
+<p><strong>PEP 249 (DB-API 2.0)</strong> is Python’s “steering wheel and pedals” specification for relational database drivers. Whether you use <code>sqlite3</code> (built into Python), <code>psycopg</code> (PostgreSQL), or <code>pymysql</code> (MySQL), they all follow the same core interface:</p>
+<ol>
+<li><code>connect(...)</code> opens a <code>Connection</code> object.</li>
+<li><code>conn.cursor()</code> creates a <code>Cursor</code> object (the handle that sends SQL and fetches rows).</li>
+<li><code>cursor.execute(sql, params)</code> runs a query safely with bound parameters.</li>
+<li><code>cursor.fetchone()</code> / <code>cursor.fetchall()</code> retrieves result rows.</li>
+<li><code>conn.commit()</code> or <code>conn.rollback()</code> ends the transaction.</li>
+<li><code>conn.close()</code> closes the connection.</li>
+</ol>
+<h3 id="32-psycopg-3-sync--async-and-asyncpg"><a class="header" href="#32-psycopg-3-sync--async-and-asyncpg">3.2 <code>psycopg</code> 3 (Sync &amp; Async) and <code>asyncpg</code></a></h3>
+<p>You need a <strong>driver</strong> to translate Python types (<code>int</code>, <code>str</code>, <code>datetime</code>, <code>UUID</code>) into PostgreSQL’s wire protocol over TCP port <code>5432</code>.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Driver</th><th style="text-align: left">Sync / Async</th><th style="text-align: left">Protocol &amp; Speed</th><th style="text-align: left">Best For</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong><code>psycopg</code> (v3)</strong></td><td style="text-align: left">Both (<code>Connection</code> &amp; <code>AsyncConnection</code>)</td><td style="text-align: left">C/Cython libpq binding; supports <code>%s</code> placeholders, pipelining, <code>COPY</code>, server-side cursors</td><td style="text-align: left">General Python + Postgres, SQLAlchemy sync/async (<code>postgresql+psycopg://</code>), scripts</td></tr>
+<tr><td style="text-align: left"><strong><code>asyncpg</code></strong></td><td style="text-align: left">Async only</td><td style="text-align: left">Pure Cython implementation of Postgres binary wire protocol (no <code>libpq</code>); <strong>fastest</strong> Python Postgres driver</td><td style="text-align: left">High-throughput FastAPI + Async SQLAlchemy (<code>postgresql+asyncpg://</code>) or raw async queries</td></tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> Placeholder syntax differs by driver! <code>psycopg</code> uses <code>%s</code> (or <code>%(name)s</code> for dicts), whereas <code>asyncpg</code> uses PostgreSQL’s native positional <code>$1, $2</code> syntax. When you use <strong>SQLAlchemy</strong>, SQLAlchemy translates <code>:name</code> placeholders into the right driver syntax automatically.</p>
+</blockquote>
+<h3 id="33-connection-pooling-psycopg_pool-sqlalchemy-pgbouncer"><a class="header" href="#33-connection-pooling-psycopg_pool-sqlalchemy-pgbouncer">3.3 Connection Pooling (<code>psycopg_pool</code>, SQLAlchemy, PgBouncer)</a></h3>
+<p><strong>Analogy:</strong> Hiring and training a new chef every time a single customer orders a sandwich wastes 10 minutes per order. Instead, a restaurant keeps a <strong>team of 10 chefs</strong> ready in the kitchen. When an order arrives, an available chef cooks it and returns to the pool.</p>
+<p>As you learned in <a href="./ch06-postgresql-internals.html">Chapter 6</a>, PostgreSQL forks a brand-new OS process (~5–10 MB RAM + TLS/auth handshake) for every TCP connection. Opening a connection per FastAPI HTTP request destroys latency and crashes Postgres under load.</p>
+<p><strong>Application-level pooling (inside your Python process):</strong></p>
+<ul>
+<li><strong><code>psycopg_pool</code>:</strong> <code>ConnectionPool</code> (sync) and <code>AsyncConnectionPool</code> (async) for raw <code>psycopg</code> 3 apps.</li>
+<li><strong>SQLAlchemy pooling:</strong> Uses <code>QueuePool</code> (sync) and <code>AsyncAdaptedQueuePool</code> (async) by default. Key parameters:
+<ul>
+<li><code>pool_size=10</code>: Number of persistent connections kept open in the pool.</li>
+<li><code>max_overflow=20</code>: Extra temporary connections allowed during traffic spikes (closed when returned). Total max per worker = <code>pool_size + max_overflow</code> (30 here).</li>
+<li><code>pool_pre_ping=True</code>: Runs a lightweight <code>SELECT 1</code> before handing a connection to your code. If Postgres restarted or a firewall dropped an idle TCP socket, SQLAlchemy silently replaces the dead connection instead of crashing your user’s request!</li>
+<li><code>pool_recycle=1800</code>: Replaces connections older than 30 minutes to avoid stale cloud load-balancer timeouts.</li>
+</ul>
+</li>
+</ul>
+<p><strong>External pooling (<code>PgBouncer</code>):</strong>
+If you run 8 Uvicorn/Gunicorn FastAPI workers, each with <code>pool_size=10, max_overflow=20</code>, your app can open <code>8 * 30 = 240</code> connections—and if you scale to 5 containers, that’s <code>1,200</code> connections! <strong>PgBouncer</strong> sits in front of PostgreSQL in <strong>transaction pooling mode</strong>: 1,200 app connections share just 40 real PostgreSQL backend processes.</p>
+<blockquote>
+<p><strong>Deep Dive (Optional / Skim for Now):</strong> When using <strong>PgBouncer in transaction pooling mode</strong> with <code>asyncpg</code>, disable <code>asyncpg</code>’s prepared statement cache (<code>connect_args={"statement_cache_size": 0}</code>) because prepared statements are tied to a single backend session, not a transaction.</p>
+</blockquote>
+<h3 id="34-parameterized-queries-and-sql-injection"><a class="header" href="#34-parameterized-queries-and-sql-injection">3.4 Parameterized Queries and SQL Injection</a></h3>
+<p><strong>Analogy:</strong> Filling out a paper form where your name goes inside a labeled box (<code>Name: [ _______ ]</code>) keeps your name separate from the form’s printed instructions. If you instead let someone write directly onto the instructions, they can rewrite the rules.</p>
+<p><strong>Never</strong> build SQL with f-strings, <code>%</code> formatting, or <code>+</code> concatenation:</p>
+<ul>
+<li><strong>Vulnerable:</strong> <code>f"SELECT * FROM users WHERE email = '{user_input}'"</code> — if <code>user_input</code> is <code>' OR '1'='1</code>, the attacker bypasses login or dumps the table.</li>
+<li><strong>Safe (Parameterized):</strong> Pass the SQL template and the values <strong>separately</strong>. The database driver sends the SQL structure and the data in separate protocol fields, so user input can <em>never</em> be parsed as SQL commands.</li>
+</ul>
+<h3 id="35-sqlalchemy-20-core-vs-orm-engines-sessions-select"><a class="header" href="#35-sqlalchemy-20-core-vs-orm-engines-sessions-select">3.5 SQLAlchemy 2.0: Core vs. ORM, Engines, Sessions, <code>select()</code></a></h3>
+<p>SQLAlchemy has two layers built on top of each other:</p>
+<ol>
+<li><strong>SQLAlchemy Core:</strong> Pythonic SQL expression builder (<code>Table</code>, <code>select()</code>, <code>insert()</code>, <code>update()</code>) that returns raw row tuples. Great for bulk analytics or dynamic queries without object overhead.</li>
+<li><strong>SQLAlchemy ORM (Object-Relational Mapper):</strong> Maps Python classes (<code>User</code>, <code>Task</code>) to database tables and table rows to Python objects, tracking changes automatically via the <strong>Unit of Work</strong> pattern.</li>
+</ol>
+<p>Key building blocks in <strong>SQLAlchemy 2.0</strong> (never use the legacy 1.x <code>session.query(User)</code> API in new code):</p>
+<ul>
+<li><strong>Engine (<code>create_engine</code> / <code>create_async_engine</code>):</strong> Holds the connection pool and database dialect. Created <strong>once</strong> at app startup.</li>
+<li><strong>Session (<code>Session</code> / <code>AsyncSession</code>):</strong> Your short-lived “workspace” for a single unit of work (e.g., one HTTP request). Created via <code>sessionmaker</code> / <code>async_sessionmaker</code>.</li>
+<li><strong><code>select()</code>:</strong> Unified 2.0 query builder used by both Core and ORM (<code>await session.execute(select(User).where(User.is_active.is_(True)))</code>).</li>
+</ul>
+<h3 id="36-declarative-mapping-with-mapped-and-mapped_column"><a class="header" href="#36-declarative-mapping-with-mapped-and-mapped_column">3.6 Declarative Mapping with <code>Mapped[]</code> and <code>mapped_column</code></a></h3>
+<p>SQLAlchemy 2.0 uses standard Python type annotations so your IDE, <code>mypy</code>/<code>pyright</code>, and database schema stay in sync:</p>
+<ul>
+<li><code>class Base(DeclarativeBase): pass</code> is your shared base class.</li>
+<li><code>id: Mapped[int] = mapped_column(primary_key=True)</code> tells both the Python type checker (<code>int</code>) and Postgres (<code>INTEGER PRIMARY KEY</code>) what the column is.</li>
+<li><code>bio: Mapped[str | None] = mapped_column(Text, nullable=True)</code> automatically maps <code>str | None</code> to a nullable <code>TEXT</code> column.</li>
+</ul>
+<h3 id="37-async-sqlalchemy--why-expire_on_commitfalse-is-critical"><a class="header" href="#37-async-sqlalchemy--why-expire_on_commitfalse-is-critical">3.7 Async SQLAlchemy &amp; Why <code>expire_on_commit=False</code> Is Critical</a></h3>
+<p>In synchronous SQLAlchemy, after you call <code>session.commit()</code>, SQLAlchemy marks all attributes on your ORM objects as <strong>expired</strong>. If you then read <code>user.email</code>, sync SQLAlchemy silently fires a hidden <code>SELECT</code> behind the scenes to refresh it.</p>
+<p>In <strong>Async SQLAlchemy</strong>, hidden synchronous I/O inside property access (<code>user.email</code>) is <strong>impossible</strong> inside an <code>asyncio</code> event loop—SQLAlchemy immediately crashes with:
+<code>sqlalchemy.exc.MissingGreenlet: greenlet_spawn has not been called; can't call await_only() here.</code>
+<em>(A <strong>greenlet</strong> is the lightweight micro-thread SQLAlchemy uses internally to bridge <code>asyncio</code> with its ORM attribute and lazy-loading machinery; when you access an unloaded or expired attribute outside an explicit <code>await</code>, no greenlet context exists.)</em></p>
+<p>Setting <strong><code>async_sessionmaker(engine, expire_on_commit=False)</code></strong> tells SQLAlchemy: <em>“Keep the Python object’s attribute values in memory after <code>commit()</code> instead of expiring them.”</em> That way, FastAPI can safely serialize <code>return user</code> into a Pydantic JSON response right after <code>await session.commit()</code>!</p>
+<h3 id="38-relationships-lazy-vs-eager-loading-and-lazyraise"><a class="header" href="#38-relationships-lazy-vs-eager-loading-and-lazyraise">3.8 Relationships, Lazy vs. Eager Loading, and <code>lazy="raise"</code></a></h3>
+<p>Suppose a <code>User</code> has many <code>Task</code> objects (<code>tasks: Mapped[list["Task"]] = relationship(back_populates="owner")</code>).</p>
+<ul>
+<li><strong>Lazy loading (default <code>lazy="select"</code>):</strong> Doesn’t load <code>user.tasks</code> until you access <code>user.tasks</code>. In <strong>async</strong> SQLAlchemy, accessing an unloaded relationship triggers <code>MissingGreenlet</code> and crashes!</li>
+<li><strong><code>lazy="raise"</code> (Best Practice in Async):</strong> Put <code>lazy="raise"</code> on every <code>relationship(...)</code>. Instead of silently issuing N+1 queries or crashing mysteriously in production, it immediately raises an explicit error in development if you forgot to load a relationship.</li>
+<li><strong>Eager loading options:</strong>
+<ul>
+<li><strong><code>selectinload(User.tasks)</code>:</strong> Runs <strong>1 extra query</strong> (<code>SELECT * FROM tasks WHERE owner_id IN (...)</code>). Best for <strong>one-to-many</strong> (<code>User -&gt; tasks</code>) and <strong>many-to-many</strong> collections because it avoids duplicating parent row data across joins.</li>
+<li><strong><code>joinedload(Task.owner)</code>:</strong> Uses a <strong><code>LEFT OUTER JOIN</code></strong> in the same single query. Best for <strong>many-to-one</strong> or <strong>one-to-one</strong> (<code>Task -&gt; owner</code>) where each child has at most one parent.</li>
+</ul>
+</li>
+</ul>
+<h3 id="39-the-n1-query-problem"><a class="header" href="#39-the-n1-query-problem">3.9 The N+1 Query Problem</a></h3>
+<p><strong>Analogy:</strong> You go to the grocery store to buy 50 items. Instead of putting all 50 items in one cart (1 trip), you drive home after buying <em>each single item</em> and drive back for the next one (51 trips).</p>
+<p>If you fetch 50 <code>User</code> rows (1 query) and loop over them accessing <code>user.tasks</code> with lazy loading enabled, SQLAlchemy fires <strong>50 separate <code>SELECT</code> queries</strong>—51 queries total! Using <code>selectinload(User.tasks)</code> turns 51 queries into <strong>2 queries</strong> regardless of whether you have 50 or 5,000 users.</p>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph Bad["N+1 Problem (51 Queries)"]
+        Q1["1. SELECT * FROM users LIMIT 50"] --&gt; L1["Loop user 1 -&gt; SELECT tasks WHERE user_id=1"]
+        L1 --&gt; L2["Loop user 2 -&gt; SELECT tasks WHERE user_id=2"]
+        L2 --&gt; LN["... 48 more queries ..."]
+    end
+    subgraph Good["selectinload (Always 2 Queries)"]
+        G1["1. SELECT * FROM users LIMIT 50"] --&gt; G2["2. SELECT * FROM tasks WHERE user_id IN (1..50)"]
+    end
+</code></pre>
+<h3 id="310-transactions-and-the-session-lifecycle"><a class="header" href="#310-transactions-and-the-session-lifecycle">3.10 Transactions and the Session Lifecycle</a></h3>
+<p>An <code>AsyncSession</code> follows the <strong>Unit of Work</strong> pattern:</p>
+<ol>
+<li><strong><code>session.add(obj)</code>:</strong> Stages a new object in Python memory (no SQL sent yet).</li>
+<li><strong><code>await session.flush()</code>:</strong> Sends pending <code>INSERT</code>/<code>UPDATE</code>/<code>DELETE</code> SQL to Postgres inside the current transaction (so auto-generated <code>id</code>s are available), <strong>without</strong> committing yet.</li>
+<li><strong><code>await session.commit()</code>:</strong> Commits the transaction to Postgres WAL (permanent!) and ends the transaction.</li>
+<li><strong><code>await session.rollback()</code>:</strong> Undoes all flushed/uncommitted changes if an exception occurs.</li>
+<li><strong><code>await session.close()</code>:</strong> Returns the underlying DB connection back to the pool.</li>
+</ol>
+<h3 id="311-alembic-migrations--zero-downtime-safety"><a class="header" href="#311-alembic-migrations--zero-downtime-safety">3.11 Alembic Migrations &amp; Zero-Downtime Safety</a></h3>
+<p><strong>Alembic</strong> is the official database migration tool for SQLAlchemy. Think of it as <strong>Git for your database schema</strong>:</p>
+<ul>
+<li><code>alembic init -t async alembic</code> initializes a migration folder configured for async SQLAlchemy.</li>
+<li><code>alembic revision --autogenerate -m "create tasks table"</code> compares your SQLAlchemy <code>Base.metadata</code> against the live database and generates an <code>upgrade()</code> / <code>downgrade()</code> Python script.</li>
+<li><code>alembic upgrade head</code> applies all pending migrations in order.</li>
+</ul>
+<p><strong>Zero-Downtime Migration Safety Tips (Production Critical):</strong></p>
+<ol>
+<li><strong>Never trust <code>--autogenerate</code> blindly:</strong> Always inspect generated scripts! Autogenerate cannot detect column renames (it generates <code>DROP COLUMN</code> + <code>ADD COLUMN</code>, deleting your data!) and sometimes misses server defaults.</li>
+<li><strong>Expand-and-Contract for dropping/renaming columns:</strong> During a rolling deploy, old app containers and new app containers run at the same time.
+<ul>
+<li><em>Step 1 (Expand):</em> Add the new column as nullable; deploy code that writes to both and reads the new one.</li>
+<li><em>Step 2 (Backfill):</em> Copy old data in small batches.</li>
+<li><em>Step 3 (Contract):</em> Deploy code that no longer references the old column, <em>then</em> run a migration to drop it.</li>
+</ul>
+</li>
+<li><strong>Adding <code>NOT NULL</code> columns:</strong> On Postgres 11+, <code>ALTER TABLE ... ADD COLUMN ... NOT NULL DEFAULT '...'</code> is instant for constant defaults. For computed defaults, add as nullable first, backfill, then add <code>NOT NULL</code> using a <code>NOT VALID</code> <code>CHECK</code> constraint + <code>VALIDATE CONSTRAINT</code> to avoid locking the table (<code>ADD CONSTRAINT ... CHECK (col IS NOT NULL) NOT VALID</code> only checks new/updated rows without a full table scan, then <code>VALIDATE CONSTRAINT</code> scans existing rows while allowing concurrent reads and writes).</li>
+<li><strong>Creating indexes without locking writes:</strong> Standard <code>CREATE INDEX</code> blocks <code>INSERT</code>/<code>UPDATE</code>/<code>DELETE</code> on the table. Use <code>CREATE INDEX CONCURRENTLY</code> inside Alembic’s <code>with op.get_context().autocommit_block():</code>.</li>
+</ol>
+<h3 id="312-ecosystem-awareness-django-orm-sqlmodel-tortoise-orm-peewee"><a class="header" href="#312-ecosystem-awareness-django-orm-sqlmodel-tortoise-orm-peewee">3.12 Ecosystem Awareness: Django ORM, SQLModel, Tortoise ORM, Peewee</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Tool</th><th style="text-align: left">Style &amp; Async Support</th><th style="text-align: left">When You’ll See It</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Django ORM</strong></td><td style="text-align: left">Active Record (<code>User.objects.filter(...)</code>), built-in <code>makemigrations</code> / <code>migrate</code>, <code>select_related</code> (= <code>joinedload</code>) &amp; <code>prefetch_related</code> (= <code>selectinload</code>). Growing async support (<code>aget</code>, <code>afilter</code>).</td><td style="text-align: left">Full-stack Django apps, admin-heavy backends.</td></tr>
+<tr><td style="text-align: left"><strong>SQLModel</strong></td><td style="text-align: left">Built by FastAPI’s creator on top of SQLAlchemy + Pydantic. One class acts as both ORM model and Pydantic schema (though large production apps often separate schemas + SQLAlchemy 2.0).</td><td style="text-align: left">Small-to-medium FastAPI prototypes and CRUD services.</td></tr>
+<tr><td style="text-align: left"><strong>Tortoise ORM</strong></td><td style="text-align: left">Async-first ORM inspired by Django’s API (<code>await User.filter(...)</code>), uses <code>aerich</code> for migrations.</td><td style="text-align: left">Pure-async Python projects wanting a Django-like API.</td></tr>
+<tr><td style="text-align: left"><strong>Peewee</strong></td><td style="text-align: left">Lightweight, synchronous-only Active Record ORM.</td><td style="text-align: left">Small scripts, CLI tools, simple SQLite/Postgres apps.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="313-raw-sql-with-text-and-query-builders"><a class="header" href="#313-raw-sql-with-text-and-query-builders">3.13 Raw SQL with <code>text()</code> and Query Builders</a></h3>
+<p>Even with an ORM, complex reports, window functions, or <code>SELECT ... FOR UPDATE SKIP LOCKED</code> are often cleaner in raw SQL. Always wrap raw SQL in SQLAlchemy’s <code>text()</code> and pass parameters as a dict:
+<code>await session.execute(text("SELECT id, email FROM users WHERE id = :uid"), {"uid": user_id})</code></p>
+<h3 id="314-schema-as-code"><a class="header" href="#314-schema-as-code">3.14 Schema as Code</a></h3>
+<p><strong>Schema as code</strong> means your database tables, constraints, and indexes are defined in version-controlled code (SQLAlchemy models + Alembic migration scripts in Git)—never created by hand-clicking in pgAdmin or running ad-hoc <code>ALTER TABLE</code> commands in production. Every environment (local dev, CI, staging, production) reaches the exact same schema by running <code>alembic upgrade head</code>.</p>
+<h3 id="315-testing-against-real-databases-pytest--testcontainers"><a class="header" href="#315-testing-against-real-databases-pytest--testcontainers">3.15 Testing Against Real Databases (<code>pytest</code> + Testcontainers)</a></h3>
+<p>Testing Postgres apps against SQLite hides critical bugs (<code>JSONB</code>, <code>ARRAY</code>, <code>ON CONFLICT</code>, <code>UUID</code>, strict types, and locking all behave differently).</p>
+<ul>
+<li><strong>Best Practice:</strong> Run tests against a real PostgreSQL instance using <strong>Testcontainers</strong> (<code>PostgresContainer("postgres:16-alpine")</code>) or a dedicated Docker Postgres service in CI.</li>
+<li><strong>Fast test isolation:</strong> Create tables once per test session, wrap each test in a transaction (or savepoint) that rolls back at the end of the test, or truncate tables between tests.</li>
+</ul>
+<hr>
+<h2 id="4-how-it-works-under-the-hood"><a class="header" href="#4-how-it-works-under-the-hood">4. How It Works Under the Hood</a></h2>
+<h3 id="complete-fastapi--async-sqlalchemy-20-request-flow"><a class="header" href="#complete-fastapi--async-sqlalchemy-20-request-flow">Complete FastAPI + Async SQLAlchemy 2.0 Request Flow</a></h3>
+<p>When a client sends an HTTP request to FastAPI, here is how every piece connects:</p>
+<pre><code class="language-mermaid">flowchart LR
+    Req["HTTP Request"] --&gt; Route["FastAPI Route Handler"]
+    Route --&gt;|"Depends(get_db)"| Dep["get_db() Generator"]
+    Dep --&gt;|"acquires from"| Pool["AsyncAdaptedQueuePool (pool_size + max_overflow)"]
+    Pool --&gt;|"reuses TCP socket"| PG["PostgreSQL (port 5432)"]
+    Dep --&gt;|"yields"| Sess["AsyncSession (expire_on_commit=False)"]
+    Sess --&gt;|"await session.commit() or rollback()"| Dep
+    Dep --&gt;|"await session.close() returns conn"| Pool
+</code></pre>
+<p><strong>Why this architecture works:</strong></p>
+<ol>
+<li><strong><code>lifespan</code></strong> creates the <code>AsyncEngine</code> (and its connection pool) <strong>once</strong> when FastAPI boots, and calls <code>await engine.dispose()</code> on shutdown so no connections leak.</li>
+<li><strong><code>get_db()</code></strong> opens a lightweight <code>AsyncSession</code> per HTTP request, yields it to the route, commits if the route succeeded (or rolls back on any exception), and closes the session—returning the TCP connection immediately to the pool.</li>
+<li><strong><code>Annotated[AsyncSession, Depends(get_db)]</code></strong> gives you clean type hints and automatic dependency injection in every endpoint.</li>
+</ol>
+<hr>
+<h2 id="5-step-by-step-code-examples"><a class="header" href="#5-step-by-step-code-examples">5. Step-by-Step Code Examples</a></h2>
+<h3 id="example-1-db-api-20--parameterized-queries-with-psycopg-3-sync--async"><a class="header" href="#example-1-db-api-20--parameterized-queries-with-psycopg-3-sync--async">Example 1: DB-API 2.0 &amp; Parameterized Queries with <code>psycopg</code> 3 (Sync &amp; Async)</a></h3>
+<pre><code class="language-python">import asyncio
+import psycopg
+from psycopg.rows import dict_row
+from psycopg_pool import AsyncConnectionPool
+
+DSN = "postgresql://postgres:postgres@localhost:5432/appdb"
+
+
+def sync_psycopg_example(user_email: str) -&gt; dict | None:
+    # Parameterized query: %s keeps user_email separate from SQL (no SQL injection)
+    with psycopg.connect(DSN, row_factory=dict_row) as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                "SELECT id, email, created_at FROM users WHERE email = %s",
+                (user_email,),
+            )
+            return cur.fetchone()
+
+
+async def async_pool_example(user_id: int) -&gt; dict | None:
+    pool = AsyncConnectionPool(conninfo=DSN, min_size=2, max_size=10, open=False)
+    await pool.open()
+    try:
+        async with pool.connection() as conn:
+            async with conn.cursor(row_factory=dict_row) as cur:
+                await cur.execute(
+                    "SELECT id, email FROM users WHERE id = %s",
+                    (user_id,),
+                )
+                return await cur.fetchone()
+    finally:
+        await pool.close()
+</code></pre>
+<h3 id="example-2-asyncpg-raw-high-speed-query"><a class="header" href="#example-2-asyncpg-raw-high-speed-query">Example 2: <code>asyncpg</code> Raw High-Speed Query</a></h3>
+<pre><code class="language-python">import asyncpg
+
+
+async def fetch_user_asyncpg(user_id: int) -&gt; asyncpg.Record | None:
+    # asyncpg uses $1, $2 positional placeholders
+    pool = await asyncpg.create_pool(
+        "postgresql://postgres:postgres@localhost:5432/appdb",
+        min_size=2,
+        max_size=10,
+    )
+    try:
+        async with pool.acquire() as conn:
+            return await conn.fetchrow(
+                "SELECT id, email FROM users WHERE id = $1",
+                user_id,
+            )
+    finally:
+        await pool.close()
+</code></pre>
+<h3 id="example-3-sqlalchemy-20-models-mapped-mapped_column-lazyraise"><a class="header" href="#example-3-sqlalchemy-20-models-mapped-mapped_column-lazyraise">Example 3: SQLAlchemy 2.0 Models (<code>Mapped[]</code>, <code>mapped_column</code>, <code>lazy="raise"</code>)</a></h3>
+<pre><code class="language-python">from datetime import datetime
+from sqlalchemy import ForeignKey, String, Text, func
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+class User(Base):
+    __tablename__ = "users"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    email: Mapped[str] = mapped_column(String(255), unique=True, index=True)
+    created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+
+    # lazy="raise" prevents accidental N+1 queries and MissingGreenlet crashes in async
+    tasks: Mapped[list["Task"]] = relationship(
+        back_populates="owner",
+        cascade="all, delete-orphan",
+        lazy="raise",
+    )
+
+
+class Task(Base):
+    __tablename__ = "tasks"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    title: Mapped[str] = mapped_column(String(200))
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    is_done: Mapped[bool] = mapped_column(default=False, server_default="false")
+    owner_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+
+    owner: Mapped["User"] = relationship(back_populates="tasks", lazy="raise")
+</code></pre>
+<h3 id="example-4-eager-loading-selectinload--joinedload--raw-sql-text"><a class="header" href="#example-4-eager-loading-selectinload--joinedload--raw-sql-text">Example 4: Eager Loading (<code>selectinload</code> &amp; <code>joinedload</code>) + Raw SQL <code>text()</code></a></h3>
+<pre><code class="language-python">from sqlalchemy import select, text
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import joinedload, selectinload
+
+
+async def get_users_with_tasks(session: AsyncSession) -&gt; list[User]:
+    # 2 queries total: 1 for users, 1 for all matching tasks (defeats N+1)
+    stmt = select(User).options(selectinload(User.tasks)).order_by(User.id)
+    result = await session.execute(stmt)
+    return list(result.scalars().all())
+
+
+async def get_task_with_owner(session: AsyncSession, task_id: int) -&gt; Task | None:
+    # 1 query total using LEFT OUTER JOIN (best for many-to-one)
+    stmt = select(Task).options(joinedload(Task.owner)).where(Task.id == task_id)
+    result = await session.execute(stmt)
+    return result.scalar_one_or_none()
+
+
+async def count_done_tasks_raw(session: AsyncSession, owner_id: int) -&gt; int:
+    stmt = text("SELECT COUNT(*) FROM tasks WHERE owner_id = :oid AND is_done = true")
+    result = await session.execute(stmt, {"oid": owner_id})
+    return int(result.scalar_one())
+</code></pre>
+<h3 id="example-5-complete-runnable-fastapi--async-sqlalchemy-20-crud-app"><a class="header" href="#example-5-complete-runnable-fastapi--async-sqlalchemy-20-crud-app">Example 5: Complete Runnable FastAPI + Async SQLAlchemy 2.0 CRUD App</a></h3>
+<blockquote>
+<p><strong>FastAPI Preview:</strong> You’ll master FastAPI in Phase 10; for now, focus on how the DB pool and session are managed: <code>lifespan</code> is FastAPI’s startup/shutdown hook (creating tables on startup and disposing the engine on shutdown), and <code>Depends(get_db)</code> is per-request dependency injection that yields one <code>AsyncSession</code> per HTTP request and commits or rolls back automatically.</p>
+</blockquote>
+<p>Save this as <code>app.py</code> and run with <code>uvicorn app:app --reload</code>:</p>
+<pre><code class="language-python">from collections.abc import AsyncGenerator
+from contextlib import asynccontextmanager
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, FastAPI, HTTPException, status
+from pydantic import BaseModel, ConfigDict
+from sqlalchemy import ForeignKey, String, select
+from sqlalchemy.ext.asyncio import (
+    AsyncEngine,
+    AsyncSession,
+    async_sessionmaker,
+    create_async_engine,
+)
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
+
+DATABASE_URL = "postgresql+asyncpg://postgres:postgres@localhost:5432/appdb"
+
+
+# --- 1. ORM Models ---
+class Base(DeclarativeBase):
+    pass
+
+
+class User(Base):
+    __tablename__ = "users"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    email: Mapped[str] = mapped_column(String(255), unique=True)
+    tasks: Mapped[list["Task"]] = relationship(back_populates="owner", lazy="raise")
+
+
+class Task(Base):
+    __tablename__ = "tasks"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    title: Mapped[str] = mapped_column(String(200))
+    is_done: Mapped[bool] = mapped_column(default=False)
+    owner_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    owner: Mapped["User"] = relationship(back_populates="tasks", lazy="raise")
+
+
+# --- 2. Pydantic Schemas ---
+class UserCreate(BaseModel):
+    email: str
+
+
+class UserOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    email: str
+
+
+class TaskCreate(BaseModel):
+    title: str
+    owner_id: int
+
+
+class TaskUpdate(BaseModel):
+    title: str | None = None
+    is_done: bool | None = None
+
+
+class TaskOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    title: str
+    is_done: bool
+    owner_id: int
+
+
+# --- 3. Engine &amp; Session Factory (disposed cleanly in lifespan) ---
+engine: AsyncEngine = create_async_engine(
+    DATABASE_URL,
+    pool_size=10,
+    max_overflow=20,
+    pool_pre_ping=True,
+    echo=False,
+)
+SessionLocal = async_sessionmaker(
+    bind=engine,
+    class_=AsyncSession,
+    expire_on_commit=False,  # Critical in async: avoids MissingGreenlet after commit!
+)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -&gt; AsyncGenerator[None, None]:
+    # Startup: verify DB connectivity (in production, Alembic manages schema)
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
+    yield
+    # Shutdown: cleanly close all pooled connections
+    await engine.dispose()
+
+
+async def get_db() -&gt; AsyncGenerator[AsyncSession, None]:
+    async with SessionLocal() as session:
+        try:
+            yield session
+            await session.commit()
+        except Exception:
+            await session.rollback()
+            raise
+
+
+DBSession = Annotated[AsyncSession, Depends(get_db)]
+
+# --- 4. CRUD Routers ---
+users_router = APIRouter(prefix="/users", tags=["users"])
+
+
+@users_router.post("", response_model=UserOut, status_code=status.HTTP_201_CREATED)
+async def create_user(payload: UserCreate, db: DBSession) -&gt; User:
+    user = User(email=payload.email)
+    db.add(user)
+    await db.flush()
+    return user
+
+
+router = APIRouter(prefix="/tasks", tags=["tasks"])
+
+
+@router.post("", response_model=TaskOut, status_code=status.HTTP_201_CREATED)
+async def create_task(payload: TaskCreate, db: DBSession) -&gt; Task:
+    task = Task(title=payload.title, owner_id=payload.owner_id)
+    db.add(task)
+    await db.flush()  # Populates task.id and task.is_done via RETURNING; refresh() is unnecessary
+    return task
+
+
+@router.get("", response_model=list[TaskOut])
+async def list_tasks(db: DBSession, limit: int = 20, offset: int = 0) -&gt; list[Task]:
+    stmt = select(Task).order_by(Task.id).limit(limit).offset(offset)
+    result = await db.execute(stmt)
+    return list(result.scalars().all())
+
+
+@router.get("/{task_id}", response_model=TaskOut)
+async def get_task(task_id: int, db: DBSession) -&gt; Task:
+    task = await db.get(Task, task_id)
+    if task is None:
+        raise HTTPException(status_code=404, detail="Task not found")
+    return task
+
+
+@router.patch("/{task_id}", response_model=TaskOut)
+async def update_task(task_id: int, payload: TaskUpdate, db: DBSession) -&gt; Task:
+    task = await db.get(Task, task_id)
+    if task is None:
+        raise HTTPException(status_code=404, detail="Task not found")
+    if payload.title is not None:
+        task.title = payload.title
+    if payload.is_done is not None:
+        task.is_done = payload.is_done
+    await db.flush()
+    return task
+
+
+@router.delete("/{task_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_task(task_id: int, db: DBSession) -&gt; None:
+    task = await db.get(Task, task_id)
+    if task is None:
+        raise HTTPException(status_code=404, detail="Task not found")
+    await db.delete(task)
+
+
+app = FastAPI(title="Task API", lifespan=lifespan)
+app.include_router(users_router)
+app.include_router(router)
+</code></pre>
+<h3 id="example-6-testing-against-real-postgresql-with-pytest--testcontainers"><a class="header" href="#example-6-testing-against-real-postgresql-with-pytest--testcontainers">Example 6: Testing Against Real PostgreSQL with <code>pytest</code> + Testcontainers</a></h3>
+<pre><code class="language-python">import pytest
+from sqlalchemy import create_engine, text
+from testcontainers.postgres import PostgresContainer
+
+
+@pytest.fixture(scope="session")
+def pg_url():
+    with PostgresContainer("postgres:16-alpine") as postgres:
+        yield postgres.get_connection_url()
+
+
+def test_real_postgres_query(pg_url: str) -&gt; None:
+    engine = create_engine(pg_url)
+    with engine.connect() as conn:
+        version = conn.execute(text("SELECT version()")).scalar_one()
+        assert "PostgreSQL" in version
+    engine.dispose()
+</code></pre>
+<hr>
+<h2 id="6-common-beginner-mistakes"><a class="header" href="#6-common-beginner-mistakes">6. Common Beginner Mistakes</a></h2>
+<ol>
+<li><strong>Forgetting <code>expire_on_commit=False</code> in <code>async_sessionmaker</code>:</strong> Returning an ORM object from a FastAPI route after <code>await session.commit()</code> triggers <code>MissingGreenlet</code> when Pydantic reads <code>task.id</code> or <code>task.title</code>.</li>
+<li><strong>Creating an <code>AsyncEngine</code> inside <code>get_db()</code>:</strong> Creating a new engine per request leaks TCP sockets and destroys pooling. Create the engine <strong>once</strong> at module/app startup and dispose of it in <code>lifespan</code>.</li>
+<li><strong>Leaving relationships on default <code>lazy="select"</code> in async:</strong> Any accidental <code>user.tasks</code> access crashes with <code>MissingGreenlet</code>. Always set <code>lazy="raise"</code> and explicitly pass <code>selectinload()</code> or <code>joinedload()</code>.</li>
+<li><strong>Using <code>session.query()</code> from SQLAlchemy 1.x:</strong> Deprecated in 2.0 and unsupported in <code>AsyncSession</code>. Always use <code>select()</code> + <code>await session.execute(...)</code>.</li>
+<li><strong>Running <code>alembic revision --autogenerate</code> without reading the output:</strong> Dropping/renaming columns or adding <code>NOT NULL</code> without a default can wipe data or lock production tables.</li>
+</ol>
+<hr>
+<h2 id="7-real-world-usage"><a class="header" href="#7-real-world-usage">7. Real-World Usage</a></h2>
+<p>In production FastAPI microservices:</p>
+<ul>
+<li><strong><code>asyncpg</code> + Async SQLAlchemy 2.0</strong> handles high-concurrency I/O-bound endpoints cleanly.</li>
+<li><strong>PgBouncer</strong> sits between multi-worker Uvicorn/Kubernetes pods and PostgreSQL to cap total backend processes.</li>
+<li><strong>Alembic</strong> runs as an init container (a short-lived container that runs to completion before the main app container starts) or CI/CD pre-deploy step (<code>alembic upgrade head</code>) using <strong>expand-and-contract</strong> migrations so zero-downtime rolling deploys never break.</li>
+<li><strong>Testcontainers</strong> runs integration tests against the exact same PostgreSQL major version used in production.</li>
+</ul>
+<hr>
+<h2 id="8-quick-cheat-sheet"><a class="header" href="#8-quick-cheat-sheet">8. Quick Cheat Sheet</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Concept</th><th style="text-align: left">Key Rule / Pattern</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>Drivers</strong></td><td style="text-align: left"><code>psycopg</code> 3 (sync/async, <code>%s</code>) or <code>asyncpg</code> (fastest async, <code>$1</code>)</td></tr>
+<tr><td style="text-align: left"><strong>Pooling</strong></td><td style="text-align: left"><code>pool_size=10, max_overflow=20, pool_pre_ping=True</code>; add <strong>PgBouncer</strong> for multi-worker</td></tr>
+<tr><td style="text-align: left"><strong>SQL Injection</strong></td><td style="text-align: left">Always pass parameters separately (<code>:param</code>, <code>%s</code>, <code>$1</code>); never f-strings</td></tr>
+<tr><td style="text-align: left"><strong>Async Session</strong></td><td style="text-align: left"><code>async_sessionmaker(engine, expire_on_commit=False)</code></td></tr>
+<tr><td style="text-align: left"><strong>Eager Loading</strong></td><td style="text-align: left"><code>lazy="raise"</code> on models + <code>selectinload</code> (1:N) or <code>joinedload</code> (N:1)</td></tr>
+<tr><td style="text-align: left"><strong>Alembic</strong></td><td style="text-align: left"><code>alembic revision --autogenerate</code> -&gt; review -&gt; <code>alembic upgrade head</code></td></tr>
+<tr><td style="text-align: left"><strong>FastAPI</strong></td><td style="text-align: left"><code>lifespan</code> creates/disposes engine; <code>Depends(get_db)</code> yields session + commit/rollback</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="9-practice-exercises"><a class="header" href="#9-practice-exercises">9. Practice Exercises</a></h2>
+<ol>
+<li><strong>Fix the N+1 Bug:</strong> Take a query that fetches 20 <code>User</code> rows and prints <code>[t.title for t in u.tasks]</code>. Add <code>lazy="raise"</code> to <code>User.tasks</code>, observe the error, and fix it with <code>selectinload(User.tasks)</code>.</li>
+<li><strong>Zero-Downtime Plan:</strong> Write out the 3 migration + deploy steps needed to rename a column <code>full_name</code> to <code>display_name</code> on a live 10-million-row <code>users</code> table without downtime.</li>
+<li><strong>FastAPI Endpoint:</strong> Extend Example 5 with a <code>GET /users/{user_id}/tasks</code> endpoint that uses <code>selectinload(User.tasks)</code> and returns <code>404</code> if the user does not exist.</li>
+</ol>
+<hr>
+<h2 id="10-mastery-checkpoint"><a class="header" href="#10-mastery-checkpoint">10. Mastery Checkpoint</a></h2>
+<p>Before moving to Chapter 10, make sure you can answer:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Why does <code>expire_on_commit=False</code> matter in Async SQLAlchemy, and what error happens without it?</li>
+<li><input disabled="" type="checkbox"> When should you use <code>selectinload</code> vs. <code>joinedload</code>, and why is <code>lazy="raise"</code> recommended?</li>
+<li><input disabled="" type="checkbox"> What do <code>pool_size</code>, <code>max_overflow</code>, <code>pool_pre_ping=True</code>, and PgBouncer each solve?</li>
+<li><input disabled="" type="checkbox"> How does FastAPI’s <code>lifespan</code> + <code>Depends(get_db)</code> manage the engine and per-request session lifecycle?</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Next:</strong> <a href="./ch10-mongodb.html">Chapter 10: MongoDB (with FastAPI) →</a></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../phase-09-sql-database-engineering/ch08-transactions-and-concurrency.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../phase-09-sql-database-engineering/ch10-mongodb.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../phase-09-sql-database-engineering/ch08-transactions-and-concurrency.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../phase-09-sql-database-engineering/ch10-mongodb.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>
